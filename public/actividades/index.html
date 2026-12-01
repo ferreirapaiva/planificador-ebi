@@ -1726,7 +1726,7 @@ function loadSaved(){
   }catch(e){}
 }
 function save(){
-  try{ localStorage.setItem('hojas-v2', JSON.stringify({ per:state.per, activity:state.activity, order:$('order').value, withKey:$('withKey').checked, upper:OPT.upper, scale:OPT.scale, tarea:OPT.tarea, media:OPT.media, versions:OPT.versions, nivel:OPT.nivel, esc:OPT.esc, adapt:OPT.adapt })); }catch(e){}
+  try{ localStorage.setItem('hojas-v2', JSON.stringify({ per:state.per, activity:state.activity, order:$('order').value, withKey:$('withKey').checked, upper:OPT.upper, scale:(OPT.apoyoAlumno&&OPT.previoApoyo?OPT.previoApoyo.scale:OPT.scale), tarea:OPT.tarea, media:OPT.media, versions:OPT.versions, nivel:(OPT.apoyoAlumno&&OPT.previoApoyo?OPT.previoApoyo.nivel:OPT.nivel), esc:OPT.esc, adapt:(OPT.apoyoAlumno&&OPT.previoApoyo?OPT.previoApoyo.adapt:OPT.adapt) })); }catch(e){}
 }
 
 /* ================= Menús ================= */
@@ -4406,9 +4406,32 @@ function flash(text,kind){
   if (window.self !== window.top){ try{ parent.postMessage({ tipo:'hojas-aviso', texto:String(text), clase:kind||'' }, '*'); }catch(e){} }
   const m=$('msg'); m.textContent=text; m.className='msg '+(kind||''); clearTimeout(flashT); flashT=setTimeout(()=>{m.textContent='';},4000); }
 
+/*
+ * El nivel (fácil o difícil) ajusta la dificultad sin cambiar lo que se eligió en el paso 2.
+ * - Lo que define QUÉ se trabaja (tipos de ejercicio, operaciones, temas, columnas…) nunca se toca.
+ * - En las listas de dificultad (cifras, divisores, direcciones…) se queda con lo elegido que
+ *   corresponde al nivel; si no coincide nada, se respeta lo elegido.
+ * - De las opciones de una sola elección, solo cambia las de dificultad (nivel, hasta, precisión…).
+ */
+const CLAVES_CONTENIDO=new Set(['tipo','op','unidades','tablas','diagramas','columnas','foco','clases','tiempo','conj','modo','temas','secciones']);
+const CLAVES_NIVEL=new Set(['nivel','hasta','precision','cats','palabras','_n']);
+function efectoNivel(actId,nivel){
+  const d=DIF[actId] && DIF[actId][nivel]; if (!d) return {};
+  const o={}; Object.entries(d).forEach(([k,v])=>{ if (Array.isArray(v) ? !CLAVES_CONTENIDO.has(k) : CLAVES_NIVEL.has(k)) o[k]=v; }); return o;
+}
+const tieneNivel = id => Object.keys(efectoNivel(id,'facil')).length>0 || Object.keys(efectoNivel(id,'dificil')).length>0;
+function selConNivel(actId, sel, nivel){
+  const d=efectoNivel(actId,nivel), o={...sel};
+  Object.entries(d).forEach(([k,v])=>{
+    if (!Array.isArray(v)){ o[k]=v; return; }
+    const elegido=Array.isArray(sel[k]) ? sel[k] : [], comun=v.filter(x=>elegido.some(y=>String(y)===String(x)));
+    o[k]= comun.length ? comun : (elegido.length ? elegido : v);
+  });
+  return o;
+}
 function buildData(actId, P, count, nivel='propio'){
   const A=ACTIVITIES[actId];
-  const sel = (DIF[actId] && DIF[actId][nivel]) ? { ...P.sel, ...DIF[actId][nivel] } : P.sel;
+  const sel = (nivel==='facil' || nivel==='dificil') ? selConNivel(actId, P.sel, nivel) : P.sel;
   const res=GEN[actId](sel, count, { bank: sel.tema ? findBank(sel.tema) : null, comp:P.comp });
   if (!Array.isArray(res)) return res;
   if ($('order').value==='facil') res.sort((a,b)=>a.diff-b.diff); else shuffle(res);
@@ -4420,7 +4443,7 @@ function regenerate(){
   P.count=parseInt($('count').value,10)||A.count.def;
   // varias versiones: misma configuración, números (o palabras) distintos; o dos niveles (fácil y difícil)
   const nv=OPT.nivel;
-  if (nv==='ambos' && DIF[state.activity]){
+  if (nv==='ambos' && tieneNivel(state.activity)){
     state.variants=[ buildData(state.activity,P,P.count,'facil'), buildData(state.activity,P,P.count,'dificil') ];
     state.versionLabels=['Nivel fácil','Nivel difícil'];
   } else {
@@ -5766,7 +5789,7 @@ Object.assign(ACTIVITIES, {
     { id:'estilo', label:'Estilo del marco', type:'single', options:[ {v:'clasico',t:'Clásico'},{v:'estrellas',t:'Con estrellas'} ], def:'estrellas' },
     { id:'motivo', label:'Texto (opcional)', type:'texto', rows:3, placeholder:'Si lo dejás vacío, se usa un texto según el tipo.', def:'' },
     CON_NOM('Un diploma por alumno, con su nombre','Hace un diploma por cada alumno de tu lista.') ] },
-  notas:{ title:'Nota para las familias', consigna:'', single:true, cols:1, count:CNT('Notas por hoja',[1,2,3,4],3), groups:[
+  notas:{ title:'Nota para las familias', consigna:'', single:true, cols:1, count:CNT('Notas por hoja',[1,2,3],3), groups:[
     { id:'tipo', label:'Tipo de nota', type:'single', options:Object.entries(NOTAS_FAM).map(([v,n])=>({ v, t:n.t })), def:'reunion' },
     { id:'detalle', label:'Detalle (opcional)', type:'texto', rows:3, placeholder:'Fecha, hora y lugar, o lo que quieras contar. Si lo dejás vacío, quedan renglones para completar a mano.', def:'' },
     { id:'talon', label:'Talón para devolver firmado', type:'single', options:SINO, def:'si' },
@@ -5960,7 +5983,7 @@ function snapDeFicha(f,dia){
   const P=JSON.parse(JSON.stringify(f.per)); P.count=P.count||A.count.def;
   const titulo=(dia+' · '+((P.title||'').trim()||A.title));
   const sn={ activity:f.activity, title:titulo, consigna:P.consigna||A.consigna, nota:P.nota||'', sel:P.sel, data:null, variants:null, versionLabels:null };
-  if (f.nivel==='ambos' && DIF[f.activity]){ sn.variants=[buildData(f.activity,P,P.count,'facil'), buildData(f.activity,P,P.count,'dificil')]; sn.versionLabels=['Nivel fácil','Nivel difícil']; sn.data=sn.variants[0]; }
+  if (f.nivel==='ambos' && tieneNivel(f.activity)){ sn.variants=[buildData(f.activity,P,P.count,'facil'), buildData(f.activity,P,P.count,'dificil')]; sn.versionLabels=['Nivel fácil','Nivel difícil']; sn.data=sn.variants[0]; }
   else sn.data=buildData(f.activity,P,P.count,['facil','dificil'].includes(f.nivel)?f.nivel:'propio');
   return JSON.parse(JSON.stringify(sn));
 }
@@ -6301,7 +6324,6 @@ Object.assign(DIF, {
   fonologica:{ facil:{tipo:['vocal','silabas','inicial'],nivel:'facil'}, dificil:{tipo:['inicial','rima','silabas'],nivel:'dificil'} },
   silabasPal:{ facil:{tipo:['armar','completar'],nivel:'facil'}, dificil:{tipo:['armar','completar','combinar'],nivel:'dificil'} },
   letras:{ facil:{nivel:'facil'}, dificil:{nivel:'dificil'} },
-  caligrafia:{ facil:{tam:'grande',modelo:'gris'}, dificil:{tam:'mediano',modelo:'sin'} },
   nombrarDib:{ facil:{modo:'casillas',ayuda:'inicial',nivel:'facil'}, dificil:{modo:'linea',ayuda:'ninguna',nivel:'dificil'} },
 });
 
@@ -6449,7 +6471,7 @@ BLOCKS.cuentaDib={ full:true,
       els.push({t:'text', x:x+8, y:yy+6.5, s:13, b:true, str:eq}); cajita(els,x+8+measure(eq,13)*1.1+3,yy,22,9,it.a+it.b,isKey); }
     else if (it.modo==='resta'){
       els.push({t:'text', x:x+8, y:y+5, s:FSB, b:true, str:'Se tachan los que se van. ¿Cuántos quedan?'});
-      const h1=repetirDib(els,it.d,it.a,x+8,y+9,(w-70)/2*.9*2,12,it.b), yy=y+9+Math.max(h1,12)+6, eq=`${it.a} − ${it.b} =`;
+      const h1=repetirDib(els,it.d,it.a,x+8,y+9,w-16,12,it.b), yy=y+9+Math.max(h1,12)+6, eq=`${it.a} − ${it.b} =`;
       els.push({t:'text', x:x+8, y:yy+6.5, s:13, b:true, str:eq}); cajita(els,x+8+measure(eq,13)*1.1+3,yy,22,9,it.a-it.b,isKey); }
     else if (it.modo==='marco10'){
       els.push({t:'text', x:x+8, y:y+5, s:FSB, b:true, str:'¿Cuántos puntos faltan para completar 10?'});
@@ -6458,9 +6480,9 @@ BLOCKS.cuentaDib={ full:true,
       const e1=`${it.k} + `; els.push({t:'text', x:x+88, y:y+21, s:13, b:true, str:e1}); const cx=x+88+measure(e1,13)*1.1; cajita(els,cx,y+13,20,11,10-it.k,isKey); els.push({t:'text', x:cx+24, y:y+21, s:13, b:true, str:'= 10'}); }
     else {
       els.push({t:'text', x:x+8, y:y+5, s:FSB, b:true, str:'Cada barra es una decena (10) y cada cuadradito es una unidad. ¿Qué número es?'});
-      for (let k=0;k<it.dec;k++){ const bx=x+8+k*7; els.push({t:'rect', x:bx, y:y+9, w:5, h:26, stroke:'#444', lw:.5, fill:CLARO}); for (let j=1;j<10;j++) els.push({t:'line', x1:bx, y1:y+9+j*2.6, x2:bx+5, y2:y+9+j*2.6, w:.2, c:'#555'}); }
-      const ux=x+16+it.dec*7; for (let k=0;k<it.uni;k++) els.push({t:'rect', x:ux+(k%5)*5.6, y:y+9+Math.floor(k/5)*5.6, w:4.6, h:4.6, stroke:'#444', lw:.4, fill:CLARO});
-      const tx=Math.max(x+96,ux+30); els.push({t:'text', x:tx, y:y+17, s:11.5, b:true, str:'decenas:'}); cajita(els,tx+22,y+10,12,9,it.dec,isKey);
+      for (let k=0;k<it.dec;k++){ const bx=x+8+k*6; els.push({t:'rect', x:bx, y:y+9, w:5, h:26, stroke:'#444', lw:.5, fill:CLARO}); for (let j=1;j<10;j++) els.push({t:'line', x1:bx, y1:y+9+j*2.6, x2:bx+5, y2:y+9+j*2.6, w:.2, c:'#555'}); }
+      const ux=x+14+it.dec*6; for (let k=0;k<it.uni;k++) els.push({t:'rect', x:ux+(k%5)*5.6, y:y+9+Math.floor(k/5)*5.6, w:4.6, h:4.6, stroke:'#444', lw:.4, fill:CLARO});
+      const tx=Math.min(Math.max(x+92,ux+32), x+w-76); els.push({t:'text', x:tx, y:y+17, s:11.5, b:true, str:'decenas:'}); cajita(els,tx+22,y+10,12,9,it.dec,isKey);
       els.push({t:'text', x:tx+38, y:y+17, s:11.5, b:true, str:'unidades:'}); cajita(els,tx+62,y+10,12,9,it.uni,isKey);
       els.push({t:'text', x:tx, y:y+31, s:11.5, b:true, str:'El número es'}); cajita(els,tx+32,y+24,18,10,it.dec*10+it.uni,isKey); }
   } };
@@ -6543,7 +6565,7 @@ BLOCKS.figIni={ h:(it)=> it.modo==='cuadricula' ? 64 : 58,
     numLabel(els,idx,x,y+5);
     if (it.modo==='cuadricula'){
       els.push({t:'text', x:x+8, y:y+5, s:10.5, b:true, str:'Copiá la figura en la otra cuadrícula.'});
-      const c=5.4, g1=x+8, g2=x+8+7*c+8, gy=y+10;
+      const c=Math.min(5.4,(w-18)/14), g1=x+8, g2=x+8+7*c+8, gy=y+10;
       [g1,g2].forEach(gx=>{ for (let k=0;k<=7;k++){ els.push({t:'line', x1:gx+k*c, y1:gy, x2:gx+k*c, y2:gy+7*c, w:.2, c:'#aaa'}); els.push({t:'line', x1:gx, y1:gy+k*c, x2:gx+7*c, y2:gy+k*c, w:.2, c:'#aaa'}); } });
       const dib=(gx,col,wd)=>it.pts.forEach((p,k)=>{ const q=it.pts[(k+1)%it.pts.length]; els.push({t:'line', x1:gx+p[0]*c, y1:gy+p[1]*c, x2:gx+q[0]*c, y2:gy+q[1]*c, w:wd, c:col}); });
       dib(g1,'#111',.9); if (isKey) dib(g2,RED,.9); return; }
@@ -6579,7 +6601,7 @@ BLOCKS.reglaMedir={ full:true, h:(it)=> 28+it.lens.length*14,
     it.lens.forEach((L,k)=>{ const ly=y+30+k*14; els.push({t:'line', x1:rx, y1:ly, x2:rx+L*10, y2:ly, w:1.4, c:'#111'}); els.push({t:'line', x1:rx, y1:ly-2, x2:rx, y2:ly+2, w:.6, c:'#111'}); els.push({t:'line', x1:rx+L*10, y1:ly-2, x2:rx+L*10, y2:ly+2, w:.6, c:'#111'});
       cajita(els,rx+148,ly-5,16,10,L,isKey); els.push({t:'text', x:rx+166, y:ly+2, s:11, b:true, str:'cm'}); });
   } };
-BLOCKS.medIni={ full:true, h:(it)=> it.modo==='largo' ? 42 : it.modo==='vasos' ? 52 : 70,
+BLOCKS.medIni={ full:true, h:(it)=> it.modo==='largo' ? 42 : it.modo==='vasos' ? 57 : 70,
   draw(els,it,idx,x,y,w,isKey){
     numLabel(els,idx,x,y+5);
     if (it.modo==='largo'){
@@ -6688,7 +6710,6 @@ Object.assign(NOTAS, {
 });
 Object.assign(CORTA, { lecturaIni:3, numCien:4, conteoDib:3, cuentaDib:3, partesUnidad:4, geoIni:4, medidasIni:2, datosIni:3 });
 Object.assign(DIF, {
-  lecturaIni:{ facil:{tipo:['plural','vf']}, dificil:{tipo:['vf','unir']} },
   numCien:{ facil:{nivel:'facil',tipo:['antpos','serie','comparar']}, dificil:{nivel:'dificil',tipo:['serie','comparar','decenas','pares']} },
   conteoDib:{ facil:{nivel:'facil',tipo:['contar','dibujar']}, dificil:{nivel:'dificil',tipo:['contar','comparar','dibujar']} },
   cuentaDib:{ facil:{nivel:'facil',tipo:['suma','resta']}, dificil:{nivel:'dificil',tipo:['suma','resta','marco10','decena']} },
@@ -6699,11 +6720,11 @@ Object.assign(DIF, {
 });
 
 function syncNivelUI(){
-  const hay=!!DIF[state.activity], nv=OPT.nivel, h=$('nivelHelp');
+  const hay=tieneNivel(state.activity), nv=OPT.nivel, h=$('nivelHelp');
   let t='';
   if (nv!=='propio' && !hay) t='Esta actividad no tiene niveles: se imprime como la configuraste arriba.';
   else if (nv==='ambos') t='Salen dos hojas: una fácil y otra difícil, con los mismos tipos de ejercicio.';
-  else if (nv==='facil' || nv==='dificil') t='Se usan los ajustes del nivel elegido (por ejemplo, menos o más cifras) en lugar de los de arriba.';
+  else if (nv==='facil' || nv==='dificil') t='Cambia la dificultad (por ejemplo, números más chicos o más grandes) y respeta los tipos de ejercicio que marcaste arriba.';
   h.textContent=t; h.hidden=!t;
 }
 $('nivel').onchange=()=>{ OPT.nivel=$('nivel').value; syncNivelUI(); regenerate(); };
@@ -6758,6 +6779,7 @@ function aplicarApoyo(){
   if (!al) return;
   const ad=(qs.get('adapt')||'').split(',').filter(Boolean), nv=qs.get('nivel');
   OPT.apoyoAlumno=al.slice(0,60);
+  OPT.previoApoyo={ nivel:OPT.nivel, scale:OPT.scale, adapt:{...OPT.adapt} };
   OPT.adapt={ letra:ad.includes('letra'), disl:ad.includes('disl'), bn:ad.includes('bn'), escPrev:OPT.adapt.letra ? OPT.adapt.escPrev : OPT.scale };
   if (OPT.adapt.letra && OPT.scale<1.4){ OPT.scale=1.4; $('scale').value='1.4'; }
   if (nv==='facil' || nv==='dificil'){ OPT.nivel=nv; $('nivel').value=nv; syncNivelUI(); }
@@ -6768,7 +6790,7 @@ function bannerApoyo(){
   const box=$('vinc'); box.hidden=false;
   const partes=[OPT.adapt.letra&&'letra grande', OPT.adapt.disl&&'letras más separadas', OPT.adapt.bn&&'blanco y negro'].filter(Boolean);
   box.insertAdjacentHTML('afterbegin', `<b>Hojas de apoyo para ${esc(OPT.apoyoAlumno)}</b><span class="hint">Las hojas salen con su nombre, en nivel ${OPT.nivel==='dificil'?'difícil':'fácil'}${partes.length?' y con la versión adaptada ('+partes.join(', ')+')':''}.</span><button type="button" class="mini" id="quitarApoyo">Quitar el modo apoyo</button>`);
-  $('quitarApoyo').onclick=()=>{ OPT.apoyoAlumno=''; OPT.adapt={ letra:false, disl:false, bn:false, escPrev:1 }; OPT.scale=1; $('scale').value='1'; OPT.nivel='propio'; $('nivel').value='propio'; syncNivelUI(); syncAdaptUI(); $('quitarApoyo').closest('#vinc').querySelectorAll('b,.hint,#quitarApoyo').forEach((n,i)=>{ if (i<3) n.remove(); }); renderPreview(); save(); };
+  $('quitarApoyo').onclick=()=>{ const pv=OPT.previoApoyo||{ nivel:'propio', scale:1, adapt:{ letra:false, disl:false, bn:false, escPrev:1 } }; OPT.apoyoAlumno=''; OPT.adapt={...pv.adapt}; OPT.scale=pv.scale; $('scale').value=String(pv.scale); OPT.nivel=pv.nivel; $('nivel').value=pv.nivel; syncNivelUI(); syncAdaptUI(); $('quitarApoyo').closest('#vinc').querySelectorAll('b,.hint,#quitarApoyo').forEach((n,i)=>{ if (i<3) n.remove(); }); renderPreview(); save(); };
 }
 function vincular(){
   const qs=new URLSearchParams(location.search), q=(qs.get('q')||'').trim(), c=(qs.get('c')||'').trim(), uc=norm(qs.get('uc')||'');
@@ -6941,9 +6963,9 @@ evalSeccion = function(sec,n,nivel,bank,propias){
   A.groups.forEach(g=>{ sel[g.id]=Array.isArray(g.def)?[...g.def]:g.def; });
   Object.assign(sel, sec.sel||{});
   if (propias) Object.assign(sel, propias);
-  // El nivel fácil o difícil de la hoja manda sobre lo elegido.
-  if (nivel && DIF[sec.act] && DIF[sec.act][nivel]) Object.assign(sel, DIF[sec.act][nivel]);
-  const res=GEN[sec.act](sel,n,{ bank, comp:null });
+  // El nivel fácil o difícil ajusta la dificultad sin cambiar los tipos de ejercicio elegidos.
+  const selN = nivel ? selConNivel(sec.act, sel, nivel) : sel;
+  const res=GEN[sec.act](selN,n,{ bank, comp:null });
   if (Array.isArray(res)){
     res.sort((a,b)=>(a.diff||0)-(b.diff||0));
     return res[0] && res[0].type ? { items:res, cols:A.cols||2 } : { ops:res, fmt:sel.formato||'vertical' };
