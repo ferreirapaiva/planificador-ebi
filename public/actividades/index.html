@@ -5789,7 +5789,7 @@ Object.assign(ACTIVITIES, {
     { id:'estilo', label:'Estilo del marco', type:'single', options:[ {v:'clasico',t:'Clásico'},{v:'estrellas',t:'Con estrellas'} ], def:'estrellas' },
     { id:'motivo', label:'Texto (opcional)', type:'texto', rows:3, placeholder:'Si lo dejás vacío, se usa un texto según el tipo.', def:'' },
     CON_NOM('Un diploma por alumno, con su nombre','Hace un diploma por cada alumno de tu lista.') ] },
-  notas:{ title:'Nota para las familias', consigna:'', single:true, cols:1, count:CNT('Notas por hoja',[1,2,3,4],3), groups:[
+  notas:{ title:'Nota para las familias', consigna:'', single:true, cols:1, count:CNT('Notas por hoja',[1,2,3],3), groups:[
     { id:'tipo', label:'Tipo de nota', type:'single', options:Object.entries(NOTAS_FAM).map(([v,n])=>({ v, t:n.t })), def:'reunion' },
     { id:'detalle', label:'Detalle (opcional)', type:'texto', rows:3, placeholder:'Fecha, hora y lugar, o lo que quieras contar. Si lo dejás vacío, quedan renglones para completar a mano.', def:'' },
     { id:'talon', label:'Talón para devolver firmado', type:'single', options:SINO, def:'si' },
@@ -6471,7 +6471,7 @@ BLOCKS.cuentaDib={ full:true,
       els.push({t:'text', x:x+8, y:yy+6.5, s:13, b:true, str:eq}); cajita(els,x+8+measure(eq,13)*1.1+3,yy,22,9,it.a+it.b,isKey); }
     else if (it.modo==='resta'){
       els.push({t:'text', x:x+8, y:y+5, s:FSB, b:true, str:'Se tachan los que se van. ¿Cuántos quedan?'});
-      const h1=repetirDib(els,it.d,it.a,x+8,y+9,(w-70)/2*.9*2,12,it.b), yy=y+9+Math.max(h1,12)+6, eq=`${it.a} − ${it.b} =`;
+      const h1=repetirDib(els,it.d,it.a,x+8,y+9,w-16,12,it.b), yy=y+9+Math.max(h1,12)+6, eq=`${it.a} − ${it.b} =`;
       els.push({t:'text', x:x+8, y:yy+6.5, s:13, b:true, str:eq}); cajita(els,x+8+measure(eq,13)*1.1+3,yy,22,9,it.a-it.b,isKey); }
     else if (it.modo==='marco10'){
       els.push({t:'text', x:x+8, y:y+5, s:FSB, b:true, str:'¿Cuántos puntos faltan para completar 10?'});
@@ -6480,9 +6480,9 @@ BLOCKS.cuentaDib={ full:true,
       const e1=`${it.k} + `; els.push({t:'text', x:x+88, y:y+21, s:13, b:true, str:e1}); const cx=x+88+measure(e1,13)*1.1; cajita(els,cx,y+13,20,11,10-it.k,isKey); els.push({t:'text', x:cx+24, y:y+21, s:13, b:true, str:'= 10'}); }
     else {
       els.push({t:'text', x:x+8, y:y+5, s:FSB, b:true, str:'Cada barra es una decena (10) y cada cuadradito es una unidad. ¿Qué número es?'});
-      for (let k=0;k<it.dec;k++){ const bx=x+8+k*7; els.push({t:'rect', x:bx, y:y+9, w:5, h:26, stroke:'#444', lw:.5, fill:CLARO}); for (let j=1;j<10;j++) els.push({t:'line', x1:bx, y1:y+9+j*2.6, x2:bx+5, y2:y+9+j*2.6, w:.2, c:'#555'}); }
-      const ux=x+16+it.dec*7; for (let k=0;k<it.uni;k++) els.push({t:'rect', x:ux+(k%5)*5.6, y:y+9+Math.floor(k/5)*5.6, w:4.6, h:4.6, stroke:'#444', lw:.4, fill:CLARO});
-      const tx=Math.max(x+96,ux+30); els.push({t:'text', x:tx, y:y+17, s:11.5, b:true, str:'decenas:'}); cajita(els,tx+22,y+10,12,9,it.dec,isKey);
+      for (let k=0;k<it.dec;k++){ const bx=x+8+k*6; els.push({t:'rect', x:bx, y:y+9, w:5, h:26, stroke:'#444', lw:.5, fill:CLARO}); for (let j=1;j<10;j++) els.push({t:'line', x1:bx, y1:y+9+j*2.6, x2:bx+5, y2:y+9+j*2.6, w:.2, c:'#555'}); }
+      const ux=x+14+it.dec*6; for (let k=0;k<it.uni;k++) els.push({t:'rect', x:ux+(k%5)*5.6, y:y+9+Math.floor(k/5)*5.6, w:4.6, h:4.6, stroke:'#444', lw:.4, fill:CLARO});
+      const tx=Math.min(Math.max(x+92,ux+32), x+w-76); els.push({t:'text', x:tx, y:y+17, s:11.5, b:true, str:'decenas:'}); cajita(els,tx+22,y+10,12,9,it.dec,isKey);
       els.push({t:'text', x:tx+38, y:y+17, s:11.5, b:true, str:'unidades:'}); cajita(els,tx+62,y+10,12,9,it.uni,isKey);
       els.push({t:'text', x:tx, y:y+31, s:11.5, b:true, str:'El número es'}); cajita(els,tx+32,y+24,18,10,it.dec*10+it.uni,isKey); }
   } };
@@ -6565,7 +6565,7 @@ BLOCKS.figIni={ h:(it)=> it.modo==='cuadricula' ? 64 : 58,
     numLabel(els,idx,x,y+5);
     if (it.modo==='cuadricula'){
       els.push({t:'text', x:x+8, y:y+5, s:10.5, b:true, str:'Copiá la figura en la otra cuadrícula.'});
-      const c=5.4, g1=x+8, g2=x+8+7*c+8, gy=y+10;
+      const c=Math.min(5.4,(w-18)/14), g1=x+8, g2=x+8+7*c+8, gy=y+10;
       [g1,g2].forEach(gx=>{ for (let k=0;k<=7;k++){ els.push({t:'line', x1:gx+k*c, y1:gy, x2:gx+k*c, y2:gy+7*c, w:.2, c:'#aaa'}); els.push({t:'line', x1:gx, y1:gy+k*c, x2:gx+7*c, y2:gy+k*c, w:.2, c:'#aaa'}); } });
       const dib=(gx,col,wd)=>it.pts.forEach((p,k)=>{ const q=it.pts[(k+1)%it.pts.length]; els.push({t:'line', x1:gx+p[0]*c, y1:gy+p[1]*c, x2:gx+q[0]*c, y2:gy+q[1]*c, w:wd, c:col}); });
       dib(g1,'#111',.9); if (isKey) dib(g2,RED,.9); return; }
@@ -6601,7 +6601,7 @@ BLOCKS.reglaMedir={ full:true, h:(it)=> 28+it.lens.length*14,
     it.lens.forEach((L,k)=>{ const ly=y+30+k*14; els.push({t:'line', x1:rx, y1:ly, x2:rx+L*10, y2:ly, w:1.4, c:'#111'}); els.push({t:'line', x1:rx, y1:ly-2, x2:rx, y2:ly+2, w:.6, c:'#111'}); els.push({t:'line', x1:rx+L*10, y1:ly-2, x2:rx+L*10, y2:ly+2, w:.6, c:'#111'});
       cajita(els,rx+148,ly-5,16,10,L,isKey); els.push({t:'text', x:rx+166, y:ly+2, s:11, b:true, str:'cm'}); });
   } };
-BLOCKS.medIni={ full:true, h:(it)=> it.modo==='largo' ? 42 : it.modo==='vasos' ? 52 : 70,
+BLOCKS.medIni={ full:true, h:(it)=> it.modo==='largo' ? 42 : it.modo==='vasos' ? 57 : 70,
   draw(els,it,idx,x,y,w,isKey){
     numLabel(els,idx,x,y+5);
     if (it.modo==='largo'){
