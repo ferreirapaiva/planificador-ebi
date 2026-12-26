@@ -7,7 +7,7 @@ export type HojasGuardadas = Record<string, unknown>;
 /** Listas: al restaurar se suma lo que falta. */
 const LISTAS = ['hojas-favs', 'hojas-preguntas', 'hojas-temas', 'hojas-historial'] as const;
 /** Opciones: al restaurar solo se ponen si acá no hay ninguna. */
-const OPCIONES = ['hojas-combinada', 'hojas-semana', 'hojas-paquete', 'hojas-v2'] as const;
+const OPCIONES = ['hojas-combinada', 'hojas-cuadernillo-modo', 'hojas-semana', 'hojas-paquete', 'hojas-v2'] as const;
 const MAX_HISTORIAL = 40;
 
 const leer = (clave: string): unknown => {

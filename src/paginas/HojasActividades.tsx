@@ -56,7 +56,7 @@ export function HojasActividades() {
       <div className="flex flex-wrap items-end gap-3">
         <div className="mr-auto">
           <h1 className="text-[26px] font-extrabold tracking-tight text-slate-900 sm:text-[30px]">Hojas de actividades</h1>
-          <p className="mt-1 text-slate-600">Elegí la actividad, ajustala y descargala en PDF lista para imprimir, con su hoja de respuestas.</p>
+          <p className="mt-1 text-slate-600">Elegí una hoja, ajustala y descargala en PDF, con su hoja de respuestas.</p>
         </div>
         <a
           href={destino}
