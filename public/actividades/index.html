@@ -1930,10 +1930,19 @@ function footer(els){
   wrapText(nota,9,W-2*M).slice(0,2).forEach((ln,j)=> els.push({t:'text', x:M, y:y0+9.3+j*3.8, s:9, str:ln, c:'#333'}));
 }
 
-const HW={'0':.556,'1':.556,'2':.556,'3':.556,'4':.556,'5':.556,'6':.556,'7':.556,'8':.556,'9':.556,'+':.584,'-':.333,'×':.584,'÷':.584,'=':.584,' ':.278};
-function measure(str,size){
+/* Ancho real de cada letra en Helvetica (la del PDF), en milésimas del tamaño: normal y negrita */
+const ANCHOS=(()=>{
+  const N={}, B={}, pon=(T,txt)=>txt.split(' ').forEach(g=>{ const [n,cs]=[g.slice(0,g.indexOf(':')),g.slice(g.indexOf(':')+1)]; [...cs].forEach(c=>T[c]=Number(n)); });
+  pon(N,"222:ijl'‘’ 278:ftI!.,:;/·| 333:r()-¡²³ 350:• 355:\" 400:° 500:ckvxyzsçJ 556:abdeghnopquL0123456789?_$«»–−“” 584:+×÷=<> 611:FTZ¿ 667:ABEKPSVXY 722:wCDHNRU 778:GOQ 833:mM 889:% 944:W 1000:—…");
+  pon(B,"238:' 278:ijlI.,/·‘’| 333:ft!:;()-¡²³ 350:• 389:r 400:° 474:\" 500:z“” 556:aceksvxyçJ0123456789_$«»–− 584:+×÷=<> 611:bdghnopquFLTZ?¿ 667:EPSVXY 722:ABCDHNKRU 778:wGOQ 833:M 889:m% 944:W 1000:—…");
+  [N,B].forEach(T=>{ T[' ']=278; T['→']=900; });
+  return { N, B };
+})();
+const anchoLetra=(ch,b)=>{ const T=b?ANCHOS.B:ANCHOS.N; if (T[ch]) return T[ch]; const c=ch.normalize('NFD')[0]; return T[c==='ı'?'i':c] || 600; };
+function measure(str,size,bold){
   const t = OPT.upper ? String(str).toUpperCase() : String(str);
-  return [...t].reduce((w,ch)=> w + (HW[ch] || (/[A-ZÁÉÍÓÚÑÜ]/.test(ch)?.69 : /[a-záéíóúñü]/.test(ch)?.52 : /[.,;:!¡¿?'"()]/.test(ch)?.3 : .556)),0)*size*0.3528 + (OPT.adapt && OPT.adapt.disl ? [...t].length*size*0.3528*.09 : 0);
+  let w=0, n=0; for (const ch of t){ w+=anchoLetra(ch,bold); n++; }
+  return w/1000*size*0.3528 + (OPT.adapt && OPT.adapt.disl ? n*size*0.3528*.09 : 0);
 }
 const textW=measure;
 const digitsRow=(els,num,rightX,y,opts={})=> String(num).split('').reverse().forEach((dg,k)=>
@@ -2000,6 +2009,10 @@ function layoutOps(exs, isKey){
     cols = (W>=160 && Math.max(...exs.map(need)) <= (W-2*M)/2) ? 2 : 1; hOf=()=>15; draw=cellLinea; }
   else if (exs[0] && exs[0].kind==='div'){ cols=W>=160?2:1; hOf=divHeight; draw=cellDiv; }
   else { cols=W>=140?3:2; hOf=vertHeight; draw=cellVert; }
+  // si los números son tan largos que se salen de su lugar, van menos cuentas por fila
+  const entra=c=>{ const cw=(W-2*M)/c; return exs.every((ex,i)=>{ const t=[]; draw(t,ex,i,0,0,cw,true);
+    return t.every(e=> e.t==='text' ? cajaTexto(e).x0>-.5 && cajaTexto(e).x1<cw+.5 : e.t==='line' ? Math.min(e.x1,e.x2)>-.5 && Math.max(e.x1,e.x2)<cw+.5 : true); }); };
+  if (fmt!=='linea') while (cols>1 && !entra(cols)) cols--;
   const cellW=(W-2*M)/cols;
   // filas con altura propia (la del ejercicio más alto de la fila)
   const rows=[];
@@ -2264,7 +2277,7 @@ function fillLines(parts, w, size){
   });
   const lines=[[]]; let x=0; const sp=measure(' ',size);
   toks.forEach(k=>{
-    let tw = k.blank ? (k.w==='rest' ? Math.max(40, w-x-sp-3) : k.w) : measure(k.t,size)*(k.bold?1.08:1);
+    let tw = k.blank ? (k.w==='rest' ? Math.max(40, w-x-sp-3) : k.w) : measure(k.t,size,k.bold);
     if (x>0 && x+sp+tw>w){ lines.push([]); x=0; if (k.blank && k.w==='rest') tw=w; }
     if (x>0) x+=sp + (k.blank?1.5:0);
     lines[lines.length-1].push({...k, x, tw}); x+=tw + (k.blank?1.5:0);
@@ -2492,7 +2505,7 @@ BLOCKS.angulo = {
   } };
 
 /* ---------- Series y patrones ---------- */
-const PAT_LETRAS=['AB','AAB','ABB','ABC','AABB','ABAC'];
+const PAT_LETRAS=['AB','AAB','ABB','ABC','AABB','ABAC','ABCB','AABC','ABBC','ABCD','ABBA','AAAB','ABCC','AABA'];
 GEN.patrones = function(sel,count){
   const nivel=sel.nivel, tipos=shuffle([...sel.tipo]), out=[], seen=new Set(); let g=0, i=0;
   const orden=['suma','resta','mult','alterna','regla','letras'];
@@ -3124,7 +3137,7 @@ BLOCKS.conjugar = { full:true, h:()=>46,
   draw(els,it,idx,x,y,w,isKey){
     numLabel(els,idx,x,y+5);
     els.push({t:'text', x:x+8, y:y+5, s:FSB+.5, b:true, str:`Verbo: ${it.inf}`});
-    els.push({t:'text', x:x+8+measure(`Verbo: ${it.inf}`,FSB+.5)+6, y:y+5, s:FSB, str:'· '+it.nombre, c:'#555'});
+    els.push({t:'text', x:x+8+measure(`Verbo: ${it.inf}`,FSB+.5,true)+4, y:y+5, s:FSB, str:'· '+it.nombre, c:'#555'});
     const cw=(w-8)/2;
     it.formas.forEach((f,k)=>{ const c=k<3?0:1, r=k%3, lx=x+8+c*cw, ly=y+16+r*10, lab=PERSONAS[k], lw=measure(lab,FSB)+2;
       els.push({t:'text', x:lx, y:ly, s:FSB, b:true, str:lab});
@@ -3386,10 +3399,10 @@ GEN.cadenas = function(sel,count){
   return { kind:'blocks', cols:1, items:out };
 };
 BLOCKS.cadena = { full:true,
-  h:(it,w)=> 9 + (it.words.length? 8+wrapText(it.words.join('   ·   '),12,w-18).length*5.5+4 : 0) + 14 + (it.roles?8:0) + 4,
+  h:(it,w)=> 9 + (it.words.length? 8+wrapText(it.words.join('   ·   '),12,w-18).length*5.5+4 : 0) + 14 + (it.roles?(it.orgs.length>3?11:8):0) + 4,
   draw(els,it,idx,x,y,w,isKey){
     numLabel(els,idx,x,y+5);
-    els.push({t:'text', x:x+8, y:y+4, s:FSB, b:true, str:'Completá la cadena alimentaria. Las flechas indican quién se come a quién.'});
+    els.push({t:'text', x:x+8, y:y+4, s:FSB, b:true, str:'Completá la cadena alimentaria. Cada flecha va del que es comido al que lo come.'});
     let cy=y+8;
     if (it.words.length){
       const lines=wrapText(it.words.join('   ·   '),12,w-18), bh=8+lines.length*5.5;
@@ -3397,7 +3410,7 @@ BLOCKS.cadena = { full:true,
       lines.forEach((ln,j)=> els.push({t:'text', x:x+8+(w-8)/2, y:cy+6.5+j*5.5, s:12, str:ln, a:'center', b:true}));
       cy+=bh+4;
     }
-    const n=it.orgs.length, gap=9, bw=(w-8-(n-1)*gap)/n, hide=new Set(it.hide);
+    const n=it.orgs.length, gap=n>4?7:9, bw=(w-8-(n-1)*gap)/n, hide=new Set(it.hide);
     it.orgs.forEach((o,k)=>{ const bx=x+8+k*(bw+gap), oc=hide.has(k);
       els.push({t:'rect', x:bx, y:cy, w:bw, h:13, r:3, stroke:'#444', lw:.45, fill: oc?'#ffffff':CLARO});
       if (!oc) els.push({t:'text', x:bx+bw/2, y:cy+8.2, s:Math.min(11, 11*(bw-3)/Math.max(1,measure(o,11))), str:o, a:'center', b:true});
@@ -3405,7 +3418,8 @@ BLOCKS.cadena = { full:true,
       if (k<n-1){ const ax=bx+bw+1.2, bx2=bx+bw+gap-1.2;
         els.push({t:'line', x1:ax, y1:cy+6.5, x2:bx2, y2:cy+6.5, w:.7, c:'#333'});
         els.push({t:'line', x1:bx2, y1:cy+6.5, x2:bx2-2.4, y2:cy+4.9, w:.7, c:'#333'}); els.push({t:'line', x1:bx2, y1:cy+6.5, x2:bx2-2.4, y2:cy+8.1, w:.7, c:'#333'}); }
-      if (it.roles) els.push({t:'text', x:bx+bw/2, y:cy+18, s:Math.min(8.5, 8.5*((k===0||k===n-1)?bw:bw+gap-2)/Math.max(1,measure(ROLES[k],8.5))), str:ROLES[k], a:'center', c:'#6b7488'});
+      if (it.roles && n>3) ROLES[k].split(' ').forEach((t,j)=>els.push({t:'text', x:bx+bw/2, y:cy+17.5+j*3.5, s:Math.min(8.5, 8.5*(bw+gap-1.5)/measure(t,8.5)), str:t, a:'center', c:'#6b7488'}));
+      else if (it.roles) els.push({t:'text', x:bx+bw/2, y:cy+18, s:Math.min(8.5, 8.5*((k===0||k===n-1)?bw:bw+gap-2)/Math.max(1,measure(ROLES[k],8.5))), str:ROLES[k], a:'center', c:'#6b7488'});
     });
   } };
 
@@ -3503,7 +3517,11 @@ BLOCKS.mapa = { full:true,
         ly+=Math.max(14, L.length*4.8+6); });
       return;
     }
-    it.num.forEach((ri,k)=>{ const p=P(g.M[ri].lp[0], g.M[ri].lp[1]);
+    const lug=it.num.map(ri=>P(g.M[ri].lp[0], g.M[ri].lp[1])), sep=lug.map(p=>[...p]);
+    for (let v=0;v<80;v++) for (let a=0;a<sep.length;a++) for (let b=a+1;b<sep.length;b++){ const dx=sep[b][0]-sep[a][0], dy=sep[b][1]-sep[a][1], fx=6.2-Math.abs(dx), fy=4.6-Math.abs(dy);
+      if (fx>0 && fy>0){ if (fx<fy){ const m=(dx<0?-1:1)*fx*.3; sep[a][0]-=m; sep[b][0]+=m; } else { const m=(dy<0?-1:1)*fy*.3; sep[a][1]-=m; sep[b][1]+=m; } } }
+    sep.forEach((p,k)=>{ if (Math.hypot(p[0]-lug[k][0],p[1]-lug[k][1])>1.8){ els.push({t:'line', x1:lug[k][0], y1:lug[k][1], x2:p[0], y2:p[1], w:.25, c:'#777'}); els.push({t:'rect', x:lug[k][0]-.5, y:lug[k][1]-.5, w:1, h:1, r:.5, fill:'#333'}); } });
+    it.num.forEach((ri,k)=>{ const p=sep[k];
       els.push({t:'rect', x:p[0]-(k>=9?3.2:2.4), y:p[1]-2.7, w:(k>=9?6.4:4.8), h:4.8, r:2.4, fill:'#ffffff'});
       els.push({t:'text', x:p[0], y:p[1]+1.2, s: it.mapa==='uruguay'?9:8, str:String(k+1), a:'center', b:true, c:'#111'});
       const ly=cy+6+k*8.6, rowL=lx, nl=measure((k+1)+'.',FSB)+2;
@@ -3566,7 +3584,9 @@ Object.assign(NOTAS, {
    ========================================================= */
 const isEj = it => !['texto','grafico','banco','seccion'].includes(it.type);
 const SIN_RESP = [{ type:'texto', full:true, text:'Esta hoja es para completar a mano: no tiene hoja de respuestas.' }];
-const areaAvail = isKey => contentEnd() - headerTop(isKey);
+let FALTA=0;          // milímetros que le faltan a un bloque para que entre todo lo suyo
+let AREA_FIJA=null;   // alto disponible mientras un bloque se dibuja achicado
+const areaAvail = isKey => AREA_FIJA!==null ? AREA_FIJA : contentEnd() - headerTop(isKey);
 
 /* ---------- Evaluación: una actividad de cada tipo en una sola hoja, con su rúbrica ---------- */
 const EVAL_SECC=[
@@ -3611,7 +3631,7 @@ function evalSeccion(sec,n,nivel,bank){
   return { items:[...(res.top?[{...res.top, full:true}]:[]), ...res.items], cols:res.cols||1 };
 }
 GEN.evaluacion = function(sel,count,ctx){
-  const secs=EVAL_SECC.filter(s=>sel.secciones.includes(s.id)), items=[], rub=[], letras='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  const secs=EVAL_SECC.filter(s=>sel.secciones.includes(s.id)), items=[], rub=[], letras=[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ','AA','AB','AC','AD','AE','AF'];
   let base=0, aviso='';
   secs.forEach((sec,i)=>{
     const g=evalSeccion(sec, Math.max(1,Math.round(count*(sec.m||1))), sel._n||null, ctx.bank);
@@ -3652,8 +3672,8 @@ function grupoLayout(it,w){
   } else {
     const cols = W>=160 ? (it.cols||1) : Math.min(2,it.cols||1), cw=(w-(cols-1)*8)/cols; let fila=[];
     const flush=()=>{ if (!fila.length) return;
-      const h=Math.max(...fila.map(o=>BLOCKS[o.it.type].h(o.it,o.w)))+4;
-      filas.push({ y, celdas: fila.map(o=>({ x:o.x, w:o.w, draw:(els,cx,cy,ww,isKey)=>BLOCKS[o.it.type].draw(els,o.it,o.idx,cx,cy,ww,isKey) })) }); y+=h; fila=[]; };
+      const h=Math.max(...fila.map(o=>bloqueAMedida(o,0,o.w,false,1e4).h))+4;
+      filas.push({ y, celdas: fila.map(o=>({ x:o.x, w:o.w, draw:(els,cx,cy,ww,isKey)=>bloqueAMedida(o,cx,ww,isKey,1e4).els.forEach(e=>{ bajar(e,cy); els.push(e); }) })) }); y+=h; fila=[]; };
     it.items.forEach(sub=>{
       const idx = isEj(sub) ? num++ : -1, solo = cols===1 || sub.full || BLOCKS[sub.type].full;
       if (solo){ flush(); fila=[{ it:sub, idx, x:0, w }]; flush(); }
@@ -3681,7 +3701,7 @@ const NIVELES3=['Logrado','En proceso','Por lograr'];
 function rubLayout(it,w){
   const cc=w*.35, lc=w*.185, pc=w-cc-3*lc;
   const filas=it.secs.map(s=>{
-    const cl=wrapText(`${s.letra}. ${s.titulo}: ${s.criterio}`,9,cc-3), d=it.tipo==='rubrica' ? descriptores(s.n).map(t=>wrapText(t,8,lc-9)) : [[],[],[]];
+    const cl=wrapText(`${s.letra}. ${s.titulo}: ${s.criterio}`,9.5,cc-3), d=it.tipo==='rubrica' ? descriptores(s.n).map(t=>wrapText(t,9,lc-8)) : [[],[],[]];
     return { s, cl, d, h:Math.max(10, cl.length*3.9+3, ...d.map(x=>x.length*3.5+3)) };
   });
   return { cc, lc, pc, filas, h: 9 + 8 + filas.reduce((t,f)=>t+f.h,0) + 14 };
@@ -3698,10 +3718,10 @@ BLOCKS.rubricaEval = { full:true,
     cy+=8;
     L.filas.forEach(f=>{
       cx=x; els.push({t:'rect', x:cx, y:cy, w:L.cc, h:f.h, stroke:'#333', lw:.35});
-      f.cl.forEach((ln,j)=> els.push({t:'text', x:cx+1.5, y:cy+4.6+j*3.9, s:9, str:ln})); cx+=L.cc;
+      f.cl.forEach((ln,j)=> els.push({t:'text', x:cx+1.5, y:cy+4.6+j*3.9, s:9.5, str:ln})); cx+=L.cc;
       for (let k=0;k<3;k++){ els.push({t:'rect', x:cx, y:cy, w:L.lc, h:f.h, stroke:'#333', lw:.35});
         els.push({t:'rect', x:cx+L.lc-5.5, y:cy+1.5, w:4, h:4, stroke:'#555', lw:.35});
-        f.d[k].forEach((ln,j)=> els.push({t:'text', x:cx+1.5, y:cy+4.5+j*3.5, s:8, str:ln, c:'#444'})); cx+=L.lc; }
+        f.d[k].forEach((ln,j)=> els.push({t:'text', x:cx+1.5, y:cy+4.5+j*3.5, s:9, str:ln, c:'#444'})); cx+=L.lc; }
       els.push({t:'rect', x:cx, y:cy, w:L.pc, h:f.h, stroke:'#333', lw:.35});
       const ly=cy+f.h/2+2; els.push({t:'line', x1:cx+2, y1:ly+.6, x2:cx+L.pc/2-1, y2:ly+.6, w:.3, c:'#444'});
       els.push({t:'text', x:cx+L.pc/2+1, y:ly, s:9, str:'/ '+f.s.n}); cy+=f.h; });
@@ -3854,8 +3874,8 @@ BLOCKS.carton = {
     else els.push({t:'text', x:gx, y:y+6.5, s:8, str:'Cartón '+it.k, c:'#888'});
     it.celdas.forEach((t,i)=>{ const cx=gx+(i%it.n)*c, cy=y+10+Math.floor(i/it.n)*c, libre=t==='LIBRE';
       els.push({t:'rect', x:cx, y:cy, w:c, h:c, stroke:'#333', lw:.5, fill: libre?CLARO:undefined});
-      if (it.tipo==='palabras' && !libre){ let s=13; while (s>6.5 && (wrapText(t,s,c-2).length*s*.3528*1.15>c-3 || measure(t,s)>c*2.2 && wrapText(t,s,c-2).some(l=>measure(l,s)>c-2))) s-=.5;
-        const L=wrapText(t,s,c-2), lh=s*.3528*1.15, top=cy+c/2-(L.length*lh)/2+lh*.78;
+      if (it.tipo==='palabras' && !libre){ let s=13; while (s>5.5 && (wrapText(t,s,c-3).length*s*.3528*1.15>c-3 || wrapText(t,s,c-3).some(l=>measure(l,s,true)>c-2))) s-=.5;
+        const L=wrapText(t,s,c-3), lh=s*.3528*1.15, top=cy+c/2-(L.length*lh)/2+lh*.78;
         L.forEach((ln,j)=> els.push({t:'text', x:cx+c/2, y:top+j*lh, s, str:ln, a:'center', b:true})); }
       else els.push({t:'text', x:cx+c/2, y:cy+c*(libre?.58:.64), s:libre?9:Math.min(20,c*.8/0.3528*.62), str:t, a:'center', b:true}); });
   } };
@@ -4030,6 +4050,12 @@ function tkConvertir(it){
     default: return null;
   }
 }
+/* Una respuesta que no entra en el espacio del ticket se escribe en renglones */
+function tkLarga(q){
+  if (!q || !q.parts) return q; const u=q.parts[q.parts.length-1];
+  if (!u || u.b===undefined || measure(u.b,8.5,true)<=24 || q.parts.slice(0,-1).some(p=>p && p.b!==undefined)) return q;
+  return { abierta:true, texto:q.parts.slice(0,-1).map(p=>typeof p==='string'?p:p.t).join(' ').replace(/ →$/,''), resp:String(u.b) };
+}
 function tkGenerar(id,n,nivel,bank){
   const T=TK_TEMAS.find(x=>x.id===id), A=ACTIVITIES[T.act], sel={};
   A.groups.forEach(g=>{ sel[g.id]=Array.isArray(g.def)?[...g.def]:g.def; });
@@ -4038,7 +4064,7 @@ function tkGenerar(id,n,nivel,bank){
   const out=[];
   for (let intento=0; intento<5 && out.length<n; intento++){
     const res=GEN[T.act](sel, n*3+2, { bank, comp:null }), lista=Array.isArray(res) ? res : (res.items||[]);
-    out.length=0; lista.forEach(it=>{ if (out.length<n){ const q=tkConvertir(it); if (q) out.push(q); } });
+    out.length=0; lista.forEach(it=>{ if (out.length<n){ const q=tkLarga(tkConvertir(it)); if (q) out.push(q); } });
   }
   return out;
 }
@@ -4067,7 +4093,7 @@ function tkPregunta(els,q,x,y,w,size,isKey){
     if (els){ L.forEach((ln,j)=>els.push({t:'text', x, y:y+size*.3528+j*lh, s:size, str:ln}));
       const cy=y+L.length*lh;
       for (let k=0;k<2;k++) els.push({t:'line', x1:x, y1:cy+(k+1)*6.2, x2:x+w, y2:cy+(k+1)*6.2, w:.25, c:'#888'});
-      if (isKey && q.resp) wrapText(q.resp,size-1.5,w-2).slice(0,6).forEach((ln,j)=>els.push({t:'text', x:x+.5, y:cy+17+j*4, s:size-1.5, str:ln, c:RED, b:true})); }
+      if (isKey && q.resp) { let rs=Math.min(8.5,size-1), R=wrapText(q.resp,rs,(w-1)*.93); while (R.length>4 && rs>6){ rs-=.5; R=wrapText(q.resp,rs,(w-1)*.93); } const salto= R.length<=2 ? 6.2 : 3.4; R.slice(0,4).forEach((ln,j)=>els.push({t:'text', x:x+.5, y:cy+(R.length<=2?5.4:2.8)+j*salto, s:rs, str:ln, c:RED, b:true})); } }
     return L.length*lh+13;
   }
   const parts=q.parts.map(p=> (p && p.b!==undefined) ? { ...p, w:Math.min(typeof p.w==='number'?p.w:24, w-1) } : typeof p==='string' ? p.replace(/\/ (\d)/g,'/$1') : p);
@@ -4214,6 +4240,58 @@ function unirRows(it,w){
   return it.left.map((t,i)=>{ const L=wrapText(t,11,lw-3), R=wrapText(it.right[i],11,rw);
     return { L, R, h:Math.max(L.length,R.length)*4.6+6 }; });
 }
+/* =========================================================
+   Cada bloque se dibuja "a medida": se parte en renglones el título que no entra, se reserva el alto
+   que de verdad ocupa y, si algo se sale o se encima, se achica solo ese bloque hasta que quede bien.
+   ========================================================= */
+const cajaTexto=e=>{ const w= e.f==='courier' ? [...String(e.str)].length*e.s*.3528*.6 : measure(e.str,e.s,e.b), h=e.s*.3528;
+  const x0= e.a==='center' ? e.x-w/2 : e.a==='right' ? e.x-w : e.x; return { x0, x1:x0+w, y0:e.y-h*.7, y1:e.y, h }; };
+const bajar=(e,dy)=>{ if (e.t==='line'){ e.y1+=dy; e.y2+=dy; } else e.y+=dy; };
+const fondoDe=e=> e.t==='text' ? e.y : e.t==='line' ? Math.max(e.y1,e.y2) : e.y+e.h;
+function partirTitulo(els,x,w){
+  const k=els.findIndex(e=>e.t==='text' && (!e.a || e.a==='left') && e.s>=10 && e.x<=x+9 && e.y<=6 && !/^\d+\.$/.test(e.str) && cajaTexto(e).x1>x+w+.3);
+  if (k<0) return 0;
+  const t=els[k], palabras=String(t.str).split(' '), L=[]; let ln='';
+  let m=k; while (els[m+1] && els[m+1].t==='text' && els[m+1].x===t.x && els[m+1].s===t.s && els[m+1].b===t.b && els[m+1].y>els[m].y && els[m+1].y-els[m].y<=LHB+.6) m++;
+  for (let i=k+1;i<=m;i++) palabras.push(...String(els[i].str).split(' '));
+  if (els.some((e,i)=>i!==k && e.t==='text' && Math.abs(e.y-t.y)<1 && e.x>t.x)) return 0;   // hay algo más en el mismo renglón
+  palabras.forEach(p=>{ const q=ln?ln+' '+p:p; if (ln && measure(q,t.s,t.b)>x+w-t.x){ L.push(ln); ln=p; } else ln=q; }); L.push(ln);
+  const paso=t.s*.3528*1.23, y0=t.y, extra=(L.length-1)*paso-(els[m].y-y0);
+  els.forEach((e,i)=>{ if ((i<k || i>m) && fondoDe(e)>y0+1.5) bajar(e,extra); });
+  els.splice(k,m-k+1,...L.map((str,j)=>({ ...t, str, y:y0+j*paso })));
+  return extra;
+}
+/* Cuánto se sale o se encima lo dibujado (0 = quedó bien) */
+function desajuste(els,x,w){
+  let mal=0; const T=[], der=x+w+1.6, izq=x-1.6;
+  els.forEach(e=>{
+    if (e.t==='text'){ if (!String(e.str).trim()) return; const c=cajaTexto(e); mal+=Math.max(0,c.x1-der)+Math.max(0,izq-c.x0); T.push(c); }
+    else if (e.t==='line') mal+=Math.max(0,Math.max(e.x1,e.x2)-der)+Math.max(0,izq-Math.min(e.x1,e.x2));
+    else { if (e.w<0 || e.h<0) mal+=20; mal+=Math.max(0,e.x+e.w-der)+Math.max(0,izq-e.x); }
+  });
+  T.sort((a,b)=>a.y0-b.y0);
+  for (let i=0;i<T.length;i++) for (let j=i+1;j<T.length && T[j].y0<T[i].y1;j++){ const a=T[i], b=T[j];
+    const ox=Math.min(a.x1,b.x1)-Math.max(a.x0,b.x0), oy=Math.min(a.y1,b.y1)-b.y0;
+    if (ox>.5 && oy>.3*Math.min(a.h,b.h)) mal+=ox+oy; }
+  return mal;
+}
+const LIBRES=new Set(['marcapaginas']);   // ocupan todo el ancho de la hoja a propósito
+function bloqueAMedida(o,x,w,isKey,alto){
+  const B=BLOCKS[o.it.type], W0=W, H0=H, M0=M, area0=AREA_FIJA, area=areaAvail(false); let mejor=null;
+  for (const f of [1,.95,.9,.85,.8,.75,.7,.65,.6,.55,.5,.45,.4]){
+    const els=[]; let h; FALTA=0;
+    try{ if (f<1){ W=W0/f; H=H0/f; M=M0/f; AREA_FIJA=area/f; }
+      h=B.h(o.it,w/f); B.draw(els,o.it,o.idx,x/f,0,w/f,isKey);
+    } finally { W=W0; H=H0; M=M0; AREA_FIJA=area0; }
+    h+=partirTitulo(els,x/f,w/f);
+    const fondo=els.reduce((m,e)=>Math.max(m,fondoDe(e)),0); if (fondo>h+2.5) h=fondo;
+    const mal=(LIBRES.has(o.it.type) ? 0 : desajuste(els,x/f,w/f)) + Math.max(0,h*f-alto)*3 + FALTA*f;
+    if (!mejor || mal<mejor.mal-.5) mejor={ els, h:h*f, f, mal };
+    if (mal<.6) break;
+  }
+  if (mejor.f<1) mejor.els=mejor.els.map(e=>scaleEl(e,mejor.f));
+  return mejor;
+}
 function layoutBlocks(d, isKey){
   const ITEMS=(isKey && d.keyItems) ? d.keyItems : d.items;
   const startY=headerTop(isKey), endY=contentEnd(), cols=W>=160?(d.cols||1):((d.cols||1)>1 && ITEMS.some(it=>(it.type==='fill'||it.type==='reloj') && !it.full) ? 2 : 1), cw=(W-2*M-(cols-1)*8)/cols, fullW=W-2*M;
@@ -4225,28 +4303,18 @@ function layoutBlocks(d, isKey){
     else { curRow.push(o); if (curRow.length===cols){ rows.push(curRow); curRow=[]; } }
   });
   if (curRow.length) rows.push(curRow);
-  const pages=[[]]; let y=startY;
-  if (d.top){ const h=BLOCKS[d.top.type].h(d.top,fullW); pages[0].push({top:true,y,h}); y+=h+6; }
+  const pages=[[]]; let y=startY; const avail=endY-startY;
+  if (d.top){ const m=bloqueAMedida({it:d.top,idx:0},M,fullW,isKey,avail); pages[0].push({m:[m],y}); y+=m.h+6; }
   rows.forEach(r=>{
     const single = r.length===1 && (cols===1 || r[0].it.full || BLOCKS[r[0].it.type].full);
     const w = single ? fullW : cw;
-    let h = Math.max(...r.map(o=>BLOCKS[o.it.type].h(o.it,w))) + 4, f=1;
-    // un bloque más alto que la hoja se achica hasta que entre
-    const avail=endY-startY;
-    if (r.length===1 && h>avail){
-      const B=BLOCKS[r[0].it.type];
-      for (let i=0;i<8 && h>avail && f>.45;i++){ f=Math.max(.45, f*Math.max(.7, avail/h)*.98); h=(B.h(r[0].it,w/f)+4)*f; }
-    }
-    if (y+h>endY && pages[pages.length-1].length){ pages.push([]); y=startY; }
-    pages[pages.length-1].push({r,y,w,f}); y+=h;
+    const m = r.map((o,k)=>bloqueAMedida(o,M+k*(cw+8),w,isKey,avail-4)), h=Math.max(...m.map(b=>b.h+4*b.f));
+    if (y+h>endY+.5 && pages[pages.length-1].length){ pages.push([]); y=startY; }
+    pages[pages.length-1].push({m,y}); y+=h;
   });
   return pages.map((pg,p)=>{
     const els=[]; header(els,isKey,p+1,pages.length);
-    pg.forEach(e=>{
-      if (e.top) return BLOCKS[d.top.type].draw(els,d.top,0,M,e.y,fullW,isKey);
-      if (e.f<1){ const tmp=[], o=e.r[0]; BLOCKS[o.it.type].draw(tmp,o.it,o.idx,M/e.f,e.y/e.f,e.w/e.f,isKey); tmp.forEach(x=>els.push(scaleEl(x,e.f))); return; }
-      e.r.forEach((o,k)=> BLOCKS[o.it.type].draw(els,o.it,o.idx,M+k*(cw+8),e.y,e.w,isKey));
-    });
+    pg.forEach(e=> e.m.forEach(b=> b.els.forEach(x=>{ bajar(x,e.y); els.push(x); })));
     return els;
   });
 }
@@ -4258,10 +4326,22 @@ function snapshot(){
     versionLabels: (state.variants && state.variants.length>1) ? (state.versionLabels||null) : null }));
 }
 /* Dibuja una hoja: con letra más grande se arma sobre una hoja "más chica" y después se escala a A4 */
+/* La letra del PDF no tiene la flecha "→": se dibuja con líneas, igual en pantalla y en papel */
+function trazarFlecha(e){
+  if (e.t!=='text' || !String(e.str).includes('→')) return [e];
+  const c=cajaTexto(e), out=[], esp=measure(' ',e.s,e.b), largo=e.s*.3528*.78, cab=e.s*.3528*.2, my=e.y-e.s*.3528*.26; let x=c.x0;
+  String(e.str).split('→').forEach((t,i,todas)=>{
+    if (t.trim()){ const lead=(t.length-t.trimStart().length)*esp; out.push({ ...e, a:'left', x:x+lead, str:t.trim() }); }
+    x+=measure(t,e.s,e.b);
+    if (i<todas.length-1){ const L=(x1,y1,x2,y2)=>out.push({t:'line',x1,y1,x2,y2,w:.4,c:e.c||'#111111'});
+      L(x,my,x+largo,my); L(x+largo,my,x+largo-cab*1.3,my-cab); L(x+largo,my,x+largo-cab*1.3,my+cab); x+=measure('→',e.s,e.b); }
+  });
+  return out;
+}
 let fitOver=false;
 function renderSheet(snap, isKey, pw=PAGE_W, ph=PAGE_H){
   const k0=OPT.scale; SH=snap; let k=k0;
-  const d=snap.data;
+  const d=snap.data; let rubAparte=false;
   let pages;
   const pasos = d.fit ? [1,.94,.88,.82,.76,.7,.64,.58,.52,.46] : [1];   // "todo en una hoja": se achica hasta que entre
   try{
@@ -4270,12 +4350,20 @@ function renderSheet(snap, isKey, pw=PAGE_W, ph=PAGE_H){
       pages = d.kind==='blocks' ? layoutBlocks(d,isKey) : d.kind==='sopa' ? layoutSopa(d,isKey) : d.kind==='cruci' ? layoutCruci(d,isKey) : layoutOps(d.list,isKey);
       if (pages.length<=1) break;
     }
-    if (d.fit && pages.length>1){   // ni achicando entra: tamaño normal en más hojas, y se avisa
+    // si para entrar hay que achicar mucho, la rúbrica va en una hoja aparte y se lee bien
+    const rub=d.fit && d.kind==='blocks' && k<k0*.8 ? d.items.find(it=>it.type==='rubricaEval') : null;
+    if (rub){
+      let cuerpo=null; const resto={ ...d, items:d.items.filter(it=>it!==rub) };
+      for (const f of pasos){ k=k0*f; W=pw/k; H=ph/k; M=15/f; cuerpo=layoutBlocks(resto,isKey); if (cuerpo.length<=1) break; }
+      if (cuerpo.length<=1){ rubAparte=true; const kc=k; k=1; const hoja=cuerpo.map(e=>e.map(x=>scaleEl(x,kc)));
+        W=pw/k0; H=ph/k0; M=15; hoja.push(...layoutBlocks({ ...d, items:[rub] },isKey).map(e=>e.map(x=>scaleEl(x,k0)))); pages=hoja; }
+    }
+    if (d.fit && pages.length>1 && !rubAparte){   // ni achicando entra: tamaño normal en más hojas, y se avisa
       fitOver=true; k=k0; W=pw/k; H=ph/k; M=15;
       pages = layoutBlocks(d,isKey);
     }
   } finally { W=PAGE_W; H=PAGE_H; M=15; }
-  return pages.map(els=>els.map(e=>{
+  return pages.map(els=>els.flatMap(trazarFlecha).map(e=>{
     const o=adaptEl(scaleEl(e,k));
     if (o.t==='text' && OPT.upper) o.str=String(o.str).toUpperCase();
     return o;
@@ -4442,13 +4530,31 @@ function selConNivel(actId, sel, nivel){
   });
   return o;
 }
+/* Sin ejercicios repetidos y con la cantidad pedida; si lo elegido no alcanza, se avisa cuántos hay */
+const SIN_REPETIR=new Set('sumas restas mult div mental multiplos patrones ordenarOr acentos probabilidad fonologica geoIni partesUnidad cuentaDib conteoDib volumen porcentajes dinero fracciones medidas ortografia verbos diptongo vocabulario puntuacion sujeto silabasPal nombrarDib numCien lecturaIni medidasIni enteros plano hora escribir numeracion problemas uruguay logica'.split(' '));
+const SOLO_AVISO=new Set(['graficos','datosIni','esquemas']);
+const claveEj=it=> it.type==='dibOpc' ? 'o'+it.modo+it.d : it.type==='problema' ? it.text : it.key || (it.expr && it.expr) || JSON.stringify({ ...it, diff:0 });
+function completar(actId, res, count, otra){
+  if (!SIN_REPETIR.has(actId) && !SOLO_AVISO.has(actId)) return res;
+  const lista=r=>Array.isArray(r) ? r : (r.items||[]), base=lista(res); let out=base;
+  if (SIN_REPETIR.has(actId)){
+    const vistos=new Set(); out=[]; const sumar=l=>l.forEach(it=>{ const k=claveEj(it); if (out.length<count && !vistos.has(k)){ vistos.add(k); out.push(it); } });
+    sumar(base); for (let i=0;i<30 && out.length<count;i++) sumar(lista(otra()));
+    if (!Array.isArray(res)) out.sort((a,b)=>(a.diff||0)-(b.diff||0));
+  }
+  const n=out.filter(it=>!['grafico','pictograma','texto','seccion'].includes(it.type)).length;
+  const aviso= n<count ? `Con lo que elegiste hay ${n} ejercicio${n===1?'':'s'} distinto${n===1?'':'s'} (pediste ${count}). Marcá más opciones para tener más.` : '';
+  if (Array.isArray(res)){ out.aviso=aviso; return out; }
+  return { ...res, items:out, warn:res.warn||aviso };
+}
 function buildData(actId, P, count, nivel='propio'){
   const A=ACTIVITIES[actId];
   const sel = (nivel==='facil' || nivel==='dificil') ? selConNivel(actId, P.sel, nivel) : P.sel;
-  const res=GEN[actId](sel, count, { bank: sel.tema ? findBank(sel.tema) : null, comp:P.comp });
+  const ctx={ bank: sel.tema ? findBank(sel.tema) : null, comp:P.comp };
+  const res=completar(actId, GEN[actId](sel, count, ctx), count, ()=>GEN[actId](sel, count, ctx));
   if (!Array.isArray(res)) return res;
   if ($('order').value==='facil') res.sort((a,b)=>a.diff-b.diff); else shuffle(res);
-  return (res[0] && res[0].type) ? { kind:'blocks', cols:A.cols||2, items:res } : { kind:'ops', list:res };
+  return (res[0] && res[0].type) ? { kind:'blocks', cols:A.cols||2, items:res, warn:res.aviso||'' } : { kind:'ops', list:res, warn:res.aviso||'' };
 }
 function regenerate(){
   state.previewCombo=false; state.previewWeek=false;
@@ -4921,13 +5027,13 @@ BLOCKS.prisma={ full:true, h:(it)=> it.modo==='cubos' ? 50 : 52,
     } else {
       els.push({t:'text', x:(P.A[0]+P.Bq[0])/2, y:P.C[1]+4.5, s:9, str:it.a+' '+it.u, a:'center', c:'#444'});
       els.push({t:'text', x:P.A[0]-1.5, y:(P.A[1]+P.D[1])/2+1.2, s:9, str:it.c+' '+it.u, a:'right', c:'#444'});
-      els.push({t:'text', x:(P.Bq[0]+P.B2[0])/2+3.2, y:(P.Bq[1]+P.B2[1])/2-2.6, s:9, str:it.b+' '+it.u, a:'left', c:'#444'});
+      els.push({t:'text', x:P.C[0]+P.dx/2+1.5, y:P.C[1]+P.dy/2+3.4, s:9, str:it.b+' '+it.u, a:'left', c:'#444'});
     }
     const rx=gx+P.fw+P.dx+22, ry=gy+14, unidad= it.modo==='cubos' ? 'cubitos' : it.modo==='volumen' ? 'cm³' : 'litros';
     const lab= it.modo==='cubos' ? 'Cantidad =' : it.modo==='volumen' ? 'Volumen =' : 'Capacidad =';
     els.push({t:'text', x:rx, y:ry, s:FSB, b:true, str:lab}); const lw=measure(lab,FSB)+2; lineaEsc(els,rx+lw,rx+lw+22,ry+.8); els.push({t:'text', x:rx+lw+24, y:ry, s:FSB, b:true, str:unidad});
-    if (isKey){ els.push({t:'text', x:rx+lw+11, y:ry, s:FSB, str:String(it.res/(it.modo==='capacidad'?1000:1)), a:'center', c:RED, b:true});
-      els.push({t:'text', x:rx, y:ry+8, s:9, str:'Cuenta: '+it.a+' × '+it.b+' × '+it.c+(it.modo==='capacidad'?' = '+it.res+' dm³ = '+it.res/1000+' L':''), c:RED}); }
+    if (isKey){ els.push({t:'text', x:rx+lw+11, y:ry, s:FSB, str:it.modo==='capacidad' ? miles(it.res) : String(it.res), a:'center', c:RED, b:true});
+      els.push({t:'text', x:rx, y:ry+8, s:9, str:'Cuenta: '+it.a+' × '+it.b+' × '+it.c+(it.modo==='capacidad'?' = '+miles(it.res)+' dm³ = '+miles(it.res)+' litros':''), c:RED}); }
   } };
 
 /* ---------- Probabilidad, media y moda ---------- */
@@ -4942,14 +5048,14 @@ GEN.probabilidad=function(sel,count){
       const cnt={}; datos.forEach(v=>cnt[v]=(cnt[v]||0)+1); const mx=Math.max(...Object.values(cnt)); if (Object.values(cnt).filter(c=>c===mx).length>1) continue;
       shuffle(datos); key='mo'+datos.join('');
       it=FL([`Datos: ${datos.join(' ; ')}. La moda es`, B(m,10)]); }
-    else if (t==='media'){ const n=nv==='facil'?4:nv==='medio'?5:6, mu=rnd(4,nv==='dificil'?20:10); let d=[]; for (let k=0;k<n-1;k++) d.push(Math.max(1,mu+rnd(-3,3)));
-      const faltan=mu*n-d.reduce((a,b)=>a+b,0); if (faltan<1 || faltan>20) continue; d.push(faltan); shuffle(d); key='me'+d.join('');
+    else if (t==='media'){ const n=nv==='facil'?4:nv==='medio'?5:6, mu=rnd(4,10); let d=[]; for (let k=0;k<n-1;k++) d.push(Math.min(12,Math.max(1,mu+rnd(-3,3))));
+      const faltan=mu*n-d.reduce((a,b)=>a+b,0); if (faltan<1 || faltan>12) continue; d.push(faltan); shuffle(d); key='me'+d.join('');
       it=FL([`Las notas de Lucía fueron: ${d.join(' ; ')}. La media (promedio) es`, B(mu,10)]); }
     else if (t==='prob'){
       if (Math.random()<.35){ const par=pick([['par',3],['impar',3],['mayor que 4',2],['menor que 3',2],['múltiplo de 3',2]]); key='dado'+par[0];
         it=FL([`Se tira un dado de 6 caras. La probabilidad de sacar un número ${par[0]} es`, B(par[1]+'/6',10)]); }
       else { const cols=shuffle([...COLORES_B]).slice(0,nv==='facil'?2:3), n=cols.map(()=>rnd(1,6)), tot=n.reduce((a,b)=>a+b,0), k=rnd(0,cols.length-1); key='bo'+n.join('')+cols.join('');
-        const desc=cols.map((c,j)=>`${n[j]} ${c}`).join(', ').replace(/, ([^,]*)$/,' y $1');
+        const desc=cols.map((c,j)=>`${n[j]} ${n[j]===1?c.replace(/s$/,''):c}`).join(', ').replace(/, ([^,]*)$/,' y $1');
         it=FL([`En una bolsa hay ${desc}. Si saco una bolita sin mirar, la probabilidad de que sea ${cols[k].replace(/s$/,'')} es`, B(n[k]+'/'+tot,10)]); } }
     else if (t==='eventos'){ const E=[['Al tirar un dado, sacar un número menor que 7','seguro'],['Al tirar un dado, sacar un 8','imposible'],['Al tirar una moneda, que salga cara','posible'],
       ['Mañana sale el sol por el este','seguro'],['Una bolsa tiene solo bolitas rojas: sacar una azul','imposible'],['Que llueva el próximo sábado','posible'],['Elegir al azar un día y que sea mayor que 31','imposible'],
@@ -4967,7 +5073,7 @@ const PROB_UY={
   suma:[
     (N,n)=>{ const a=rnd(20,Math.floor(N/2)), b=rnd(20,Math.floor(N/2)); return { t:`${n} tomó mate con su abuelo durante ${a} minutos a la mañana y ${b} minutos a la tarde. ¿Cuántos minutos tomó mate en total?`, calc:[`${a} + ${b} = ${a+b}`], resp:`${a+b} minutos` }; },
     (N,n)=>{ const c=pick(CIUDADES_UY), a=rnd(20,90); return { t:`De Montevideo a ${c[0]} hay unos ${c[1]} km. Si ${n} ya viajó ${a} km, ¿cuántos kilómetros le faltan? (Resolvé con una resta)`, calc:[`${c[1]} − ${a} = ${c[1]-a}`], resp:`${c[1]-a} km`, _resta:true }; },
-    (N,n)=>{ const a=rnd(20,Math.floor(N/2)), b=rnd(20,Math.floor(N/2)); return { t:`En la feria vecinal ${n} compró ${a} bizcochos y ${b} tortas fritas. ¿Cuántos panes dulces compró en total?`, calc:[`${a} + ${b} = ${a+b}`], resp:`${a+b} panes dulces` }; },
+    (N,n)=>{ const a=rnd(20,Math.floor(N/2)), b=rnd(20,Math.floor(N/2)); return { t:`En la feria vecinal ${n} compró ${a} bizcochos y ${b} tortas fritas. ¿Cuántas cosas compró en total?`, calc:[`${a} + ${b} = ${a+b}`], resp:`${a+b} cosas` }; },
     (N,n)=>{ const a=rnd(30,Math.floor(N/2)), b=rnd(30,Math.floor(N/2)); return { t:`En el recreo de la escuela había ${a} varones y ${b} niñas jugando a la pelota y al elástico. ¿Cuántos niños había en el patio?`, calc:[`${a} + ${b} = ${a+b}`], resp:`${a+b} niños` }; },
   ],
   resta:[
@@ -4987,7 +5093,7 @@ const PROB_UY={
   ],
   comb:[
     (N,n)=>{ const a=rnd(2,6), p=rnd(20,60), d=rnd(10,40); return { t:`${n} compra ${a} chivitos a ${pesos(p+p)} cada uno y paga con ${pesos(Math.ceil((a*p*2+d)/100)*100)}. ¿Cuánto vuelto recibe?`, calc:[`${a} × ${p*2} = ${a*p*2}`, `${Math.ceil((a*p*2+d)/100)*100} − ${a*p*2} = ${Math.ceil((a*p*2+d)/100)*100-a*p*2}`], resp:pesos(Math.ceil((a*p*2+d)/100)*100-a*p*2) }; },
-    (N,n)=>{ const c=pick(CIUDADES_UY), v=2; return { t:`Una familia viaja de Montevideo a ${c[0]} (unos ${c[1]} km) y vuelve por el mismo camino. Después recorre otros ${rnd(20,60)} km por la ciudad. ¿Cuántos kilómetros anduvo en total? (Sumá 60 km de paseo)`, calc:[`${c[1]} × 2 = ${c[1]*2}`, `${c[1]*2} + 60 = ${c[1]*2+60}`], resp:`${c[1]*2+60} km` }; },
+    (N,n)=>{ const c=pick(CIUDADES_UY), v=rnd(20,60); return { t:`Una familia viaja de Montevideo a ${c[0]} (unos ${c[1]} km) y vuelve por el mismo camino. Después recorre otros ${v} km por la ciudad. ¿Cuántos kilómetros anduvo en total?`, calc:[`${c[1]} × 2 = ${c[1]*2}`, `${c[1]*2} + ${v} = ${c[1]*2+v}`], resp:`${c[1]*2+v} km` }; },
     (N,n)=>{ const a=rnd(4,9), b=rnd(3,6), c=rnd(10,30); return { t:`En la biblioteca de la escuela hay ${a} estantes con ${b*5} libros cada uno. Si se prestaron ${c} libros, ¿cuántos quedan en los estantes?`, calc:[`${a} × ${b*5} = ${a*b*5}`, `${a*b*5} − ${c} = ${a*b*5-c}`], resp:`${a*b*5-c} libros` }; },
   ],
 };
@@ -4999,7 +5105,7 @@ GEN.uruguay=function(sel,count){
     g++; const op=ops[k%ops.length]; if (!pools[op].length) pools[op]=shuffle(PROB_UY[op].map((_,i)=>i));
     const ti=pools[op].shift(), p=PROB_UY[op][ti](N, nombres[out.length%nombres.length]);
     if (!p || seen.has(op+ti+p.t)) continue; seen.add(op+ti+p.t); k++;
-    out.push({ type:'problema', full:true, text:p.t.replace(' (Resolvé con una resta)','').replace(' (Sumá 60 km de paseo)',''), calc:p.calc, resp:p.resp, modo:sel.espacio, diff:['suma','resta','mult','div','comb'].indexOf(op) });
+    out.push({ type:'problema', full:true, text:p.t.replace(' (Resolvé con una resta)',''), calc:p.calc, resp:p.resp, modo:sel.espacio, diff:['suma','resta','mult','div','comb'].indexOf(op) });
   }
   return out;
 };
@@ -5387,7 +5493,7 @@ const ANIM=[
   ['gato','mamífero','carnívoro','vivíparo'],['venado de campo','mamífero','herbívoro','vivíparo'],['puma','mamífero','carnívoro','vivíparo'],['ratón','mamífero','omnívoro','vivíparo'],
   ['ñandú','ave','omnívoro','ovíparo'],['hornero','ave','carnívoro','ovíparo'],['tero','ave','carnívoro','ovíparo'],['lechuza','ave','carnívoro','ovíparo'],['gallina','ave','omnívoro','ovíparo'],
   ['cardenal','ave','omnívoro','ovíparo'],['cisne','ave','herbívoro','ovíparo'],['carancho','ave','carnívoro','ovíparo'],
-  ['yacaré','reptil','carnívoro','ovíparo'],['lagarto overo','reptil','omnívoro','ovíparo'],['culebra','reptil','carnívoro','ovíparo'],['yarará','reptil','carnívoro','ovíparo'],
+  ['yacaré','reptil','carnívoro','ovíparo'],['lagarto overo','reptil','omnívoro','ovíparo'],['culebra','reptil','carnívoro','ovíparo'],['yarará','reptil','carnívoro','vivíparo'],
   ['rana','anfibio','carnívoro','ovíparo'],['sapo','anfibio','carnívoro','ovíparo'],['ranita','anfibio','carnívoro','ovíparo'],
   ['dorado','pez','carnívoro','ovíparo'],['tararira','pez','carnívoro','ovíparo'],['bagre','pez','omnívoro','ovíparo'],
   ['hormiga','insecto','omnívoro','ovíparo'],['saltamontes','insecto','herbívoro','ovíparo'],['libélula','insecto','carnívoro','ovíparo'],['araña','arácnido','carnívoro','ovíparo'],
@@ -5431,7 +5537,7 @@ BLOCKS.tablaAnimales={ full:true,
     els.push({t:'text', x, y:y+4, s:FSB, b:true, str:'Completá la tabla con lo que sabés de cada animal.'});
     const ty=y+8, nw=44, cw=(w-nw)/it.cols.length;
     els.push({t:'rect', x, y:ty, w:nw, h:9, stroke:'#333', lw:.4, fill:CLARO}); els.push({t:'text', x:x+nw/2, y:ty+6, s:10.5, b:true, str:'Animal', a:'center'});
-    it.cols.forEach((c,k)=>{ els.push({t:'rect', x:x+nw+k*cw, y:ty, w:cw, h:9, stroke:'#333', lw:.4, fill:CLARO}); els.push({t:'text', x:x+nw+k*cw+cw/2, y:ty+6, s:10.5, b:true, str:CRIT_ANIM[c].t, a:'center'}); });
+    it.cols.forEach((c,k)=>{ els.push({t:'rect', x:x+nw+k*cw, y:ty, w:cw, h:9, stroke:'#333', lw:.4, fill:CLARO}); const CL= measure(CRIT_ANIM[c].t,10.5,true)<=cw-3 ? [[CRIT_ANIM[c].t,10.5]] : wrapText(CRIT_ANIM[c].t,8.5,(cw-3)*.94).map(t=>[t,8.5]); CL.forEach(([t,s],j)=>els.push({t:'text', x:x+nw+k*cw+cw/2, y:ty+6-(CL.length-1)*1.8+j*3.6, s, b:true, str:t, a:'center'})); });
     it.animales.forEach((a,r)=>{ const ry=ty+9+r*9;
       els.push({t:'rect', x, y:ry, w:nw, h:9, stroke:'#333', lw:.4}); els.push({t:'text', x:x+3, y:ry+6.2, s:11, str:a.n});
       it.cols.forEach((c,k)=>{ els.push({t:'rect', x:x+nw+k*cw, y:ry, w:cw, h:9, stroke:'#333', lw:.4});
@@ -5465,7 +5571,7 @@ GEN.experimento=function(sel){
 BLOCKS.experimento={ full:true, h:()=>areaAvail(false)-6,
   draw(els,it,idx,x,y,w){
     const yMax=y+areaAvail(false)-8, e=it.exp, ayuda=it.ayuda, pre= ayuda==='completa', LS=7.4;
-    const rot=(t,ly,h)=>{ els.push({t:'text', x, y:ly, s:11.5, b:true, c:'#16223F', str:t}); if (h) els.push({t:'text', x:x+measure(t,11.5)*1.08+2.5, y:ly, s:8.5, c:'#6b7488', str:h}); };
+    const rot=(t,ly,h)=>{ els.push({t:'text', x, y:ly, s:11.5, b:true, c:'#16223F', str:t}); if (h) els.push({t:'text', x:x+measure(t,11.5,true)+2.5, y:ly, s:9.5, c:'#6b7488', str:h}); };
     let cy=y+3;
     rot('Pregunta',cy+2,e&&!pre?'':'');
     if (e){ wrapText(e.preg,11.5,w-2).forEach((ln,j)=>els.push({t:'text', x:x+1, y:cy+8+j*5, s:11.5, str:ln})); cy+=8+wrapText(e.preg,11.5,w-2).length*5+2; }
@@ -5481,7 +5587,7 @@ BLOCKS.experimento={ full:true, h:()=>areaAvail(false)-6,
     for (let k=0;k<np;k++){ const ly=cy+5+k*mh; els.push({t:'text', x, y:ly, s:10.5, b:true, str:(k+1)+'.'});
       if (pasos[k]) els.push({t:'text', x:x+6, y:ly, s:10.5, str:pasos[k]}); else lineaEsc(els,x+6,x+w,ly+.8,'#999'); }
     cy+=np*mh+9;
-    const concl=36, obsH=yMax-concl-cy-4;
+    const concl=36, obsH=yMax-concl-cy-4; FALTA+=Math.max(0,(it.tabla?28:24)-obsH);
     rot('Qué observé',cy,it.tabla?'':'Escribí o dibujá lo que pasó.');
     if (it.tabla){ const n=Math.max(2,Math.floor((obsH-8)/8)), cw=w*.4;
       [['Qué probé',x,cw],['Qué observé',x+cw,w-cw]].forEach(([t,tx,tw])=>{ els.push({t:'rect', x:tx, y:cy+2, w:tw, h:7, stroke:'#333', lw:.4, fill:CLARO}); els.push({t:'text', x:tx+tw/2, y:cy+7, s:10, b:true, a:'center', str:t}); });
@@ -5640,7 +5746,7 @@ BLOCKS.diploma={ full:true, h:(it)=>hDiploma(it),
     lineaEsc(els,x+w*.2,x+w*.8,y+h*.6,'#555');
     wrapText(it.motivo,12,w*.7).slice(0,4).forEach((ln,j)=>els.push({t:'text', x:cx, y:y+h*.69+j*6, s:12, a:'center', str:ln}));
     const fy=y+h-14*f-4; lineaEsc(els,x+12,x+w*.36,fy,'#555'); els.push({t:'text', x:x+12+(w*.36-12)/2, y:fy+4.5, s:9, a:'center', c:'#555', str:'Fecha'});
-    lineaEsc(els,x+w*.58,x+w-12,fy,'#555'); els.push({t:'text', x:x+w*.58+(w*.42-12)/2, y:fy+4.5, s:9, a:'center', c:'#555', str:'Firma de la docente'});
+    lineaEsc(els,x+w*.58,x+w-12,fy,'#555'); els.push({t:'text', x:x+w*.58+(w*.42-12)/2, y:fy+4.5, s:9, a:'center', c:'#555', str:'Firma del/de la docente'});
   } };
 
 /* ---------- Notas para las familias ---------- */
@@ -5671,8 +5777,9 @@ BLOCKS.notaFam={ full:true, h:(it)=>hNota(it),
     wrapText(N.cuerpo,tam,pw).forEach((ln,j)=>{ els.push({t:'text', x:px, y:cy+j*lh, s:tam, str:ln}); }); cy+=wrapText(N.cuerpo,tam,pw).length*lh+1.5;
     if (it.detalle) { wrapText(it.detalle,tam,pw).forEach((ln,j)=>els.push({t:'text', x:px, y:cy+j*lh, s:tam, b:true, str:ln})); cy+=wrapText(it.detalle,tam,pw).length*lh+1.5; }
     else N.campos.forEach(l=>{ els.push({t:'text', x:px, y:cy, s:tam, b:true, str:l}); lineaEsc(els,px+measure(l,tam)+2,px+pw,cy+.8,'#777'); cy+=6.4; });
+    FALTA+=Math.max(0,cy+3-(y+h-(it.talon?27:9)));
     const doc=(OPT.esc.docente||'').trim(), fy=Math.min(cy+3, y+h-(it.talon?27:9));
-    els.push({t:'text', x:px, y:fy+1, s:tam, str:'Saludos cordiales,'}); els.push({t:'text', x:x+w-5, y:fy+1, s:tam, a:'right', b:!!doc, str:doc||'Firma de la docente: ____________________'});
+    els.push({t:'text', x:px, y:fy+1, s:tam, str:'Saludos cordiales,'}); els.push({t:'text', x:x+w-5, y:fy+1, s:tam, a:'right', b:!!doc, str:doc||'Firma docente: ____________________'});
     if (it.talon){ const ty=y+h-21; els.push({t:'line', x1:x+2, y1:ty, x2:x+w-2, y2:ty, w:.3, c:'#777', dash:true});
       els.push({t:'text', x:px, y:ty+5.5, s:9.5, b:true, str:'Talón para devolver firmado: '+N.talon});
       els.push({t:'text', x:px, y:ty+12, s:10, str:'Alumno/a:'}); if (it.nombre) els.push({t:'text', x:px+19, y:ty+12, s:10.5, b:true, str:it.nombre}); lineaEsc(els,px+18,px+pw*.55,ty+12.8,'#777');
@@ -5780,8 +5887,8 @@ BLOCKS.juego={ full:true,
         els.push({t:'rect', x:bx, y:by, w:cw, h:rh, r:3, stroke:'#555', lw:.5, dash:true}); textoEnFicha(els,t,bx,by,cw,rh,it.modo==='memoria'?16:15); });
     }
   } };
-BLOCKS.juegoClave={ full:true, h:(it,w)=> 12 + it.lineas.length*6 + 4,
-  draw(els,it,idx,x,y,w){ els.push({t:'text', x, y:y+5, s:12, b:true, str:it.titulo}); it.lineas.forEach((l,k)=>wrapText((k+1)+'. '+l,11,w).forEach((ln,j)=>els.push({t:'text', x, y:y+13+k*6, s:11, str:ln}))); } };
+BLOCKS.juegoClave={ full:true, h:(it,w)=> 12 + it.lineas.reduce((t,l,k)=>t+wrapText((k+1)+'. '+l,11,w).length*5+1.4,0) + 4,
+  draw(els,it,idx,x,y,w){ els.push({t:'text', x, y:y+5, s:12, b:true, str:it.titulo}); let cy=y+13; it.lineas.forEach((l,k)=>{ wrapText((k+1)+'. '+l,11,w).forEach(ln=>{ els.push({t:'text', x, y:cy, s:11, str:ln}); cy+=5; }); cy+=1.4; }); } };
 
 /* ---------- Catálogo, opciones, niveles y notas de Herramientas ---------- */
 CATALOG.find(a=>a.id==='repaso').items.push(
@@ -6063,7 +6170,8 @@ Object.assign(DIB,{
   avion:D=>{ D.e(50,50,38,8); D.p([[16,50],[6,30],[22,30],[32,47]]); D.p([[44,46],[34,16],[50,16],[64,46]]); D.p([[44,54],[34,84],[50,84],[64,54]]); D.c(70,49,2); D.c(60,49,2); D.c(80,49,2); },
   manzana:D=>{ D.union([[37,58,24],[63,58,24]]); D.l(50,38,52,18); D.e(63,24,11,4.5,-.5); D.a(34,52,10,200,250); },
   pera:D=>{ D.union([[50,66,24],[50,36,13]]); D.l(50,23,52,10); D.e(62,14,9,4,-.4); },
-  banana:D=>{ D.p(crecientePts(46,50,38,11,-62),true); D.p([[70,30],[78,20],[84,22]]); D.l(14,72,10,76); },
+  banana:D=>{ const bz=(p,q,r,t)=>Array.from({length:19},(_,k)=>{ const u=k/18, v=1-u; return [0,1].map(i=>v*v*v*p[i]+3*v*v*u*q[i]+3*v*u*u*r[i]+u*u*u*t[i]); });
+    D.p([[72,16],[80,10],[86,15],[81,24]],true); D.p([...bz([72,16],[70,44],[44,64],[14,66]),[8,72],[12,79],...bz([12,79],[52,96],[92,68],[81,24])]); D.p(bz([77,24],[80,54],[50,78],[14,73])); },
   uva:D=>{ [[38,36],[58,36],[30,52],[48,52],[66,52],[39,68],[57,68],[48,84]].forEach(([x,y])=>D.c(x,y,9)); D.l(48,27,48,12); D.e(60,14,9,4,-.4); },
   naranja:D=>{ D.c(50,56,34); D.l(50,22,50,14); D.e(60,16,9,4,-.5); D.pt(40,50,1.2); D.pt(58,44,1.2); D.pt(62,62,1.2); D.pt(44,68,1.2); },
   sandia:D=>{ D.p([...arco(50,34,42,0,180),[8,34]],false); D.l(8,34,92,34); D.a(50,34,32,0,180); [[36,48],[50,56],[64,48],[44,40],[58,40]].forEach(([x,y])=>D.e(x,y,2.2,3.6,.4)); },
@@ -6093,6 +6201,10 @@ const DIBS=[['sol',['sol']],['luna',['lu','na']],['estrella',['es','tre','lla']]
 const DIBP=Object.fromEntries(DIBS.map(d=>[d.id,d]));
 /* Sonido inicial: c(a,o,u) y qu suenan /k/; c(e,i), s y z suenan /s/ (como se dice en Uruguay); v suena como b */
 const sonidoIni=p=>{ const q=sinTilde(p); if (/^qu/.test(q)) return 'k'; if (/^c[aou]/.test(q)) return 'k'; if (/^c[ei]|^[sz]/.test(q)) return 's'; if (/^v/.test(q)) return 'b'; if (/^ll/.test(q)) return 'y'; return q[0]; };
+/* Rima: todo lo que suena desde la vocal fuerte hasta el final (gato–pato, pelota–bota); z suena como s y v como b */
+const rimaDe=d=>{ const n=d.sil.length; let k=d.sil.findIndex(s=>/[áéíóú]/.test(s)); if (k<0) k= n===1 || !/[aeiouns]$/.test(d.pal) ? n-1 : n-2;
+  const t=d.sil[k], fuerte=t.search(/[áéíóúaeo]/), desde=fuerte>=0 ? fuerte : t.search(/[iu]/);
+  return sinTilde(t.slice(desde)+d.sil.slice(k+1).join('')).replace(/z/g,'s').replace(/v/g,'b'); };
 const finalSil=d=>sinTilde(d.sil[d.sil.length-1]);
 const VOCALES5=['a','e','i','o','u'];
 
@@ -6106,8 +6218,8 @@ GEN.fonologica=function(sel,count){
     else if (t==='vocal'){ const d=pick(DIBS.filter(x=>VOCALES5.includes(sinTilde(x.pal)[0]))); key='v'+d.id; it={ type:'dibVocal', d:d.id, ok:sinTilde(d.pal)[0] }; }
     else if (t==='inicial'){ const d=pick(DIBS), s=sonidoIni(d.pal), otros=shuffle(DIBS.filter(x=>x.id!==d.id && sonidoIni(x.pal)===s)), no=shuffle(DIBS.filter(x=>sonidoIni(x.pal)!==s));
       if (!otros.length) continue; key='i'+d.id; const op=shuffle([otros[0],no[0],no[1]]); it={ type:'dibOpc', modo:'inicial', d:d.id, opts:op.map(x=>x.id), ok:op.indexOf(otros[0]) }; }
-    else { const grupos={}; DIBS.forEach(x=>{ (grupos[finalSil(x)]=grupos[finalSil(x)]||[]).push(x); }); const posibles=Object.values(grupos).filter(a=>a.length>=2);
-      const gr=pick(posibles), d=pick(gr), rim=pick(gr.filter(x=>x.id!==d.id)), no=shuffle(DIBS.filter(x=>finalSil(x)!==finalSil(d))); key='r'+d.id; const op=shuffle([rim,no[0],no[1]]);
+    else { const grupos={}; DIBS.forEach(x=>{ (grupos[rimaDe(x)]=grupos[rimaDe(x)]||[]).push(x); }); const posibles=Object.values(grupos).filter(a=>a.length>=2);
+      const gr=pick(posibles), d=pick(gr), rim=pick(gr.filter(x=>x.id!==d.id)), no=shuffle(DIBS.filter(x=>rimaDe(x)!==rimaDe(d) && finalSil(x)!==finalSil(d))); key='r'+d.id; const op=shuffle([rim,no[0],no[1]]);
       it={ type:'dibOpc', modo:'rima', d:d.id, opts:op.map(x=>x.id), ok:op.indexOf(rim) }; }
     if (vistos.has(key)) continue; vistos.add(key); i++; it.diff=orden.indexOf(t); out.push(it);
   }
@@ -6206,15 +6318,15 @@ BLOCKS.letraDib={ full:true, h:()=>areaAvail(false)-6,
   draw(els,it,idx,x,y,w,isKey){
     const L=it.l.toUpperCase()==='Ñ'?'Ñ':it.l;
     els.push({t:'text', x:x+w*.25, y:y+34, s:96, a:'center', b:true, str:L.toUpperCase()}); els.push({t:'text', x:x+w*.7, y:y+34, s:96, a:'center', b:true, str:L});
-    els.push({t:'text', x:x+w*.25, y:y+42, s:9, a:'center', c:'#6b7488', str:'mayúscula'}); els.push({t:'text', x:x+w*.7, y:y+42, s:9, a:'center', c:'#6b7488', str:'minúscula'});
+    els.push({t:'text', x:x+w*.25, y:y+46.5, s:10, a:'center', c:'#6b7488', str:'mayúscula'}); els.push({t:'text', x:x+w*.7, y:y+46.5, s:10, a:'center', c:'#6b7488', str:'minúscula'});
     const n=it.pal.length, cw=w/Math.max(n,1);
-    it.pal.forEach((id,k)=>{ const bx=x+k*cw+(cw-30)/2; pintarDib(els,id,bx,y+50,30);
+    it.pal.forEach((id,k)=>{ const bx=x+k*cw+(cw-30)/2; pintarDib(els,id,bx,y+51,30);
       const p=DIBP[id].pal; els.push({t:'text', x:bx+15, y:y+86, s:11, a:'center', b:true, str:p[0].toUpperCase()+p.slice(1)}); });
-    const sp=6.5; let cy=y+98;
+    const sp=6.5, fin=y+areaAvail(false)-3; let cy=y+96, libres=Math.max(0,Math.min(3,Math.floor((fin-cy+6)/(sp*3+6))-2));
     [[L.toUpperCase(),'#b9b9b9'],[L,'#b9b9b9']].forEach(([t,c])=>{ renglon4(els,x,cy,w,sp);
       let px=x+2; const paso=measure(t,sp*5.45)+sp*1.6; while (px+paso<x+w*.75){ modeloLetra(els,t,px,cy,sp,c); px+=paso; }
-      cy+=sp*3+6; renglon4(els,x,cy,w,sp); cy+=sp*3+6; });
-    renglon4(els,x,cy,w,sp);
+      cy+=sp*3+6; if (libres>0){ libres--; renglon4(els,x,cy,w,sp); cy+=sp*3+6; } });
+    if (libres>0) renglon4(els,x,cy,w,sp);
   } };
 BLOCKS.abecedario={ full:true, h:()=>areaAvail(false)-6,
   draw(els,it,idx,x,y,w,isKey){
@@ -6415,7 +6527,7 @@ GEN.numCien=function(sel,count){
       it=FL(seq.flatMap((n,k)=>{ const tk= ocultos.includes(k) ? B(n,9) : String(n); return k?['·',tk]:[tk]; })); }
     else if (t==='recta'){ const max= nv==='facil'?10:20, ocultos=shuffle(rango(1,max-1)).slice(0,3); key='r'+ocultos.join(); it={ type:'recta', titulo:'Completá los números que faltan en la recta.', min:0, max, ocultos, marcar:[] }; }
     else if (t==='comparar'){ const a=rnd(1,top), b=rnd(1,top); if (a===b) continue; key='cp'+a+'-'+b; it=FL([{t:String(a),bold:true}, B(a<b?'<':'>',8), {t:String(b),bold:true}]); }
-    else if (t==='decenas'){ const n=rnd(11,top-1); key='d'+n; it=FL([`${n} =`, B(Math.floor(n/10),6), 'decenas y', B(n%10,6), 'unidades']); }
+    else if (t==='decenas'){ const n=rnd(11,top-1); key='d'+n; it=FL([`${n} =`, B(Math.floor(n/10),6), 'decena(s) y', B(n%10,6), 'unidad(es)']); }
     else { const n=rnd(1,top); key='p'+n; it=FL([`${n} es un número`, B(n%2?'impar':'par',14), '(par o impar)']); }
     if (vistos.has(key)) continue; vistos.add(key); i++; it.diff=orden.indexOf(t); out.push(it);
   }
@@ -6501,20 +6613,20 @@ BLOCKS.cuentaDib={ full:true,
   } };
 
 /* ---------- Partes de la unidad: mitad, cuarta parte, octavo ---------- */
-function figDividida(els,forma,n,pintadas,x,y,tam,iguales,pintar){
+function figDividida(els,forma,n,pintadas,x,y,tam,iguales,pintar,partes){
   const R=tam/2, cx=x+R, cy=y+R;
   const cel= forma==='rect' ? (n===2?[[0,0,.5,1],[.5,0,.5,1]] : n===4?[[0,0,.5,.5],[.5,0,.5,.5],[0,.5,.5,.5],[.5,.5,.5,.5]] : n===3?[[0,0,1/3,1],[1/3,0,1/3,1],[2/3,0,1/3,1]] : rango(0,7).map(k=>[(k%4)/4,Math.floor(k/4)/2,.25,.5])) : [];
   if (forma==='rect'){
     const ww=tam*1.4;
-    if (!iguales) { els.push({t:'rect', x, y, w:ww, h:tam, stroke:'#222', lw:.8}); els.push({t:'line', x1:x+ww*.3, y1:y, x2:x+ww*.3, y2:y+tam, w:.6, c:'#222'}); return; }
+    if (!iguales) { els.push({t:'rect', x, y, w:ww, h:tam, stroke:'#222', lw:.8}); els.push({t:'line', x1:x+ww*.3, y1:y, x2:x+ww*.3, y2:y+tam, w:.6, c:'#222'}); if (partes===4) [.5,.65].forEach(q=>els.push({t:'line', x1:x+ww*q, y1:y, x2:x+ww*q, y2:y+tam, w:.6, c:'#222'})); return; }
     cel.forEach(([a,b,c,d],k)=>els.push({t:'rect', x:x+a*ww, y:y+b*tam, w:c*ww, h:d*tam, stroke:'#222', lw:.7, fill: pintar && k<pintadas ? '#cfc8ff' : undefined}));
   } else {
     els.push({t:'rect', x, y, w:tam, h:tam, r:R, stroke:'#222', lw:.8});
     const ang0=-Math.PI/2, ang=k=>ang0+k*2*Math.PI/n;
-    if (!iguales){ els.push({t:'line', x1:cx-R, y1:cy-R*.4, x2:cx+R, y2:cy-R*.4, w:.6, c:'#222'}); return; }
+    if (!iguales){ const q=Math.sqrt(1-.16)*R; els.push({t:'line', x1:cx-q, y1:cy-R*.4, x2:cx+q, y2:cy-R*.4, w:.6, c:'#222'}); if (partes===4) els.push({t:'line', x1:cx, y1:cy-R, x2:cx, y2:cy+R, w:.6, c:'#222'}); return; }
     if (n===2) els.push({t:'line', x1:cx, y1:cy-R, x2:cx, y2:cy+R, w:.6, c:'#222'}); else for (let k=0;k<n;k++) els.push({t:'line', x1:cx, y1:cy, x2:cx+R*Math.cos(ang(k)), y2:cy+R*Math.sin(ang(k)), w:.6, c:'#222'});
     if (pintar) for (let k=0;k<pintadas;k++){ const a0=n===2? (k===0?-Math.PI/2:Math.PI/2) : ang(k), a1=n===2? a0+Math.PI : ang(k+1);
-      for (let a=a0+.05; a<a1-.03; a+=.11) els.push({t:'line', x1:cx+2*Math.cos(a), y1:cy+2*Math.sin(a), x2:cx+(R-.6)*Math.cos(a), y2:cy+(R-.6)*Math.sin(a), w:.55, c:'#b9b0f5'}); }
+      for (let a=a0+.035; a<a1-.02; a+=.035) els.push({t:'line', x1:cx+.9*Math.cos(a), y1:cy+.9*Math.sin(a), x2:cx+(R-.5)*Math.cos(a), y2:cy+(R-.5)*Math.sin(a), w:.75, c:'#cfc8ff'}); }
   }
 }
 GEN.partesUnidad=function(sel,count){
@@ -6523,7 +6635,7 @@ GEN.partesUnidad=function(sel,count){
     const t=tipos[i++%tipos.length], forma=pick(['circulo','rect']), n=pick(ns);
     if (t==='pintar'){ const k=forma==='circulo' && n===2 ? 1 : rnd(1,n-1); out.push({ type:'fraccionFig', modo:'pintar', forma, n:forma==='rect'&&n===8?8:n, k, diff:0 }); }
     else if (t==='leer'){ const k=rnd(1,n-1); out.push({ type:'fraccionFig', modo:'leer', forma, n, k, diff:1 }); }
-    else out.push({ type:'fraccionFig', modo:'iguales', forma, n:2, iguales:Math.random()<.5, diff:2 });
+    else out.push({ type:'fraccionFig', modo:'iguales', forma, n:pick([2,4]), iguales:Math.random()<.5, diff:2 });
   }
   return { kind:'blocks', cols:2, items:out.sort((a,b)=>a.diff-b.diff) };
 };
@@ -6532,7 +6644,7 @@ BLOCKS.fraccionFig={ h:()=>56,
   draw(els,it,idx,x,y,w,isKey){
     numLabel(els,idx,x,y+5); const tam=30, fx=x+10;
     if (it.modo==='iguales'){
-      els.push({t:'text', x:x+8, y:y+5, s:10.5, b:true, str:'¿Las partes son iguales?'}); figDividida(els,it.forma,2,0,fx,y+11,tam,it.iguales,false);
+      els.push({t:'text', x:x+8, y:y+5, s:10.5, b:true, str:'¿Las partes son iguales?'}); figDividida(els,it.forma,it.n,0,fx,y+11,tam,it.iguales,false,it.n);
       pastilla(els,x+8,y+46,20,7,'Sí',isKey&&it.iguales); pastilla(els,x+32,y+46,20,7,'No',isKey&&!it.iguales); return; }
     if (it.modo==='pintar'){
       const f=it.k+'/'+it.n; els.push({t:'text', x:x+8, y:y+5, s:10.5, b:true, str:`Pintá ${NOM_FRAC[f]||f} (${f}).`}); figDividida(els,it.forma,it.n,it.k,fx,y+11,tam,true,isKey); return; }
@@ -6542,8 +6654,10 @@ BLOCKS.fraccionFig={ h:()=>56,
 
 /* ---------- Figuras y cuerpos geométricos ---------- */
 const POLIG=[ ['triángulo',3,p=>[[50,12],[92,86],[8,86]]],['cuadrado',4,p=>[[16,16],[84,16],[84,84],[16,84]]],['rectángulo',4,p=>[[8,28],[92,28],[92,72],[8,72]]],
+  ['triángulo rectángulo',3,p=>[[14,12],[86,86],[14,86]]],
   ['rombo',4,p=>[[50,8],[90,50],[50,92],[10,50]]],['pentágono',5,p=>Array.from({length:5},(_,k)=>[50+42*Math.cos(-Math.PI/2+k*2*Math.PI/5),52+42*Math.sin(-Math.PI/2+k*2*Math.PI/5)])],
-  ['hexágono',6,p=>Array.from({length:6},(_,k)=>[50+42*Math.cos(k*Math.PI/3),50+42*Math.sin(k*Math.PI/3)])] ];
+  ['hexágono',6,p=>Array.from({length:6},(_,k)=>[50+42*Math.cos(k*Math.PI/3),50+42*Math.sin(k*Math.PI/3)])],
+  ['trapecio',4,p=>[[30,24],[70,24],[92,78],[8,78]]],['paralelogramo',4,p=>[[30,26],[94,26],[70,76],[6,76]]],['octógono',8,p=>Array.from({length:8},(_,k)=>[50+42*Math.cos(Math.PI/8+k*Math.PI/4),50+42*Math.sin(Math.PI/8+k*Math.PI/4)])] ];
 const NO_POLIG={
   circulo:D=>D.c(50,50,38), ovalo:D=>D.e(50,50,42,26), semicirculo:D=>{ D.p([...arco(50,62,40,180,360,16)],false); D.l(10,62,90,62); },
   abierta:D=>D.p([[16,84],[16,16],[84,16],[84,84]]), curva:D=>{ D.p([[14,80],[14,20],[60,20]]); D.a(60,50,30,-90,90); D.l(60,80,14,80); },
@@ -6562,9 +6676,9 @@ GEN.geoIni=function(sel,count){
   while (out.length<count && g++<count*6){
     const t=tipos[i++%tipos.length];
     if (t==='poligonos'){ if (Math.random()<.5){ const f=pick(POLIG); out.push({ type:'figIni', modo:'poligono', id:f[0], es:true, diff:1 }); } else out.push({ type:'figIni', modo:'poligono', id:pick(Object.keys(NO_POLIG)), es:false, diff:1 }); }
-    else if (t==='lados'){ const f=pick(sel.nivel==='facil'?POLIG.slice(0,3):POLIG); out.push({ type:'figIni', modo:'lados', id:f[0], n:f[1], diff:0 }); }
+    else if (t==='lados'){ const f=pick(sel.nivel==='facil'?POLIG.slice(0,5):POLIG); out.push({ type:'figIni', modo:'lados', id:f[0], n:f[1], diff:0 }); }
     else if (t==='cuerpos'){ const id=pick(Object.keys(CUERPOS)); out.push({ type:'figIni', modo:'cuerpo', id, es:CUERPOS[id][0], diff:2 }); }
-    else { const k=pick([0,1,2]), pts=[ [[1,1],[4,1],[4,4]], [[1,1],[5,1],[5,4],[1,4]], [[1,4],[3,1],[5,4]] ][k]; out.push({ type:'figIni', modo:'cuadricula', pts, diff:3 }); }
+    else { const pts=pick([ [[1,1],[4,1],[4,4]], [[1,1],[5,1],[5,4],[1,4]], [[1,4],[3,1],[5,4]], [[1,1],[5,1],[5,5],[1,5]], [[1,1],[3,1],[3,3],[5,3],[5,5],[1,5]], [[3,1],[5,3],[3,5],[1,3]], [[1,3],[3,1],[5,3],[5,5],[1,5]], [[2,2],[4,2],[6,5],[1,5]] ]); out.push({ type:'figIni', modo:'cuadricula', pts, diff:3 }); }
   }
   return { kind:'blocks', cols:2, items:out.sort((a,b)=>a.diff-b.diff) };
 };
@@ -6588,7 +6702,7 @@ BLOCKS.figIni={ h:(it)=> it.modo==='cuadricula' ? 64 : 58,
       pastilla(els,x+8,y+46,26,7,'Polígono',isKey&&it.es); pastilla(els,x+37,y+46,32,7,'No polígono',isKey&&!it.es); return; }
     if (it.modo==='lados'){
       els.push({t:'text', x:x+8, y:y+5, s:10.5, b:true, str:'Contá los lados y los vértices.'}); dibFig(els,it.id,fx,y+9,tam);
-      els.push({t:'text', x:x+8, y:y+51, s:10.5, b:true, str:'Lados:'}); cajita(els,x+20,y+45,9,8,it.n,isKey); els.push({t:'text', x:x+33, y:y+51, s:10.5, b:true, str:'Vértices:'}); cajita(els,x+51,y+45,9,8,it.n,isKey); return; }
+      els.push({t:'text', x:x+8, y:y+51, s:10.5, b:true, str:'Lados:'}); cajita(els,x+22,y+45,9,8,it.n,isKey); els.push({t:'text', x:x+35, y:y+51, s:10.5, b:true, str:'Vértices:'}); cajita(els,x+54,y+45,9,8,it.n,isKey); return; }
     els.push({t:'text', x:x+8, y:y+5, s:10.5, b:true, str:'¿Es un poliedro?'}); dibFig(els,it.id,fx,y+9,tam);
     pastilla(els,x+8,y+46,26,7,'Poliedro',isKey&&it.es); pastilla(els,x+37,y+46,32,7,'No poliedro',isKey&&!it.es);
   } };
@@ -6619,13 +6733,12 @@ BLOCKS.medIni={ full:true, h:(it)=> it.modo==='largo' ? 42 : it.modo==='vasos' ?
     numLabel(els,idx,x,y+5);
     if (it.modo==='largo'){
       els.push({t:'text', x:x+8, y:y+5, s:FSB, b:true, str:'Marcá la cinta más larga.'});
-      [[it.a,y+10],[it.b,y+25]].forEach(([L,cy],k)=>{ els.push({t:'rect', x:x+8, y:cy, w:L*1.4, h:9, stroke:'#222', lw:.6, fill:CLARO}); pastilla(els,x+w-26,cy+1,18,7,'Más larga',false);
-        const mas = (k===0?it.a>it.b:it.b>it.a); if (isKey && mas) pastilla(els,x+w-26,cy+1,18,7,'Más larga',true); });
+      const mmu=Math.min(1.4,(w-38)/Math.max(it.a,it.b)); [[it.a,y+10],[it.b,y+25]].forEach(([L,cy],k)=>{ els.push({t:'rect', x:x+8, y:cy, w:L*mmu, h:9, stroke:'#222', lw:.6, fill:CLARO}); const mas = (k===0?it.a>it.b:it.b>it.a); pastilla(els,x+w-26,cy+1,18,7,'Más larga',!!isKey && mas); });
       return; }
     if (it.modo==='vasos'){
       els.push({t:'text', x:x+8, y:y+5, s:FSB, b:true, str:'¿Qué vaso tiene más agua? Marcalo.'});
       [it.a,it.b].forEach((nv,k)=>{ const vx=x+20+k*60, vy=y+10; els.push({t:'line', x1:vx, y1:vy, x2:vx+6, y2:vy+34, w:.8, c:'#222'}); els.push({t:'line', x1:vx+30, y1:vy, x2:vx+24, y2:vy+34, w:.8, c:'#222'}); els.push({t:'line', x1:vx+6, y1:vy+34, x2:vx+24, y2:vy+34, w:.8, c:'#222'});
-        els.push({t:'rect', x:vx+6.5, y:vy+34-nv*3.4, w:17, h:nv*3.4, fill:'#cfe6ff'});
+        for (let a=.7;a<nv*3.4;a+=.8){ const q=6*a/34; els.push({t:'line', x1:vx+6.8-q, y1:vy+34-a, x2:vx+23.2+q, y2:vy+34-a, w:1, c:'#cfe6ff'}); }
         pastilla(els,vx+6,vy+38,18,7,'Más',isKey && (k===0?it.a>it.b:it.b>it.a)); });
       return; }
     els.push({t:'text', x:x+8, y:y+5, s:FSB, b:true, str:'Mirá la balanza. Marcá lo que pesa más.'});
@@ -6962,7 +7075,7 @@ const subSel = (s,sec)=>{ const o={}; Object.keys(s).forEach(k=>{ if (k.startsWi
 (()=>{
   const E=ACTIVITIES.evaluacion, extra=[];
   EVAL_SECC.filter(sec=>!sec.banco && ACTIVITIES[sec.act]).forEach(sec=>{
-    ACTIVITIES[sec.act].groups.filter(g=>g.options && ['multi','single'].includes(g.type)).forEach(g=>{
+    ACTIVITIES[sec.act].groups.filter(g=>g.options && ['multi','single'].includes(g.type) && !(sec.act==='logica' && g.id==='tipo')).forEach(g=>{
       const def = sec.sel && sec.sel[g.id]!==undefined ? sec.sel[g.id] : g.def;
       extra.push({ ...g, id:SUB(sec,g.id), label:`${sec.titulo} · ${g.label}`, sub:sec.id, def:Array.isArray(def)?[...def]:def,
         showIf:s=> s.secciones.includes(sec.id) && (!g.showIf || g.showIf({ ...(sec.sel||{}), ...subSel(s,sec) })) });
@@ -6986,7 +7099,7 @@ evalSeccion = function(sec,n,nivel,bank,propias){
   return { items:[...(res.top?[{...res.top, full:true}]:[]), ...res.items], cols:res.cols||1 };
 };
 GEN.evaluacion = function(sel,count,ctx){
-  const secs=EVAL_SECC.filter(s=>sel.secciones.includes(s.id)), items=[], rub=[], letras='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  const secs=EVAL_SECC.filter(s=>sel.secciones.includes(s.id)), items=[], rub=[], letras=[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ','AA','AB','AC','AD','AE','AF'];
   let base=0, aviso='';
   secs.forEach((sec,i)=>{
     const g=evalSeccion(sec, Math.max(1,Math.round(count*(sec.m||1))), sel._n||null, ctx.bank, subSel(sel,sec));
