@@ -6,6 +6,7 @@
 <title>Hojas de actividades · Planificador EBI</title>
 <script src="jspdf.umd.min.js"></script>
 <script src="dibujos.js"></script>
+<script src="esquemas.js"></script>
 <script src="contenidos.js"></script>
 <script>if (window.self !== window.top) document.documentElement.classList.add("embebido");</script>
 <script>
@@ -3327,46 +3328,45 @@ function dibujo(T, els){
   };
   return E;
 }
+/* Esquemas para rotular: el dibujo está en esquemas.js (esq_…). Medidas y puntos, en las unidades del dibujo.
+   partes: [nombre, x, y, lado]; las de lista llevan números debajo. */
 const DIAGRAMAS={
-  planta:{ dw:80, dh:100, titulo:'Rotulá las partes de la planta.',
-    build(E){
-      E.line(0,72,80,72,.9);
-      E.line(40,72,40,26,1.6,'#2e7d32');
-      [[40,58,-1],[40,46,1]].forEach(([ax,ay,d])=>{ const ang=Math.atan2(-Math.sin(Math.PI/6), d*Math.cos(Math.PI/6)), rx=11, cx=ax+Math.cos(ang)*rx, cy=ay+Math.sin(ang)*rx;
-        E.poly(elipse(cx,cy,rx,4.5,ang),true,.6,'#2e7d32'); E.line(ax,ay,ax+Math.cos(ang)*2*rx,ay+Math.sin(ang)*2*rx,.35,'#2e7d32'); });
-      for (let k=0;k<6;k++){ const a=k*Math.PI/3; E.circle(40+7*Math.cos(a),20+7*Math.sin(a),4.5,'#ffd6e8',.5,'#c2185b'); }
-      E.circle(40,20,3.6,'#ffc93c',.5,'#b8860b');
-      [[40,72,40,97],[40,76,28,90],[40,76,52,90],[40,84,32,96],[40,84,48,96]].forEach(l=>E.line(...l,.8,'#6d4c41'));
-    },
-    partes:[ {n:'flor',x:46,y:15,lado:'r'},{n:'hoja',x:52,y:39,lado:'r'},{n:'tallo',x:40,y:64,lado:'l'},{n:'suelo',x:14,y:72,lado:'l'},{n:'raíz',x:40,y:92,lado:'r'} ] },
-  agua:{ dw:140, dh:92, titulo:'Rotulá el ciclo del agua.',
-    build(E){
-      E.circle(14,14,7,'#ffc93c',.5,'#b8860b');
-      for (let k=0;k<8;k++){ const a=k*Math.PI/4; E.line(14+9*Math.cos(a),14+9*Math.sin(a),14+13*Math.cos(a),14+13*Math.sin(a),.5,'#b8860b'); }
-      [[86,18,7],[97,13,9],[109,18,7]].forEach(([x,y,r])=>E.circle(x,y,r,'#ffffff',.6,'#555'));
-      [90,97,104,111].forEach(x=>{ E.line(x,31,x-2,38,.5,'#1976d2'); E.line(x+2,40,x,47,.5,'#1976d2'); });
-      E.poly([[96,72],[122,46],[140,72]],false,.9,'#6d4c41'); E.poly([[117,51],[120,54],[122,51],[125,54],[127,51]],false,.5,'#90a4ae');
-      E.line(0,72,92,72,.8,'#1976d2');
-      for (let r=0;r<2;r++){ const pts=[]; for (let x=0;x<=92;x+=6) pts.push([x,78+r*8+((x/6)%2?1.4:-1.4)]); E.poly(pts,false,.5,'#1976d2'); }
-      E.flecha(40,70,40,40,.8,'#d84315'); E.flecha(56,70,56,48,.8,'#d84315');
-      E.flecha(64,36,82,26,.8,'#555'); E.flecha(100,40,100,58,.8,'#1976d2'); E.flecha(112,52,102,62,.8,'#1976d2');
-    },
-    partes:[ {n:'Sol',x:14,y:14,lado:'l'},{n:'condensación',x:73,y:31,lado:'l'},{n:'evaporación',x:40,y:52,lado:'l'},{n:'Mar',x:20,y:80,lado:'l'},
-             {n:'Nube',x:113,y:11,lado:'r'},{n:'precipitación',x:100,y:48,lado:'r'},{n:'escurrimiento',x:107,y:57,lado:'r'} ] },
-  solar:{ dw:150, dh:38, titulo:'Escribí el nombre de cada planeta, empezando por el más cercano al Sol.', lista:true,
-    planetas:[['Mercurio',38,1.6],['Venus',48,3],['Tierra',59,3.2],['Marte',70,2.2],['Júpiter',87,8],['Saturno',108,6.5],['Urano',125,4.6],['Neptuno',141,4.4]],
-    build(E,D,num){
-      E.circle(16,18,14,'#ffd54f',.6,'#b8860b');
-      D.planetas.forEach(([n,x,r],k)=>{ E.circle(x,17,r,'#ffffff',.6,'#333');
-        if (n==='Saturno') E.poly(elipse(x,17,r*1.7,r*.35,-.3),true,.4,'#333');
-        num(k+1,x,32); });
-    },
-    partes:null },
+  planta:{ dw:400, dh:440, titulo:"Rotulá las partes de la planta.",
+    partes:[["flor", 250, 72, "r"], ["hoja", 282, 196, "r"], ["tallo", 200, 176, "l"], ["suelo", 44, 350, "l"], ["raíz", 262, 364, "r"]].map(([n,x,y,lado])=>({n,x,y,lado})) },
+  agua:{ dw:600, dh:400, titulo:"Rotulá el ciclo del agua.", ancho:0.58,
+    partes:[["Sol", 62, 72, "l"], ["condensación", 232, 128, "l"], ["evaporación", 120, 230, "l"], ["mar", 60, 350, "l"], ["nube", 462, 82, "r"], ["precipitación", 416, 162, "r"], ["escurrimiento", 430, 268, "r"]].map(([n,x,y,lado])=>({n,x,y,lado})) },
+  solar:{ dw:750, dh:160, titulo:"Escribí el nombre de cada planeta, empezando por el más cercano al Sol.", lista:["Mercurio", "Venus", "Tierra", "Marte", "Júpiter", "Saturno", "Urano", "Neptuno"], nums:[[174, 154], [221, 154], [277, 154], [328, 154], [406, 154], [543, 154], [655, 154], [718, 154]], sol:[78, 160] },
+  luna:{ dw:760, dh:92, titulo:"Escribí el nombre de cada fase de la Luna (vista desde Uruguay).", lista:["Luna nueva", "Creciente", "Cuarto creciente", "Gibosa creciente", "Luna llena", "Gibosa menguante", "Cuarto menguante", "Menguante"], nums:[[47.5, 91], [142.5, 91], [237.5, 91], [332.5, 91], [427.5, 91], [522.5, 91], [617.5, 91], [712.5, 91]] },
+  cuerpo:{ dw:320, dh:560, titulo:"Rotulá las partes del cuerpo humano.",
+    partes:[["cabeza", 206, 68, "r"], ["cuello", 152, 164, "l"], ["tronco", 186, 250, "r"], ["brazo", 68, 266, "l"], ["mano", 44, 338, "l"], ["pierna", 196, 400, "r"], ["rodilla", 124, 428, "l"], ["pie", 218, 524, "r"]].map(([n,x,y,lado])=>({n,x,y,lado})) },
+  organos:{ dw:400, dh:520, titulo:"Rotulá los órganos del cuerpo humano.",
+    partes:[["cerebro", 168, 52, "l"], ["pulmón", 124, 300, "l"], ["corazón", 226, 296, "r"], ["estómago", 250, 396, "r"], ["intestinos", 176, 470, "l"]].map(([n,x,y,lado])=>({n,x,y,lado})) },
+  digestivo:{ dw:400, dh:560, titulo:"Rotulá el sistema digestivo.",
+    partes:[["boca", 186, 120, "l"], ["hígado", 138, 336, "l"], ["intestino grueso", 122, 460, "l"], ["esófago", 200, 232, "r"], ["estómago", 250, 356, "r"], ["intestino delgado", 214, 474, "r"], ["ano", 202, 546, "r"]].map(([n,x,y,lado])=>({n,x,y,lado})) },
+  respiratorio:{ dw:400, dh:480, titulo:"Rotulá el sistema respiratorio.",
+    partes:[["nariz", 188, 104, "l"], ["boca", 186, 128, "l"], ["pulmón", 118, 330, "l"], ["laringe", 204, 164, "r"], ["tráquea", 204, 216, "r"], ["bronquio", 228, 274, "r"], ["diafragma", 290, 414, "r"]].map(([n,x,y,lado])=>({n,x,y,lado})) },
+  celulaAnimal:{ dw:500, dh:380, titulo:"Rotulá las partes de la célula animal.",
+    partes:[["citoplasma", 196, 96, "l"], ["membrana celular", 21, 222, "l"], ["núcleo", 306, 164, "r"], ["mitocondria", 404, 262, "r"]].map(([n,x,y,lado])=>({n,x,y,lado})) },
+  celulaVegetal:{ dw:500, dh:390, titulo:"Rotulá las partes de la célula vegetal.",
+    partes:[["vacuola", 160, 190, "l"], ["citoplasma", 70, 324, "l"], ["pared celular", 482, 60, "r"], ["núcleo", 402, 132, "r"], ["cloroplasto", 420, 222, "r"], ["membrana", 464, 308, "r"]].map(([n,x,y,lado])=>({n,x,y,lado})) },
+  florPartes:{ dw:470, dh:404, titulo:"Rotulá las partes de la flor.",
+    partes:[["pétalo", 142, 96, "l"], ["estambre", 187, 122, "l"], ["sépalo", 165, 232, "l"], ["pistilo", 235, 150, "r"], ["ovario", 266, 256, "r"], ["tallo", 235, 340, "r"]].map(([n,x,y,lado])=>({n,x,y,lado})) },
+  corazonPartes:{ dw:400, dh:400, titulo:"Rotulá las partes del corazón (visto de frente).",
+    partes:[["vena cava", 126, 70, "l"], ["aurícula derecha", 130, 204, "l"], ["ventrículo derecho", 146, 286, "l"], ["aorta", 290, 104, "r"], ["aurícula izquierda", 270, 204, "r"], ["ventrículo izquierdo", 256, 286, "r"]].map(([n,x,y,lado])=>({n,x,y,lado})) },
+  diente:{ dw:400, dh:420, titulo:"Rotulá las partes de un diente.",
+    partes:[["esmalte", 100, 110, "l"], ["encía", 54, 244, "l"], ["raíz", 118, 318, "l"], ["dentina", 270, 140, "r"], ["pulpa", 206, 212, "r"]].map(([n,x,y,lado])=>({n,x,y,lado})) },
+  tierraCapas:{ dw:400, dh:400, titulo:"Rotulá las capas de la Tierra.",
+    partes:[["corteza", 126, 212, "l"], ["manto", 318, 116, "r"], ["núcleo externo", 284, 196, "r"], ["núcleo interno", 224, 218, "r"]].map(([n,x,y,lado])=>({n,x,y,lado})) },
+  volcan:{ dw:400, dh:404, titulo:"Rotulá las partes de un volcán.",
+    partes:[["cenizas y gases", 142, 60, "l"], ["cono", 95, 268, "l"], ["cámara de magma", 104, 350, "l"], ["cráter", 212, 122, "r"], ["lava", 262, 212, "r"], ["chimenea", 206, 268, "r"]].map(([n,x,y,lado])=>({n,x,y,lado})) },
+  circuito:{ dw:500, dh:400, titulo:"Rotulá las partes del circuito eléctrico.",
+    partes:[["cable", 64, 220, "l"], ["pila", 200, 310, "l"], ["lamparita", 282, 56, "r"], ["interruptor", 462, 222, "r"]].map(([n,x,y,lado])=>({n,x,y,lado})) },
 };
 function diagLayout(it,w){
   const D=DIAGRAMAS[it.diag], bank = it.banco ? 8+wrapText(it.words.join('   ·   '),12,w-32).length*5.5+4 : 0;
-  if (D.lista){ const sc=(w-12)/D.dw; return { D, sc, bank, h: 9 + bank + D.dh*sc + 4 + 2*9 + 3 }; }
-  const sc=Math.min((w*.5)/D.dw, 110/D.dh); return { D, sc, bank, h: 9 + bank + D.dh*sc + 6 };
+  if (D.lista){ const sc=(w-12)/D.dw; return { D, sc, bank, h: 9 + bank + D.dh*sc + 4 + 2*9 + 9 }; }
+  const alto= it.solo && !OPT.media ? 135 : 100, sc=Math.min(w*(D.ancho||.54)/D.dw, alto/D.dh);
+  return { D, sc, bank, h: 9 + bank + D.dh*sc + 6 };
 }
 BLOCKS.esquema = { full:true,
   h:(it,w)=> diagLayout(it,w).h,
@@ -3380,38 +3380,38 @@ BLOCKS.esquema = { full:true,
       lines.forEach((ln,j)=> els.push({t:'text', x:x+8+(w-8)/2, y:cy+6.5+j*5.5, s:12, str:ln, a:'center', b:true}));
       cy+=bh+4;
     }
+    const dw=D.dw*sc, dh=D.dh*sc, ox= D.lista ? x+6 : x+8+(w-8-dw)/2, T=(px,py)=>[ox+px*sc, cy+py*sc];
+    els.push({t:'img', dib:'esq_'+it.diag, x:ox, y:cy, w:dw, h:dh});
     if (D.lista){
-      const ox=x+6, T=(px,py)=>[ox+px*sc, cy+py*sc], E=dibujo(T,els);
-      D.build(E,D,(n,px,py)=>{ const p=T(px,py); els.push({t:'text', x:p[0], y:p[1], s:9, str:String(n), a:'center', b:true}); });
-      if (D.sol!==false){ const sp=T(16,36); els.push({t:'text', x:sp[0], y:sp[1], s:8.5, str:'Sol', a:'center', b:true}); }
-      const gy=cy+D.dh*sc+8, cw=(w-8)/4;
-      D.planetas.forEach(([n],k)=>{ const col=k%4, row=Math.floor(k/4), lx=x+8+col*cw, ly=gy+row*9+4;
+      const ny=cy+dh+4;
+      D.nums.forEach((n,k)=> els.push({t:'text', x:T(n[0],0)[0], y:ny, s:10, str:String(k+1), a:'center', b:true}));
+      if (D.sol) els.push({t:'text', x:T(D.sol[0],0)[0], y:ny, s:10, str:'Sol', a:'center', b:true});
+      const gy=ny+9, cw=(w-8)/4;
+      D.lista.forEach((n,k)=>{ const col=k%4, row=Math.floor(k/4), lx=x+8+col*cw, ly=gy+row*9;
         els.push({t:'text', x:lx, y:ly, s:FSB, b:true, str:(k+1)+'.'});
         els.push({t:'line', x1:lx+7, y1:ly+.8, x2:lx+cw-4, y2:ly+.8, w:.3, c:'#444'});
-        if (isKey) els.push({t:'text', x:lx+8, y:ly, s:FSB, str:n, c:RED, b:true}); });
+        if (isKey) els.push({t:'text', x:lx+8, y:ly, s:Math.min(FSB, FSB*(cw-13)/Math.max(1,measure(n,FSB))), str:n, c:RED, b:true}); });
       return;
     }
-    const dw=D.dw*sc, ox=x+8+(w-8-dw)/2, T=(px,py)=>[ox+px*sc, cy+py*sc], E=dibujo(T,els);
-    D.build(E,D);
-    const lw=(ox-(x+8))-8;
+    const lw=(ox-(x+8))-6;
     ['l','r'].forEach(side=>{
       const ps=D.partes.filter(p=>p.lado===side).map(p=>({...p, sy:T(p.x,p.y)[1], sx:T(p.x,p.y)[0]})).sort((a,b)=>a.sy-b.sy);
       let last=-1e9; ps.forEach(p=>{ p.ly=Math.max(p.sy, last+11); last=p.ly; });
-      const over=ps.length? ps[ps.length-1].ly-(cy+D.dh*sc) : 0; if (over>0) ps.forEach(p=>p.ly-=over);
+      const over=ps.length? ps[ps.length-1].ly-(cy+dh) : 0; if (over>0) ps.forEach(p=>p.ly-=over);
       ps.forEach(p=>{
-        const ax= side==='l' ? x+8+lw : ox+dw+8;
-        els.push({t:'line', x1:p.sx, y1:p.sy, x2:ax, y2:p.ly, w:.3, c:'#777'});
-        els.push({t:'rect', x:p.sx-.6, y:p.sy-.6, w:1.2, h:1.2, r:.6, fill:'#333'});
-        const lx= side==='l' ? x+8 : ox+dw+8;
-        els.push({t:'line', x1:lx, y1:p.ly, x2:lx+lw, y2:p.ly, w:.35, c:'#444'});
+        const ax= side==='l' ? x+8+lw : ox+dw+6, lx= side==='l' ? x+8 : ax;
+        els.push({t:'line', x1:p.sx, y1:p.sy, x2:ax, y2:p.ly, w:1.1, c:'#ffffff'});   // borde claro para que la línea se vea sobre el dibujo
+        els.push({t:'line', x1:p.sx, y1:p.sy, x2:ax, y2:p.ly, w:.45, c:'#1a1a1a'});
+        els.push({t:'rect', x:p.sx-1.1, y:p.sy-1.1, w:2.2, h:2.2, r:1.1, fill:'#1a1a1a', stroke:'#ffffff', lw:.4});
+        els.push({t:'line', x1:lx, y1:p.ly, x2:lx+lw, y2:p.ly, w:.45, c:'#1a1a1a'});
         if (isKey) els.push({t:'text', x:lx+lw/2, y:p.ly-1.2, s:Math.min(11, 11*(lw-2)/Math.max(1,measure(p.n,11))), str:p.n, a:'center', c:RED, b:true});
       });
     });
   } };
 GEN.esquemas = function(sel,count){
   const ds=shuffle([...sel.diagramas]).slice(0,count), items=[];
-  ds.forEach(id=>{ const D=DIAGRAMAS[id], words= D.lista ? D.planetas.map(p=>p[0]) : D.partes.map(p=>p.n);
-    items.push({ type:'esquema', diag:id, banco: sel.banco==='si', words:shuffle([...words]) }); });
+  ds.forEach(id=>{ const D=DIAGRAMAS[id], words= D.lista || D.partes.map(p=>p.n);
+    items.push({ type:'esquema', diag:id, banco: sel.banco==='si', solo: ds.length===1, words:shuffle([...words]) }); });
   return { kind:'blocks', cols:1, items };
 };
 
@@ -4395,7 +4395,7 @@ function renderSheet(snap, isKey, pw=PAGE_W, ph=PAGE_H){
       pages = layoutBlocks(d,isKey);
     }
   } finally { W=PAGE_W; H=PAGE_H; M=15; }
-  return pages.map(els=>{ const cred= els.some(e=>e.t==='img') ? [{t:'text', x:pw/2/k, y:(ph-4-6.5*k)/k, s:6/k, str:CREDITO_DIB, a:'center', c:'#777777'}] : [];
+  return pages.map(els=>{ const cred= els.some(e=>e.t==='img' && !e.dib.startsWith('esq_')) ? [{t:'text', x:pw/2/k, y:(ph-4-6.5*k)/k, s:6/k, str:CREDITO_DIB, a:'center', c:'#777777'}] : [];
    return [...els,...cred].flatMap(trazarFlecha).map(e=>{
     const o=adaptEl(scaleEl(e,k));
     if (o.t==='text' && OPT.upper) o.str=String(o.str).toUpperCase();
@@ -5443,57 +5443,6 @@ Object.assign(DIF, {
    CIENCIAS: esquemas nuevos (cuerpo, célula, Luna), clasificación de animales,
    registro de experimentos y mapas de América, del mundo y de Uruguay con ríos y cuchillas.
    ========================================================= */
-Object.assign(DIAGRAMAS, {
-  cuerpo:{ dw:80, dh:112, titulo:'Rotulá las partes del cuerpo humano.',
-    build(E){
-      E.circle(40,11,8,'#ffe0c2',.8); E.line(40,19,40,25,.9);
-      E.poly([[28,26],[52,26],[50,68],[30,68]],true,.9);
-      E.poly([[28,27],[20,46],[15,63]],false,.9); E.circle(14,66,3,'#ffe0c2',.7);
-      E.poly([[52,27],[60,46],[65,63]],false,.9); E.circle(66,66,3,'#ffe0c2',.7);
-      E.poly([[33,68],[31,90],[30,106]],false,.9); E.poly([[47,68],[49,90],[50,106]],false,.9);
-      E.poly([[30,106],[23,108],[23,111],[33,111]],true,.7); E.poly([[50,106],[57,108],[57,111],[47,111]],true,.7);
-    },
-    partes:[ {n:'cabeza',x:40,y:7,lado:'r'},{n:'cuello',x:40,y:22,lado:'l'},{n:'tronco',x:44,y:44,lado:'r'},{n:'brazo',x:22,y:38,lado:'l'},{n:'mano',x:14,y:66,lado:'l'},
-             {n:'pierna',x:48,y:84,lado:'r'},{n:'rodilla',x:31,y:90,lado:'l'},{n:'pie',x:53,y:109,lado:'r'} ] },
-  organos:{ dw:80, dh:96, titulo:'Rotulá los órganos del cuerpo humano.',
-    build(E){
-      E.circle(40,11,9,'#ffffff',.8); E.poly(elipse(40,10,6.5,4.5,0),true,.8,'#c2185b');
-      E.line(40,20,40,25,.9);
-      E.poly([[26,25],[54,25],[52,88],[28,88]],true,.9);
-      E.poly(elipse(34,41,6,10,.1),true,.8,'#1976d2'); E.poly(elipse(46,41,6,10,-.1),true,.8,'#1976d2');
-      E.circle(41,46,3.6,'#ffc9c9',.8,'#c62828');
-      E.poly(elipse(46,60,6.5,4,.5),true,.8,'#e65100');
-      E.poly([[32,70],[48,70],[32,74],[48,74],[32,78],[48,78],[32,82],[48,82]],false,.9,'#6d4c41');
-    },
-    partes:[ {n:'cerebro',x:40,y:10,lado:'l'},{n:'pulmón',x:32,y:38,lado:'l'},{n:'corazón',x:42,y:46,lado:'r'},{n:'estómago',x:48,y:60,lado:'r'},{n:'intestinos',x:36,y:76,lado:'l'} ] },
-  celulaAnimal:{ dw:100, dh:76, titulo:'Rotulá las partes de la célula animal.',
-    build(E){
-      E.poly(elipse(50,38,46,33,0,44),true,1.2);
-      E.circle(50,38,13,'#d9d4ff',.8,'#5b4bf5'); E.circle(50,38,4.5,'#5b4bf5',.5);
-      [[24,32,.4],[74,54,-.4],[28,56,.3],[76,24,-.5]].forEach(([x,y,r])=>E.poly(elipse(x,y,6,3,r),true,.8,'#e65100'));
-      [[40,16],[62,18],[14,44],[86,40],[55,60],[40,62]].forEach(([x,y])=>E.circle(x,y,.7,'#555',.3));
-    },
-    partes:[ {n:'citoplasma',x:34,y:20,lado:'l'},{n:'membrana celular',x:5,y:38,lado:'l'},{n:'núcleo',x:58,y:33,lado:'r'},{n:'mitocondria',x:75,y:54,lado:'r'} ] },
-  celulaVegetal:{ dw:100, dh:76, titulo:'Rotulá las partes de la célula vegetal.',
-    build(E){
-      E.poly([[4,6],[96,6],[96,72],[4,72]],true,1.5); E.poly([[7,9],[93,9],[93,69],[7,69]],true,.5,'#777');
-      E.circle(30,40,15,'#d6ecff',.7,'#1976d2'); E.circle(68,30,10,'#d9d4ff',.8,'#5b4bf5'); E.circle(68,30,3.6,'#5b4bf5',.5);
-      [[70,58],[52,56],[84,52],[54,18]].forEach(([x,y])=>E.poly(elipse(x,y,6,3,.3),true,.9,'#2e7d32'));
-    },
-    partes:[ {n:'pared celular',x:96,y:12,lado:'r'},{n:'núcleo',x:72,y:28,lado:'r'},{n:'cloroplasto',x:75,y:58,lado:'r'},{n:'membrana',x:93,y:68,lado:'r'},
-             {n:'vacuola',x:30,y:40,lado:'l'},{n:'citoplasma',x:12,y:62,lado:'l'} ] },
-  luna:{ dw:150, dh:30, titulo:'Escribí el nombre de cada fase de la Luna (vista desde Uruguay).', lista:true, sol:false,
-    planetas:[['Luna nueva'],['Creciente'],['Cuarto creciente'],['Gibosa creciente'],['Luna llena'],['Gibosa menguante'],['Cuarto menguante'],['Menguante']],
-    build(E,D,num){
-      D.planetas.forEach((p,k)=>{
-        const cx=10+k*18.6, cy=14, r=7.2, a=k*Math.PI/4;
-        E.circle(cx,cy,r,'#2b2b2b',.5);
-        for (let yy=-r+.25; yy<r; yy+=.28){ const hw=Math.sqrt(r*r-yy*yy), c=Math.cos(a), x0= k<=4 ? -hw : hw*c, x1= k<=4 ? -hw*c : hw; if (x1>x0+.05) E.line(cx+x0,cy+yy,cx+x1,cy+yy,.6,'#ffffff'); }
-        E.circle(cx,cy,r,undefined,.6,'#333'); num(k+1,cx,cy+r+4.6);
-      });
-    }, partes:null },
-});
-DIAGRAMAS.solar.sol=true;
 ACTIVITIES.esquemas.groups[0].options.push(
   {v:'cuerpo',t:'Partes del cuerpo humano'},{v:'organos',t:'Órganos del cuerpo humano'},{v:'celulaAnimal',t:'La célula animal'},{v:'celulaVegetal',t:'La célula vegetal'},{v:'luna',t:'Las fases de la Luna'});
 ACTIVITIES.esquemas.count.options=[1,2,3,4];
@@ -7307,45 +7256,6 @@ GEN.formacion=function(sel,count){
 };
 
 /* ---------- Más esquemas para rotular ---------- */
-Object.assign(DIAGRAMAS,{
-  florPartes:{ dw:90, dh:104, titulo:'Rotulá las partes de la flor.',
-    build(E){ [[24,36,.55],[66,36,-.55],[13,52,.15],[77,52,-.15]].forEach(([x,y,r])=>E.poly(elipse(x,y,20,10,r,30),true,.9,'#c2185b'));
-      E.poly([[41,66],[43,40],[41,24],[49,24],[47,40],[49,66]],false,1,'#2e7d32'); E.poly(elipse(45,22,6,3,0),true,.9,'#2e7d32'); E.poly(elipse(45,66,8,9,0),true,1,'#2e7d32'); [[43,64],[47,64],[45,69]].forEach(([x,y])=>E.circle(x,y,1.2,'#a5d6a7',.4));
-      [[33,34,41,64],[57,34,49,64]].forEach(([a,b,c,d])=>{ E.line(a,b,c,d,.7,'#b8860b'); E.poly(elipse(a,b,2.4,4,0),true,.8,'#b8860b'); });
-      E.poly([[36,68],[24,64],[33,74]],false,.9,'#2e7d32'); E.poly([[54,68],[66,64],[57,74]],false,.9,'#2e7d32'); E.poly([[36,70],[45,78],[54,70]],false,.9,'#2e7d32'); E.line(43,77,43,103,.9,'#2e7d32'); E.line(47,77,47,103,.9,'#2e7d32'); },
-    partes:[ {n:'pétalo',x:18,y:32,lado:'l'},{n:'estambre',x:33,y:35,lado:'l'},{n:'sépalo',x:27,y:66,lado:'l'},{n:'pistilo',x:45,y:36,lado:'r'},{n:'ovario',x:49,y:66,lado:'r'},{n:'tallo',x:46,y:95,lado:'r'} ] },
-  digestivo:{ dw:80, dh:112, titulo:'Rotulá el sistema digestivo.',
-    build(E){ E.poly([[36,4],[24,8],[20,18],[23,22],[20,27],[25,30],[27,36],[36,37]],false,.9); E.poly(elipse(26,26,5,2,0),true,.9,'#c62828'); E.poly([[31,26],[36,30],[37,50]],false,.9,'#c2185b'); E.poly([[31,28],[33,31],[33.5,50]],false,.9,'#c2185b'); E.poly([[49,36],[56,42],[60,54],[60,104]],false,.8); E.poly([[27,36],[14,42],[10,54],[10,104]],false,.8);
-      E.poly([[33.5,50],[34,56],[40,60],[47,64],[52,60],[51,51],[44,48],[37,50]],true,1,'#c2185b'); E.poly([[14,54],[30,52],[33,56],[24,62],[14,64]],true,1,'#8d5524');
-      E.poly([[19,98],[18,72],[21,69],[49,69],[52,72],[52,94],[47,97],[40,97],[38,106]],false,2.4,'#d8743b'); E.poly([[25,76],[45,76],[45,80],[25,80],[25,84],[45,84],[45,88],[25,88],[25,92],[41,92]],false,1.2,'#c2185b'); },
-    partes:[ {n:'boca',x:25,y:26,lado:'l'},{n:'esófago',x:36,y:42,lado:'r'},{n:'estómago',x:46,y:56,lado:'r'},{n:'hígado',x:20,y:58,lado:'l'},{n:'intestino delgado',x:44,y:84,lado:'r'},{n:'intestino grueso',x:18.5,y:82,lado:'l'},{n:'ano',x:38,y:107,lado:'r'} ] },
-  respiratorio:{ dw:84, dh:104, titulo:'Rotulá el sistema respiratorio.',
-    build(E){ E.poly([[42,3],[28,8],[24,17],[20,24],[25,26],[25,33],[31,38],[33,44]],false,.9); E.poly([[25,21],[31,18],[38,20],[42,28]],false,.8,'#1976d2'); E.poly([[27,29],[36,29],[42,33]],false,.8,'#c62828');
-      E.line(40,36,40,60,1,'#1976d2'); E.line(46,36,46,60,1,'#1976d2'); [42,46,50,54,58].forEach(y=>E.line(40,y,46,y,.5,'#1976d2')); E.poly([[40,60],[29,68],[24,78]],false,1.1,'#1976d2'); E.poly([[46,60],[57,68],[62,78]],false,1.1,'#1976d2'); E.poly([[29,68],[31,79]],false,.8,'#1976d2'); E.poly([[57,68],[55,79]],false,.8,'#1976d2');
-      E.poly([[35,50],[25,52],[15,66],[11,90],[24,92],[36,86],[37,66]],true,1.1,'#c2185b'); E.poly([[51,50],[61,52],[71,66],[75,90],[62,92],[50,86],[49,66]],true,1.1,'#c2185b'); E.poly([[8,99],[24,95],[43,91],[62,95],[78,99]],false,1.6,'#8d5524'); },
-    partes:[ {n:'nariz',x:22,y:24,lado:'l'},{n:'boca',x:28,y:29,lado:'l'},{n:'pulmón',x:15,y:78,lado:'l'},{n:'laringe',x:43,y:37,lado:'r'},{n:'tráquea',x:45,y:50,lado:'r'},{n:'bronquio',x:56,y:67,lado:'r'},{n:'diafragma',x:66,y:96,lado:'r'} ] },
-  corazonPartes:{ dw:90, dh:100, titulo:'Rotulá las partes del corazón (visto de frente).',
-    build(E){ E.poly([[20,40],[24,30],[36,28],[45,32],[56,28],[68,31],[73,42],[70,60],[58,82],[48,94],[34,82],[22,62]],true,1.3,'#c62828'); E.line(46,32,48,90,1.6,'#c62828');
-      E.line(21,53,34,50,.8); E.line(34,56,46,52,.8); E.line(47,52,58,56,.8); E.line(58,50,72,52,.8);
-      E.poly([[24,30],[24,6]],false,1.2,'#1976d2'); E.poly([[33,28],[33,6]],false,1.2,'#1976d2'); E.poly([[42,31],[42,14],[50,5],[62,7],[68,16],[68,24]],false,1.2,'#d32f2f'); E.poly([[50,30],[50,19],[54,15],[59,18],[60,26]],false,1.2,'#d32f2f'); },
-    partes:[ {n:'vena cava',x:28,y:14,lado:'l'},{n:'aurícula derecha',x:31,y:42,lado:'l'},{n:'ventrículo derecho',x:35,y:68,lado:'l'},{n:'aorta',x:62,y:12,lado:'r'},{n:'aurícula izquierda',x:60,y:41,lado:'r'},{n:'ventrículo izquierdo',x:57,y:68,lado:'r'} ] },
-  diente:{ dw:76, dh:104, titulo:'Rotulá las partes de un diente.',
-    build(E){ E.poly([[14,46],[11,26],[16,10],[27,7],[38,13],[49,7],[60,10],[65,26],[62,46]],false,1.5,'#111'); E.poly([[62,46],[58,70],[53,96],[47,96],[42,72],[38,66],[34,72],[29,96],[23,96],[18,70],[14,46]],false,1.1,'#111');
-      E.poly([[20,46],[18,28],[22,16],[28,14],[38,20],[48,14],[54,16],[58,28],[56,46]],false,.8,'#b8860b'); E.poly([[31,90],[32,66],[29,48],[28,34],[33,30],[38,34],[43,30],[48,34],[47,48],[44,66],[45,90]],false,1,'#c62828');
-      E.poly([[1,52],[8,46],[14,50]],false,1.8,'#e57373'); E.poly([[75,52],[68,46],[62,50]],false,1.8,'#e57373'); },
-    partes:[ {n:'esmalte',x:12,y:24,lado:'l'},{n:'encía',x:6,y:48,lado:'l'},{n:'raíz',x:21,y:84,lado:'l'},{n:'dentina',x:54,y:26,lado:'r'},{n:'pulpa',x:41,y:46,lado:'r'} ] },
-  tierraCapas:{ dw:100, dh:96, titulo:'Rotulá las capas de la Tierra.',
-    build(E){ E.circle(50,48,45,'#a1887f',.9); E.circle(50,48,42,'#f6a96b',.8); E.circle(50,48,25,'#ffd54f',.8); E.circle(50,48,12,'#fff59d',.8); },
-    partes:[ {n:'corteza',x:8,y:34,lado:'l'},{n:'manto',x:18,y:58,lado:'l'},{n:'núcleo externo',x:68,y:40,lado:'r'},{n:'núcleo interno',x:54,y:52,lado:'r'} ] },
-  volcan:{ dw:110, dh:96, titulo:'Rotulá las partes de un volcán.',
-    build(E){ E.poly([[4,66],[28,44],[46,24],[64,24],[82,44],[106,66]],false,1.2,'#6d4c41'); E.poly([[46,24],[52,30],[58,30],[64,24]],false,1.2,'#6d4c41'); E.line(0,66,51,66,.7,'#8d6e63'); E.line(59,66,110,66,.7,'#8d6e63'); E.poly([[52,30],[51,74]],false,1.2,'#d84315'); E.poly([[58,30],[59,74]],false,1.2,'#d84315'); E.poly(elipse(55,83,26,10,0,36),true,1.4,'#d84315');
-      E.poly([[60,26],[70,36],[74,46],[84,54]],false,2.2,'#ff7043'); [[46,12,6],[55,7,7],[65,11,6]].forEach(([x,y,r])=>E.circle(x,y,r,'#eeeeee',.7,'#777')); },
-    partes:[ {n:'cenizas y gases',x:44,y:12,lado:'l'},{n:'cono',x:26,y:46,lado:'l'},{n:'cámara de magma',x:36,y:83,lado:'l'},{n:'cráter',x:58,y:29,lado:'r'},{n:'lava',x:73,y:43,lado:'r'},{n:'chimenea',x:58,y:58,lado:'r'} ] },
-  circuito:{ dw:110, dh:78, titulo:'Rotulá las partes del circuito eléctrico.',
-    build(E){ E.poly([[42,66],[10,66],[10,20],[44,20]],false,1.1,'#d32f2f'); E.poly([[66,20],[100,20],[100,34]],false,1.1); E.poly([[100,52],[100,66],[68,66]],false,1.1); E.poly([[42,58],[66,58],[66,74],[42,74]],true,1); E.line(66,63,69,63,1); E.line(66,69,69,69,1); E.line(69,63,69,69,1); E.line(47,66,51,66,.9); E.line(57,66,61,66,.9); E.line(59,64,59,68,.9);
-      E.circle(55,12,9,'#fff59d',.9); E.poly([[51,14],[53,8],[55,13],[57,8],[59,14]],false,.7); E.poly([[50,20],[60,20],[60,26],[50,26]],true,.9); E.line(44,20,50,22,1.1,'#d32f2f'); E.line(66,20,60,22,1.1); E.circle(100,34,1.6,'#111',.5); E.circle(100,52,1.6,'#111',.5); E.line(100,34,92,50,1.2); },
-    partes:[ {n:'cable',x:10,y:42,lado:'l'},{n:'pila',x:43,y:70,lado:'l'},{n:'lamparita',x:62,y:9,lado:'r'},{n:'interruptor',x:96,y:43,lado:'r'} ] },
-});
 ACTIVITIES.esquemas.groups[0].options.push({v:'florPartes',t:'Partes de la flor'},{v:'digestivo',t:'Sistema digestivo'},{v:'respiratorio',t:'Sistema respiratorio'},{v:'corazonPartes',t:'Partes del corazón'},{v:'diente',t:'Partes de un diente'},{v:'tierraCapas',t:'Capas de la Tierra'},{v:'volcan',t:'Partes de un volcán'},{v:'circuito',t:'Circuito eléctrico'});
 DESC.esquemas='Dibujos para escribir el nombre de cada parte: planta, flor, cuerpo humano y sus sistemas, célula, Tierra, volcán, circuito, planetas y más.';
 
