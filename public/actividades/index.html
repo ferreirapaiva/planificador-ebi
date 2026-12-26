@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hojas de actividades · Planificador EBI</title>
 <script src="jspdf.umd.min.js"></script>
+<script src="dibujos.js"></script>
 <script>if (window.self !== window.top) document.documentElement.classList.add("embebido");</script>
 <script>
 /* Tema claro u oscuro: el mismo que eligió la app (se guarda en este navegador). */
@@ -419,6 +420,13 @@
           </select>
         </label>
       </div>
+      <label class="field" id="dibujosField" hidden>Dibujos
+        <select id="dibujos">
+          <option value="color">A color</option>
+          <option value="pintar">Para pintar (solo el contorno)</option>
+        </select>
+      </label>
+      <p class="help" id="dibujosHelp" hidden>Está elegido «Blanco y negro» en la versión adaptada: los dibujos salen para pintar.</p>
     </div>
 
     <details class="panel fold" id="encPanel">
@@ -1731,6 +1739,7 @@ function loadSaved(){
     if (s.order) $('order').value = s.order;
     if (typeof s.withKey==='boolean') $('withKey').checked = s.withKey;
     if (typeof s.upper==='boolean') OPT.upper=s.upper;
+    if (s.dibujos==='pintar') OPT.dibujos='pintar';
     if ([1,1.2,1.4].includes(s.scale)) OPT.scale=s.scale;
     OPT.tarea=!!s.tarea; OPT.media=!!s.media; if ([1,2,3,4].includes(s.versions)) OPT.versions=s.versions;
     if (['propio','facil','dificil','ambos'].includes(s.nivel)) OPT.nivel=s.nivel;
@@ -1739,7 +1748,7 @@ function loadSaved(){
   }catch(e){}
 }
 function save(){
-  try{ localStorage.setItem('hojas-v2', JSON.stringify({ per:state.per, activity:state.activity, order:$('order').value, withKey:$('withKey').checked, upper:OPT.upper, scale:(OPT.apoyoAlumno&&OPT.previoApoyo?OPT.previoApoyo.scale:OPT.scale), tarea:OPT.tarea, media:OPT.media, versions:OPT.versions, nivel:(OPT.apoyoAlumno&&OPT.previoApoyo?OPT.previoApoyo.nivel:OPT.nivel), esc:OPT.esc, adapt:(OPT.apoyoAlumno&&OPT.previoApoyo?OPT.previoApoyo.adapt:OPT.adapt) })); }catch(e){}
+  try{ localStorage.setItem('hojas-v2', JSON.stringify({ per:state.per, activity:state.activity, order:$('order').value, withKey:$('withKey').checked, upper:OPT.upper, dibujos:OPT.dibujos, scale:(OPT.apoyoAlumno&&OPT.previoApoyo?OPT.previoApoyo.scale:OPT.scale), tarea:OPT.tarea, media:OPT.media, versions:OPT.versions, nivel:(OPT.apoyoAlumno&&OPT.previoApoyo?OPT.previoApoyo.nivel:OPT.nivel), esc:OPT.esc, adapt:(OPT.apoyoAlumno&&OPT.previoApoyo?OPT.previoApoyo.adapt:OPT.adapt) })); }catch(e){}
 }
 
 /* ================= Menús ================= */
@@ -1862,7 +1871,7 @@ const PAGE_W=210, PAGE_H=297, RED='#c0392b', S=6.5, RS=8.5, F=18;
 let M=15;
 let W=PAGE_W, H=PAGE_H;          // se achican al agrandar la letra (la hoja se escala)
 let SH=null;                      // hoja que se está dibujando: {activity,title,consigna,sel,data}
-const OPT={ upper:false, scale:1, tarea:false, media:false, versions:1, nivel:'propio', esc:{ escuela:'', grupo:'', docente:'' } };
+const OPT={ dibujos:'color', upper:false, scale:1, tarea:false, media:false, versions:1, nivel:'propio', esc:{ escuela:'', grupo:'', docente:'' } };
 
 function header(els, isKey, pageNo, total){
   const P=SH, title=P.title.trim()||'Actividades';
@@ -1885,9 +1894,9 @@ function header(els, isKey, pageNo, total){
     }
     const lab = OPT.tarea ? 'Entregar el:' : 'Fecha:';
     els.push({t:'text', x:M, y:35, s:12, str:'Nombre:'});
-    const fw=measure(lab,12)+2, fx=W-M-Math.max(58, fw+30), nw=measure('Nombre:',12)+2;
-    els.push({t:'line', x1:M+nw, y1:35.8, x2:fx-8, y2:35.8, w:.3, c:'#555'});
-    if (P.alumno) els.push({t:'text', x:M+nw+2, y:34.6, s:Math.min(13, 13*(fx-8-M-nw-3)/Math.max(1,measure(P.alumno,13))), b:true, str:P.alumno});
+    const fw=measure(lab,12)+2, angosta=W<135, sep=angosta?4:8, fx=W-M-(angosta ? fw+16 : Math.max(58, fw+30)), nw=measure('Nombre:',12)+2;
+    els.push({t:'line', x1:M+nw, y1:35.8, x2:fx-sep, y2:35.8, w:.3, c:'#555'});
+    if (P.alumno) els.push({t:'text', x:M+nw+2, y:34.6, s:Math.min(13, 13*(fx-sep-M-nw-3)/Math.max(1,measure(P.alumno,13))), b:true, str:P.alumno});
     els.push({t:'text', x:fx, y:35, s:12, str:lab});
     els.push({t:'line', x1:fx+fw, y1:35.8, x2:W-M, y2:35.8, w:.3, c:'#555'});
     if (P.consigna.trim()) wrapText(P.consigna.trim(),12,W-2*M).forEach((ln,j)=> els.push({t:'text', x:M, y:46+j*5, s:12, str:ln}));
@@ -1906,10 +1915,19 @@ function headerTop(isKey){
   if (isKey || !c) return 56;
   return 56 + (wrapText(c,12,W-2*M).length-1)*5;
 }
+/* Dibujos de dibujos.js: dos versiones de cada uno, a color y para pintar */
+const DIBUJOS=window.DIBUJOS||{};
+const dibPintar=()=> OPT.dibujos==='pintar' || !!(OPT.adapt && OPT.adapt.bn);
+const dibVista={};   // direcciones cortas para la vista previa
+function dibUrl(id,pintar){ const c=id+(pintar?1:0);
+  if (!dibVista[c]){ const b=atob(DIBUJOS[id][pintar?1:0]); dibVista[c]=URL.createObjectURL(new Blob([Uint8Array.from(b,x=>x.charCodeAt(0))],{type:'image/png'})); }
+  return dibVista[c]; }
+const CREDITO_DIB='Dibujos adaptados de OpenMoji (openmoji.org), licencia CC BY-SA 4.0';
 function scaleEl(e,f){
   const o={...e};
   if (o.t==='text'){ o.x*=f; o.y*=f; o.s*=f; }
   else if (o.t==='line'){ o.x1*=f; o.y1*=f; o.x2*=f; o.y2*=f; o.w=(o.w||.3)*Math.sqrt(f); }
+  else if (o.t==='img'){ o.x*=f; o.y*=f; o.w*=f; o.h*=f; }
   else if (o.t==='rect'){ o.x*=f; o.y*=f; o.w*=f; o.h*=f; o.r=(o.r||0)*f; o.lw=(o.lw||.3)*Math.sqrt(f); }
   return o;
 }
@@ -4363,11 +4381,12 @@ function renderSheet(snap, isKey, pw=PAGE_W, ph=PAGE_H){
       pages = layoutBlocks(d,isKey);
     }
   } finally { W=PAGE_W; H=PAGE_H; M=15; }
-  return pages.map(els=>els.flatMap(trazarFlecha).map(e=>{
+  return pages.map(els=>{ const cred= els.some(e=>e.t==='img') ? [{t:'text', x:pw/2/k, y:(ph-4-6.5*k)/k, s:6/k, str:CREDITO_DIB, a:'center', c:'#777777'}] : [];
+   return [...els,...cred].flatMap(trazarFlecha).map(e=>{
     const o=adaptEl(scaleEl(e,k));
     if (o.t==='text' && OPT.upper) o.str=String(o.str).toUpperCase();
     return o;
-  }));
+  }); });
 }
 /* Páginas listas para mostrar o imprimir: {w,h,els}. Media hoja = A4 apaisada con dos copias. */
 const LETRAS_V='ABCDEF';
@@ -4396,6 +4415,7 @@ function toSVG(pg){
   const out=[`<svg viewBox="0 0 ${pg.w} ${pg.h}" xmlns="http://www.w3.org/2000/svg"><rect width="${pg.w}" height="${pg.h}" fill="#fff"/>`];
   els.forEach(e=>{
     if (e.t==='line') out.push(`<line x1="${e.x1}" y1="${e.y1}" x2="${e.x2}" y2="${e.y2}" stroke="${e.c||'#000'}" stroke-width="${e.w||.3}"${e.dash?' stroke-dasharray="2 1.6"':''}/>`);
+    else if (e.t==='img') out.push(`<image href="${dibUrl(e.dib,dibPintar())}" x="${e.x}" y="${e.y}" width="${e.w}" height="${e.h}"/>`);
     else if (e.t==='rect') out.push(`<rect x="${e.x}" y="${e.y}" width="${e.w}" height="${e.h}" rx="${e.r||0}" fill="${e.fill||'none'}" stroke="${e.stroke||'none'}" stroke-width="${e.lw||.3}"/>`);
     else {
       const anchor=e.a==='center'?'middle':e.a==='right'?'end':'start';
@@ -4436,7 +4456,8 @@ function renderPreview(){
   state.previewCombo=false; $('comboBanner').hidden=true;
   if (!state.data) return;
   $('pages').innerHTML = layout(state.view==='key').map(p=>`<div class="page">${toSVG(p)}</div>`).join('');
-  const n=layout(false).length, d=state.data;
+  const hojas=layout(false), n=hojas.length, d=state.data, conDib=hojas.some(p=>p.els.some(e=>e.t==='img'));
+  $('dibujosField').hidden=!conDib; $('dibujosHelp').hidden=!(conDib && OPT.adapt.bn);
   const what = describeData(state.activity, d);
   const nv=(state.variants||[]).length;
   $('meta').textContent = `${n} ${n===1?'hoja':'hojas'}`;
@@ -4463,6 +4484,7 @@ function buildPDF(snaps, week){
         if (e.dash) doc.setLineDashPattern([2,1.6],0);
         doc.line(e.x1,e.y1,e.x2,e.y2);
         if (e.dash) doc.setLineDashPattern([],0); }
+      else if (e.t==='img'){ const v=dibPintar()?1:0; doc.addImage('data:image/png;base64,'+DIBUJOS[e.dib][v],'PNG',e.x,e.y,e.w,e.h,e.dib+v,'FAST'); }
       else if (e.t==='rect'){
         let style='';
         if (e.fill){ doc.setFillColor(...hex(e.fill)); style+='F'; }
@@ -4712,6 +4734,7 @@ $('paper').onchange=()=>{ OPT.media=$('paper').value==='media'; syncTareaUI(); r
 $('nota').addEventListener('input',()=>{ cur().nota=$('nota').value; renderPreview(); save(); });
 
 /* ================= Letra ================= */
+$('dibujos').onchange=()=>{ OPT.dibujos=$('dibujos').value; renderPreview(); save(); };
 $('upper').onchange=()=>{ OPT.upper=$('upper').checked; renderPreview(); save(); };
 $('scale').onchange=()=>{ OPT.scale=parseFloat($('scale').value)||1; renderPreview(); save(); };
 
@@ -5957,6 +5980,7 @@ const bnTexto=c=> hexLum(c)<.62 ? '#000000' : '#555555';
 const bnLinea=c=>{ const l=hexLum(c); return l>.97 ? '#ffffff' : l<.6 ? '#000000' : l<.85 ? '#666666' : '#bbbbbb'; };
 const bnRelleno=c=>{ const l=hexLum(c); return l>.93 ? '#ffffff' : l>.72 ? '#ececec' : l<.35 ? '#444444' : '#bbbbbb'; };
 function adaptEl(o){
+  if (o.t==='img') return o;
   const A=OPT.adapt; if (!A || (!A.bn && !A.disl)) return o;
   if (A.bn){
     if (o.t==='text') o.c=bnTexto(o.c||'#111111');
@@ -6188,7 +6212,8 @@ Object.assign(DIB,{
   mono:D=>{ D.c(50,48,26); D.c(24,50,9); D.c(76,50,9); D.c(24,50,4.5); D.c(76,50,4.5); D.e(50,58,17,14); D.pt(42,44,2.2); D.pt(58,44,2.2); D.pt(46,58,1.2); D.pt(54,58,1.2); D.a(50,62,7,20,160); D.l(50,74,50,90); },
   abeja:D=>{ D.e(50,58,28,19); D.l(40,40,38,76); D.l(52,40,52,76); D.l(64,42,66,74); D.e(38,30,12,8,-.6); D.e(62,30,12,8,.6); D.p([[78,58],[92,58]]); D.l(24,56,16,56); D.l(24,56,20,48); D.l(24,56,20,64); },
 });
-const pintarDib=(els,id,x,y,tam)=>{ const k=tam/100, T=(px,py)=>[x+px*k,y+py*k]; DIB[id](ayudasDib(dibujo(T,els))); };
+const pintarDib=(els,id,x,y,tam)=>{ if (DIBUJOS[id]){ els.push({t:'img', dib:id, x:x+tam*.04, y:y+tam*.04, w:tam*.92, h:tam*.92}); return; }
+  const k=tam/100, T=(px,py)=>[x+px*k,y+py*k]; DIB[id](ayudasDib(dibujo(T,els))); };
 
 /* Palabras con dibujo: nombre, sílabas */
 const DIBS=[['sol',['sol']],['luna',['lu','na']],['estrella',['es','tre','lla']],['nube',['nu','be']],['flor',['flor']],['rosa',['ro','sa']],['arbol',['ár','bol']],
@@ -7223,7 +7248,7 @@ loadWeek();
 loadFavs();
 loadPreguntas(); loadHist(); loadPaquete(); refreshBancoTemas();
 loadSaved();
-$('upper').checked=OPT.upper; $('scale').value=String(OPT.scale);
+$('upper').checked=OPT.upper; $('dibujos').value=OPT.dibujos; $('scale').value=String(OPT.scale);
 $('versions').value=String(OPT.versions); $('sheetType').value=OPT.tarea?'tarea':'clase'; $('paper').value=OPT.media?'media':'entera'; syncTareaUI();
 $('nivel').value=OPT.nivel; $('escEscuela').value=OPT.esc.escuela; $('escGrupo').value=OPT.esc.grupo; $('escDocente').value=OPT.esc.docente;
 if (OPT.esc.escuela||OPT.esc.grupo||OPT.esc.docente) $('escDet').open=true;
