@@ -141,7 +141,12 @@ export type Alumno = {
   nombre: string;
   /** Lo que se quiere contar a la familia en el informe (se guarda para volver a usarlo). */
   observacion?: string;
+  /** Cómo se lo nombra en los juicios, si no alcanza con el primer nombre de la lista. */
+  llamado?: string;
+  /** Para concordar los textos. No se deduce del nombre: sin indicarlo se usan formas neutras. */
+  trato?: Trato;
 };
+export type Trato = 'el' | 'ella' | 'neutro';
 
 /** Un grupo de la docente (4.º A, 5.º B…): reúne sus planificaciones, planes y avance del programa. */
 export type Grupo = {
@@ -264,8 +269,66 @@ export type PTP = {
   modificada: number;
 };
 
+/* ---------- Juicios ---------- */
+
+export type ParteJuicio = 'habitos' | 'lengua' | 'matematica' | 'ciencias' | 'convivencia';
+/** Cómo está el alumno en un aspecto. En pantalla se lee con palabras (MARCAS, en frasesJuicios.ts). */
+export type MarcaJuicio = 'destaca' | 'logra' | 'ascenso' | 'proceso' | 'incipiente' | 'descenso' | 'dificultad';
+export type AvanceJuicio = 'mínimo' | 'escaso' | 'moderado' | 'significativo' | 'destacado';
+/** Algo que se valora: del banco de la app (sus frases están en frasesJuicios.ts) o agregado por la docente. */
+export type AspectoJuicio = { id: string; parte: ParteJuicio; nombre: string };
+
+/** Una entrega de juicios de un grupo (un bimestre, o el cierre del año). */
+export type PeriodoJuicios = {
+  id: string;
+  grupoKey: string;
+  nombre: string;
+  desde: string;
+  hasta: string;
+  tipo: 'durante' | 'cierre';
+  partes: ParteJuicio[];
+  aspectos: AspectoJuicio[];
+  /** Las palabras que se ofrecen para marcar. Sin esto, todas. */
+  criterios?: MarcaJuicio[];
+  tratoFinal: 'vos' | 'tu' | 'usted';
+  escala: string[];
+  /** 0 = sin límite. */
+  maxCaracteres: number;
+  creada: number;
+  modificada: number;
+};
+
+/** El juicio de un alumno en un período: el id es «período|alumno». */
+export type Juicio = {
+  id: string;
+  periodoId: string;
+  grupoKey: string;
+  alumnoId: string;
+  /** `modelo` vacío: el inicio lo escribió la docente entero en `detalle`. */
+  inicio: { modelo: string; detalle: string };
+  avance: AvanceJuicio | '';
+  marcas: Record<string, { marca: MarcaJuicio; evidencia: string }>;
+  /** Cuántas veces se pidió «otra redacción» en cada aspecto. */
+  variantes: Record<string, number>;
+  apoyos: string[];
+  proximoPaso: string;
+  /** Vacío: lo elige la app según las marcas. */
+  mensajeFinal: string;
+  calificacion: string;
+  /** El texto guardado: vale si está editado o ya revisado; si no, se arma de nuevo con las marcas. */
+  texto: string;
+  editado: boolean;
+  /** El borrador que había al editar: si el de ahora es distinto, las marcas cambiaron después. */
+  base: string;
+  textoCopiado: string;
+  estado: 'borrador' | 'revisado' | 'en-guri';
+  modificada: number;
+};
+
 export const db = new Dexie('planificador-ebi') as Dexie & {
   ptps: EntityTable<PTP, 'id'>;
+  periodosJuicios: EntityTable<PeriodoJuicios, 'id'>;
+  juicios: EntityTable<Juicio, 'id'>;
   asistencia: EntityTable<Asistencia, 'id'>;
   evaluaciones: EntityTable<RegistroEvaluacion, 'id'>;
   diario: EntityTable<EntradaDiario, 'id'>;
@@ -307,6 +370,12 @@ db.version(6).stores({
   evaluaciones: 'id, grupoKey, fecha',
   diario: 'id, grupoKey, fecha',
   ptps: 'id, grupoKey, alumnoId, modificada',
+});
+
+// Dexie conserva las tablas de las versiones anteriores: solo se declaran las nuevas.
+db.version(7).stores({
+  periodosJuicios: 'id, grupoKey, desde',
+  juicios: 'id, periodoId, grupoKey, alumnoId',
 });
 
 export const nuevoId = () => crypto.randomUUID();

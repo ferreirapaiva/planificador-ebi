@@ -12,6 +12,7 @@ const SECCIONES: { to: string; etiqueta: string; icono: NombreIcono; activa?: (r
   { to: '/mis-planificaciones', etiqueta: 'Mis planificaciones', icono: 'carpeta', activa: (r) => r.startsWith('/mis-planificaciones') || r.startsWith('/plan-semanal') },
   { to: '/plan-anual', etiqueta: 'Plan anual', icono: 'calendario', activa: (r) => r.startsWith('/plan-anual') || r === '/nuevo-plan-anual' },
   { to: '/clase', etiqueta: 'Mi clase', icono: 'grupo' },
+  { to: '/juicios', etiqueta: 'Juicios', icono: 'juicio' },
   { to: '/actividades', etiqueta: 'Hojas de actividades', icono: 'hoja' },
   { to: '/seguimiento', etiqueta: 'Avance del programa', icono: 'grafico' },
   { to: '/programas', etiqueta: 'Programas', icono: 'libro' },
@@ -51,7 +52,7 @@ export function Marco() {
       <GuiaInicial />
       <RespaldoAutomatico />
       {/* Escritorio: barra lateral */}
-      <aside className="no-imprimir hidden w-[264px] shrink-0 flex-col gap-1.5 border-r border-slate-200 bg-white px-6 pt-7 pb-6 lg:sticky lg:top-0 lg:flex lg:h-screen">
+      <aside className="no-imprimir hidden w-[264px] shrink-0 flex-col gap-1.5 border-r border-slate-200 bg-white px-6 pt-7 pb-6 lg:sticky lg:top-0 lg:flex lg:h-screen lg:overflow-y-auto">
         <div className="px-1.5 pb-4">
           <Logo />
         </div>

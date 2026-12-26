@@ -44,6 +44,12 @@ const TRAZOS = {
       <path d="M14 3v5h5M9 13h6M9 17h4" />
     </>
   ),
+  juicio: (
+    <>
+      <path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7" />
+      <path d="M18.5 2.5a2 2 0 0 1 3 3L13 14l-4 1 1-4z" />
+    </>
+  ),
   descargar: <path d="M12 4v12M6 10l6 6 6-6M5 20h14" />,
   ayuda: (
     <>

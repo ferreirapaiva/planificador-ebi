@@ -5,7 +5,7 @@ import { db, leerPerfil, type Grupo } from '../datos/db';
 import { grupoNuevo, perteneceAlGrupo, useGrupos } from '../datos/grupos';
 import { normalizar } from '../datos/programas';
 import { AreaTexto, Aviso, Boton, Campo } from '../componentes/ui';
-import { alumnosATexto, textoAAlumnos } from '../datos/aula';
+import { alumnosATexto, posiblesCorrecciones, textoAAlumnos } from '../datos/aula';
 import { useConfirmar } from '../componentes/Confirmar';
 import { Icono } from '../componentes/Iconos';
 import { SelectorGrado } from '../componentes/SelectorGrado';
@@ -40,7 +40,7 @@ function Formulario({ inicial, onGuardar, onCancelar }: { inicial: Grupo; onGuar
         onCambio={setLista}
         filas={8}
         placeholder={'Un nombre por renglón. Podés pegar la lista de la libreta o de una planilla.\nAlmada, Sofía\nBenítez, Mateo'}
-        ayuda="Se carga una sola vez y se usa en todo: planillas de tareas, listas de cotejo, carnés y bingo con los nombres, además de la asistencia y los registros de evaluación."
+        ayuda="Se carga una sola vez y se usa en todo: planillas de tareas, listas de cotejo, carnés y bingo con los nombres, además de la asistencia, los registros de evaluación y los juicios."
       />
       <div className="flex flex-wrap gap-2">
         <button
@@ -77,6 +77,17 @@ export function Grupos() {
   })();
 
   const guardar = async (g: Grupo) => {
+    // Corregir un nombre no tiene que separar al alumno de su asistencia, evaluaciones y juicios.
+    const previos = (await db.grupos.get(g.id))?.alumnos ?? [];
+    for (const { antes, ahora } of posiblesCorrecciones(previos, g.alumnos ?? [])) {
+      const mismo = await confirmar({
+        titulo: `¿«${ahora.nombre}» es el mismo alumno que «${antes.nombre}»?`,
+        mensaje: 'Si solo corregiste el nombre, se conservan su asistencia, sus evaluaciones y sus juicios.',
+        aceptar: 'Sí, es el mismo',
+        cancelar: 'No, es otro',
+      });
+      if (mismo) g = { ...g, alumnos: g.alumnos?.map((a) => (a.id === ahora.id ? { ...antes, nombre: ahora.nombre } : a)) };
+    }
     await db.grupos.put(g);
     setEditando(null);
     if (grupos.length === 0) elegir(g.id);
@@ -84,7 +95,7 @@ export function Grupos() {
   const eliminar = async (g: Grupo) => {
     const ok = await confirmar({
       titulo: `¿Eliminar el grupo «${g.nombre}»?`,
-      mensaje: 'Sus planificaciones y horarios no se borran: quedan sin grupo. Se borran su lista de alumnos, la asistencia, los registros de evaluación, el diario de clase, los proyectos de trabajo personalizados y el avance del programa que marcaste para este grupo.',
+      mensaje: 'Sus planificaciones y horarios no se borran: quedan sin grupo. Se borran su lista de alumnos, la asistencia, los registros de evaluación, el diario de clase, los proyectos de trabajo personalizados, los juicios y el avance del programa que marcaste para este grupo.',
       aceptar: 'Eliminar',
       peligro: true,
     });
@@ -99,6 +110,8 @@ export function Grupos() {
     await db.evaluaciones.where('grupoKey').equals(g.id).delete();
     await db.diario.where('grupoKey').equals(g.id).delete();
     await db.ptps.where('grupoKey').equals(g.id).delete();
+    await db.juicios.where('grupoKey').equals(g.id).delete();
+    await db.periodosJuicios.where('grupoKey').equals(g.id).delete();
     await db.grupos.delete(g.id);
     if (activo?.id === g.id) elegir(null);
   };

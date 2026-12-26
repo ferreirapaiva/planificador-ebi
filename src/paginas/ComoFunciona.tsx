@@ -88,6 +88,19 @@ const SECCIONES: Seccion[] = [
     enlaces: [{ to: '/clase', texto: 'Mi clase' }],
   },
   {
+    icono: 'juicio',
+    tile: 'bg-blue-600 text-white',
+    titulo: 'Juicios',
+    puntos: [
+      'Un juicio general por alumno y por período, con la lista de alumnos que ya cargaste en tu grupo.',
+      'En cada aspecto elegís una palabra: Destacado, Logrado, En ascenso, En proceso, Incipiente, En descenso o No logrado. Con eso se arma un borrador que podés editar. Lo que no marcás no aparece.',
+      'En «Qué significa cada palabra» tenés la explicación, y en «Configurar» elegís cuáles usar.',
+      'Cada juicio empieza con un detalle propio del niño o la niña; la app avisa si repetís un inicio o si quedó el nombre de otro alumno.',
+      'Cuando lo revisaste, lo copiás y lo pegás en GURÍ. Los textos se arman en tu equipo, sin internet.',
+    ],
+    enlaces: [{ to: '/juicios', texto: 'Juicios' }],
+  },
+  {
     icono: 'hoja',
     tile: 'bg-amarillo-400 text-slate-900',
     titulo: 'Hojas de actividades',

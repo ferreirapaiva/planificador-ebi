@@ -238,6 +238,8 @@ Anotadas por la docente; todavía no están desarrolladas.
 - [x] **Plan diario y semanal dentro de «Nueva planificación».** Hoy es una entrada aparte en el menú lateral. Pasarlo a ser una opción más al crear una planificación, junto a las demás (secuencia, unidad, proyecto, plan anual). *(Hecho: «Nueva planificación» ofrece unidad, proyecto, secuencia, plan anual, semanal y diario.)*
 - [x] **Menú «Cómo funciona».** Una sección nueva que explique todo lo que se puede hacer con la app: programas, nueva planificación, plan anual, plan diario y semanal, hojas de actividades, copia de seguridad y uso sin conexión. *(Hecho: pantalla «Cómo funciona» y guía de primer uso.)*
 
+- [ ] **Juicios e informes.** Marcar logros y dificultades de cada alumno, armar un borrador para revisar y copiarlo en GURÍ. *(Hecha la primera etapa: sección «Juicios».)* Diseño y pendientes en [docs/JUICIOS_E_INFORMES.md](docs/JUICIOS_E_INFORMES.md).
+
 ### Hecho desde esa lista
 - [x] **Duplicar y reutilizar.** «Reutilizar» en planificaciones, planes anuales y horarios: copia para ajustar (sin fechas, para otro año o semana) o pasa el elemento a otro grupo.
 - [x] **Varios grupos.** Lista de grupos (4.º A, 5.º B…), selector en la barra lateral y filtro de planificaciones, planes anuales y horarios por grupo.
