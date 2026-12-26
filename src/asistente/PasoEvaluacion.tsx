@@ -1,6 +1,7 @@
 import { NIVELES_POR_DEFECTO, nuevoId, type Instrumento } from '../datos/db';
 import { buscarCriterio, descriptoresSugeridos } from '../datos/consultas';
 import { AreaTexto, Aviso, Boton } from '../componentes/ui';
+import { reponer, useDeshacerAca } from '../componentes/Deshacer';
 import type { PropsPaso } from './tipos';
 
 const SUGERENCIAS_EVIDENCIAS = [
@@ -113,6 +114,7 @@ function EditorInstrumento({ ins, onCambio, onBorrar }: { ins: Instrumento; onCa
 }
 
 export function PasoEvaluacion({ plan, cambiar }: PropsPaso) {
+  const deshacer = useDeshacerAca();
   const agregarEvidencia = (e: string) => cambiar({ evidencias: plan.evidencias ? `${plan.evidencias.trim()}\n${e}` : e });
   return (
     <div className="space-y-6">
@@ -147,12 +149,15 @@ export function PasoEvaluacion({ plan, cambiar }: PropsPaso) {
             </Boton>
           </div>
         )}
-        {plan.instrumentos.map((ins) => (
+        {plan.instrumentos.map((ins, i) => (
           <EditorInstrumento
             key={ins.id}
             ins={ins}
             onCambio={(nuevo) => cambiar({ instrumentos: plan.instrumentos.map((x) => (x.id === ins.id ? nuevo : x)) })}
-            onBorrar={() => cambiar({ instrumentos: plan.instrumentos.filter((x) => x.id !== ins.id) })}
+            onBorrar={() => {
+              cambiar((p) => ({ instrumentos: p.instrumentos.filter((x) => x.id !== ins.id) }));
+              deshacer(`Se eliminó «${ins.titulo || 'el instrumento'}».`, () => cambiar((p) => ({ instrumentos: reponer(p.instrumentos, ins, i) })));
+            }}
           />
         ))}
       </section>

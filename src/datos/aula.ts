@@ -3,7 +3,7 @@ import { db, nuevoId, NIVELES_POR_DEFECTO, type Alumno, type Asistencia, type En
 import { buscarCriterio } from './consultas';
 import { normalizar } from './programas';
 import { hoyIso, sumarDias } from './planSemanal';
-import { feriadoOficial } from './calendario';
+import { motivoSinClase } from './calendario';
 
 /* ---------- Lista de alumnos ---------- */
 
@@ -91,6 +91,10 @@ export async function marcarAsistencia(grupoKey: string, fecha: string, cambios:
   });
 }
 
+/** Pasa la lista de un día: quien no se indica queda presente. Con un solo toque queda todo el grupo. */
+export const pasarLista = (grupoKey: string, fecha: string, alumnos: Alumno[], otros: Record<string, EstadoAsistencia> = {}) =>
+  marcarAsistencia(grupoKey, fecha, Object.fromEntries(alumnos.map((a) => [a.id, otros[a.id] ?? 'P'])));
+
 export type ResumenAsistencia = { dias: number; presentes: number; faltas: number; justificadas: number; porcentaje: number | null };
 
 export function resumenAsistencia(asistencias: Asistencia[], alumnoId: string, desde: string, hasta: string): ResumenAsistencia {
@@ -169,17 +173,14 @@ export async function guardarEntradaDiario(e: EntradaDiario) {
   return modificada;
 }
 
-/** El día de clase que sigue: salta fines de semana y los feriados oficiales cargados (las vacaciones no se tienen en cuenta). */
-export function diaSiguiente(fecha: string) {
-  let d = sumarDias(fecha, 1);
-  for (let i = 0; i < 10; i++) {
-    const [a, m, dd] = d.split('-').map(Number);
-    const sem = new Date(a, m - 1, dd).getDay();
-    if (sem === 0 || sem === 6 || feriadoOficial(d)) d = sumarDias(d, 1);
-    else break;
-  }
+/** El día de clase que sigue (o el anterior): salta fines de semana y feriados (las vacaciones no se tienen en cuenta). */
+const otroDia = (fecha: string, paso: 1 | -1) => {
+  let d = sumarDias(fecha, paso);
+  for (let i = 0; i < 10 && motivoSinClase(d, undefined); i++) d = sumarDias(d, paso);
   return d;
-}
+};
+export const diaSiguiente = (fecha: string) => otroDia(fecha, 1);
+export const diaAnterior = (fecha: string) => otroDia(fecha, -1);
 
 export const MARCA_PENDIENTE = 'Quedó pendiente de antes:';
 

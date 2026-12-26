@@ -22,8 +22,8 @@ function guardarGrupoActivoId(id: string | null) {
   }
 }
 
-type Contexto = { grupos: Grupo[]; activo: Grupo | null; elegir: (id: string | null) => void };
-const Ctx = createContext<Contexto>({ grupos: [], activo: null, elegir: () => {} });
+type Contexto = { listo: boolean; grupos: Grupo[]; activo: Grupo | null; elegir: (id: string | null) => void };
+const Ctx = createContext<Contexto>({ listo: false, grupos: [], activo: null, elegir: () => {} });
 
 /** Lista de grupos y grupo elegido en la barra lateral (null = todos). El elegido se recuerda en este equipo. */
 export function GruposProvider({ children }: { children: ReactNode }) {
@@ -40,7 +40,7 @@ export function GruposProvider({ children }: { children: ReactNode }) {
     setId(nuevo);
     guardarGrupoActivoId(nuevo);
   }, []);
-  const valor = useMemo(() => ({ grupos, activo, elegir }), [grupos, activo, elegir]);
+  const valor = useMemo(() => ({ listo: !!lista, grupos, activo, elegir }), [lista, grupos, activo, elegir]);
   return <Ctx.Provider value={valor}>{children}</Ctx.Provider>;
 }
 
@@ -54,6 +54,13 @@ export function perteneceAlGrupo(item: { grupoId?: string; grupo: string }, g: G
   if (!g) return true;
   if (item.grupoId) return item.grupoId === g.id;
   return !!item.grupo.trim() && normalizar(item.grupo.trim()) === normalizar(g.nombre.trim());
+}
+
+/** ¿Los dos son del mismo grupo? Si alguno no dice de qué grupo es, no se descarta. */
+export function mismoGrupo(a: { grupoId?: string; grupo: string }, b: { grupoId?: string; grupo: string }) {
+  if (a.grupoId && b.grupoId) return a.grupoId === b.grupoId;
+  const x = normalizar(a.grupo.trim()), y = normalizar(b.grupo.trim());
+  return !x || !y || x === y;
 }
 
 export type DatosGrupo = { grupoId: string; grupo: string; grados: number[]; escuela?: string; docente?: string };

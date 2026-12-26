@@ -6,7 +6,7 @@ import { cifrarTexto, descifrarTexto, NecesitaClave, type TextoCifrado } from '.
 
 /* ---------- Niveles y criterios ---------- */
 
-export const NIVELES_PTP = ['En inicio', 'En proceso', 'Logrado', 'Destacado'];
+export const NIVELES_PTP = ['Incipiente', 'En proceso', 'Logrado', 'Destacado'];
 export const META_POR_DEFECTO = 2 / 3;
 /** El nivel de los registros (de 0 a su último nivel) pasa a una escala común de 0 a 1. */
 export const nivelNorm = (r: RegistroEvaluacion, v: number) => (r.niveles.length > 1 ? v / (r.niveles.length - 1) : v);

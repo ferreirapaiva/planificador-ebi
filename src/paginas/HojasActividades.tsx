@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import { useGrupos } from '../datos/grupos';
 import { Icono } from '../componentes/Iconos';
 
 type Aviso = { texto: string; clase: string; n: number };
@@ -16,7 +17,11 @@ type Aviso = { texto: string; clase: string; n: number };
 export function HojasActividades() {
   // Si se llega desde una clase del plan semanal, se pasa el tema al generador (?q=…&c=…&uc=…).
   const [params] = useSearchParams();
-  const vinculo = ['q', 'c', 'uc', 'alumno', 'nivel', 'adapt'].filter((k) => params.get(k)).map((k) => `${k}=${encodeURIComponent(params.get(k) ?? '')}`).join('&');
+  const { listo, activo } = useGrupos();
+  const partes = ['q', 'c', 'uc', 'alumno', 'nivel', 'adapt'].filter((k) => params.get(k)).map((k) => `${k}=${encodeURIComponent(params.get(k) ?? '')}`);
+  // El grado del grupo elegido: el generador lo toma cuando el grupo cambia (después se puede elegir otro).
+  if (activo?.grados.length) partes.push(`g=${activo.grados[0]}`, `de=${encodeURIComponent(activo.id)}`);
+  const vinculo = partes.join('&');
   const destino = `actividades/index.html${vinculo ? `?${vinculo}` : ''}`;
   const marco = useRef<HTMLIFrameElement>(null);
   const [alto, setAlto] = useState<number | null>(null);
@@ -63,18 +68,18 @@ export function HojasActividades() {
           <Icono nombre="flecha" tamano={18} grosor={2.4} />
         </a>
       </div>
-      <iframe
+      {listo && <iframe
         ref={marco}
         src={destino}
         key={destino}
         title="Generador de hojas de actividades"
         style={alto ? { height: `${alto}px` } : undefined}
         className="h-[calc(100dvh-11rem)] min-h-[34rem] w-full border-0 bg-transparent"
-      />
+      />}
 
       {/* Celular y tablet: acciones siempre a mano */}
       {movil && (
-        <div className="no-imprimir fixed inset-x-0 bottom-0 z-20 flex gap-2 border-t border-slate-200 bg-white/95 px-3 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] backdrop-blur lg:left-[264px]">
+        <div className="no-imprimir fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-20 flex gap-2 border-t border-slate-200 bg-white/95 px-3 py-2 backdrop-blur lg:bottom-0 lg:left-[264px]">
           <button
             type="button"
             onClick={() => accion('ver')}
@@ -98,7 +103,7 @@ export function HojasActividades() {
           key={aviso.n}
           role="status"
           className={`no-imprimir fixed left-1/2 z-30 w-max max-w-[min(92vw,520px)] -translate-x-1/2 rounded-xl px-4 py-2.5 text-center text-sm font-bold text-white shadow-elevada ${
-            movil ? 'bottom-[calc(5.5rem+env(safe-area-inset-bottom))]' : 'bottom-6'
+            movil ? 'bottom-[calc(8.75rem+env(safe-area-inset-bottom))] lg:bottom-24' : 'bottom-[calc(5rem+env(safe-area-inset-bottom))] lg:bottom-6'
           } ${aviso.clase === 'err' ? 'bg-red-600' : aviso.clase === 'ok' ? 'bg-emerald-600' : 'bg-[#1b1840]'}`}
         >
           {aviso.texto}

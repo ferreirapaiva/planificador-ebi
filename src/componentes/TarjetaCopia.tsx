@@ -18,6 +18,7 @@ export function RespaldoAutomatico() {
 export function TarjetaCopia() {
   const { ultima, dias, vencida, hayDatos } = useEstadoCopia();
   const alDia = hayDatos && ultima && !vencida;
+  if (alDia || !hayDatos) return null; // «Respaldo y seguridad» ya está en el menú: la tarjeta aparece cuando hace falta.
   return (
     <div className={`flex flex-col gap-2.5 rounded-[22px] p-[18px] ${vencida ? 'bg-amarillo-50' : 'bg-gradient-to-br from-blue-100 to-coral-50'}`}>
       <span className={vencida ? 'text-amarillo-800' : alDia ? 'text-menta-700' : 'text-coral-700'}>

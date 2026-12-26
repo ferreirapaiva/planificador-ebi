@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { db, estaVacia, guardarPerfil, TIPOS, type Planificacion } from '../datos/db';
+import { db, estaVacia, TIPOS, type Planificacion } from '../datos/db';
 import { buscarContenido, buscarCriterio } from '../datos/consultas';
+import { useAutoguardado } from '../componentes/useAutoguardado';
 import { Boton } from '../componentes/ui';
 import { Pasos } from '../componentes/Pasos';
 import { Icono } from '../componentes/Iconos';
@@ -21,9 +22,6 @@ const PASOS = [
   { titulo: 'Revisión', pregunta: 'Revisá, descargá o imprimí' },
 ];
 
-/** Planificaciones abiertas ahora en esta pestaña (para no borrar un borrador mientras se usa). */
-const abiertas = new Set<string>();
-
 /** Quita criterios y contenidos que ya no corresponden a las UC o grados elegidos. */
 function depurar(p: Planificacion): Planificacion {
   const vale = (r?: { uc: { id: string }; grado: number }) => !!r && p.ucIds.includes(r.uc.id) && p.grados.includes(r.grado);
@@ -40,51 +38,8 @@ function depurar(p: Planificacion): Planificacion {
 export function Asistente() {
   const { id } = useParams();
   const navegar = useNavigate();
-  const [plan, setPlan] = useState<Planificacion | null | undefined>(undefined);
-  const [estado, setEstado] = useState<'guardado' | 'guardando'>('guardado');
-  const temporizador = useRef<number | undefined>(undefined);
   const arriba = useRef<HTMLDivElement>(null);
-  /** Solo se guarda después de que el docente cambia algo (abrir no guarda ni pisa sus datos recordados). */
-  const editado = useRef(false);
-
-  useEffect(() => {
-    editado.current = false;
-    db.planificaciones.get(id!).then((p) => setPlan(p ?? null));
-  }, [id]);
-
-  // Guardado automático, medio segundo después del último cambio.
-  const pendiente = useRef<Planificacion | null>(null);
-  useEffect(() => {
-    if (!plan || !editado.current) return;
-    setEstado('guardando');
-    pendiente.current = plan;
-    window.clearTimeout(temporizador.current);
-    temporizador.current = window.setTimeout(async () => {
-      pendiente.current = null;
-      await db.planificaciones.put(plan);
-      guardarPerfil(plan);
-      setEstado('guardado');
-    }, 500);
-  }, [plan]);
-
-  // Al salir: se guarda lo que estaba por guardarse y, si el borrador quedó vacío, se borra solo.
-  useEffect(() => {
-    abiertas.add(id!);
-    return () => {
-      abiertas.delete(id!);
-      window.clearTimeout(temporizador.current);
-      const ultimo = pendiente.current;
-      pendiente.current = null;
-      // Se espera un instante: en desarrollo React desmonta y vuelve a montar la misma pantalla.
-      window.setTimeout(async () => {
-        if (abiertas.has(id!)) return;
-        const p = ultimo ?? (await db.planificaciones.get(id!));
-        if (!p) return;
-        if (estaVacia(p)) await db.planificaciones.delete(p.id);
-        else if (ultimo) await db.planificaciones.put(ultimo);
-      }, 0);
-    };
-  }, [id]);
+  const { plan, estado, cambiar } = useAutoguardado<Planificacion>(id!, db.planificaciones, estaVacia, (nuevo, c) => ('ucIds' in c || 'grados' in c ? depurar(nuevo) : nuevo));
 
   if (plan === undefined) return <p className="text-slate-500">Cargando…</p>;
   if (plan === null)
@@ -94,14 +49,6 @@ export function Asistente() {
       </p>
     );
 
-  const cambiar = (parcial: Partial<Planificacion>) => {
-    editado.current = true;
-    setPlan((p) => {
-      if (!p) return p;
-      const nuevo = { ...p, ...parcial, modificada: Date.now() };
-      return 'ucIds' in parcial || 'grados' in parcial ? depurar(nuevo) : nuevo;
-    });
-  };
   const irAPaso = (n: number) => {
     cambiar({ paso: n });
     arriba.current?.scrollIntoView({ behavior: 'smooth' });

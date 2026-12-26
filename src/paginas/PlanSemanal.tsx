@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { db, guardarPerfil, leerPerfil, type BloqueHorario, type DiaPlan, type PlanSemanal, type Planificacion } from '../datos/db';
+import { db, leerPerfil, type BloqueHorario, type DiaPlan, type PlanSemanal, type Planificacion } from '../datos/db';
 import {
   bloqueDesdeClase,
   bloqueVacio,
@@ -16,18 +16,23 @@ import {
   sumarDias,
   tituloPlan,
 } from '../datos/planSemanal';
-import { calendarioPorDefecto } from '../datos/calendario';
+import { useCalendario } from '../datos/useCalendario';
+import { semanalVacio } from '../datos/vacios';
+import { borrarItem } from '../datos/borrar';
 import { UC_BASE } from '../datos/programas';
 import { fecha as fechaCorta, ESTILOS_DOCUMENTO } from '../componentes/Documento';
 import { AreaTexto, Aviso, Boton, Campo, Pildora } from '../componentes/ui';
 import { BotonesExportar } from '../componentes/BotonesExportar';
 import { useConfirmar } from '../componentes/Confirmar';
+import { reponer, useDeshacer, useDeshacerAca } from '../componentes/Deshacer';
+import { MenuMas } from '../componentes/MenuMas';
+import { useAutoguardado } from '../componentes/useAutoguardado';
 import { Icono } from '../componentes/Iconos';
 import { DocumentoSemanal } from '../planSemanal/DocumentoSemanal';
 import { HorarioImpreso } from '../planSemanal/HorarioImpreso';
 import { DialogoReutilizar } from '../componentes/Reutilizar';
 import { CampoGrupo } from '../componentes/CampoGrupo';
-import { datosGrupoActivo, perteneceAlGrupo, useGrupos } from '../datos/grupos';
+import { datosGrupoActivo, mismoGrupo, perteneceAlGrupo, useGrupos } from '../datos/grupos';
 
 const cuando = (ms: number) => new Date(ms).toLocaleDateString('es-UY', { day: 'numeric', month: 'short', year: 'numeric' });
 const diaCorto = (iso: string) => nombreDia(iso).split(' ').slice(0, 2).join(' ').replace(',', '');
@@ -58,9 +63,10 @@ export function NuevoPlanSemanal() {
   return <p className="text-slate-500">Creando plan…</p>;
 }
 
-function TarjetaSemanal({ p }: { p: PlanSemanal }) {
+export function TarjetaSemanal({ p }: { p: PlanSemanal }) {
   const navegar = useNavigate();
   const confirmar = useConfirmar();
+  const deshacer = useDeshacer();
   const [reutilizando, setReutilizando] = useState(false);
   const bloques = p.dias.reduce((n, d) => n + d.bloques.length, 0);
   return (
@@ -81,36 +87,28 @@ function TarjetaSemanal({ p }: { p: PlanSemanal }) {
       <p className="mt-auto pt-3 text-xs text-slate-400">Modificado: {cuando(p.modificada)}</p>
       <div className="mt-2 flex flex-wrap gap-2">
         <Boton onClick={() => navegar(`/plan-semanal/${p.id}`)}>Abrir</Boton>
-        <Boton variante="secundario" onClick={() => navegar(`/plan-semanal/${p.id}?vista=horario`)} title="Ver el horario en una sola hoja para imprimir y pegar en el aula">
-          <Icono nombre="imprimir" tamano={16} grosor={2.2} />
-          Horario para imprimir
-        </Boton>
-        <Boton variante="secundario" onClick={() => setReutilizando(true)} title="Copiar este horario para otra fecha o pasarlo a otro grupo">
-          <Icono nombre="copiar" tamano={16} grosor={2.2} />
-          Reutilizar
-        </Boton>
-        <Boton
-          variante="peligro"
-          onClick={async () => {
-            const ok = await confirmar({
-              titulo: `¿Eliminar el plan «${tituloPlan(p)}»?`,
-              mensaje: 'Se borra de este equipo y no se puede deshacer. Las clases de tus planificaciones no se borran.',
-              aceptar: 'Eliminar',
+        <MenuMas
+          de={tituloPlan(p)}
+          opciones={[
+            { texto: 'Horario para imprimir', ayuda: 'En una sola hoja, para pegar en el aula', icono: 'imprimir', onClick: () => navegar(`/plan-semanal/${p.id}?vista=horario`) },
+            { texto: 'Reutilizar', ayuda: 'Copiarlo para otra fecha u otro grupo', icono: 'copiar', onClick: () => setReutilizando(true) },
+            {
+              texto: 'Eliminar',
               peligro: true,
-            });
-            if (ok) await db.planesSemanales.delete(p.id);
-          }}
-        >
-          Eliminar
-        </Boton>
+              onClick: async () => {
+                const ok = await confirmar({ titulo: `¿Eliminar el plan «${tituloPlan(p)}»?`, mensaje: 'Se borra de este equipo. Las clases de tus planificaciones no se borran.', aceptar: 'Eliminar', peligro: true });
+                if (ok) deshacer(`Se eliminó «${tituloPlan(p)}».`, await borrarItem(db.planesSemanales, p.id));
+              },
+            },
+          ]}
+        />
       </div>
       {reutilizando && <DialogoReutilizar tipo="semanal" item={p} onCerrar={() => setReutilizando(false)} />}
     </article>
   );
 }
 
-/** Tarjetas de los planes diarios y semanales guardados (se usa en su página y en Mis planificaciones). */
-export function ListaPlanesSemanales({ limite }: { limite?: number }) {
+function ListaPlanesSemanales() {
   const { activo } = useGrupos();
   const todos = useLiveQuery(() => db.planesSemanales.orderBy('fecha').reverse().toArray(), []);
   if (!todos) return null;
@@ -119,7 +117,7 @@ export function ListaPlanesSemanales({ limite }: { limite?: number }) {
     return <p className="text-sm text-slate-600">Todavía no armaste ningún plan del día o de la semana{activo ? ` para ${activo.nombre}` : ''}.</p>;
   return (
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {planes.slice(0, limite).map((p) => (
+      {planes.map((p) => (
         <TarjetaSemanal key={p.id} p={p} />
       ))}
     </div>
@@ -154,7 +152,7 @@ export function PlanesSemanales() {
 function EditorBloque({ bloque, onCambio, onBorrar }: { bloque: BloqueHorario; onCambio: (b: BloqueHorario) => void; onBorrar: () => void }) {
   const set = (k: keyof BloqueHorario) => (v: string) => onCambio({ ...bloque, [k]: v });
   return (
-    <div className="rounded-[20px] border-[1.5px] border-slate-200 bg-white p-4">
+    <div id={`momento-${bloque.id}`} className="scroll-mt-28 rounded-[20px] border-[1.5px] border-slate-200 bg-white p-4 focus-within:border-blue-300">
       <div className="flex flex-wrap items-end gap-3">
         <div className="flex items-end gap-2">
           <label className="block">
@@ -259,44 +257,61 @@ function ElegirClase({ dia, planificaciones, enUso, onElegir, onCerrar }: { dia:
   );
 }
 
+/** Los cinco días juntos (en pantallas anchas). Se toca un día o un momento y se edita abajo. */
+function SemanaALaVista({ plan, avisos, elegido, onElegir }: { plan: PlanSemanal; avisos: Record<string, string[]>; elegido: number; onElegir: (dia: number, bloqueId?: string) => void }) {
+  return (
+    <div className="mb-6 hidden grid-cols-5 gap-2.5 lg:grid" role="group" aria-label="La semana completa">
+      {plan.dias.map((d, i) => (
+        <div key={d.fecha} className={`flex min-w-0 flex-col gap-1.5 rounded-[18px] p-2 ${i === elegido ? 'bg-blue-100 ring-2 ring-blue-600' : 'bg-slate-50'}`}>
+          <button type="button" aria-pressed={i === elegido} onClick={() => onElegir(i)} className="rounded-[12px] px-2 py-1.5 text-left hover:bg-blue-50">
+            <span className="block text-sm font-extrabold text-slate-900">{diaCorto(d.fecha)}</span>
+            {avisos[d.fecha]?.map((a) => <span key={a} className="block text-xs font-semibold text-slate-600">{a}</span>)}
+          </button>
+          {ordenarBloques(d.bloques).map((b) => (
+            <button key={b.id} type="button" onClick={() => onElegir(i, b.id)} title="Editar este momento" className="min-w-0 rounded-[12px] border-[1.5px] border-slate-200 bg-white px-2.5 py-1.5 text-left hover:border-blue-300">
+              <span className="block text-xs font-bold text-slate-500">{b.inicio}{b.fin && `–${b.fin}`}</span>
+              <span className="line-clamp-2 text-[13px] leading-snug font-bold break-words text-slate-900">{b.actividad || b.area || 'Sin nombre'}</span>
+              {b.actividad && b.area && <span className="block truncate text-xs text-slate-600">{b.area}</span>}
+            </button>
+          ))}
+          {!d.bloques.length && <span className="px-2 text-xs text-slate-500">Sin momentos</span>}
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export function EditorPlanSemanal() {
   const { id } = useParams();
-  const [plan, setPlan] = useState<PlanSemanal | null | undefined>(undefined);
-  const [estado, setEstado] = useState<'guardado' | 'guardando'>('guardado');
+  const { plan, estado, cambiar } = useAutoguardado<PlanSemanal>(id!, db.planesSemanales, semanalVacio);
+  const deshacer = useDeshacerAca();
   const [parametros] = useSearchParams();
   const [vista, setVista] = useState<'armar' | 'horario' | 'documento'>(parametros.get('vista') === 'horario' ? 'horario' : 'armar');
   const [diaSel, setDiaSel] = useState(0);
   const [eligiendo, setEligiendo] = useState(false);
-  const temporizador = useRef<number | undefined>(undefined);
+  /** Momento del horario al que se fue desde la vista de la semana. */
+  const [momento, setMomento] = useState<string | null>(null);
   const documento = useRef<HTMLDivElement>(null);
-  const editado = useRef(false);
-  const planificaciones = useLiveQuery(() => db.planificaciones.orderBy('modificada').reverse().toArray(), []) ?? [];
+  const todas = useLiveQuery(() => db.planificaciones.orderBy('modificada').reverse().toArray(), []);
+  // Solo las del mismo grupo: las clases de otro grupo no van en este horario.
+  const planificaciones = (todas ?? []).filter((p) => !plan || mismoGrupo(p, plan));
   const anio = Number((plan?.fecha ?? '').slice(0, 4)) || new Date().getFullYear();
-  const planAnual = useLiveQuery(() => db.planesAnuales.where('anio').equals(anio).last(), [anio]);
+  const calendario = useCalendario(anio, plan ?? null);
 
+  useEffect(() => setDiaSel(0), [id]);
   useEffect(() => {
-    editado.current = false;
-    setDiaSel(0);
-    db.planesSemanales.get(id!).then((p) => setPlan(p ?? null));
-  }, [id]);
-
-  useEffect(() => {
-    if (!plan || !editado.current) return;
-    setEstado('guardando');
-    window.clearTimeout(temporizador.current);
-    temporizador.current = window.setTimeout(async () => {
-      await db.planesSemanales.put(plan);
-      guardarPerfil(plan);
-      setEstado('guardado');
-    }, 500);
-    return () => window.clearTimeout(temporizador.current);
-  }, [plan]);
+    if (!momento) return;
+    const caja = document.getElementById(`momento-${momento}`);
+    caja?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    caja?.querySelector('input')?.focus({ preventScroll: true });
+    setMomento(null);
+  }, [momento]);
 
   /** Vacaciones y efemérides de cada día, del plan anual de ese año (o del calendario sugerido). */
   const avisos = useMemo(() => {
     const r: Record<string, string[]> = {};
-    if (!plan) return r;
-    const cal = planAnual?.calendario ?? calendarioPorDefecto(anio);
+    if (!plan || !calendario) return r;
+    const cal = calendario;
     for (const d of plan.dias) {
       r[d.fecha] = [
         ...cal.sinClases.filter((p) => p.desde && p.desde <= d.fecha && d.fecha <= (p.hasta || p.desde)).map((p) => `Sin clases: ${p.nombre}`),
@@ -304,7 +319,7 @@ export function EditorPlanSemanal() {
       ];
     }
     return r;
-  }, [plan, planAnual, anio]);
+  }, [plan, calendario]);
 
   if (plan === undefined) return <p className="text-slate-500">Cargando…</p>;
   if (plan === null)
@@ -314,10 +329,6 @@ export function EditorPlanSemanal() {
       </p>
     );
 
-  const cambiar = (parcial: Partial<PlanSemanal>) => {
-    editado.current = true;
-    setPlan((p) => (p ? { ...p, ...parcial, modificada: Date.now() } : p));
-  };
   const cambiarFecha = (alcance: PlanSemanal['alcance'], fecha: string) => {
     if (!fecha) return;
     const dias = rearmarDias(plan, alcance, fecha);
@@ -325,6 +336,11 @@ export function EditorPlanSemanal() {
     setDiaSel((i) => Math.min(i, dias.length - 1));
   };
   const cambiarDia = (i: number, bloques: BloqueHorario[]) => cambiar({ dias: plan.dias.map((d, j) => (j === i ? { ...d, bloques } : d)) });
+  const quitarMomento = (fecha: string, b: BloqueHorario) => {
+    const enElDia = (f: (l: BloqueHorario[]) => BloqueHorario[]) => cambiar((p) => ({ dias: p.dias.map((d) => (d.fecha === fecha ? { ...d, bloques: f(d.bloques) } : d)) }));
+    enElDia((l) => l.filter((x) => x.id !== b.id));
+    deshacer(`Se quitó «${b.actividad || b.area || 'el momento'}» del horario.`, () => enElDia((l) => reponer(l, b, l.length)));
+  };
 
   const dia = plan.dias[Math.min(diaSel, plan.dias.length - 1)];
   const iDia = plan.dias.indexOf(dia);
@@ -474,7 +490,19 @@ export function EditorPlanSemanal() {
           {/* Días */}
           <section className="rounded-[28px] bg-white p-5 shadow-suave sm:p-7">
             {plan.alcance === 'semana' && (
-              <div className="mb-5 flex gap-2 overflow-x-auto pb-1" role="tablist" aria-label="Días de la semana">
+              <SemanaALaVista
+                plan={plan}
+                avisos={avisos}
+                elegido={iDia}
+                onElegir={(i, bloqueId) => {
+                  setDiaSel(i);
+                  setEligiendo(false);
+                  if (bloqueId) setMomento(bloqueId);
+                }}
+              />
+            )}
+            {plan.alcance === 'semana' && (
+              <div className="mb-5 flex gap-2 overflow-x-auto pb-1 lg:hidden" role="tablist" aria-label="Días de la semana">
                 {plan.dias.map((d, i) => (
                   <button
                     key={d.fecha}
@@ -516,7 +544,7 @@ export function EditorPlanSemanal() {
                   key={b.id}
                   bloque={b}
                   onCambio={(nuevo) => cambiarDia(iDia, dia.bloques.map((x) => (x.id === b.id ? nuevo : x)))}
-                  onBorrar={() => cambiarDia(iDia, dia.bloques.filter((x) => x.id !== b.id))}
+                  onBorrar={() => quitarMomento(dia.fecha, b)}
                 />
               ))}
               {eligiendo && (

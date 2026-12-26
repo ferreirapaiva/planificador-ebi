@@ -1,7 +1,9 @@
 import { useEffect, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { borrarBorradoresVacios, db, leerPerfil, NOMBRE_MES, TIPOS, type Planificacion } from '../datos/db';
+import { borrarVacios } from '../datos/vacios';
+import { chequeosDe } from '../datos/avance';
+import { db, leerPerfil, NOMBRE_MES, TIPOS, type Planificacion } from '../datos/db';
 import { buscarUC } from '../datos/consultas';
 import { calendarioPorDefecto } from '../datos/calendario';
 import { cobertura, porcentaje } from '../datos/planAnual';
@@ -10,7 +12,8 @@ import { PROGRAMAS } from '../datos/programas';
 import { claveGrupo, progresoUC, useSeguimiento } from '../datos/seguimiento';
 import { posponerRecordatorio, useEstadoCopia } from '../datos/copias';
 import { pendientesPTP, usePTPs } from '../datos/ptp';
-import { sumarDias } from '../datos/planSemanal';
+import { hoyIso, sumarDias } from '../datos/planSemanal';
+import { TuDia } from './TuDia';
 import { Icono, type NombreIcono } from '../componentes/Iconos';
 
 /** Colores de cada espacio curricular para tarjetas y barras. */
@@ -24,16 +27,16 @@ const colorDe = (p: Planificacion) => COLOR_ESPACIO[buscarUC(p.ucIds[0])?.espaci
 
 const ACCESOS: { to: string; titulo: string; texto: string; icono: NombreIcono; fondo: string; tile: string; flecha: string; desc: string }[] = [
   { to: '/nueva', titulo: 'Nueva planificación', texto: 'Unidad, proyecto, secuencia, plan anual, semanal o diario.', icono: 'nueva', fondo: 'bg-blue-100', tile: 'bg-blue-600 text-white', flecha: 'text-blue-600', desc: 'text-slate-600' },
-  { to: '/plan-anual', titulo: 'Plan anual', texto: 'Repartí los contenidos en el año escolar.', icono: 'calendario', fondo: 'bg-coral-50', tile: 'bg-coral-500 text-white', flecha: 'text-coral-700', desc: 'text-slate-600' },
-  { to: '/mis-planificaciones', titulo: 'Mis planificaciones', texto: 'Retomá, duplicá o descargá en Word y PDF.', icono: 'carpeta', fondo: 'bg-menta-50', tile: 'bg-menta-500 text-white', flecha: 'text-menta-700', desc: 'text-slate-600' },
-  { to: '/programas', titulo: 'Explorar programas', texto: 'Contenidos y criterios de 1.º a 6.º.', icono: 'libro', fondo: 'bg-amarillo-50', tile: 'bg-amarillo-400 text-slate-900', flecha: 'text-slate-900', desc: 'text-amarillo-800' },
+  { to: '/clase?ver=evaluaciones', titulo: 'Evaluaciones', texto: 'Anotá cómo le fue a cada alumno y armá el informe.', icono: 'grupo', fondo: 'bg-coral-50', tile: 'bg-coral-500 text-white', flecha: 'text-coral-700', desc: 'text-slate-600' },
+  { to: '/juicios', titulo: 'Juicios', texto: 'Marcá logros y dificultades, y copiá el texto en GURÍ.', icono: 'juicio', fondo: 'bg-menta-50', tile: 'bg-menta-500 text-white', flecha: 'text-menta-700', desc: 'text-slate-600' },
+  { to: '/actividades', titulo: 'Hojas de actividades', texto: 'Cuentas, lectura, mapas y más, listas para imprimir.', icono: 'hoja', fondo: 'bg-amarillo-50', tile: 'bg-amarillo-400 text-slate-900', flecha: 'text-slate-900', desc: 'text-amarillo-800' },
 ];
 
 const TARJETA = 'rounded-[28px] bg-white shadow-suave';
 
 export function Inicio() {
   useEffect(() => {
-    borrarBorradoresVacios();
+    void borrarVacios();
   }, []);
   const { activo } = useGrupos();
   const copia = useEstadoCopia();
@@ -56,7 +59,7 @@ export function Inicio() {
   const totalProg = avances.reduce((n, a) => n + a.total, 0);
   const dadosProg = avances.reduce((n, a) => n + a.dados, 0);
 
-  const isoHoy = hoy.toISOString().slice(0, 10);
+  const isoHoy = hoyIso();
   const todosPTP = usePTPs();
   const avisosPTP = todosPTP
     .map((p) => ({ p, x: pendientesPTP(p).find((y) => y.fecha <= sumarDias(isoHoy, 7)) }))
@@ -110,57 +113,19 @@ export function Inicio() {
         </section>
       )}
       {/* Bienvenida */}
-      <section
-        aria-label="Bienvenida"
-        className="relative flex flex-wrap items-center gap-6 overflow-hidden rounded-[28px] bg-[linear-gradient(110deg,#5B4BF5_0%,#8A55FF_55%,#FF7A59_100%)] px-6 py-8 shadow-elevada sm:px-11 sm:py-10"
-      >
-        <div className="flex min-w-0 flex-[999_1_380px] flex-col gap-3.5">
-          <span className="inline-flex items-center gap-2 self-start rounded-full bg-white/20 px-3 py-1.5 text-[11px] font-extrabold tracking-[0.08em] text-white uppercase">
-            <Icono nombre="calendario" tamano={14} />
-            {fechaHoy}
-          </span>
-          <h1 className="m-0 text-3xl leading-tight font-black tracking-tight text-white sm:text-[44px]">
-            ¡Hola{nombre ? `, ${nombre}` : ''}! ¿Qué planificamos hoy?
-          </h1>
-          <p className="m-0 max-w-xl text-base leading-relaxed text-white">{resumen}</p>
-          <div className="flex flex-wrap gap-3 pt-2.5">
-            <Link to="/nueva" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-[22px] text-[15px] font-extrabold text-blue-800 hover:bg-blue-50">
-              <Icono nombre="nueva" tamano={18} grosor={2.4} />
-              Crear planificación
-            </Link>
-            <Link
-              to="/plan-anual"
-              className="inline-flex min-h-12 items-center gap-2 rounded-full border-[1.5px] border-white/60 bg-white/20 px-[22px] text-[15px] font-extrabold text-white hover:bg-white/30"
-            >
-              Ver mi plan anual
-              <Icono nombre="flecha" tamano={18} grosor={2.4} />
-            </Link>
-          </div>
+      <section aria-label="Bienvenida" className="flex flex-wrap items-center gap-x-6 gap-y-4 rounded-[28px] bg-[linear-gradient(110deg,#5B4BF5_0%,#8A55FF_55%,#FF7A59_100%)] px-6 py-6 shadow-elevada sm:px-9">
+        <div className="min-w-0 flex-[1_1_300px]">
+          <p className="m-0 text-sm font-bold text-white first-letter:uppercase">{fechaHoy}</p>
+          <h1 className="m-0 mt-1 text-[28px] leading-tight font-black tracking-tight text-white sm:text-[34px]">¡Hola{nombre ? `, ${nombre}` : ''}!</h1>
+          <p className="m-0 mt-1 max-w-xl text-[15px] leading-relaxed text-white">{resumen}</p>
         </div>
-        <div aria-hidden="true" className="relative hidden h-60 max-w-[380px] min-w-[280px] flex-[1_1_300px] md:block">
-          <div className="absolute -top-5 right-2.5 h-[150px] w-[150px] rounded-full bg-amarillo-400" />
-          <div className="absolute -bottom-[70px] -left-2.5 h-[200px] w-[200px] rounded-full border-[18px] border-white/25" />
-          <div className="absolute top-2.5 left-10 h-4 w-4 rounded-full bg-coral-500" />
-          <div className="absolute top-10 left-[70px] flex w-[230px] -rotate-6 flex-col gap-3 rounded-[20px] bg-white p-[18px] shadow-elevada">
-            <span className="text-[11px] font-extrabold tracking-[0.08em] text-blue-600 uppercase">Criterios de logro</span>
-            {[150, 120].map((w) => (
-              <span key={w} className="flex items-center gap-2.5">
-                <span className="flex h-5 w-5 items-center justify-center rounded-md bg-menta-500 text-white">
-                  <Icono nombre="check" tamano={14} grosor={3} />
-                </span>
-                <span className="h-2.5 rounded bg-blue-100" style={{ width: w }} />
-              </span>
-            ))}
-            <span className="flex items-center gap-2.5">
-              <span className="h-5 w-5 rounded-md border-2 border-slate-200" />
-              <span className="h-2.5 w-[140px] rounded bg-slate-200" />
-            </span>
-          </div>
-          <span className="absolute right-2.5 bottom-5 text-white">
-            <Icono nombre="estrella" tamano={40} />
-          </span>
-        </div>
+        <Link to="/nueva" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-[22px] text-[15px] font-extrabold text-blue-800 hover:bg-blue-50">
+          <Icono nombre="nueva" tamano={18} grosor={2.4} />
+          Crear planificación
+        </Link>
       </section>
+
+      <TuDia />
 
       {/* Accesos rápidos */}
       <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
@@ -204,8 +169,8 @@ export function Inicio() {
             <div className="grid gap-[18px] sm:grid-cols-2 xl:grid-cols-3">
               {planificaciones.slice(0, 3).map((p) => {
                 const c = colorDe(p);
-                const paso = Math.min(p.paso + 1, 6);
-                const pct = Math.round((paso / 6) * 100);
+                const partes = chequeosDe(p), listas = partes.filter((x) => x.ok).length, falta = partes.find((x) => !x.ok);
+                const pct = Math.round((listas / partes.length) * 100);
                 return (
                   <Link key={p.id} to={`/planificacion/${p.id}`} className={`${TARJETA} flex flex-col gap-3.5 p-5 transition hover:-translate-y-0.5`}>
                     <span className="flex items-center gap-3">
@@ -220,12 +185,13 @@ export function Inicio() {
                     <span className="text-[13px] font-semibold text-slate-500">{p.ucIds.map((id) => buscarUC(id)?.nombre).join(' · ') || 'Sin unidades curriculares'}</span>
                     <span className="mt-auto flex flex-col gap-1.5">
                       <span className="flex justify-between text-[13px]">
-                        <span className="font-bold text-slate-500">Paso {paso} de 6</span>
+                        <span className="font-bold text-slate-500">{falta ? `${listas} de ${partes.length} partes listas` : 'Completa'}</span>
                         <span className={`font-extrabold ${c.texto}`}>{pct}%</span>
                       </span>
                       <span className="h-2 rounded-full bg-slate-100">
                         <span className={`block h-2 rounded-full ${c.barra}`} style={{ width: `${pct}%` }} />
                       </span>
+                      {falta && <span className="text-xs font-semibold text-slate-500">Falta: {falta.texto === 'Tiene título' ? 'título' : falta.texto.charAt(0).toLowerCase() + falta.texto.slice(1)}</span>}
                     </span>
                   </Link>
                 );

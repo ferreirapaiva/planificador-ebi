@@ -5,6 +5,7 @@ import '@fontsource-variable/nunito';
 import './index.css';
 import { Marco } from './componentes/Marco';
 import { ConfirmarProvider } from './componentes/Confirmar';
+import { DeshacerProvider } from './componentes/Deshacer';
 import { Inicio } from './paginas/Inicio';
 import { Programas } from './paginas/Programas';
 import { ExploradorUC } from './paginas/ExploradorUC';
@@ -25,6 +26,7 @@ import { GruposProvider } from './datos/grupos';
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ConfirmarProvider>
+    <DeshacerProvider>
     <GruposProvider>
     <HashRouter>
       <Routes>
@@ -53,6 +55,7 @@ createRoot(document.getElementById('root')!).render(
       </Routes>
     </HashRouter>
     </GruposProvider>
+    </DeshacerProvider>
     </ConfirmarProvider>
   </StrictMode>,
 );

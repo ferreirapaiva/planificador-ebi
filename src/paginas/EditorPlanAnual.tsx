@@ -1,9 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { calendarioPorDefecto } from '../datos/calendario';
-import { db, guardarPerfil, leerPerfil, type PlanAnual } from '../datos/db';
+import { db, leerPerfil, type PlanAnual } from '../datos/db';
+import { anualVacio } from '../datos/vacios';
+import { programasDeGrados } from '../datos/programas';
 import { planAnualVacio } from '../datos/planAnual';
-import { datosGrupoActivo, leerGrupoActivo, perteneceAlGrupo } from '../datos/grupos';
+import { datosGrupoActivo, leerGrupoActivo, perteneceAlGrupo, useGrupos } from '../datos/grupos';
+import { useAutoguardado } from '../componentes/useAutoguardado';
 import { Boton } from '../componentes/ui';
 import { Pasos } from '../componentes/Pasos';
 import { Icono } from '../componentes/Iconos';
@@ -26,7 +29,7 @@ export function NuevoPlanAnual() {
     if (creado.current) return;
     creado.current = true;
     datosGrupoActivo().then(async (g) => {
-      const p = { ...planAnualVacio(leerPerfil()), ...(g ?? {}) };
+      const p = { ...planAnualVacio(leerPerfil()), ...(g ? { ...g, ucIds: programasDeGrados(g.grados).map((x) => x.id) } : {}) };
       await db.planesAnuales.add(p);
       navegar(`/plan-anual/${p.id}`, { replace: true });
     });
@@ -34,44 +37,44 @@ export function NuevoPlanAnual() {
   return <p className="text-slate-500">Creando plan anual…</p>;
 }
 
-/** Abre el plan anual más reciente o, si no hay ninguno, crea uno. */
+/** Abre el plan anual más reciente o, si no hay ninguno, cuenta para qué sirve y ofrece crearlo. */
 export function AbrirPlanAnual() {
   const navegar = useNavigate();
+  const { activo } = useGrupos();
+  const [falta, setFalta] = useState(false);
   useEffect(() => {
     leerGrupoActivo().then(async (g) => {
       const p = await db.planesAnuales.orderBy('modificada').reverse().filter((x) => perteneceAlGrupo(x, g)).first();
-      navegar(p ? `/plan-anual/${p.id}` : '/nuevo-plan-anual', { replace: true });
+      if (p) navegar(`/plan-anual/${p.id}`, { replace: true });
+      else setFalta(true);
     });
-  }, [navegar]);
-  return <p className="text-slate-500">Abriendo plan anual…</p>;
+  }, [navegar, activo?.id]);
+  if (!falta) return <p className="text-slate-500">Abriendo plan anual…</p>;
+  return (
+    <div className="space-y-5">
+      <h1 className="text-[30px] font-extrabold tracking-tight text-slate-900">Plan anual</h1>
+      <section className="flex flex-col items-start gap-3 rounded-[24px] bg-white p-6 shadow-suave">
+        <h2 className="m-0 text-[21px] font-extrabold text-slate-900">Todavía no tenés un plan anual{activo ? ` para ${activo.nombre}` : ''}</h2>
+        <p className="m-0 max-w-2xl text-slate-600">
+          Te ayuda a repartir los contenidos del programa en los meses del año, con el calendario escolar a la vista, y a ver qué te falta planificar.
+        </p>
+        <Boton onClick={() => navegar('/nuevo-plan-anual')}>
+          <Icono nombre="nueva" tamano={18} grosor={2.4} />
+          Crear el plan anual
+        </Boton>
+      </section>
+    </div>
+  );
 }
 
 export function EditorPlanAnual() {
   const { id } = useParams();
   const navegar = useNavigate();
-  const [plan, setPlan] = useState<PlanAnual | null | undefined>(undefined);
-  const [estado, setEstado] = useState<'guardado' | 'guardando'>('guardado');
-  const temporizador = useRef<number | undefined>(undefined);
   const arriba = useRef<HTMLDivElement>(null);
-  /** Solo se guarda después de que el docente cambia algo (abrir no guarda ni pisa sus datos recordados). */
-  const editado = useRef(false);
-
-  useEffect(() => {
-    editado.current = false;
-    db.planesAnuales.get(id!).then((p) => setPlan(p ?? null));
-  }, [id]);
-
-  useEffect(() => {
-    if (!plan || !editado.current) return;
-    setEstado('guardando');
-    window.clearTimeout(temporizador.current);
-    temporizador.current = window.setTimeout(async () => {
-      await db.planesAnuales.put(plan);
-      guardarPerfil(plan);
-      setEstado('guardado');
-    }, 500);
-    return () => window.clearTimeout(temporizador.current);
-  }, [plan]);
+  const { plan, estado, cambiar } = useAutoguardado<PlanAnual>(id!, db.planesAnuales, anualVacio, (nuevo, c) =>
+    // Al cambiar de año, el calendario sugerido se recalcula si todavía era el de otro año.
+    'anio' in c && !nuevo.calendario.inicio.startsWith(String(nuevo.anio)) ? { ...nuevo, calendario: calendarioPorDefecto(nuevo.anio) } : nuevo,
+  );
 
   if (plan === undefined) return <p className="text-slate-500">Cargando…</p>;
   if (plan === null)
@@ -81,16 +84,6 @@ export function EditorPlanAnual() {
       </p>
     );
 
-  const cambiar = (parcial: Partial<PlanAnual>) => {
-    editado.current = true;
-    setPlan((p) => {
-      if (!p) return p;
-      const nuevo = { ...p, ...parcial, modificada: Date.now() };
-      // Al cambiar de año, el calendario sugerido se recalcula si todavía era el de otro año.
-      if ('anio' in parcial && !nuevo.calendario.inicio.startsWith(String(nuevo.anio))) nuevo.calendario = calendarioPorDefecto(nuevo.anio);
-      return nuevo;
-    });
-  };
   const irAPaso = (n: number) => {
     cambiar({ paso: n });
     arriba.current?.scrollIntoView({ behavior: 'smooth' });

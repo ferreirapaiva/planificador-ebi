@@ -1,19 +1,24 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { db, NIVELES_POR_DEFECTO, type RegistroEvaluacion } from '../datos/db';
+import { db, nivelesActuales, NIVELES_POR_DEFECTO, type RegistroEvaluacion } from '../datos/db';
 import { guardarRegistro, instrumentosDe, logrosDeCriterio, registroDesdeInstrumento, registroNuevo, useRegistros, fechaCorta } from '../datos/aula';
 import { perteneceAlGrupo, useGrupos } from '../datos/grupos';
 import { hoyIso } from '../datos/planSemanal';
 import { Aviso, AreaTexto, Boton, Campo } from '../componentes/ui';
 import { useConfirmar } from '../componentes/Confirmar';
+import { useDeshacer } from '../componentes/Deshacer';
+import { borrarItem } from '../datos/borrar';
 import { CLASE_FECHA, CLASE_SELECT, type ContextoClase } from './comun';
 
 const colorCelda = (r: RegistroEvaluacion, nivel: number | undefined) =>
   nivel === undefined ? 'bg-white text-slate-500' : nivel >= r.logro ? 'border-menta-500 bg-menta-50 text-menta-700' : 'border-coral-500 bg-coral-50 text-coral-700';
 
 function Editor({ registro, alumnos, onCerrar }: { registro: RegistroEvaluacion; alumnos: ContextoClase['alumnos']; onCerrar: () => void }) {
-  const r = registro;
+  const r = { ...registro, niveles: nivelesActuales(registro.niveles) };
+  const deshacer = useDeshacer();
+  const [nivelTodos, setNivelTodos] = useState(r.logro);
+  const [dondeTodos, setDondeTodos] = useState('todos');
   const navegar = useNavigate();
   const cambiar = (p: Partial<RegistroEvaluacion>) => guardarRegistro({ ...r, ...p });
   const poner = (alumnoId: string, i: number, v: string) => {
@@ -23,6 +28,23 @@ function Editor({ registro, alumnos, onCerrar }: { registro: RegistroEvaluacion;
     const resultados = { ...r.resultados, [alumnoId]: fila };
     if (!Object.keys(fila).length) delete resultados[alumnoId];
     return cambiar({ resultados });
+  };
+
+  const columnas = dondeTodos === 'todos' || !r.criterios[Number(dondeTodos)] ? r.criterios.map((_, i) => i) : [Number(dondeTodos)];
+  const sinMarcar = (l: number[]) => alumnos.reduce((n, a) => n + l.filter((i) => r.resultados[a.id]?.[i] === undefined).length, 0);
+  const faltan = sinMarcar(columnas);
+  /** Pone el mismo nivel en todo lo que está sin marcar: después se cambian solo las excepciones. */
+  const ponerATodos = async () => {
+    const resultados = { ...r.resultados };
+    for (const a of alumnos) resultados[a.id] = { ...Object.fromEntries(columnas.map((i) => [i, nivelTodos])), ...resultados[a.id] };
+    await cambiar({ resultados });
+    deshacer(`Se puso «${r.niveles[nivelTodos]}» en ${faltan} ${faltan === 1 ? 'lugar' : 'lugares'}.`, async () => {
+      // Solo se sacan las marcas que se pusieron de una vez; lo que se cambió después queda.
+      const ahora = await db.evaluaciones.get(r.id);
+      if (!ahora) return;
+      const vuelta = Object.entries(ahora.resultados).map(([id, fila]) => [id, Object.fromEntries(Object.entries(fila).filter(([i, v]) => v !== nivelTodos || !columnas.includes(Number(i)) || r.resultados[id]?.[Number(i)] !== undefined))] as const);
+      await guardarRegistro({ ...ahora, resultados: Object.fromEntries(vuelta.filter(([, fila]) => Object.keys(fila).length)) });
+    });
   };
 
   return (
@@ -45,6 +67,26 @@ function Editor({ registro, alumnos, onCerrar }: { registro: RegistroEvaluacion;
         </label>
         <Boton variante="secundario" onClick={onCerrar}>← Volver a los registros</Boton>
       </div>
+
+      <section aria-label="Marcar a todos de una vez" className="flex flex-wrap items-end gap-3 rounded-[24px] bg-blue-100 p-4">
+        <label className="block min-w-0">
+          <span className="text-sm font-bold text-blue-900">Poner a todos</span>
+          <select value={nivelTodos} onChange={(e) => setNivelTodos(Number(e.target.value))} className={`mt-1 block ${CLASE_SELECT}`}>
+            {r.niveles.map((n, i) => <option key={n + i} value={i}>{n}</option>)}
+          </select>
+        </label>
+        <label className="block min-w-0 max-w-full">
+          <span className="text-sm font-bold text-blue-900">En</span>
+          <select value={dondeTodos} onChange={(e) => setDondeTodos(e.target.value)} className={`mt-1 block max-w-full sm:max-w-72 ${CLASE_SELECT}`}>
+            <option value="todos">Todos los criterios</option>
+            {r.criterios.map((c, i) => <option key={i} value={i}>{c}</option>)}
+          </select>
+        </label>
+        <Boton disabled={!faltan} onClick={ponerATodos}>{faltan ? `Poner «${r.niveles[nivelTodos]}»` : 'Ya está todo marcado'}</Boton>
+        <p className="m-0 min-w-0 flex-1 basis-56 text-sm text-blue-900">
+          Se completa solo lo que está sin marcar. Después cambiás las excepciones{faltan ? `: ${faltan === 1 ? 'queda 1 lugar' : `quedan ${faltan} lugares`} sin marcar` : ''}. Si alguien no vino, dejalo en «—».
+        </p>
+      </section>
 
       <div className="overflow-x-auto rounded-[20px] border-[1.5px] border-slate-200 bg-white">
         <table className="w-full border-collapse text-left text-sm">
@@ -128,7 +170,7 @@ function Nuevo({ grupoKey, onCrear, onCancelar }: { grupoKey: string; onCrear: (
   const planificaciones = useLiveQuery(() => db.planificaciones.orderBy('modificada').reverse().toArray(), []) ?? [];
   const instrumentos = instrumentosDe(planificaciones.filter((p) => perteneceAlGrupo(p, activo)));
   const [titulo, setTitulo] = useState('');
-  const [criterios, setCriterios] = useState('Sumas\nRestas\nPirámides numéricas\nFracciones');
+  const [criterios, setCriterios] = useState('');
   const [niveles, setNiveles] = useState(NIVELES_POR_DEFECTO.join(', '));
   const lista = criterios.split('\n').map((t) => t.trim()).filter(Boolean);
   const nivs = niveles.split(',').map((t) => t.trim()).filter(Boolean);
@@ -157,7 +199,7 @@ function Nuevo({ grupoKey, onCrear, onCancelar }: { grupoKey: string; onCrear: (
       <section className="space-y-3 rounded-[24px] bg-white p-5 shadow-suave">
         <h2 className="m-0 text-[19px] font-extrabold text-slate-900">O armarlo en blanco</h2>
         <Campo etiqueta="Título" valor={titulo} onCambio={setTitulo} placeholder="Ej.: Evaluación de matemática de octubre" />
-        <AreaTexto etiqueta="Criterios" valor={criterios} onCambio={setCriterios} filas={5} ayuda="Uno por renglón. Por ejemplo, los temas de la hoja de evaluación." />
+        <AreaTexto etiqueta="Criterios" valor={criterios} onCambio={setCriterios} filas={5} placeholder={'Ej.: Resuelve sumas con llevada\nExplica cómo lo pensó'} ayuda="Lo que vas a mirar, uno por renglón. Pueden ser los temas de la hoja de evaluación." />
         <Campo etiqueta="Niveles" valor={niveles} onCambio={setNiveles} ayuda="Separados por coma, de menor a mayor logro." />
         <div className="flex flex-wrap gap-2">
           <Boton disabled={!valido} onClick={() => onCrear(registroNuevo(grupoKey, { titulo: titulo.trim(), criterios: lista, niveles: nivs, fecha: hoyIso() }))}>Crear registro</Boton>
@@ -172,7 +214,11 @@ function Nuevo({ grupoKey, onCrear, onCancelar }: { grupoKey: string; onCrear: (
 export function Evaluaciones({ grupoKey, alumnos }: ContextoClase) {
   const registros = useRegistros(grupoKey);
   const confirmar = useConfirmar();
-  const [abierto, setAbierto] = useState<string | 'nuevo' | null>(null);
+  const deshacer = useDeshacer();
+  // En la dirección va el registro abierto: al recargar se sigue en el mismo lugar.
+  const [params, setParams] = useSearchParams();
+  const abierto = params.get('registro');
+  const setAbierto = (registro: string | null, replace = false) => setParams({ ver: 'evaluaciones', ...(registro ? { registro } : {}) }, { replace });
   const actual = registros.find((r) => r.id === abierto);
 
   if (abierto === 'nuevo') {
@@ -182,12 +228,12 @@ export function Evaluaciones({ grupoKey, alumnos }: ContextoClase) {
         onCancelar={() => setAbierto(null)}
         onCrear={async (r) => {
           await guardarRegistro(r);
-          setAbierto(r.id);
+          setAbierto(r.id, true);
         }}
       />
     );
   }
-  if (actual) return <Editor registro={actual} alumnos={alumnos} onCerrar={() => setAbierto(null)} />;
+  if (actual) return <Editor key={actual.id} registro={actual} alumnos={alumnos} onCerrar={() => setAbierto(null)} />;
 
   const ordenados = [...registros].sort((a, b) => b.fecha.localeCompare(a.fecha) || b.modificada - a.modificada);
   return (
@@ -212,7 +258,7 @@ export function Evaluaciones({ grupoKey, alumnos }: ContextoClase) {
                   <Boton
                     variante="peligro"
                     onClick={async () => {
-                      if (await confirmar({ titulo: `¿Eliminar «${r.titulo}»?`, mensaje: 'Se borran sus resultados.', aceptar: 'Eliminar', peligro: true })) await db.evaluaciones.delete(r.id);
+                      if (await confirmar({ titulo: `¿Eliminar «${r.titulo}»?`, mensaje: 'Se borran sus resultados.', aceptar: 'Eliminar', peligro: true })) deshacer(`Se eliminó «${r.titulo}».`, await borrarItem(db.evaluaciones, r.id));
                     }}
                   >
                     Eliminar

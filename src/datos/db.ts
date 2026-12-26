@@ -9,7 +9,10 @@ export const TIPOS: Record<TipoPlanificacion, { nombre: string; descripcion: str
   secuencia: { nombre: 'Secuencia didáctica', descripcion: 'Una serie de clases encadenadas para lograr criterios concretos.', icono: 'grafico' },
 };
 
-export const NIVELES_POR_DEFECTO = ['En inicio', 'En proceso', 'Logrado', 'Destacado'];
+export const NIVELES_POR_DEFECTO = ['Incipiente', 'En proceso', 'Logrado', 'Destacado'];
+
+/** Las palabras de antes: «En inicio» y «Incipiente» eran lo mismo con dos nombres. Lo ya guardado se muestra con la palabra de ahora. */
+export const nivelesActuales = (niveles: string[]) => (niveles.join() === 'En inicio,En proceso,Logrado,Destacado' ? NIVELES_POR_DEFECTO : niveles);
 
 export type FilaInstrumento = { criterioId: string; descriptores: string[] };
 export type Instrumento = {
@@ -439,15 +442,4 @@ export function estaVacia(p: Planificacion) {
   const textos = [p.titulo, p.evidencias, p.preguntaGuia, p.productoFinal, p.recursos, p.diversidad, p.notas, p.desde, p.hasta];
   const listas = [p.ucIds, p.criterios, p.contenidos, p.clases, p.instrumentos, p.metodologias];
   return textos.every((t) => !t?.trim()) && listas.every((l) => !l?.length);
-}
-
-/**
- * Borra los borradores vacíos que quedaron de tocar "Nueva planificación" y salir sin escribir nada.
- * Respeta los que se tocaron en los últimos minutos (pueden estar abiertos en otra pestaña).
- */
-export async function borrarBorradoresVacios(minutos = 10) {
-  const limite = Date.now() - minutos * 60_000;
-  const ids = (await db.planificaciones.toArray()).filter((p) => p.modificada < limite && estaVacia(p)).map((p) => p.id);
-  if (ids.length) await db.planificaciones.bulkDelete(ids);
-  return ids.length;
 }
