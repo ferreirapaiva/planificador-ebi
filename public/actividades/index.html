@@ -40,8 +40,9 @@
     --sopas:#D99100; --sopas-soft:#FFF5D6;
     --cruci:#13926F; --cruci-soft:#E3F8F1;
     --repaso:#E5552F; --repaso-soft:#FFEDE6;
-    --lengua:#2F6FD6; --lengua-soft:#E4EEFC;
-    --ciencias:#B83280; --ciencias-soft:#FBE7F3;
+    --lengua:#2563C4; --lengua-soft:#E4EEFC;
+    --ciencias:#A3266F; --ciencias-soft:#FBE7F3;
+    --juegos:#8A5A00; --evaluar:#0F7558; --aula:#B93F1C;
     --c:var(--mate); --c-soft:var(--mate-soft);
     --ok:#13926F; --err:#C42F40;
     --display:'Nunito Variable', Nunito, system-ui, sans-serif;
@@ -54,24 +55,15 @@
      (fondo liso, tarjetas redondeadas con sombra suave, pestañas en píldora). */
   .embebido body, body.embebido, .embebido{background:transparent}
   .embebido body{background:transparent; background-image:none}
-  .embebido main{max-width:none; padding:0 0 16px; gap:24px}
+  .embebido main{max-width:none; padding:0 0 16px}
   .embebido .panel{border:none; border-radius:28px; box-shadow:0 4px 16px rgb(59 45 184 / .08); padding:22px 22px 24px}
   .embebido .panel h2{font-weight:800; font-size:1.15rem}
-  .embebido .folders{display:grid; grid-template-columns:repeat(6,1fr); gap:8px; padding:0}
-  .embebido .area{grid-column:span 2}
-  .embebido .area{flex:1 1 auto; min-width:0; min-height:0; justify-content:center; white-space:nowrap; flex-direction:row; align-items:center; gap:8px; padding:9px 14px;
-    border-radius:999px; background:#fff; border:1.5px solid var(--line); box-shadow:none}
-  .embebido .area:hover{transform:none; border-color:var(--ac)}
-  .embebido .area .ic{width:26px; height:26px; border-radius:999px; flex:none}
-  .embebido .area .ic svg{width:15px; height:15px}
-  .embebido .area b{font-size:.9rem; font-weight:800; letter-spacing:0}
-  .embebido .area.sel{min-height:0; background:var(--ac); border-color:var(--ac); color:#fff}
-  .embebido .panel.activity{border:none; border-radius:28px; margin-top:0; padding-top:22px}
   .embebido .item, .embebido .opt span{border-width:1.5px; border-radius:999px}
   .embebido .opt span{padding:7px 14px}
   .embebido label.field input[type=text], .embebido label.field select, .embebido .bank-sel{border-width:1.5px; border-radius:14px}
   .embebido .group{border-top-color:var(--line)}
-  .embebido .preview{background:#EEEBFF; border-radius:28px; padding:20px; top:0}
+  .embebido .preview{background:#EEEBFF; border-radius:28px; padding:20px; position:static; max-height:none}
+  .embebido .pages{overflow:visible}
   .embebido .tabs{border-radius:999px}
   .embebido .tabs button{border-radius:999px; font-weight:800}
   .embebido .intro{background:#fff; color:var(--ink); border-radius:28px; padding:18px 22px; box-shadow:0 4px 16px rgb(59 45 184 / .08); border-left:6px solid #5B4BF5}
@@ -81,13 +73,7 @@
   /* Dentro del Planificador el marco crece con el contenido: la barra inferior y los avisos los muestra la app. */
   .embebido .mbar{display:none !important}
   .embebido #msg{display:none !important}
-  @media (max-width:900px){ .embebido main{padding:0 0 8px} .embebido #preview, .embebido #comboPanel{scroll-margin-top:140px} }
-  /* Celular: áreas en dos columnas para que los nombres no se corten */
-  @media (max-width:560px){
-    .embebido .folders{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .embebido .area{grid-column:auto; justify-content:flex-start; min-height:48px; padding:8px 12px; border-radius:16px}
-    .embebido .area b{font-size:.88rem}
-  }
+  @media (max-width:900px){ .embebido main{padding:0 0 8px} .embebido #preview{scroll-margin-top:140px} }
   /* ---------- Tema oscuro (solo en pantalla: la hoja de vista previa y el PDF siguen claros) ---------- */
   @media screen{
     html[data-theme="dark"]{ color-scheme:dark;
@@ -97,8 +83,8 @@
     html[data-theme="dark"] .item:not(.sel):not([disabled]), html[data-theme="dark"] .opt input:not(:checked) + span,
     html[data-theme="dark"] label.field input[type=text], html[data-theme="dark"] label.field select, html[data-theme="dark"] .bank-sel,
     html[data-theme="dark"] .btn.ghost, html[data-theme="dark"] .mini:not(.primary), html[data-theme="dark"] .bank-editor textarea,
-    html[data-theme="dark"] .tabs, html[data-theme="dark"] .combo-banner, html[data-theme="dark"] .comp-text, html[data-theme="dark"] .week-row select,
-    html.embebido[data-theme="dark"] .area:not(.sel), html.embebido[data-theme="dark"] .intro { background:var(--card); }
+    html[data-theme="dark"] .tabs, html[data-theme="dark"] .comp-text, html[data-theme="dark"] .week-row select,
+    html[data-theme="dark"] .area:not(.sel), html[data-theme="dark"] .barra button:not(.sel), html.embebido[data-theme="dark"] .intro { background:var(--card); }
     html.embebido[data-theme="dark"] .preview { background:var(--desk); }
     html[data-theme="dark"] .opt span::before { background:var(--card); border-color:#6b6890; }
     html[data-theme="dark"] .opt input:checked + span::before { box-shadow:inset 0 0 0 2px var(--card); }
@@ -128,14 +114,11 @@
   .vinc .chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
   .txt-area{display:block; width:100%; margin-top:6px; padding:10px 12px; border:1.5px solid var(--line); border-radius:14px; background:#fff; font:inherit; resize:vertical}
   .txt-area:focus{border-color:var(--c); outline:none}
-  .embebido .area b{white-space:normal; line-height:1.1; text-align:left}
-  .embebido .area{white-space:normal}
-  body[data-area="sopas"]{ --c:var(--sopas); --c-soft:var(--sopas-soft); }
-  body[data-area="cruci"]{ --c:var(--cruci); --c-soft:var(--cruci-soft); }
-  body[data-area="repaso"]{ --c:var(--repaso); --c-soft:var(--repaso-soft); }
   body[data-area="lengua"]{ --c:var(--lengua); --c-soft:var(--lengua-soft); }
-  body[data-area="inicial"]{ --c:var(--menta,#1fbf9a); --c-soft:var(--lengua-soft); }
   body[data-area="ciencias"]{ --c:var(--ciencias); --c-soft:var(--ciencias-soft); }
+  body[data-area="juegos"]{ --c:var(--juegos); --c-soft:var(--sopas-soft); }
+  body[data-area="evaluar"]{ --c:var(--evaluar); --c-soft:var(--cruci-soft); }
+  body[data-area="aula"]{ --c:var(--aula); --c-soft:var(--repaso-soft); }
 
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
@@ -157,46 +140,53 @@
   .logo{width:38px; height:38px; flex:none}
   .brand h1{margin:0; font-family:var(--display); font-weight:800; font-size:1.35rem; letter-spacing:-.01em; line-height:1.1}
   .brand p{margin:2px 0 0; font-size:.88rem; color:#fff; opacity:.9}
-  .combo-chip{margin-left:auto; display:flex; align-items:center; gap:8px; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.18);
-    color:#fff; border-radius:999px; padding:6px 12px 6px 8px; font-weight:700; font-size:.88rem; cursor:pointer}
-  .combo-chip b{display:inline-grid; place-items:center; min-width:24px; height:24px; border-radius:999px; background:#fff; color:var(--ink); font-size:.8rem}
-  .combo-chip[hidden]{display:none}
-
   /* ---------- Estructura ---------- */
-  main{max-width:1240px; margin:0 auto; padding:24px 24px 60px; display:grid; grid-template-columns:minmax(330px,450px) 1fr; gap:28px; align-items:start}
+  main{max-width:1240px; margin:0 auto; padding:24px 24px 60px; display:flex; flex-direction:column; gap:18px}
+  main [hidden]{display:none !important}
+  .dos{display:grid; grid-template-columns:minmax(330px,450px) minmax(0,1fr); gap:28px; align-items:start}
+  .una-col{display:flex; flex-direction:column; gap:18px}
+  .una-col > .help{margin:0}
+  #buscaCaja:not(:has(:not([hidden]))){display:none}
+  .alumnos{display:flex; flex-wrap:wrap; align-items:flex-end; gap:10px}
+  .alumnos .field{flex:1 1 170px; margin:0} .alumnos .btn{flex:1 1 200px}
+  .una{max-width:860px; width:100%; margin:0 auto; display:flex; flex-direction:column; gap:16px}
+
+  /* ---------- Barra: elegir, mis hojas, mi cuadernillo ---------- */
+  .barra{display:flex; flex-wrap:wrap; gap:8px; scroll-margin-top:90px; --c:var(--mate)}
+  .barra button{min-height:46px; padding:8px 18px; border:1.5px solid var(--line); border-radius:999px; background:#fff; font-weight:800; cursor:pointer}
+  .barra button:hover{border-color:var(--c)}
+  .barra button.sel{background:var(--mate); border-color:var(--mate); color:#fff}
+  .barra .cu{display:inline-block}
+  .volver{align-self:flex-start; min-height:44px; padding:0 4px; border:none; background:none; color:var(--c); font-weight:800; cursor:pointer}
+  html[data-theme="dark"] .volver{color:var(--ink)}
+  .act-nombre{margin:0; font-family:var(--display); font-size:1.7rem; font-weight:900; line-height:1.15; letter-spacing:-.01em}
+  .vista-t{margin:0; font-family:var(--display); font-size:1.5rem; font-weight:900; letter-spacing:-.01em}
   .controls{display:flex; flex-direction:column; gap:16px}
 
-  /* ---------- Carpetas (áreas) ---------- */
-  .folders{display:grid; grid-template-columns:repeat(3,1fr); gap:6px; align-items:end; padding:0 4px}
-  .area{--ac:var(--mate); --as:var(--mate-soft);
-    position:relative; border:none; cursor:pointer; text-align:left; padding:10px 10px 12px;
-    border-radius:14px 14px 0 0; background:var(--as); color:var(--ink);
-    display:flex; flex-direction:column; gap:6px; min-height:84px;
-    box-shadow:inset 0 4px 0 var(--ac); transition:transform .15s ease, min-height .15s ease}
-  .area[data-a="sopas"]{--ac:var(--sopas); --as:var(--sopas-soft)}
-  .area[data-a="cruci"]{--ac:var(--cruci); --as:var(--cruci-soft)}
-  .area[data-a="repaso"]{--ac:var(--repaso); --as:var(--repaso-soft)}
-  .area[data-a="lengua"]{--ac:var(--lengua); --as:var(--lengua-soft)}
-  .area[data-a="inicial"]{--ac:var(--lengua); --as:var(--lengua-soft)}
-  .area[data-a="ciencias"]{--ac:var(--ciencias); --as:var(--ciencias-soft)}
-  .area:hover{transform:translateY(-2px)}
-  .area .ic{width:30px; height:30px; border-radius:9px; display:grid; place-items:center; background:var(--ac); color:#fff}
-  .area .ic svg{width:18px; height:18px}
-  .area b{font-family:var(--display); font-weight:700; font-size:.98rem; line-height:1.1; letter-spacing:-.01em}
-  .area small{display:none}
-  .area.sel{background:var(--ac); color:#fff; min-height:96px; box-shadow:none; transform:none}
-  .area.sel .ic{background:rgba(255,255,255,.22)}
+  /* ---------- Materias y temas ---------- */
+  .filtros{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); gap:14px 28px; align-items:start}
+  .folders{display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:10px}
+  .area{--ac:var(--mate); min-height:66px; padding:10px 14px; border:2px solid var(--ac); border-radius:16px; background:#fff; text-align:left; cursor:pointer}
+  .area[data-a="lengua"]{--ac:var(--lengua)} .area[data-a="ciencias"]{--ac:var(--ciencias)} .area[data-a="juegos"]{--ac:var(--juegos)}
+  .area[data-a="evaluar"]{--ac:var(--evaluar)} .area[data-a="aula"]{--ac:var(--aula)}
+  .area b{display:block; font-family:var(--display); font-weight:900; font-size:1.05rem; line-height:1.15}
+  .area small{font-size:.86rem; font-weight:600}
+  .area.sel{background:var(--ac); color:#fff}
+  .temas{display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,235px),1fr)); gap:26px 22px; align-items:start}
+  .tema h3{margin:0 0 10px; padding-bottom:7px; border-bottom:3px solid var(--c); font-family:var(--display); font-size:1.08rem; font-weight:900}
+  .tema div{display:flex; flex-direction:column; gap:7px}
+  .tema button{min-height:44px; padding:8px 13px; border:1.5px solid transparent; border-radius:12px; background:var(--c-soft); text-align:left; font-weight:700; cursor:pointer}
+  .tema button:hover{border-color:var(--c)}
 
   .panel{background:var(--card); border:1.5px solid var(--line); border-radius:22px; box-shadow:0 6px 20px -12px rgba(27,24,64,.25); padding:18px 18px 20px}
-  .panel.activity{border:2.5px solid var(--c); border-radius:0 0 18px 18px; margin-top:-16px; padding-top:16px}
   .panel h2{margin:0 0 12px; font-family:var(--display); font-size:1.12rem; font-weight:700; letter-spacing:-.01em; display:flex; align-items:center; gap:10px}
   .panel h2 .n{flex:none; width:26px; height:26px; border-radius:999px; display:grid; place-items:center; font-size:.85rem; font-weight:800; background:var(--c); color:#fff}
   .panel .lead{margin:-6px 0 12px; color:var(--muted); font-size:.92rem}
 
   .items{display:flex; flex-wrap:wrap; gap:8px}
-  .grado-bar{background:var(--card); border:1.5px solid var(--line); border-radius:18px; padding:12px 14px 10px; margin-bottom:12px; --c:var(--mate)}
-  .grado-bar > b{display:block; margin:0 0 8px; font-family:var(--display); font-size:1rem}
-  .grado-bar .item{padding:7px 14px; min-width:56px}
+  .grado-bar b{display:block; margin-bottom:6px; font-weight:800}
+  .grado-bar{--c:var(--mate)}
+  .grado-bar .item{padding:7px 12px; min-width:48px; min-height:46px}
   .grado-bar .help{margin-top:8px}
   .item{border:2px solid var(--line); background:#fff; border-radius:12px; padding:9px 14px; font-weight:700; cursor:pointer; transition:border-color .15s, background .15s}
   .item:hover:not([disabled]){border-color:var(--c)}
@@ -268,7 +258,11 @@
   .combo-list li .row::before{content:counter(c); flex:none; width:24px; height:24px; border-radius:7px; background:var(--desk); display:grid; place-items:center; font-size:.8rem; font-weight:700}
   .combo-list li .txt{flex:1; min-width:0; margin-left:4px}
   .combo-list li small{display:block; color:var(--muted)}
-  .combo-list li .mini{padding:4px 9px}
+  .combo-list li .row{flex-wrap:wrap}
+  .combo-list li .txt{flex:1 1 150px}
+  .combo-list li .mini{min-height:40px; padding:4px 11px}
+  .combo-list .dia{min-height:40px; padding:4px 8px; border:1.5px solid var(--line); border-radius:11px; background:var(--card); font-weight:700}
+  #cuModos{margin-bottom:8px}
   #comboClear{margin-top:12px}
 
   /* ---------- Vista previa ---------- */
@@ -278,8 +272,9 @@
   .tabs button{border:none; background:none; padding:7px 14px; border-radius:9px; cursor:pointer; font-weight:700; color:var(--muted)}
   .tabs button.sel{background:#5B4BF5; color:#fff}
   .meta{color:var(--muted); font-size:.9rem; font-weight:700}
-  .combo-banner{background:#fff; border-left:5px solid var(--sopas); border-radius:10px; padding:9px 12px; margin-bottom:12px; font-size:.92rem; display:flex; gap:10px; align-items:center; flex-wrap:wrap}
-  .combo-banner[hidden]{display:none}
+  .acciones{margin-bottom:14px}
+  .acciones .actions{margin-top:0}
+  .acciones .actions + .summary{margin-top:10px}
   .pages{display:flex; flex-direction:column; gap:18px; align-items:center; overflow:auto; padding:2px 4px 8px; flex:1; min-height:0}
   .page{width:100%; max-width:620px; background:#fff; border-radius:3px; box-shadow:0 1px 2px rgba(22,34,63,.12), 0 10px 24px -8px rgba(22,34,63,.25)}
   .page svg{display:block; width:100%; height:auto}
@@ -288,7 +283,11 @@
   .mbar{display:none}
 
   @media (max-width:900px){
-    main{grid-template-columns:1fr; padding:16px 14px 110px; gap:20px}
+    main{padding:16px 14px 110px}
+    .dos{grid-template-columns:minmax(0,1fr); gap:20px}
+    .folders{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .barra{scroll-margin-top:140px}
+    .mbar.no{display:none}
     .preview{position:static; max-height:none}
     .pages{overflow:visible}
     .top-in{padding:12px 14px}
@@ -297,12 +296,18 @@
       background:rgba(255,255,255,.96); border-top:1px solid var(--line); backdrop-filter:blur(6px)}
     .mbar .btn{flex:1; padding:12px 10px}
   }
+  @media (max-width:560px){
+    .folders{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .barra{flex-wrap:nowrap; gap:6px}
+    .barra button{flex:1 1 auto; padding:8px 6px; font-size:.95rem}
+    .barra .lg{display:none}
+    .barra .cu::first-letter{text-transform:uppercase}
+    .grado-bar .items{gap:5px; flex-wrap:nowrap}
+    .grado-bar .item{flex:1 1 auto; min-width:0; padding:7px 4px}
+    .combo-list li .txt{flex:1 1 calc(100% - 40px)}
+    .temas{grid-template-columns:minmax(0,1fr); gap:20px}
+  }
   @media (max-width:430px){
-    .folders{gap:4px; padding:0}
-    .area{padding:8px 7px 10px; min-height:76px}
-    .area.sel{min-height:86px}
-    .area b{font-size:.82rem}
-    .area .ic{width:26px; height:26px}
     .row2{grid-template-columns:1fr}
     /* Botones secundarios uno debajo del otro: con dos por fila el texto quedaba en tres renglones */
     .actions.two{flex-direction:column}
@@ -319,8 +324,6 @@
   .week-row span{background:var(--desk); border-radius:9px; padding:9px 10px; text-align:center; font-size:.92rem}
   .week-row select{width:100%; padding:10px 12px; border:2px solid var(--line); border-radius:11px; background:#fff}
   .week-row select:focus{border-color:var(--c); outline:none}
-  .week-tip{margin:10px 0 0}
-  .busca{margin:0 0 14px}
   .busca label{display:block; font-weight:800; margin-bottom:6px}
   .busca input{width:100%; min-height:46px; padding:8px 16px; border:1.5px solid var(--line); border-radius:14px; background:var(--card,#fff); color:var(--ink); font:inherit}
   .busca input:focus{outline:2px solid #5B4BF5; outline-offset:-2px}
@@ -336,11 +339,9 @@
   .act-desc:empty{display:none}
   .help{margin:8px 0 0; font-size:.86rem; color:var(--muted)}
   .help[hidden], .help:empty{display:none}
-  .panel.final{border:2.5px solid #5B4BF5}
-  .summary{margin:-4px 0 0; font-size:.98rem; font-weight:700}
+    .summary{margin:10px 0 0; font-size:.98rem; font-weight:700}
   .actions.two{margin-top:10px}
   .actions.two .btn{flex:1 1 0; padding:11px 10px; font-size:.92rem; white-space:normal; line-height:1.2}
-  .more-title{margin:10px 2px -6px; font-family:var(--display); font-size:1rem; color:var(--muted); font-weight:700}
   .fold{padding:0}
   .fold summary{list-style:none; cursor:pointer; padding:16px 44px 16px 18px; position:relative; display:flex; flex-direction:column; gap:2px}
   .fold summary::-webkit-details-marker{display:none}
@@ -374,52 +375,91 @@
       <h1>Hojas de actividades</h1>
       <p>Elegí la actividad, ajustala y descargala en PDF lista para imprimir.</p>
     </div>
-    <button type="button" class="combo-chip" id="comboChip" hidden><b id="comboCount">0</b> en la hoja combinada</button>
   </div>
 </header>
 
-<main>
-  <section class="controls" aria-label="Opciones de la hoja">
-    <div class="vinc" id="vinc" hidden></div>
-    <div class="intro" id="intro" hidden>
-      <b>Cómo se usa</b>
-      <p>Seguí los pasos del 1 al 3. El título, el tamaño de letra, las versiones y lo demás están en «Más opciones», por si los necesitás. A la derecha ves la hoja tal como se va a imprimir, y se actualiza con cada cambio.</p>
-      <button type="button" class="mini" id="introOk">Entendido</button>
-    </div>
-    <div>
-      <div class="grado-bar" aria-label="Grado">
-        <b>¿Para qué grado?</b>
-        <div class="items" id="grados" role="group" aria-label="Elegí el grado"></div>
-        <p class="help" id="gradoHelp"></p>
+<main data-vista="elegir">
+  <nav class="barra" id="barra" aria-label="Hojas de actividades">
+    <button type="button" data-v="elegir">Elegir<span class="lg"> una hoja</span></button>
+    <button type="button" data-v="mias">Mis hojas</button>
+    <button type="button" data-v="cuad"><span class="lg">Mi </span><span class="cu">cuadernillo</span> (<span id="comboCount">0</span>)</button>
+  </nav>
+  <div class="vinc" id="vinc" hidden></div>
+
+  <!-- 1. Elegir: grado, materia y hoja -->
+  <section id="vElegir" aria-label="Elegir una hoja">
+    <div class="una-col">
+      <div class="intro" id="intro" hidden>
+        <b>Cómo se usa</b>
+        <p>Elegí el grado, la materia y la hoja. Después la ajustás y la descargás en PDF. Si querés juntar varias, agregalas a «Mi cuadernillo».</p>
+        <button type="button" class="mini" id="introOk">Entendido</button>
       </div>
-      <div class="busca">
-        <label for="buscaAct">Buscar una actividad</label>
-        <input type="search" id="buscaAct" autocomplete="off" placeholder="Ej.: fracciones, tildes, mapa, reloj…">
-        <div class="items" id="buscaRes" role="group" aria-label="Actividades encontradas" hidden></div>
+      <div class="filtros">
+        <div class="grado-bar">
+          <b id="gradoT">Mi grado</b>
+          <div class="items" id="grados" role="group" aria-labelledby="gradoT"></div>
+        </div>
+        <div class="busca">
+          <label for="buscaAct">Buscar una hoja</label>
+          <input type="search" id="buscaAct" autocomplete="off" placeholder="Ej.: fracciones, tildes, mapa, reloj…">
+        </div>
+      </div>
+      <div class="busca" id="buscaCaja">
+        <div class="items" id="buscaRes" role="group" aria-label="Hojas encontradas" hidden></div>
         <p class="help" id="buscaNada" role="status" hidden></p>
       </div>
-      <div class="folders" id="areas" role="tablist" aria-label="Áreas"></div>
-      <div class="panel activity">
-        <h2><span class="n">1</span>Elegí la actividad</h2>
-        <div class="items" id="items"></div>
-        <p class="act-desc" id="actDesc"></p>
-      </div>
+      <p class="help" id="gradoHelp"></p>
+      <nav class="folders" id="areas" aria-label="Materias"></nav>
+      <div class="temas" id="items"></div>
+      <div id="bancoEvaluar"></div>
     </div>
+  </section>
 
-    <div class="panel" id="optsPanel">
-      <h2><span class="n">2</span>Ajustá los ejercicios</h2>
-      <div id="opts"></div>
-      <div class="row2">
-        <label class="field"><span id="countLabel">Cantidad de ejercicios</span>
-          <select id="count"></select>
-        </label>
-        <label class="field" id="orderField">Orden
-          <select id="order">
-            <option value="facil">De fácil a difícil</option>
-            <option value="mezcla">Mezclados</option>
-          </select>
-        </label>
-      </div>
+  <!-- 2. Mis hojas: guardadas y descargadas -->
+  <section class="una" id="vMias" aria-label="Mis hojas" hidden>
+    <h2 class="vista-t">Mis hojas</h2>
+    <div class="panel">
+      <h2>Guardadas</h2>
+      <ul class="fav-list" id="favList"></ul>
+    </div>
+    <div class="panel">
+      <h2>Descargadas hace poco</h2>
+      <ul class="fav-list" id="histList"></ul>
+      <button class="mini danger" id="histClear" type="button" style="margin-top:12px" hidden>Vaciar esta lista</button>
+    </div>
+  </section>
+
+  <div class="dos" id="vHoja" hidden>
+    <section class="controls" aria-label="Opciones de la hoja">
+      <!-- 3. Ajustar la hoja elegida -->
+      <div class="controls" id="vAjustar">
+        <button type="button" class="volver" id="volver">← Volver a elegir</button>
+        <div>
+          <h2 class="act-nombre" id="actNombre"></h2>
+          <p class="act-desc" id="actDesc"></p>
+        </div>
+        <div class="panel" id="optsPanel">
+          <div class="row2 first">
+            <label class="field" id="nivelField">Dificultad
+              <select id="nivel">
+                <option value="propio">Según lo marcado</option>
+                <option value="facil">Fácil</option>
+                <option value="dificil">Difícil</option>
+                <option value="ambos">Las dos: fácil y difícil</option>
+              </select>
+            </label>
+            <label class="field"><span id="countLabel">Cantidad de ejercicios</span>
+              <select id="count"></select>
+            </label>
+          </div>
+          <p class="help" id="nivelHelp" hidden></p>
+          <div id="opts"></div>
+          <label class="field" id="orderField">Orden
+            <select id="order">
+              <option value="facil">De fácil a difícil</option>
+              <option value="mezcla">Mezclados</option>
+            </select>
+          </label>
       <label class="field" id="dibujosField" hidden>Dibujos
         <select id="dibujos">
           <option value="color">A color</option>
@@ -427,20 +467,17 @@
         </select>
       </label>
       <p class="help" id="dibujosHelp" hidden>Está elegido «Blanco y negro» en la versión adaptada: los dibujos salen para pintar.</p>
-    </div>
+        </div>
 
-    <details class="panel fold" id="encPanel">
-      <summary><span class="fold-t">Más opciones: título y consigna</span><span class="fold-d">Ya vienen escritos; cambialos si querés</span></summary>
+        <details class="panel fold" id="masPanel">
+          <summary><span class="fold-t">Más ajustes</span><span class="fold-d">Título, letra, papel, versiones, escuela, versión adaptada y respuestas</span></summary>
       <label class="field">Título
         <input type="text" id="title" maxlength="60">
       </label>
       <label class="field">Consigna <span class="hint">· la indicación que lee el alumno</span>
         <input type="text" id="consigna" maxlength="120">
       </label>
-    </details>
-
-    <details class="panel fold" id="formatoPanel">
-      <summary><span class="fold-t">Más opciones: formato</span><span class="fold-d">Papel, letra, versiones, nivel, escuela, versión adaptada y respuestas</span></summary>
+    
       <div class="row2 first">
         <label class="field">Tipo de hoja
           <select id="sheetType">
@@ -477,15 +514,6 @@
         </label>
       </div>
       <p class="help" id="versionsHelp" hidden>Cada versión tiene los mismos tipos de ejercicio con otros números, para que no se copien.</p>
-      <label class="field">Nivel de dificultad
-        <select id="nivel">
-          <option value="propio">Como lo configuré arriba</option>
-          <option value="facil">Fácil</option>
-          <option value="dificil">Difícil</option>
-          <option value="ambos">Las dos versiones: fácil y difícil</option>
-        </select>
-      </label>
-      <p class="help" id="nivelHelp" hidden></p>
       <details class="subfold" id="escDet">
         <summary>Encabezado de la escuela <span class="hint">· nombre, grupo y docente ya completados</span></summary>
         <div class="row2 first">
@@ -504,45 +532,87 @@
         <p class="help">Sirve para alumnos con dificultades de lectura o baja visión, y para fotocopiar sin gastar tinta.</p>
       </details>
       <label class="check"><input type="checkbox" id="withKey" checked> Agregar al final la hoja de respuestas para el docente</label>
-    </details>
-
-    <div class="panel final">
-      <h2><span class="n">3</span>Descargá</h2>
-      <p class="summary" id="summary"></p>
-      <div class="actions">
-        <button class="btn primary" id="download" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5"/><path d="M5 20h14"/></svg>
-          Descargar PDF</button>
-      </div>
-      <div class="actions two" id="alumnosRow" hidden>
-        <label class="field" style="margin:0">Ejercicios
+    
+        </details>
+      <div class="alumnos" id="alumnosRow" hidden>
+        <label class="field">Ejercicios
           <select id="porAlumnoModo"><option value="iguales">Iguales para todos</option><option value="distintos">Distintos para cada uno</option></select>
         </label>
         <button class="btn ghost" id="dlAlumnos" type="button"><span id="dlAlumnosTxt">Una hoja por alumno</span></button>
       </div>
-      <div class="actions two">
-        <button class="btn ghost" id="regen" type="button">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg>
-          <span id="regenTxt">Cambiar los ejercicios</span></button>
-        <button class="btn add" id="addCombo" type="button">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-          Sumar a la hoja combinada</button>
+        <details class="panel fold" id="favPanel">
+          <summary><span class="fold-t">Guardar en Mis hojas</span><span class="fold-d">Para repetirla otro día con los mismos ajustes</span></summary>
+          <div class="fav-new">
+        <input type="text" id="favName" maxlength="50" placeholder="Nombre (por ejemplo: Sumas de los lunes)" aria-label="Nombre de la hoja">
+        <button type="button" class="btn primary" id="favSave">Guardar esta hoja</button>
+      </div>
+        </details>
+        <div id="bancoAjustar"></div>
+      </div>
+
+      <!-- 4. Mi cuadernillo: varias hojas en un solo PDF -->
+      <div class="controls" id="vCuad" hidden>
+        <h2 class="vista-t">Mi cuadernillo</h2>
+        <div class="panel">
+          <p class="lead" id="comboHint">Juntá varias hojas y descargalas en un solo PDF. Elegí una hoja y tocá «Agregar a mi cuadernillo», o sumala desde acá abajo.</p>
+          <div class="opts" id="cuModos" role="group" aria-label="Cómo van las hojas">
+            <label class="opt"><input type="radio" name="cuModo" value="seguidas"><span>Todas seguidas</span></label>
+            <label class="opt"><input type="radio" name="cuModo" value="dias"><span>Una para cada día</span></label>
+          </div>
+          <ol class="combo-list" id="comboList"></ol>
+          <button class="mini danger" id="comboClear" type="button" hidden>Vaciar el cuadernillo</button>
+        </div>
+        <div class="panel">
+          <h2>Sumar una hoja</h2>
+          <label class="field">Hoja
+            <select id="cuHoja"></select>
+          </label>
+          <label class="check"><input type="checkbox" id="cuCorta"> Corta (pocos ejercicios), para tarea</label>
+          <button class="btn add wide" id="cuSumar" type="button">Sumar al cuadernillo</button>
+        </div>
+        <div class="panel">
+          <label class="field">Papel
+            <select id="cuPapel"><option value="entera">Hoja entera</option><option value="media">Media hoja (2 por A4)</option></select>
+          </label>
+          <p class="help" id="cuPapelHelp"></p>
+          <label class="check"><input type="checkbox" id="cuKey"> Agregar al final las hojas de respuestas</label>
+        </div>
       </div>
       <div class="msg" id="msg" role="status" aria-live="polite"></div>
-    </div>
+    </section>
 
-    <h3 class="more-title">Para juntar varias actividades</h3>
-
-    <details class="panel fold" id="favPanel">
-      <summary><span class="fold-t">Fichas favoritas</span><span class="fold-d" id="favSub">Guardá una ficha con sus ajustes para repetirla</span></summary>
-      <p class="lead">Armá la ficha como la querés y guardala con un nombre. Después la abrís con un toque.</p>
-      <div class="fav-new">
-        <input type="text" id="favName" maxlength="50" placeholder="Nombre de la ficha (por ejemplo: Sumas de los lunes)">
-        <button type="button" class="btn primary" id="favSave">Guardar esta ficha</button>
+    <section class="preview" id="preview" aria-label="Vista previa">
+      <div class="acciones" id="accHoja">
+        <div class="actions">
+          <button class="btn primary" id="download" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5"/><path d="M5 20h14"/></svg>
+          Descargar PDF</button>
+          <button class="btn add" id="addCombo" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          Agregar a mi cuadernillo</button>
+          <button class="btn ghost" id="regen" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg>
+          <span id="regenTxt">Cambiar los ejercicios</span></button>
+        </div>
+        <p class="summary" id="summary"></p>
       </div>
-      <ul class="fav-list" id="favList"></ul>
-    </details>
+      <div class="acciones" id="accCuad" hidden>
+        <div class="actions">
+          <button class="btn primary" id="comboDownload" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5"/><path d="M5 20h14"/></svg>
+          Descargar el cuadernillo</button>
+        </div>
+      </div>
+      <div class="preview-head">
+        <div class="tabs">
+          <button type="button" id="tabStudent" class="sel">Hoja del alumno</button>
+          <button type="button" id="tabKey">Hoja de respuestas</button>
+        </div>
+        <span class="meta" id="meta"></span>
+      </div>
+      <div class="pages" id="pages"></div>
+    </section>
+  </div>
 
-    <details class="panel fold" id="bancoPanel">
+  <details class="panel fold" id="bancoPanel">
       <summary><span class="fold-t">Mi banco de preguntas</span><span class="fold-d" id="bancoSub">Preguntas tuyas para usar en hojas, evaluaciones y tickets</span></summary>
       <p class="lead">Escribí tus preguntas una sola vez, con un tema. Después las podés usar en la hoja «Preguntas de mi banco», en las evaluaciones y en los tickets de salida.</p>
       <div class="fav-new">
@@ -559,82 +629,6 @@
       </label>
       <ul class="fav-list" id="pgList"></ul>
     </details>
-
-    <details class="panel fold" id="histPanel">
-      <summary><span class="fold-t">Historial de hojas</span><span class="fold-d" id="histSub">Las hojas que descargaste, para volver a armarlas</span></summary>
-      <p class="lead">Cada hoja que descargás queda acá con sus ajustes. Podés volver a armarla o guardarla en tus fichas favoritas.</p>
-      <ul class="fav-list" id="histList"></ul>
-      <button class="mini danger" id="histClear" type="button" hidden>Vaciar el historial</button>
-    </details>
-
-    <details class="panel fold" id="pkPanel">
-      <summary><span class="fold-t">Paquete de la semana</span><span class="fold-d">Una hoja para cada día, todas en un solo PDF</span></summary>
-      <p class="lead">Elegí qué hoja va cada día, entre tus fichas favoritas y las hojas recientes. Se arma un solo PDF con todas, con el día en el título de cada una.</p>
-      <label class="field">Días
-        <select id="pkLen"><option value="4">Lunes a jueves</option><option value="5">Lunes a viernes</option></select>
-      </label>
-      <div class="week-days" id="pkDays"></div>
-      <div class="actions">
-        <button class="btn primary" id="pkBuild" type="button">Descargar el paquete</button>
-      </div>
-      <div class="msg" id="pkMsg" role="status" aria-live="polite"></div>
-    </details>
-
-    <details class="panel fold" id="comboPanel">
-      <summary><span class="fold-t">Hoja combinada</span><span class="fold-d" id="comboSub">Varias actividades distintas en un solo PDF</span></summary>
-      <p class="lead" id="comboHint">Armá una actividad y tocá "Sumar a la hoja combinada". Repetí con las que quieras: se guardan acá en orden. Cada una empieza en una hoja nueva.</p>
-      <ol class="combo-list" id="comboList"></ol>
-      <div class="actions" id="comboActions" hidden>
-        <button class="btn ghost" id="comboView" type="button">Ver todo junto</button>
-        <button class="btn primary" id="comboDownload" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5"/><path d="M5 20h14"/></svg>
-          Descargar combinada</button>
-      </div>
-      <button class="mini danger" id="comboClear" type="button" hidden>Vaciar la hoja combinada</button>
-    </details>
-
-    <details class="panel fold" id="weekPanel">
-      <summary><span class="fold-t">Tarea de la semana</span><span class="fold-d">Una actividad corta para cada día</span></summary>
-      <p class="lead">Elegí qué va cada día. Cada actividad sale con las opciones que le hayas puesto en el paso 2.</p>
-      <div class="row2 first">
-        <label class="field">Días
-          <select id="weekLen">
-            <option value="4">Lunes a jueves</option>
-            <option value="5">Lunes a viernes</option>
-          </select>
-        </label>
-        <label class="field">Largo
-          <select id="weekSize">
-            <option value="corta">Corta (pocos ejercicios)</option>
-            <option value="normal">La cantidad del paso 2</option>
-          </select>
-        </label>
-      </div>
-      <div class="week-days" id="weekDays"></div>
-      <p class="hint week-tip">Con papel "Media hoja" entran dos días por A4.</p>
-      <div class="actions">
-        <button class="btn ghost" id="weekBuild" type="button">Armar la semana</button>
-      </div>
-      <div class="actions" id="weekReady" hidden>
-        <button class="btn ghost" id="weekView" type="button">Ver la semana</button>
-        <button class="btn primary" id="weekDownload" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5"/><path d="M5 20h14"/></svg>
-          Descargar semana</button>
-      </div>
-      <div class="msg" id="weekMsg" role="status" aria-live="polite"></div>
-    </details>
-  </section>
-
-  <section class="preview" id="preview" aria-label="Vista previa">
-    <div class="preview-head">
-      <b class="pv-title">Vista previa</b>
-      <div class="tabs" role="tablist">
-        <button type="button" id="tabStudent" class="sel">Hoja del alumno</button>
-        <button type="button" id="tabKey">Hoja de respuestas</button>
-      </div>
-      <span class="meta" id="meta"></span>
-    </div>
-    <div class="combo-banner" id="comboBanner" hidden><span id="bannerTxt">Estás viendo la hoja combinada completa.</span> <button type="button" class="mini" id="comboBack">Volver a la actividad</button></div>
-    <div class="pages" id="pages"></div>
-  </section>
 </main>
 
 <div class="mbar">
@@ -1752,41 +1746,63 @@ function save(){
 }
 
 /* ================= Menús ================= */
-const ICONS={
-  mate:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 4v6M4 7h6M14 7h6M5 15l4 4M9 15l-4 4M14 15h6M14 19h6"/></svg>',
-  sopas:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg>',
-  cruci:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9h12v6H3zM9 3h6v18H9z"/></svg>',
-  repaso:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 7 2 2 4-4M4 16l2 2 4-4M14 7h6M14 16h6"/></svg>',
-};
 function renderAreas(){
   const box=$('areas'); box.innerHTML='';
   document.body.dataset.area=state.area;
   CATALOG.forEach(a=>{
-    if (OPT.grado && typeof paraGrado==='function' && a.items.every(i=>!paraGrado(i.id))) return;   // carpeta sin actividades para este grado
+    const n=a.items.filter(i=>paraGrado(i.id)).length; if (!n) return;   // materia sin hojas para este grado
     const b=document.createElement('button'); b.type='button';
-    b.className='area'+(a.id===state.area?' sel':''); b.dataset.a=a.id;
-    b.setAttribute('role','tab'); b.setAttribute('aria-selected', a.id===state.area);
-    b.innerHTML=`<span class="ic" aria-hidden="true">${ICONS[a.icon]}</span><b>${a.name}</b><small>${a.desc}</small>`;
-    b.onclick=()=>{ state.area=a.id; renderAreas(); renderItems(); };
+    b.className='area'+(a.id===state.area?' sel':''); b.dataset.a=a.id; b.setAttribute('aria-pressed', a.id===state.area);
+    b.innerHTML=`<b>${a.name}</b><small>${n} ${n===1?'hoja':'hojas'}</small>`;
+    b.onclick=()=>{ state.area=a.id; renderAreas(); renderItems(); box.querySelector('.sel').focus(); };
     box.appendChild(b);
   });
 }
 function renderItems(){
-  const area=CATALOG.find(a=>a.id===state.area), box=$('items'); box.innerHTML='';
-  area.items.forEach(it=>{
-    const b=document.createElement('button'); b.type='button';
-    b.className='item'+(it.id===state.activity?' sel':'');
-    b.innerHTML = it.name + (it.ready?'':'<span class="soon">Pronto</span>');
-    if (!it.ready) b.disabled=true;
-    else b.onclick=()=>selectActivity(it.id);
-    box.appendChild(b);
+  const area=CATALOG.find(a=>a.id===state.area), box=$('items'), visibles=area.items.filter(it=>paraGrado(it.id)); box.innerHTML='';
+  [...new Set(visibles.map(it=>it.tema))].forEach(t=>{
+    const s=document.createElement('section'); s.className='tema'; s.innerHTML=`<h3>${t}</h3><div></div>`;
+    visibles.filter(it=>it.tema===t).forEach(it=>{
+      const b=document.createElement('button'); b.type='button'; b.textContent=it.name; b.title=DESC[it.id]||'';
+      b.onclick=()=>abrirHoja(it.id); s.lastChild.appendChild(b); });
+    box.appendChild(s);
   });
+  ubicarBanco();
 }
+
+/* ================= Vistas: elegir, ajustar, mis hojas y mi cuadernillo ================= */
+/* El banco de preguntas aparece en «Evaluar» y al ajustar las hojas que lo usan */
+function ubicarBanco(){
+  const p=$('bancoPanel'), enAjustar=state.vista==='ajustar' && ['misPreguntas','evaluacion','tickets'].includes(state.activity);
+  p.hidden=!(enAjustar || (state.vista==='elegir' && state.area==='evaluar'));
+  const lugar=$(enAjustar?'bancoAjustar':'bancoEvaluar'); if (p.parentNode!==lugar) lugar.appendChild(p);
+}
+function mostrar(v){
+  const cambia=!!state.vista && state.vista!==v; state.vista=v;
+  $('vElegir').hidden=v!=='elegir'; $('vMias').hidden=v!=='mias'; $('vHoja').hidden=!(v==='ajustar'||v==='cuad');
+  $('vAjustar').hidden=$('accHoja').hidden=v!=='ajustar'; $('vCuad').hidden=v!=='cuad'; $('accCuad').hidden=v!=='cuad' || !combo.length;
+  $('barra').querySelectorAll('button').forEach(b=>{ const s=b.dataset.v===v; b.classList.toggle('sel',s); if (s) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
+  document.querySelector('.mbar').classList.toggle('no', $('vHoja').hidden);
+  ubicarBanco(); if (v==='cuad') renderCombo(); if (!$('vHoja').hidden) renderPreview();
+  if (cambia && window.avisar) window.avisar();
+  if (cambia && $('barra').getBoundingClientRect) $('barra').scrollIntoView({ block:'start' });
+}
+/* El botón «atrás» del navegador (o del celular) vuelve a la lista de hojas */
+let conAtras=false;
+try{ history.replaceState(null,''); }catch(e){}
+function irA(v){
+  if (v==='elegir' && conAtras){ history.back(); return; }
+  try{ if (v!=='elegir' && state.vista==='elegir' && !conAtras){ history.pushState({ hojas:v },''); conAtras=true; } else if (conAtras) history.replaceState({ hojas:v },''); }catch(e){}
+  mostrar(v);
+}
+window.addEventListener('popstate', e=>{ const v=e.state && e.state.hojas; conAtras=!!v; mostrar(v||'elegir'); });
+$('barra').querySelectorAll('button').forEach(b=>{ b.onclick=()=>irA(b.dataset.v); });
+$('volver').onclick=()=>irA('elegir');
+function abrirHoja(id){ state.area=CATALOG.find(a=>a.items.some(i=>i.id===id)).id; renderAreas(); selectActivity(id); save(); irA('ajustar'); }
 function selectActivity(id){
-  state.previewCombo=false;
   state.activity=id; ensurePer(id);
   renderItems(); renderOptions(); renderSheetFields(); regenerate();
-  $('actDesc').textContent=DESC[id]||'';
+  $('actNombre').textContent=nombreActividad(id); $('actDesc').textContent=DESC[id]||'';
   $('regenTxt').textContent = ['sopaN','sopaL','crucigrama','unir','completar','vf','ordenar'].includes(id) ? 'Mezclar de nuevo' : 'Cambiar los ejercicios';
   $('regen').hidden = id==='comprension';
   if (typeof syncNivelUI==='function') syncNivelUI();
@@ -3195,7 +3211,6 @@ CATALOG.splice(1,0,{ id:'lengua', name:'Lengua', icon:'lengua', desc:'Palabras y
   { id:'clases', name:'Clases de palabras', ready:true },
   { id:'verbos', name:'Verbos', ready:true },
   { id:'ahorcado', name:'Ahorcado', ready:true } ] });
-ICONS.lengua='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19 8.5 5 14 19M5.3 14h6.4M17 9h4M17 13h4M17 17h4"/></svg>';
 const SINO=[{v:'si',t:'Sí'},{v:'no',t:'No'}];
 Object.assign(ACTIVITIES, {
   ortografia:{ title:'Ortografía', consigna:'Completá las palabras o marcá la que está bien escrita.', cols:2,
@@ -3561,7 +3576,6 @@ CATALOG.splice(CATALOG.findIndex(a=>a.id==='sopas'),0,{ id:'ciencias', name:'Cie
   { id:'cadenas', name:'Cadenas alimentarias', ready:true },
   { id:'lineas', name:'Líneas de tiempo', ready:true },
   { id:'mapas', name:'Mapas mudos', ready:true } ] });
-ICONS.ciencias='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5.2 9.2A1.8 1.8 0 0 0 6.4 21h11.2a1.8 1.8 0 0 0 1.6-2.8L14 9V3M7.5 15h9"/></svg>';
 Object.assign(ACTIVITIES, {
   esquemas:{ title:'Esquemas para rotular', consigna:'Escribí el nombre de cada parte.', single:true, cols:1,
     count:{ label:'Cantidad de esquemas', options:[1,2,3], def:2 }, groups:[
@@ -3951,7 +3965,7 @@ BLOCKS.tarjetas = { full:true,
 GEN.hojaEscuela = function(sel,count){
   const hay=OPT.esc.escuela||OPT.esc.grupo||OPT.esc.docente;
   return { kind:'blocks', cols:1, sinRespuestas:true, items:Array.from({length:count},()=>({ type:'hojaBase', tipo:sel.tipo })), keyItems:SIN_RESP,
-    warn: hay ? '' : 'Completá "Encabezado de la escuela" en «Más opciones: formato» para que aparezcan la escuela, el grupo y la docente.' };
+    warn: hay ? '' : 'Completá "Encabezado de la escuela" en «Más ajustes» para que aparezcan la escuela, el grupo y la docente.' };
 };
 BLOCKS.hojaBase = { full:true,
   h:(it,w)=> areaAvail(false)-6,
@@ -4436,24 +4450,14 @@ function describeData(act, d){
   return its.length+' ejercicios';
 }
 function renderPreview(){
-  if (state.previewWeek && state.week && state.week.length){
-    $('comboBanner').hidden=false; $('bannerTxt').textContent='Estás viendo la tarea de la semana.';
-    const pages=weekPages(state.week, state.view==='key');
-    $('pages').innerHTML = pages.map(p=>`<div class="page">${toSVG(p)}</div>`).join('');
-    $('meta').textContent = `${state.week.length} días, ${weekPages(state.week,false).length} hojas`;
+  if (state.vista==='cuad'){
+    const l=combo.length;
+    $('accCuad').hidden=!l;
+    $('pages').innerHTML = l ? paginasCuad(state.view==='key').map(p=>`<div class="page">${toSVG(p)}</div>`).join('') : '<p class="help">Acá vas a ver las hojas de tu cuadernillo.</p>';
+    const n=paginasCuad(false).length;
+    $('meta').textContent = l ? `${l} ${l===1?'actividad':'actividades'}, ${n} ${n===1?'hoja':'hojas'}` : '';
     return;
   }
-  state.previewWeek=false;
-  if (state.previewCombo && combo.length){
-    $('bannerTxt').textContent='Estás viendo la hoja combinada completa.';
-    $('comboBanner').hidden=false;
-    const pages=combo.flatMap(sn=>sheetPages(sn, state.view==='key'));
-    $('pages').innerHTML = pages.map(p=>`<div class="page">${toSVG(p)}</div>`).join('');
-    const n=combo.reduce((t,sn)=>t+sheetPages(sn,false).length,0);
-    $('meta').textContent = `${combo.length} actividades, ${n} hojas`;
-    return;
-  }
-  state.previewCombo=false; $('comboBanner').hidden=true;
   if (!state.data) return;
   $('pages').innerHTML = layout(state.view==='key').map(p=>`<div class="page">${toSVG(p)}</div>`).join('');
   const hojas=layout(false), n=hojas.length, d=state.data, conDib=hojas.some(p=>p.els.some(e=>e.t==='img'));
@@ -4470,7 +4474,7 @@ function hex(c){ c=(c||'#000000').replace('#',''); if(c.length===3)c=c.split('')
 function buildPDF(snaps, week){
   const { jsPDF } = window.jspdf;
   const all=[];
-  if (week){ all.push(...weekPages(snaps,false)); if ($('withKey').checked) all.push(...weekPages(snaps,true)); }
+  if (week){ all.push(...weekPages(snaps,false)); if ($('withKey').checked) all.push(...weekPages(snaps.filter(sn=>!(sn.data && sn.data.sinRespuestas) && !sn.noKey),true)); }
   else {
     snaps.forEach(sn=> all.push(...sheetPages(sn,false)));
     if ($('withKey').checked) snaps.filter(sn=>!(sn.data && sn.data.sinRespuestas) && !sn.noKey).forEach(sn=> all.push(...sheetPages(sn,true)));
@@ -4530,7 +4534,7 @@ function flash(text,kind){
   const m=$('msg'); m.textContent=text; m.className='msg '+(kind||''); clearTimeout(flashT); flashT=setTimeout(()=>{m.textContent='';},4000); }
 
 /*
- * El nivel (fácil o difícil) ajusta la dificultad sin cambiar lo que se eligió en el paso 2.
+ * El nivel (fácil o difícil) ajusta la dificultad sin cambiar lo que se eligió en las opciones.
  * - Lo que define QUÉ se trabaja (tipos de ejercicio, operaciones, temas, columnas…) nunca se toca.
  * - En las listas de dificultad (cifras, divisores, direcciones…) se queda con lo elegido que
  *   corresponde al nivel; si no coincide nada, se respeta lo elegido.
@@ -4579,7 +4583,6 @@ function buildData(actId, P, count, nivel='propio'){
   return (res[0] && res[0].type) ? { kind:'blocks', cols:A.cols||2, items:res, warn:res.aviso||'' } : { kind:'ops', list:res, warn:res.aviso||'' };
 }
 function regenerate(){
-  state.previewCombo=false; state.previewWeek=false;
   const P=cur(), A=ACTIVITIES[state.activity];
   P.count=parseInt($('count').value,10)||A.count.def;
   // varias versiones: misma configuración, números (o palabras) distintos; o dos niveles (fácil y difícil)
@@ -4608,92 +4611,93 @@ $('consigna').addEventListener('input',()=>{ cur().consigna=$('consigna').value;
 $('tabStudent').onclick=()=>{ state.view='student'; $('tabStudent').classList.add('sel'); $('tabKey').classList.remove('sel'); renderPreview(); };
 $('tabKey').onclick=()=>{ state.view='key'; $('tabKey').classList.add('sel'); $('tabStudent').classList.remove('sel'); renderPreview(); };
 
-/* ================= Hoja combinada ================= */
-let combo=[];
-function loadCombo(){ try{ combo=JSON.parse(localStorage.getItem('hojas-combinada')||'[]')||[]; }catch(e){ combo=[]; } }
-function saveCombo(){ try{ localStorage.setItem('hojas-combinada', JSON.stringify(combo)); }catch(e){} }
+/* ================= Mi cuadernillo =================
+   Varias hojas en un solo PDF, seguidas o una para cada día. Reúne lo que antes eran
+   la hoja combinada, el paquete de la semana y la tarea de la semana. */
+const DIAS_SEM=['Lunes','Martes','Miércoles','Jueves','Viernes'];
+let combo=[], cuModo='seguidas';
+function loadCombo(){
+  try{ combo=JSON.parse(localStorage.getItem('hojas-combinada')||'[]')||[]; if (!Array.isArray(combo)) combo=[]; }catch(e){ combo=[]; }
+  try{ if (localStorage.getItem('hojas-cuadernillo-modo')==='"dias"') cuModo='dias'; }catch(e){}
+}
+function saveCombo(){
+  try{ localStorage.setItem('hojas-combinada', JSON.stringify(combo)); localStorage.setItem('hojas-cuadernillo-modo', JSON.stringify(cuModo)); }
+  catch(e){ flash('No se pudo guardar el cuadernillo en este navegador: descargalo antes de cerrar.','err'); }
+}
 const actName = id => CATALOG.flatMap(a=>a.items).find(i=>i.id===id)?.name || id;
 function comboSummary(sn){
   return describeData(sn.activity, sn.data) + (sn.variants ? `, ${sn.variants.length} versiones` : '');
 }
+/* A cada hoja sin día le toca el primer día libre */
+function completarDias(){
+  combo.forEach(sn=>{ if (!DIAS_SEM.includes(sn.dia)) sn.dia=DIAS_SEM.find(d=>!combo.some(x=>x.dia===d))||'Viernes'; });
+}
+/* Las hojas como se imprimen: en «Una para cada día», ordenadas y con el día en el título */
+function hojasCuad(){
+  if (cuModo!=='dias') return combo;
+  return DIAS_SEM.flatMap(d=>combo.filter(sn=>sn.dia===d)).map(sn=>({ ...sn, title:`${sn.dia}: ${(sn.title||'').trim()||actName(sn.activity)}` }));
+}
+/* Con media hoja, dos días por A4 (salvo que alguna hoja tenga varias versiones) */
+const dosDias=()=> cuModo==='dias' && OPT.media && combo.every(sn=>!sn.variants);
+function paginasCuad(isKey){
+  const l=hojasCuad(), h=isKey ? l.filter(sn=>!(sn.data && sn.data.sinRespuestas) && !sn.noKey) : l;
+  return dosDias() ? weekPages(h,isKey) : h.flatMap(sn=>sheetPages(sn,isKey));
+}
 function renderCombo(){
-  const ul=$('comboList'); ul.innerHTML='';
+  const ul=$('comboList'), dias=cuModo==='dias'; ul.innerHTML='';
+  if (dias) completarDias();
   combo.forEach((sn,i)=>{
-    const li=document.createElement('li');
-    li.innerHTML=`<div class="row"><div class="txt"><b>${esc(sn.title||actName(sn.activity))}</b><small>${esc(actName(sn.activity))}, ${comboSummary(sn)}</small></div>
-      <button type="button" class="mini" data-a="up" ${i===0?'disabled':''} aria-label="Subir">↑</button>
-      <button type="button" class="mini" data-a="down" ${i===combo.length-1?'disabled':''} aria-label="Bajar">↓</button>
-      <button type="button" class="mini danger" data-a="del" aria-label="Quitar">✕</button></div>`;
+    const li=document.createElement('li'), nom=esc(sn.title||actName(sn.activity));
+    li.innerHTML=`<div class="row"><div class="txt"><b>${nom}</b><small>${esc(actName(sn.activity))}, ${comboSummary(sn)}</small></div>
+      ${dias ? `<select class="dia" aria-label="Día de ${nom}">${DIAS_SEM.map(d=>`<option ${d===sn.dia?'selected':''}>${d}</option>`).join('')}</select>` : `<button type="button" class="mini" data-a="up" ${i===0?'disabled':''}>Subir</button>
+      <button type="button" class="mini" data-a="down" ${i===combo.length-1?'disabled':''}>Bajar</button>`}
+      <button type="button" class="mini danger" data-a="del">Quitar</button></div>`;
     li.querySelectorAll('button').forEach(b=> b.onclick=()=>{
       const a=b.dataset.a;
       if (a==='up') [combo[i-1],combo[i]]=[combo[i],combo[i-1]];
       if (a==='down') [combo[i+1],combo[i]]=[combo[i],combo[i+1]];
       if (a==='del') combo.splice(i,1);
-      saveCombo(); renderCombo(); if (state.previewCombo) renderPreview();
+      cambioCuad();
     });
+    const sel=li.querySelector('select'); if (sel) sel.onchange=()=>{ sn.dia=sel.value; cambioCuad(); };
     ul.appendChild(li);
   });
   const has=combo.length>0;
-  $('comboActions').hidden=!has; $('comboClear').hidden=!has;
-  $('comboHint').hidden=has;
-  $('comboChip').hidden=!has; $('comboCount').textContent=combo.length;
-  $('comboSub').textContent = has ? `${combo.length} ${combo.length===1?'actividad guardada':'actividades guardadas'}` : 'Varias actividades distintas en un solo PDF';
-  if (!has && state.previewCombo){ state.previewCombo=false; renderPreview(); }
+  document.querySelectorAll('input[name=cuModo]').forEach(r=>{ r.checked=r.value===cuModo; });
+  $('comboClear').hidden=!has; $('comboHint').hidden=has; $('cuModos').hidden=!has;
+  $('comboCount').textContent=combo.length;
+  $('cuPapel').value=OPT.media?'media':'entera'; $('cuKey').checked=$('withKey').checked;
+  $('cuPapelHelp').textContent = !OPT.media ? '' : dosDias() ? 'Entran dos días por A4, para cortar al medio.' : 'Salen dos copias iguales por A4, para cortar al medio.';
 }
-$('addCombo').onclick=()=>{
-  if (!state.data) return;
-  combo.push(snapshot()); saveCombo(); renderCombo(); $('comboPanel').open=true;
-  flash(`Sumada a la hoja combinada (ya tiene ${combo.length}). Ahora elegí otra actividad en el paso 1.`,'ok');
-};
-$('comboView').onclick=()=>{ state.previewCombo=true; state.previewWeek=false; renderPreview(); window.scrollTo({top:0,behavior:'smooth'}); };
-$('comboBack').onclick=()=>{ state.previewCombo=false; state.previewWeek=false; renderPreview(); };
-$('comboDownload').onclick=()=> doDownload(combo, 'hoja_combinada');
+function cambioCuad(){ renderCombo(); saveCombo(); if (state.vista==='cuad') renderPreview(); }
+function sumarAlCuad(sn){
+  delete sn.dia; combo.push(sn); cambioCuad();
+  flash(`Agregada a tu cuadernillo (ya tiene ${combo.length} ${combo.length===1?'hoja':'hojas'}).`,'ok');
+}
+$('addCombo').onclick=()=>{ if (state.data) sumarAlCuad(snapshot()); };
+$('comboDownload').onclick=()=>{ if (combo.length) doDownload(hojasCuad(), cuModo==='dias'?'hojas_de_la_semana':'mi_cuadernillo', dosDias()); };
+document.querySelectorAll('input[name=cuModo]').forEach(r=>{ r.onchange=()=>{ cuModo=r.value; cambioCuad(); }; });
+$('cuPapel').onchange=()=>{ $('paper').value=$('cuPapel').value; $('paper').onchange(); renderCombo(); };
+$('cuKey').onchange=()=>{ $('withKey').checked=$('cuKey').checked; save(); };
 $('comboClear').onclick=()=>{
   const b=$('comboClear');
-  if (!b.dataset.sure){ b.dataset.sure='1'; b.textContent='¿Seguro? Tocá de nuevo para vaciar'; setTimeout(()=>{ delete b.dataset.sure; b.textContent='Vaciar la hoja combinada'; },4000); return; }
-  delete b.dataset.sure; b.textContent='Vaciar la hoja combinada';
-  combo=[]; saveCombo(); renderCombo();
+  if (!b.dataset.sure){ b.dataset.sure='1'; b.textContent='¿Seguro? Tocá de nuevo para vaciar'; setTimeout(()=>{ delete b.dataset.sure; b.textContent='Vaciar el cuadernillo'; },4000); return; }
+  delete b.dataset.sure; b.textContent='Vaciar el cuadernillo';
+  combo=[]; cambioCuad();
 };
 
-$('comboChip').onclick=()=>{ $('comboPanel').open=true; $('comboPanel').scrollIntoView({behavior:'smooth', block:'start'}); };
 $('withKey').addEventListener('change',()=>renderPreview());
 try{ if (!localStorage.getItem('hojas-intro')) $('intro').hidden=false; }catch(e){ $('intro').hidden=false; }
 $('introOk').onclick=()=>{ $('intro').hidden=true; try{ localStorage.setItem('hojas-intro','1'); }catch(e){} };
 $('mView').onclick=()=> $('preview').scrollIntoView({behavior:'smooth', block:'start'});
-$('mDownload').onclick=()=> state.previewWeek ? $('weekDownload').click() : state.previewCombo ? $('comboDownload').click() : $('download').click();
+$('mDownload').onclick=()=> $(state.vista==='cuad' ? 'comboDownload' : 'download').click();
 
-/* ================= Tarea de la semana ================= */
-const DIAS_SEM=['Lunes','Martes','Miércoles','Jueves','Viernes'];
+/* ================= Cantidad para una hoja corta (tarea) ================= */
 const CORTA={ sumas:6, restas:6, mult:6, div:4, numeracion:6, problemas:2, mental:10, escribir:6, dinero:3, hora:6,
   sopaN:6, sopaL:6, crucigrama:5, unir:5, completar:5, vf:5, ordenar:5,
   fracciones:6, tablas:9, medidas:4, patrones:4, logica:2, graficos:3,
   ortografia:6, acentos:6, ordenarOr:3, clases:3, verbos:3, ahorcado:4,
   esquemas:1, cadenas:2, lineas:4, mapas:4 };
-let week={ dias:4, acts:['sumas','problemas','mental','sopaL','unir'], largo:'corta' };
-function loadWeek(){ try{ const w=JSON.parse(localStorage.getItem('hojas-semana')||'null'); if (w && Array.isArray(w.acts)) week={...week,...w}; }catch(e){} }
-function saveWeek(){ try{ localStorage.setItem('hojas-semana', JSON.stringify(week)); }catch(e){} }
-function renderWeekUI(){
-  const opts = CATALOG.map(a=>`<optgroup label="${a.name}">`+a.items.filter(i=>i.ready && CORTA[i.id]).map(i=>`<option value="${i.id}">${i.name}</option>`).join('')+'</optgroup>').join('');
-  $('weekDays').innerHTML = DIAS_SEM.slice(0,week.dias).map((d,i)=>`
-    <label class="week-row"><span>${d}</span>
-      <select data-i="${i}"><option value="">Sin tarea</option>${opts}</select></label>`).join('');
-  $('weekDays').querySelectorAll('select').forEach(sel=>{
-    sel.value = week.acts[sel.dataset.i] || '';
-    sel.onchange=()=>{ week.acts[sel.dataset.i]=sel.value; saveWeek(); };
-  });
-  $('weekLen').value=String(week.dias); $('weekSize').value=week.largo;
-}
-function armarSemana(){
-  const out=[];
-  for (let i=0;i<week.dias;i++){
-    const id=week.acts[i]; if (!id || !ACTIVITIES[id]) continue;
-    const P=ensurePer(id), A=ACTIVITIES[id];
-    const count = week.largo==='corta' ? CORTA[id] : (P.count||A.count.def);
-    const data=buildData(id, P, count);
-    out.push(JSON.parse(JSON.stringify({ activity:id, title:`${DIAS_SEM[i]}: ${P.title||A.title}`, consigna:P.consigna, nota:P.nota, sel:P.sel, data })));
-  }
-  return out;
-}
 /* Semana: con media hoja, dos días por A4 (lunes y martes, miércoles y jueves…) */
 function weekPages(snaps, isKey){
   if (isKey || !OPT.media) return snaps.flatMap(sn=> renderSheet(sn,isKey).map(els=>({w:PAGE_W,h:PAGE_H,els})));
@@ -4705,21 +4709,6 @@ function weekPages(snaps, isKey){
   }
   return out;
 }
-$('weekLen').onchange=()=>{ week.dias=parseInt($('weekLen').value,10); saveWeek(); renderWeekUI(); };
-$('weekSize').onchange=()=>{ week.largo=$('weekSize').value; saveWeek(); };
-$('weekBuild').onclick=()=>{
-  state.week=armarSemana();
-  const wm=$('weekMsg');
-  if (!state.week.length){ wm.textContent='Elegí al menos una actividad para algún día.'; wm.className='msg err'; return; }
-  state.previewWeek=true; state.previewCombo=false; renderPreview();
-  $('weekReady').hidden=false;
-  const warns=state.week.map(sn=>sn.data.warn).filter(Boolean);
-  if (warns.length){ wm.textContent=warns[0]; wm.className='msg err'; } else { wm.textContent='Semana armada. Revisala en la vista previa.'; wm.className='msg ok'; }
-  if (window.innerWidth<900) $('preview').scrollIntoView({behavior:'smooth'});
-};
-$('weekView').onclick=()=>{ if (!state.week) return; state.previewWeek=true; state.previewCombo=false; renderPreview(); };
-$('weekDownload').onclick=()=>{ if (!state.week || !state.week.length) return; doDownload(state.week, 'tarea_de_la_semana', true); };
-
 /* ================= Formato de tarea ================= */
 function syncTareaUI(){
   $('notaField').hidden=!OPT.tarea;
@@ -6039,7 +6028,7 @@ TK_TEMAS.splice(TK_TEMAS.length-1,0,{ id:'banco', t:'Mi banco de preguntas' });
     const texto=banco.map(q=>q.texto+(q.resp?' | '+q.resp:'')).join('\n');
     const sel2={ ...sel, temas:temas.map(t=>t==='banco'?'propias':t), propias: temas.includes('propias') ? (sel.propias||'')+(texto?'\n'+texto:'') : texto };
     const r=orig(sel2,count,ctx);
-    if (!banco.length) r.warn='Tu banco de preguntas está vacío: agregá preguntas en «Mi banco de preguntas».';
+    if (!banco.length) r.warn='Tu banco de preguntas está vacío: agregá preguntas en «Mi banco de preguntas», acá abajo.';
     return r;
   };
 }
@@ -6070,23 +6059,22 @@ function registrarHistorial(extra){
   const P=cur(), A=ACTIVITIES[state.activity];
   const h={ id:Date.now().toString(36)+Math.random().toString(36).slice(2,5), cuando:Date.now(), name:(P.title||A.title||'').trim()||nombreActividad(state.activity), activity:state.activity, per:JSON.parse(JSON.stringify(P)), nivel:OPT.nivel, extra:extra||'' };
   historial=[h,...historial.filter(x=>!(x.activity===h.activity && JSON.stringify(x.per)===JSON.stringify(h.per) && x.nivel===h.nivel))].slice(0,40);
-  saveHist(); renderHist(); renderPaqueteUI();
+  saveHist(); renderHist(); renderSumar();
 }
 const fechaHist=ms=>{ const d=new Date(ms); return d.toLocaleDateString('es-UY',{day:'numeric',month:'short'})+', '+d.toLocaleTimeString('es-UY',{hour:'2-digit',minute:'2-digit'}); };
 function renderHist(){
   const ul=$('histList'); ul.innerHTML='';
-  $('histSub').textContent = historial.length ? `${historial.length} hoja${historial.length>1?'s':''} reciente${historial.length>1?'s':''}` : 'Las hojas que descargaste, para volver a armarlas';
   $('histClear').hidden=!historial.length;
   if (!historial.length){ ul.innerHTML='<li class="fav-vacio" style="border:none;padding:0;background:none">Todavía no descargaste ninguna hoja.</li>'; return; }
   historial.forEach(h=>{
     const li=document.createElement('li');
     li.innerHTML=`<b>${esc(h.name)}<small>${esc(nombreActividad(h.activity))}${NOMBRE_NIVEL[h.nivel]?' · '+NOMBRE_NIVEL[h.nivel]:''}${h.extra?' · '+esc(h.extra):''} · ${esc(fechaHist(h.cuando))}</small></b>`;
     const use=document.createElement('button'); use.type='button'; use.className='mini primary'; use.textContent='Volver a armar'; use.onclick=()=>useFav(h);
-    const fav=document.createElement('button'); fav.type='button'; fav.className='mini'; fav.textContent='Guardar'; fav.title='Guardar en fichas favoritas';
-    fav.onclick=()=>{ favs.unshift({ id:Date.now().toString(36)+Math.random().toString(36).slice(2,5), name:h.name.slice(0,50), activity:h.activity, per:JSON.parse(JSON.stringify(h.per)), nivel:h.nivel }); saveFavs(); renderFavs(); renderPaqueteUI(); flash('Ficha guardada en "Fichas favoritas".','ok'); };
+    const fav=document.createElement('button'); fav.type='button'; fav.className='mini'; fav.textContent='Guardar';
+    fav.onclick=()=>{ favs.unshift({ id:Date.now().toString(36)+Math.random().toString(36).slice(2,5), name:h.name.slice(0,50), activity:h.activity, per:JSON.parse(JSON.stringify(h.per)), nivel:h.nivel }); saveFavs(); renderFavs(); renderSumar(); flash('Guardada en «Mis hojas».','ok'); };
     li.append(use,fav); ul.appendChild(li); });
 }
-$('histClear').onclick=()=>{ historial=[]; saveHist(); renderHist(); renderPaqueteUI(); };
+$('histClear').onclick=()=>{ historial=[]; saveHist(); renderHist(); renderSumar(); };
 // cada descarga queda en el historial
 $('download').onclick=()=>{ registrarHistorial(); doDownload([snapshot()], cur().title.trim()); };
 
@@ -6107,36 +6095,46 @@ $('dlAlumnos').onclick=()=>{
   flash(`Se arman ${snaps.length} hojas, una por alumno.`,'ok');
 };
 
-/* ---------- Paquete de la semana: las hojas de cada día en un solo PDF ---------- */
-let paquete={ dias:5, sel:['','','','',''] };
-function loadPaquete(){ try{ const p=JSON.parse(localStorage.getItem('hojas-paquete')||'null'); if (p && Array.isArray(p.sel)) paquete={ dias:p.dias===4?4:5, sel:[0,1,2,3,4].map(i=>String(p.sel[i]||'')) }; }catch(e){} }
-function savePaquete(){ try{ localStorage.setItem('hojas-paquete', JSON.stringify(paquete)); }catch(e){} }
-const fichaDe=v=>{ if (v==='actual') return { activity:state.activity, per:cur(), nivel:OPT.nivel, name:cur().title||ACTIVITIES[state.activity].title };
-  const [k,id]=String(v).split(':'); return (k==='fav'?favs:historial).find(x=>x.id===id) || null; };
-function renderPaqueteUI(){
-  if (!$('pkDays')) return;
-  const op=sel=>{ const fv=favs.map(f=>`<option value="fav:${f.id}" ${sel==='fav:'+f.id?'selected':''}>${esc(f.name)}</option>`).join(''), hs=historial.slice(0,12).map(h=>`<option value="his:${h.id}" ${sel==='his:'+h.id?'selected':''}>${esc(h.name)} (${esc(fechaHist(h.cuando))})</option>`).join('');
-    return `<option value="">Sin hoja</option><option value="actual" ${sel==='actual'?'selected':''}>La ficha que estoy armando</option>${fv?`<optgroup label="Fichas favoritas">${fv}</optgroup>`:''}${hs?`<optgroup label="Hojas recientes">${hs}</optgroup>`:''}`; };
-  $('pkLen').value=String(paquete.dias);
-  $('pkDays').innerHTML=DIAS_SEM.slice(0,paquete.dias).map((d,i)=>`<label class="week-row"><span>${d}</span><select data-i="${i}">${op(paquete.sel[i])}</select></label>`).join('');
-  $('pkDays').querySelectorAll('select').forEach(s=>{ s.onchange=()=>{ paquete.sel[+s.dataset.i]=s.value; savePaquete(); }; });
+/* ---------- Sumar al cuadernillo una hoja guardada, una reciente o una actividad ---------- */
+const fichaDe=v=>{
+  const [k,id]=String(v).split(':');
+  if (k==='act') return ACTIVITIES[id] ? { activity:id, per:ensurePer(id), nivel:OPT.nivel } : null;
+  return (k==='fav'?favs:historial).find(x=>x.id===id) || null; };
+function renderSumar(){
+  const s=$('cuHoja'), v=s.value, op=(val,t)=>`<option value="${esc(val)}">${esc(t)}</option>`, gr=(t,l)=>l?`<optgroup label="${esc(t)}">${l}</optgroup>`:'';
+  s.innerHTML='<option value="">Elegí una hoja…</option>'
+    + gr('Mis hojas guardadas', favs.map(f=>op('fav:'+f.id,f.name)).join(''))
+    + gr('Descargadas hace poco', historial.slice(0,12).map(h=>op('his:'+h.id,`${h.name} (${fechaHist(h.cuando)})`)).join(''))
+    + CATALOG.map(a=>gr(a.name, a.items.filter(i=>CORTA[i.id] && paraGrado(i.id)).map(i=>op('act:'+i.id,i.name)).join(''))).join('');
+  if ([...s.options].some(o=>o.value===v)) s.value=v;
 }
-$('pkLen').onchange=()=>{ paquete.dias=parseInt($('pkLen').value,10)===4?4:5; savePaquete(); renderPaqueteUI(); };
-function snapDeFicha(f,dia){
+$('cuSumar').onclick=()=>{
+  const f=fichaDe($('cuHoja').value); if (!f){ flash('Elegí qué hoja querés sumar.','err'); return; }
+  const sn=snapDeFicha(f, $('cuCorta').checked ? CORTA[f.activity] : 0); if (!sn){ flash('Esa hoja ya no existe.','err'); return; }
+  sumarAlCuad(sn); if (sn.data.warn) flash(sn.data.warn,'err');
+};
+function snapDeFicha(f,cantidad){
   const A=ACTIVITIES[f.activity]; if (!A) return null;
-  const P=JSON.parse(JSON.stringify(f.per)); P.count=P.count||A.count.def;
-  const titulo=(dia+' · '+((P.title||'').trim()||A.title));
+  const P=JSON.parse(JSON.stringify(f.per)); P.count=cantidad||P.count||A.count.def;
+  const titulo=(P.title||'').trim()||A.title;
   const sn={ activity:f.activity, title:titulo, consigna:P.consigna||A.consigna, nota:P.nota||'', sel:P.sel, data:null, variants:null, versionLabels:null };
   if (f.nivel==='ambos' && tieneNivel(f.activity)){ sn.variants=[buildData(f.activity,P,P.count,'facil'), buildData(f.activity,P,P.count,'dificil')]; sn.versionLabels=['Nivel fácil','Nivel difícil']; sn.data=sn.variants[0]; }
   else sn.data=buildData(f.activity,P,P.count,['facil','dificil'].includes(f.nivel)?f.nivel:'propio');
   return JSON.parse(JSON.stringify(sn));
 }
-$('pkBuild').onclick=()=>{
-  const snaps=[]; paquete.sel.slice(0,paquete.dias).forEach((v,i)=>{ if (!v) return; const f=fichaDe(v); if (!f){ return; } const sn=snapDeFicha(f,DIAS_SEM[i]); if (sn) snaps.push(sn); });
-  if (!snaps.length){ $('pkMsg').textContent='Elegí qué hoja va cada día.'; return; }
-  $('pkMsg').textContent=`Paquete de ${snaps.length} hoja${snaps.length>1?'s':''}: una por día.`;
-  doDownload(snaps,'paquete_de_la_semana');
-};
+/* Quien ya tenía armado un paquete o una tarea de la semana lo encuentra en el cuadernillo (se pasa una sola vez) */
+function pasarSemanaAlCuad(){
+  try{
+    if (localStorage.getItem('hojas-cuadernillo')) return;
+    localStorage.setItem('hojas-cuadernillo','1');
+    if (combo.length) return;
+    const pk=JSON.parse(localStorage.getItem('hojas-paquete')||'null'), w=JSON.parse(localStorage.getItem('hojas-semana')||'null');
+    let l=pk && Array.isArray(pk.sel) ? pk.sel.slice(0,pk.dias||5).map(v=>[fichaDe(v),0]) : [];
+    if (!l.some(x=>x[0]) && w && Array.isArray(w.acts)) l=w.acts.slice(0,w.dias||4).map(id=>[fichaDe('act:'+id), w.largo==='corta'?CORTA[id]:0]);
+    l.forEach(([f,n],i)=>{ const sn=f && snapDeFicha(f,n); if (sn){ sn.dia=DIAS_SEM[i]; combo.push(sn); } });
+    if (combo.length){ cuModo='dias'; saveCombo(); }
+  }catch(e){}
+}
 
 /* =========================================================
    PRIMEROS PASOS (1.º y 2.º): dibujos simples, conciencia fonológica, sílabas,
@@ -6873,10 +6871,10 @@ Object.assign(DIF, {
 function syncNivelUI(){
   const hay=tieneNivel(state.activity), nv=OPT.nivel, h=$('nivelHelp');
   let t='';
-  if (nv!=='propio' && !hay) t='Esta actividad no tiene niveles: se imprime como la configuraste arriba.';
+  if (nv!=='propio' && !hay) t='Esta hoja no tiene niveles: se imprime según lo que marques abajo.';
   else if (nv==='ambos') t='Salen dos hojas: una fácil y otra difícil, con los mismos tipos de ejercicio.';
-  else if (nv==='facil' || nv==='dificil') t='Cambia la dificultad (por ejemplo, números más chicos o más grandes) y respeta los tipos de ejercicio que marcaste arriba.';
-  h.textContent=t; h.hidden=!t;
+  else if (nv==='facil' || nv==='dificil') t='Cambia la dificultad (por ejemplo, números más chicos o más grandes) y respeta los tipos de ejercicio que marques abajo.';
+  h.textContent=t; h.hidden=!t; $('nivelField').hidden=!hay;
 }
 $('nivel').onchange=()=>{ OPT.nivel=$('nivel').value; syncNivelUI(); regenerate(); };
 [['escEscuela','escuela'],['escGrupo','grupo'],['escDocente','docente']].forEach(([id,k])=>{ $(id).addEventListener('input',()=>{ OPT.esc[k]=$(id).value; renderPreview(); save(); }); });
@@ -6884,18 +6882,17 @@ $('nivel').onchange=()=>{ OPT.nivel=$('nivel').value; syncNivelUI(); regenerate(
 /* ---------- Fichas favoritas ---------- */
 let favs=[];
 function loadFavs(){ try{ favs=JSON.parse(localStorage.getItem('hojas-favs')||'[]')||[]; if (!Array.isArray(favs)) favs=[]; }catch(e){ favs=[]; } }
-function saveFavs(){ try{ localStorage.setItem('hojas-favs', JSON.stringify(favs)); }catch(e){ flash('No se pudo guardar la ficha en este navegador.','err'); } }
+function saveFavs(){ try{ localStorage.setItem('hojas-favs', JSON.stringify(favs)); }catch(e){ flash('No se pudo guardar la hoja en este navegador.','err'); } }
 const nombreActividad = id => { for (const a of CATALOG){ const it=a.items.find(i=>i.id===id); if (it) return it.name; } return id; };
 const NOMBRE_NIVEL={ facil:'nivel fácil', dificil:'nivel difícil', ambos:'fácil y difícil' };
 function renderFavs(){
   const ul=$('favList'); ul.innerHTML='';
-  $('favSub').textContent = favs.length ? `${favs.length} guardada${favs.length>1?'s':''}` : 'Guardá una ficha con sus ajustes para repetirla';
-  if (!favs.length){ ul.innerHTML='<li class="fav-vacio" style="border:none;padding:0;background:none">Todavía no guardaste ninguna ficha.</li>'; return; }
+  if (!favs.length){ ul.innerHTML='<li class="fav-vacio" style="border:none;padding:0;background:none">Todavía no guardaste ninguna hoja. Cuando ajustes una, tocá «Guardar en Mis hojas».</li>'; return; }
   favs.forEach(f=>{
     const li=document.createElement('li');
     li.innerHTML=`<b>${esc(f.name)}<small>${esc(nombreActividad(f.activity))}${NOMBRE_NIVEL[f.nivel]?' · '+NOMBRE_NIVEL[f.nivel]:''}</small></b>`;
     const use=document.createElement('button'); use.type='button'; use.className='mini primary'; use.textContent='Usar'; use.onclick=()=>useFav(f);
-    const del=document.createElement('button'); del.type='button'; del.className='mini danger'; del.textContent='Borrar'; del.onclick=()=>{ favs=favs.filter(x=>x.id!==f.id); saveFavs(); renderFavs(); };
+    const del=document.createElement('button'); del.type='button'; del.className='mini danger'; del.textContent='Borrar'; del.onclick=()=>{ favs=favs.filter(x=>x.id!==f.id); saveFavs(); renderFavs(); renderSumar(); };
     li.append(use,del); ul.appendChild(li);
   });
 }
@@ -6903,12 +6900,12 @@ function useFav(f){
   if (!ACTIVITIES[f.activity]){ flash('Esa actividad ya no existe.','err'); return; }
   state.per[f.activity]=JSON.parse(JSON.stringify(f.per)); OPT.nivel=f.nivel||'propio'; $('nivel').value=OPT.nivel;
   state.area=CATALOG.find(a=>a.items.some(i=>i.id===f.activity)).id; renderAreas(); selectActivity(f.activity); save();
-  flash('Ficha cargada: '+f.name,'ok');
+  irA('ajustar'); flash('Hoja lista: '+f.name,'ok');
 }
 $('favSave').onclick=()=>{
   const P=cur(), name=($('favName').value||P.title||nombreActividad(state.activity)).trim().slice(0,50);
   favs.unshift({ id:Date.now().toString(36)+Math.random().toString(36).slice(2,5), name, activity:state.activity, per:JSON.parse(JSON.stringify(P)), nivel:OPT.nivel });
-  saveFavs(); renderFavs(); $('favName').value=''; $('favPanel').open=true; flash('Ficha guardada en "Fichas favoritas".','ok');
+  saveFavs(); renderFavs(); renderSumar(); $('favName').value=''; $('favPanel').open=false; flash('Guardada en «Mis hojas».','ok');
 };
 
 /* ---------- Vínculo con el plan semanal: ?q=…&c=…&uc=… ---------- */
@@ -6956,18 +6953,18 @@ function vincular(){
     let n=nombre.filter(w=>txt.includes(w.slice(0,Math.max(5,w.length-2)))).length*2 + b.entries.filter(e=>e.word.length>4 && txt.includes(norm(e.word))).length;
     if (n>best){ best=n; banco=b; } });
   const chips=[...cand.map(x=>({ id:x.id })), ...(banco && best>=2 ? CON_TEMA.slice(0,3).map(id=>({ id, tema:banco.id })) : [])];
-  if (!chips.length) (area ? CATALOG.find(a=>a.id===area).items.slice(0,4) : [{id:'sumas'},{id:'ortografia'},{id:'esquemas'}]).forEach(it=>chips.push({ id:it.id }));
+  if (!chips.length) (area ? CATALOG.find(a=>a.id===area).items.filter(i=>paraGrado(i.id)).slice(0,4) : [{id:'sumas'},{id:'ortografia'},{id:'esquemas'}]).forEach(it=>chips.push({ id:it.id }));
   const aplicar=ch=>{
     state.area=areaDe(ch.id); const P=ensurePer(ch.id); if (ch.tema && P.sel.tema!==undefined) P.sel.tema=ch.tema;
-    P.title=(c||q).slice(0,60); renderAreas(); selectActivity(ch.id); markChips(ch);
+    P.title=(c||q).slice(0,60); renderAreas(); selectActivity(ch.id); markChips(ch); irA('ajustar');
   };
   const markChips=ch=>{ box.querySelectorAll('.item').forEach((b,i)=> b.classList.toggle('sel', chips[i]===ch)); };
   box.hidden=false;
-  box.innerHTML=`<b>Hoja para la clase: «${esc(c||q)}»</b><span class="hint">${cand.length||banco ? 'Te sugerimos estas actividades. Tocá la que quieras usar; después podés ajustarla.' : 'No encontramos una actividad parecida. Probá con alguna de estas o elegí otra abajo.'}</span><div class="chips"></div>`;
+  box.innerHTML=`<b>Hoja para la clase: «${esc(c||q)}»</b><span class="hint">${cand.length||banco ? 'Te sugerimos estas actividades. Tocá la que quieras usar; después podés ajustarla.' : 'No encontramos una actividad parecida. Probá con alguna de estas o elegí otra.'}</span><div class="chips"></div>`;
   const wrap=box.querySelector('.chips');
   chips.forEach(ch=>{ const b=document.createElement('button'); b.type='button'; b.className='item';
     b.textContent=nombreActividad(ch.id)+(ch.tema ? ' · '+findBank(ch.tema).name : ''); b.onclick=()=>aplicar(ch); wrap.appendChild(b); });
-  aplicar(chips[0]);
+  if (cand.length || (banco && best>=2)) aplicar(chips[0]);
 }
 
 
@@ -7038,9 +7035,27 @@ BUILTIN_BANKS.forEach(b=>{ if (!b.grados) b.grados=GRADOS_BANCO[b.id]||[1,2,3,4,
 const TEMA_GRADO={ 1:'b-reproduccion', 2:'b-luz', 3:'b-digestivo', 4:'b-materia', 5:'b-electricidad', 6:'b-celula' };
 function bancoVisible(b){ return !OPT.grado || !b.builtin || (b.grados||[]).includes(OPT.grado); }
 
+/* ---------- Materias → temas → hojas: el orden en que se muestran ----------
+   Una hoja que se agregue arriba y no figure acá queda en «Otras», para que nunca se pierda. */
+const MATERIAS=[
+  ['mate','Matemática',{ 'Números':'numCien numeracion escribir patrones multiplos enteros', 'Cuentas':'conteoDib cuentaDib sumas restas mult div tablas mental', 'Problemas y dinero':'problemas uruguay dinero', 'Fracciones y porcentajes':'partesUnidad fracciones porcentajes', 'Geometría y medida':'geoIni medidasIni medidas hora plano volumen', 'Datos y azar':'datosIni graficos probabilidad' }],
+  ['lengua','Lengua',{ 'Empezar a leer y escribir':'fonologica silabasPal letras caligrafia nombrarDib lecturaIni', 'Ortografía':'ortografia acentos diptongo puntuacion dictado', 'Palabras':'clases verbos vocabulario', 'Oraciones y textos':'ordenarOr sujeto comprension produccion' }],
+  ['ciencias','Ciencias',{ 'Naturaleza':'esquemas animales cadenas experimento', 'Historia y geografía':'lineas mapas mapasUY' }],
+  ['juegos','Juegos y repaso',{ 'Con palabras':'sopaL crucigrama ahorcado ordenar', 'Con números':'sopaN logica', 'Repasar cualquier tema':'unir completar vf', 'Jugar en grupo':'bingo tarjetas juegos' }],
+  ['evaluar','Evaluar',{ 'Hojas de evaluación':'evaluacion tickets misPreguntas', 'Para corregir y valorar':'rubrica autoeval' }],
+  ['aula','Mi aula',{ 'Organizar':'planilla registro hojaEscuela', 'Familias y cartelera':'notas diploma carteles' }],
+];
+const NOMBRE_CORTO={ multiplos:'Múltiplos y divisores', enteros:'Enteros y recta numérica', plano:'Plano y simetría', volumen:'Áreas y volumen', probabilidad:'Probabilidad y promedio', uruguay:'Problemas de Uruguay', vocabulario:'Sinónimos y antónimos', puntuacion:'Signos y mayúsculas', misPreguntas:'Mis preguntas', rubrica:'Rúbrica o lista de cotejo', planilla:'Planilla de tareas', juegos:'Memoria, dominó y más', hojaEscuela:'Hoja con encabezado', autoeval:'Autoevaluación', notas:'Notas para familias', lecturaIni:'Leer con dibujos', experimento:'Experimentos', animales:'Clasificar animales', mapasUY:'Ríos y cuchillas', porcentajes:'Porcentajes', logica:'Cuadrados mágicos', nombrarDib:'Escribí lo que ves' };
+{ const todas=new Map(CATALOG.flatMap(a=>a.items).map(i=>[i.id,i]));
+  const nuevo=MATERIAS.map(([id,name,temas])=>({ id, name, items:Object.entries(temas).flatMap(([tema,l])=>l.split(' ').map(x=>{
+    const it=todas.get(x); todas.delete(x); return it && { ...it, name:NOMBRE_CORTO[x]||it.name, tema }; })).filter(Boolean) }));
+  todas.forEach(it=>nuevo[nuevo.length-1].items.push({ ...it, tema:'Otras' }));
+  CATALOG.splice(0,CATALOG.length,...nuevo); }
+
 /* En qué grados tiene sentido cada actividad (las demás se ocultan al elegir un grado). */
 const RANGO={ mult:[2,6], div:[2,6], tablas:[2,6], medidas:[2,6], logica:[2,6], ortografia:[2,6], acentos:[3,6], verbos:[3,6],
-  cadenas:[2,6], lineas:[2,6], mapas:[3,6], crucigrama:[2,6] };
+  cadenas:[2,6], lineas:[2,6], mapas:[3,6], crucigrama:[2,6],
+  porcentajes:[5,6], multiplos:[4,6], enteros:[5,6], plano:[3,6], volumen:[5,6], probabilidad:[3,6], diptongo:[4,6], sujeto:[3,6], vocabulario:[2,6], puntuacion:[2,6], mapasUY:[3,6] };
 const paraGrado = id => { const r=RANGO[id]; return !OPT.grado || !r || (OPT.grado>=r[0] && OPT.grado<=r[1]); };
 
 /* Ajustes de cada actividad para cada grado (se aplican al elegir el grado; después se pueden cambiar). */
@@ -7174,21 +7189,6 @@ function aplicarGradoA(id, P){
 const ensurePerBase = ensurePer;
 ensurePer = function(id){ const nuevo=!state.per[id]; const P=ensurePerBase(id); if (nuevo) aplicarGradoA(id,P); return P; };
 
-renderItems = function(){
-  const area=CATALOG.find(a=>a.id===state.area), box=$('items'); box.innerHTML='';
-  const visibles=area.items.filter(it=>paraGrado(it.id));
-  visibles.forEach(it=>{
-    const b=document.createElement('button'); b.type='button';
-    b.className='item'+(it.id===state.activity?' sel':'');
-    b.innerHTML = it.name + (it.ready?'':'<span class="soon">Pronto</span>');
-    if (!it.ready) b.disabled=true; else b.onclick=()=>selectActivity(it.id);
-    box.appendChild(b);
-  });
-  const ocultas=area.items.length-visibles.length;
-  if (ocultas && OPT.grado){ const p=document.createElement('p'); p.className='help'; p.style.width='100%';
-    p.textContent=`${ocultas===1?'Hay 1 actividad':'Hay '+ocultas+' actividades'} de esta carpeta para otros grados. Elegí «Todos» arriba para verlas.`; box.appendChild(p); }
-};
-
 function renderGrados(){
   const box=$('grados'); box.innerHTML='';
   [0,1,2,3,4,5,6].forEach(g=>{
@@ -7197,8 +7197,8 @@ function renderGrados(){
     b.onclick=()=>elegirGrado(g); box.appendChild(b);
   });
   $('gradoHelp').textContent = OPT.grado
-    ? `Se muestran las actividades de ${OPT.grado}.º y cada una ya viene ajustada a ese grado (cifras, tipos de ejercicio, tema). Podés cambiar cualquier opción en el paso 2.`
-    : 'Elegí un grado para ver solo sus actividades, ya ajustadas a los contenidos de ese grado.';
+    ? `Ves las hojas de ${OPT.grado}.º, ya ajustadas a ese grado. Con «Todos» aparecen las ${CATALOG.reduce((n,a)=>n+a.items.length,0)}.`
+    : 'Elegí tu grado para ver solo sus hojas, ya ajustadas.';
 }
 function elegirGrado(g){
   OPT.grado=g; try{ localStorage.setItem('hojas-grado', String(g)); }catch(e){}
@@ -7208,8 +7208,8 @@ function elegirGrado(g){
     const area=CATALOG.find(a=>a.id===state.area), it=area.items.find(i=>i.ready && paraGrado(i.id));
     if (it) state.activity=it.id; else { state.area='mate'; state.activity='sumas'; }
   }
-  renderGrados(); renderAreas(); selectActivity(state.activity); save();
-  if (g) flash(`Listo: actividades ajustadas para ${g}.º.`,'ok');
+  renderGrados(); renderAreas(); selectActivity(state.activity); renderBusca(); renderSumar(); save();
+  if (g) flash(`Listo: hojas ajustadas para ${g}.º.`,'ok');
 }
 renderGrados();
 
@@ -7219,7 +7219,7 @@ function buscarActividades(texto){
   const r=[];
   CATALOG.forEach(a=>a.items.forEach(it=>{
     if (!it.ready) return;
-    const nombre=norm(it.name), desc=norm(a.name+' '+(DESC[it.id]||''));
+    const nombre=norm(it.name), desc=norm(a.name+' '+it.tema+' '+(DESC[it.id]||''));
     const ops=norm(((ACTIVITIES[it.id]||{}).groups||[]).map(g=>(g.label||'')+' '+(g.options||[]).map(o=>o.t||'').join(' ')).join(' '));
     let puntos=0;
     for (const w0 of palabras){
@@ -7234,27 +7234,26 @@ function buscarActividades(texto){
 function renderBusca(){
   const t=$('buscaAct').value.trim(), l=buscarActividades(t), box=$('buscaRes'); box.innerHTML='';
   box.hidden=!l.length; $('buscaNada').hidden=!t || !!l.length;
-  $('buscaNada').textContent = t && !l.length ? 'No encontramos una actividad con esas palabras. Probá con otra o elegí una carpeta.' : '';
+  $('buscaNada').textContent = t && !l.length ? 'No encontramos una hoja con esas palabras. Probá con otra o elegí una materia.' : '';
   l.forEach(x=>{ const b=document.createElement('button'); b.type='button'; b.className='item';
     b.innerHTML=`${esc(x.nombre)}<small>${esc(x.area.name)}${paraGrado(x.id)?'':' · para otro grado'}</small>`;
-    b.onclick=()=>{ if (!paraGrado(x.id)) elegirGrado(0); state.area=x.area.id; renderAreas(); selectActivity(x.id); save(); $('buscaAct').value=''; renderBusca(); $('optsPanel').scrollIntoView({behavior:'smooth',block:'start'}); };
+    b.onclick=()=>{ $('buscaAct').value=''; renderBusca(); if (!paraGrado(x.id)) elegirGrado(0); abrirHoja(x.id); };
     box.appendChild(b); });
 }
 $('buscaAct').oninput=renderBusca;
 
 loadBanks();
 loadCombo();
-loadWeek();
 loadFavs();
-loadPreguntas(); loadHist(); loadPaquete(); refreshBancoTemas();
+loadPreguntas(); loadHist(); refreshBancoTemas();
 loadSaved();
 $('upper').checked=OPT.upper; $('dibujos').value=OPT.dibujos; $('scale').value=String(OPT.scale);
 $('versions').value=String(OPT.versions); $('sheetType').value=OPT.tarea?'tarea':'clase'; $('paper').value=OPT.media?'media':'entera'; syncTareaUI();
 $('nivel').value=OPT.nivel; $('escEscuela').value=OPT.esc.escuela; $('escGrupo').value=OPT.esc.grupo; $('escDocente').value=OPT.esc.docente;
 if (OPT.esc.escuela||OPT.esc.grupo||OPT.esc.docente) $('escDet').open=true;
 ensurePer(state.activity);
-renderAreas(); selectActivity(state.activity); renderCombo(); renderWeekUI(); renderFavs();
-renderPreguntas(); renderHist(); renderPaqueteUI(); syncAlumnosUI(); syncAdaptUI();
+renderAreas(); selectActivity(state.activity); renderFavs();
+renderPreguntas(); renderHist(); renderSumar(); syncAlumnosUI(); syncAdaptUI();
 /* El grado del grupo elegido en la app: se toma cuando cambia el grupo (o su grado); si después se elige otro a mano, se respeta. */
 { const qs=new URLSearchParams(location.search), g=Number(qs.get('g')), de=(qs.get('de')||'')+'|'+g; let ultimo='';
   try{ ultimo=localStorage.getItem('hojas-grado-grupo')||''; }catch(e){}
@@ -7262,6 +7261,8 @@ renderPreguntas(); renderHist(); renderPaqueteUI(); syncAlumnosUI(); syncAdaptUI
     try{ localStorage.setItem('hojas-grado-grupo', de); }catch(e){}
     if (OPT.grado!==g) elegirGrado(g);
   } }
+pasarSemanaAlCuad(); renderCombo();
+mostrar('elegir');
 aplicarApoyo();
 vincular();
 bannerApoyo();
@@ -7271,7 +7272,7 @@ initSample();
 <script>
 /* Avisa al Planificador la altura del contenido para que el marco no tenga scroll propio. */
 if (window.self !== window.top) {
-  var avisar = function(){ try { parent.postMessage({ tipo: 'hojas-altura', alto: document.documentElement.scrollHeight, movil: window.innerWidth < 900 }, '*'); } catch(e){} };
+  var avisar = function(){ try { parent.postMessage({ tipo: 'hojas-altura', alto: Math.ceil(document.body.offsetHeight), movil: window.innerWidth <= 900 && !document.getElementById('vHoja').hidden }, '*'); } catch(e){} };
   window.addEventListener('load', function(){ avisar(); if (window.ResizeObserver) new ResizeObserver(avisar).observe(document.body); });
   window.addEventListener('resize', avisar);
   /* Botones de la barra inferior de la app (celular): «Ver hoja» y «Descargar PDF». */
