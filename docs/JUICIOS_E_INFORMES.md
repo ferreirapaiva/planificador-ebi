@@ -11,7 +11,7 @@ Estado: **etapa 1 desarrollada**, más parte de las siguientes.
 | Apoyos traídos del proyecto personalizado | Editar el banco de frases y usar criterios del programa |
 | Corregir un nombre ya no separa al alumno de sus datos | Incluir el juicio en el informe para familias y recordatorio en Inicio |
 
-En pantalla, «en proceso» se muestra con `~`. Las pruebas de redacción se corren con `npm run probar`. Los puntos marcados con ⚠️ dependen de confirmar cómo está hoy GURÍ o el reglamento (sección 12).
+Las marcas se eligen **con palabras, no con íconos** (pedido de uso): se leen sin tener que aprender un código. Las pruebas de redacción se corren con `npm run probar`. Los puntos marcados con ⚠️ dependen de confirmar cómo está hoy GURÍ o el reglamento (sección 12).
 
 ## 1. Decisiones principales
 
@@ -48,19 +48,22 @@ Los pasos 1 y 2 se hacen una vez por período. Del 3 al 6, alumno por alumno o d
 - Recomendación en pantalla: de 2 a 4 aspectos por área.
 
 ### Paso 3. Marcar logros y dificultades
-Cada aspecto tiene cuatro marcas posibles:
+Cada aspecto se marca con una palabra. En «Configurar» se elige cuáles ofrecer, y en cada alumno hay una explicación («Qué significa cada palabra»):
 
-| Marca | Efecto en el texto |
-|---|---|
-| ★ Se destaca | Va primero, como fortaleza |
-| ✓ Lo logra | Logro |
-| ◐ En proceso | Avance, con lo que falta afianzar |
-| ! Con dificultad | Dificultad, acompañada de un apoyo o próximo paso |
+| Marca | Significa | Efecto en el texto |
+|---|---|---|
+| Destacado | Va más allá de lo esperado | Va primero, como fortaleza |
+| Logrado | Alcanza lo esperado | Logro |
+| En ascenso | Mejoró respecto a cómo venía | Avance |
+| En proceso | Lo hace en parte o con ayuda | Avance, con lo que falta afianzar |
+| Incipiente | Recién empieza | Primeros pasos |
+| En descenso | Bajó respecto a cómo venía | Se nombra, y se sugiere sumar un apoyo |
+| No logrado | Todavía no lo alcanza | Dificultad, dicha con cuidado y con un apoyo o próximo paso |
 
 - Sin marcar = **no aparece en el texto**. Nunca se interpreta como dificultad.
 - Si hay registros de evaluación, la marca viene **sugerida** (borde punteado) y muestra su origen: «Evaluación de octubre: En proceso». Se confirma con un toque o se cambia.
 - Dos vistas: **por alumno** (tarjetas, cómoda en celular) y **grilla del grupo** (alumnos × aspectos, para computadora).
-- Acción rápida: «Marcar a todos como Lo logra» y luego ajustar excepciones, con deshacer.
+- Acción rápida: «Marcar a todos como Logrado» y luego ajustar excepciones, con deshacer.
 - Por alumno: **el inicio propio** (sección 5).
 - También por alumno: evidencia concreta («explicó su estrategia con regletas»), apoyos y próximo paso, todos opcionales.
 
@@ -122,7 +125,7 @@ Juicios · 4.º A        [Primer período ▾]  [Configurar]
 Alumno      Inicio  Lengua  Matem.  Ciencias  Nota  Estado
 Ana P.        ✓       ✓       ✓        ✓       7    ● En GURÍ
 Bruno S.      ✓       ✓       ✓        –       6    ● Revisado
-Carla T.    falta     ✓       ✓        –       –    ◐ Borrador
+Carla T.    falta     ✓       ✓        –       –    ● Borrador
                                    [Ir a copiar en GURÍ →]
 ```
 
@@ -135,10 +138,10 @@ Carla T.    falta     ✓       ✓        –       –    ◐ Borrador
 │ [Elegir otro] [Escribir]  │ │ entender el porqué de cada │
 ├ Marcas ───────────────────┤ │ procedimiento.             │
 │ Matemática: suma y resta  │ │ En Matemática resuelve…    │
-│ [★] [✓] [◐] [!]           │ │                            │
+│ [Destacado] [Logrado] […] │ │                            │
 │ sugerida por: Eval. oct.  │ │                            │
 │ Matemática: división      │ │ 412 caracteres             │
-│ [★] [✓] [◐] [!]           │ │ [Otra redacción] [Copiar]  │
+│ [Destacado] [Logrado] […] │ │ [Otra redacción] [Copiar]  │
 │ + Evidencia + Apoyo       │ │ ⚠ Falta un próximo paso    │
 └───────────────────────────┘ └────────────────────────────┘
                [Marcar como revisado y seguir →]
@@ -176,10 +179,10 @@ Los modelos de frase, verbos, conectores, inicios y finales están en la [guía 
 
 | Marca | Frase |
 |---|---|
-| ★ | «Resuelve divisiones con seguridad y explica cómo las hizo.» |
-| ✓ | «Ha logrado resolver divisiones de manera autónoma.» |
-| ◐ | «Está próximo a resolver divisiones por sí mismo; suele requerir una guía previa.» |
-| ! | «La división aún le presenta dificultades; {apoyo}.» |
+| Destacado | «Resuelve divisiones con seguridad y explica cómo las hizo.» |
+| Logrado | «Ha logrado resolver divisiones de manera autónoma.» |
+| En proceso | «Está próximo a resolver divisiones por sí mismo; suele requerir una guía previa.» |
+| No logrado | «La división aún le presenta dificultades; {apoyo}.» |
 
 Si se usa un criterio del programa, se redacta por reglas. Los 883 criterios cargados empiezan con un verbo en tercera persona («Identifica…», «Utiliza…»): un logro se escribe casi tal cual, y para el resto se pasa a infinitivo con un diccionario de menos de cien formas. Muchos traen dos verbos y hay que convertir ambos.
 
@@ -287,7 +290,7 @@ Cambios en lo existente:
 - **Corregir un nombre hoy crea un alumno nuevo**: `textoAAlumnos` reconoce a cada uno por su nombre, así que al cambiar «Bruno Núñes» por «Bruno Núñez» se pierde el vínculo con sus evaluaciones y su asistencia, y se perderían también sus juicios. Hay que resolverlo antes: al guardar la lista, si salió un nombre y entró otro, preguntar «¿Es el mismo alumno?» y conservar su id.
 - Los registros de evaluación guardan el **texto** del criterio, no su id: para sugerir una marca, cada aspecto se vincula una vez con los criterios evaluados que le corresponden («Restas» → «suma y resta»). Sin ese vínculo, queda sin sugerencia.
 
-Sugerencia de marca, usando el registro más reciente **dentro del período**: último nivel → ★ (solo con tres niveles o más), logrado → ✓, nivel más bajo → !, el resto → ◐. En una lista Sí/No, «No» sugiere ◐ y no !, porque no distingue entre las dos.
+Sugerencia de marca, usando el registro más reciente **dentro del período**: último nivel → Destacado (solo con tres niveles o más), logrado → Logrado, nivel más bajo → No logrado, el resto → En proceso. En una lista Sí/No, «No» sugiere En proceso y no No logrado, porque no distingue entre las dos.
 
 ## 10. Privacidad
 

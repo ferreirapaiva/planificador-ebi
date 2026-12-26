@@ -272,7 +272,8 @@ export type PTP = {
 /* ---------- Juicios ---------- */
 
 export type ParteJuicio = 'habitos' | 'lengua' | 'matematica' | 'ciencias' | 'convivencia';
-export type MarcaJuicio = 'destaca' | 'logra' | 'proceso' | 'dificultad';
+/** Cómo está el alumno en un aspecto. En pantalla se lee con palabras (MARCAS, en frasesJuicios.ts). */
+export type MarcaJuicio = 'destaca' | 'logra' | 'ascenso' | 'proceso' | 'incipiente' | 'descenso' | 'dificultad';
 export type AvanceJuicio = 'mínimo' | 'escaso' | 'moderado' | 'significativo' | 'destacado';
 /** Algo que se valora: del banco de la app (sus frases están en frasesJuicios.ts) o agregado por la docente. */
 export type AspectoJuicio = { id: string; parte: ParteJuicio; nombre: string };
@@ -287,6 +288,8 @@ export type PeriodoJuicios = {
   tipo: 'durante' | 'cierre';
   partes: ParteJuicio[];
   aspectos: AspectoJuicio[];
+  /** Las palabras que se ofrecen para marcar. Sin esto, todas. */
+  criterios?: MarcaJuicio[];
   tratoFinal: 'vos' | 'tu' | 'usted';
   escala: string[];
   /** 0 = sin límite. */

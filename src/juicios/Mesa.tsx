@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import type { AvanceJuicio, Grupo, Juicio, MarcaJuicio, PeriodoJuicios, Trato } from '../datos/db';
 import { fechaCorta, resumenAsistencia, useAsistencias, useRegistros } from '../datos/aula';
 import { estadoPorCriterio, usePTPs } from '../datos/ptp';
-import { APOYOS_JUICIO, INICIO_FORTALEZA, INICIOS, MARCAS, PARTES, PROXIMOS_PASOS } from '../datos/frasesJuicios';
+import { APOYOS_JUICIO, INICIO_FORTALEZA, INICIOS, MARCAS, marcasDe, PARTES, PROXIMOS_PASOS } from '../datos/frasesJuicios';
 import { concordar, esLogro, finalAutomatico, marcasVigentes, nombreDe, redactar } from '../datos/redactar';
 import { revisarJuicio } from '../datos/revisarJuicio';
 import { guardarAlumno, guardarJuicio, juicioVacio } from '../datos/juicios';
@@ -17,7 +17,10 @@ const AVANCES: AvanceJuicio[] = ['mínimo', 'escaso', 'moderado', 'significativo
 const COLOR: Record<MarcaJuicio, string> = {
   destaca: 'border-blue-600 bg-blue-600 text-white',
   logra: 'border-menta-500 bg-menta-50 text-menta-700',
+  ascenso: 'border-menta-500 bg-menta-50 text-menta-700',
   proceso: 'border-amarillo-400 bg-amarillo-50 text-amarillo-800',
+  incipiente: 'border-amarillo-400 bg-amarillo-50 text-amarillo-800',
+  descenso: 'border-coral-500 bg-coral-50 text-coral-700',
   dificultad: 'border-coral-500 bg-coral-50 text-coral-700',
 };
 
@@ -34,7 +37,7 @@ export function Mesa({ grupo, periodo, fila, filas, onIr, onVolver }: { grupo: G
   const generado = useMemo(() => redactar(j, periodo, alumno, orden), [j, periodo, alumno, orden]);
   const fijo = j.editado || j.estado !== 'borrador';
   const texto = fijo ? j.texto : generado;
-  const marcas = marcasVigentes(j, periodo);
+  const marcas = marcasVigentes(j, periodo), ofrecidas = marcasDe(periodo);
   const nombre = nombreDe(alumno), trato = alumno.trato ?? 'neutro';
   const anterior = filas[orden - 1], siguiente = filas[orden + 1];
 
@@ -52,7 +55,7 @@ export function Mesa({ grupo, periodo, fila, filas, onIr, onVolver }: { grupo: G
 
   const enPeriodo = registros.filter((r) => r.fecha >= periodo.desde && r.fecha <= periodo.hasta);
   const evaluado = estadoPorCriterio(enPeriodo, alumno.id);
-  const nivelDe = (e: (typeof evaluado)[number]) => (e.logrado ? '✓ logrado' : 'en proceso');
+  const nivelDe = (e: (typeof evaluado)[number]) => (e.logrado ? 'logrado' : 'en proceso');
   const asis = resumenAsistencia(asistencias, alumno.id, periodo.desde, periodo.hasta);
   const ptp = ptps.find((x) => x.alumnoId === alumno.id && x.estado === 'activo');
   const delPtp = APOYOS_JUICIO.filter((a) => ptp?.apoyos.includes(a.ptp) && !j.apoyos.includes(a.texto));
@@ -138,6 +141,19 @@ export function Mesa({ grupo, periodo, fila, filas, onIr, onVolver }: { grupo: G
             />
           </section>
 
+          <details className="rounded-[24px] bg-white px-5 py-4 text-sm text-slate-700 shadow-suave">
+            <summary className="cursor-pointer text-[16px] font-extrabold text-slate-900">Qué significa cada palabra</summary>
+            <dl className="mt-3 mb-0 space-y-2.5">
+              {ofrecidas.map((x) => (
+                <div key={x.id}>
+                  <dt className={`inline-block rounded-full border-[1.5px] px-3 py-0.5 font-bold ${COLOR[x.id]}`}>{x.nombre}</dt>
+                  <dd className="m-0 mt-1">{x.significa}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-3 mb-0">En «Configurar» elegís cuáles de estas palabras querés usar.</p>
+          </details>
+
           {PARTES.filter((x) => periodo.partes.includes(x.id)).map((parte) => {
             const aspectos = periodo.aspectos.filter((a) => a.parte === parte.id);
             if (!aspectos.length) return null;
@@ -149,20 +165,17 @@ export function Mesa({ grupo, periodo, fila, filas, onIr, onVolver }: { grupo: G
                     const m = j.marcas[a.id];
                     return (
                       <li key={a.id} className="border-t border-slate-200 pt-3 first:border-0 first:pt-0">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <span className="min-w-0 flex-1 basis-40 font-bold text-slate-900">{a.nombre}</span>
-                          <span className="flex gap-1.5" role="group" aria-label={a.nombre}>
-                            {MARCAS.map((x) => (
-                              <button key={x.id} type="button" title={x.nombre} aria-label={x.nombre} aria-pressed={m?.marca === x.id} onClick={() => marcar(a.id, x.id)}
-                                className={`flex h-11 w-11 items-center justify-center rounded-[13px] border-[1.5px] text-[17px] font-black ${m?.marca === x.id ? COLOR[x.id] : 'border-slate-200 bg-white text-slate-500 hover:border-blue-300'}`}>
-                                {x.simbolo}
-                              </button>
-                            ))}
-                          </span>
+                        <span className="font-bold text-slate-900">{a.nombre}</span>
+                        <div className="mt-2 flex flex-wrap gap-1.5" role="group" aria-label={a.nombre}>
+                          {MARCAS.filter((x) => ofrecidas.includes(x) || m?.marca === x.id).map((x) => (
+                            <button key={x.id} type="button" title={x.significa} aria-pressed={m?.marca === x.id} onClick={() => marcar(a.id, x.id)}
+                              className={`min-h-10 rounded-full border-[1.5px] px-3.5 text-sm font-bold ${m?.marca === x.id ? COLOR[x.id] : 'border-slate-200 bg-white text-slate-700 hover:border-blue-300'}`}>
+                              {x.nombre}
+                            </button>
+                          ))}
                         </div>
                         {m && (
                           <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5">
-                            <span className="text-xs font-bold text-slate-600">{MARCAS.find((x) => x.id === m.marca)?.nombre}</span>
                             <input value={m.evidencia} onChange={(e) => cambiar({ marcas: { ...j.marcas, [a.id]: { ...m, evidencia: e.target.value } } })} aria-label={`Un ejemplo de ${a.nombre}`} placeholder="Un ejemplo (opcional)" className={`min-w-0 flex-1 basis-44 ${CLASE_FECHA}`} />
                             {periodo.tipo === 'durante' && !fijo && <Boton variante="texto" onClick={() => cambiar({ variantes: { ...j.variantes, [a.id]: (j.variantes[a.id] ?? 0) + 1 } })}>Otra redacción</Boton>}
                           </div>
@@ -174,7 +187,7 @@ export function Mesa({ grupo, periodo, fila, filas, onIr, onVolver }: { grupo: G
               </section>
             );
           })}
-          <p className="m-0 px-1 text-xs text-slate-500">{MARCAS.map((x) => `${x.simbolo} ${x.nombre}`).join('  ·  ')}. Tocá de nuevo una marca para sacarla. Lo que queda sin marcar no aparece en el texto.</p>
+          <p className="m-0 px-1 text-xs text-slate-500">Tocá de nuevo una palabra para sacarla. Lo que queda sin marcar no aparece en el texto.</p>
 
           <section className={TARJETA}>
             <h3 className={TITULO}>Avance, apoyos y cierre</h3>

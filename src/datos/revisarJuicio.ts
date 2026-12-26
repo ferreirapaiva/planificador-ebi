@@ -1,5 +1,5 @@
 import type { Alumno, Juicio, PeriodoJuicios } from './db';
-import { esLogro, marcasVigentes, nombreDe, sinTildes } from './redactar';
+import { esFavorable, marcasVigentes, nombreDe, sinTildes } from './redactar';
 
 export type OtroJuicio = { alumno: Alumno; texto: string };
 
@@ -43,9 +43,9 @@ export function revisarJuicio(texto: string, j: Juicio, p: PeriodoJuicios, alumn
   if (parecidos.length) avisos.push(`Se parece mucho al de ${parecidos.join(', ')}. Probá «Otra redacción» o sumá un ejemplo.`);
 
   // Contenido.
-  const dificultades = m.filter((x) => x.marca === 'dificultad');
-  if (dificultades.length && !j.apoyos.length && !j.proximoPaso.trim()) avisos.push('Hay una dificultad sin apoyo ni próximo paso.');
-  if (m.length > 1 && !m.some((x) => esLogro(x.marca))) avisos.push('Todavía no menciona ningún logro.');
+  const dificultades = m.filter((x) => x.marca === 'dificultad' || x.marca === 'descenso');
+  if (dificultades.length && !j.apoyos.length && !j.proximoPaso.trim()) avisos.push('Hay algo «No logrado» o «En descenso» sin un apoyo ni un próximo paso.');
+  if (m.length > 1 && !m.some((x) => esFavorable(x.marca))) avisos.push('Todavía no menciona ningún logro.');
   const rotulos = ROTULOS.filter((x) => sueltas.has(x));
   if (rotulos.length) avisos.push(`Revisá «${rotulos.join('», «')}»: conviene contar lo que pasa y qué lo ayuda, sin definir al niño por eso.`);
   const diag = DIAGNOSTICOS.filter((x) => sueltas.has(x));

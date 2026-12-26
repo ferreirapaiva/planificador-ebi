@@ -35,16 +35,14 @@ export function Tablero({ filas, periodo, onAbrir }: { filas: Fila[]; periodo: P
         <ul className="m-0 grid list-none gap-2.5 p-0">
           {visibles.map((f) => {
             const e = ESTADOS[estadoDe(f)], marcas = f.juicio ? marcasVigentes(f.juicio, periodo) : [];
+            const conMarcas = partes.filter((p) => marcas.some((m) => m.aspecto.parte === p.id)).map((p) => p.nombre.split(' ')[0]);
             return (
               <li key={f.alumno.id}>
                 <button type="button" onClick={() => onAbrir(f.alumno.id)} className="flex w-full flex-wrap items-center gap-x-4 gap-y-2 rounded-[20px] border-[1.5px] border-transparent bg-white px-5 py-3.5 text-left shadow-suave hover:border-blue-300">
                   <b className="min-w-0 flex-1 basis-44 text-[16px] text-slate-900">{f.alumno.nombre}</b>
                   <span className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-slate-500">
-                    <span className={faltaInicio(f) ? '' : 'font-bold text-menta-700'}>{faltaInicio(f) ? '○' : '✓'} Inicio</span>
-                    {partes.map((p) => {
-                      const n = marcas.filter((m) => m.aspecto.parte === p.id).length;
-                      return <span key={p.id} className={n ? 'font-bold text-menta-700' : ''}>{n ? '✓' : '○'} {p.nombre.split(' ')[0]}</span>;
-                    })}
+                    {faltaInicio(f) && <span>Falta su inicio</span>}
+                    <span>{conMarcas.length ? <>Marcado: <b className="text-menta-700">{conMarcas.join(', ')}</b></> : 'Sin marcas'}</span>
                   </span>
                   {f.juicio?.calificacion && <span className="text-sm font-extrabold text-slate-900">Nota: {f.juicio.calificacion}</span>}
                   {cambiado(f) && <span className="rounded-full bg-coral-50 px-3 py-1 text-xs font-bold text-coral-700">Cambió después de copiarlo</span>}

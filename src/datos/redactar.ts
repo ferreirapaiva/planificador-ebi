@@ -1,5 +1,5 @@
 import type { Alumno, Juicio, MarcaJuicio, PeriodoJuicios, Trato } from './db';
-import { delBanco, FINALES, FRASES_PROPIAS, INICIO_FORTALEZA, INICIOS, PARTES } from './frasesJuicios';
+import { delBanco, esDeRecorrido, FINALES, FRASES_PROPIAS, FRASES_RECORRIDO, INICIO_FORTALEZA, INICIOS, MARCAS, PARTES } from './frasesJuicios';
 
 /* Todo acá es texto a texto, sin base de datos: se prueba con `npm run probar`. */
 
@@ -40,8 +40,10 @@ export function enumerar(l: string[]) {
   return `${l.slice(0, -1).join(', ')} ${/^h?i(?!e)/i.test(sinTildes(ultimo)) ? 'e' : 'y'} ${ultimo}`;
 }
 
-const ORDEN: MarcaJuicio[] = ['destaca', 'logra', 'proceso', 'dificultad'];
+const ORDEN = MARCAS.map((m) => m.id);
 export const esLogro = (m: MarcaJuicio) => m === 'destaca' || m === 'logra';
+/** Lo que da pie a un comentario positivo: también una mejora. */
+export const esFavorable = (m: MarcaJuicio) => esLogro(m) || m === 'ascenso';
 
 /** Las marcas que cuentan: las de aspectos y partes que el período incluye, en su orden. */
 export function marcasVigentes(j: Juicio, p: PeriodoJuicios) {
@@ -68,21 +70,30 @@ export function textoInicio(j: Juicio, p: PeriodoJuicios, alumno: Alumno) {
 }
 
 export function finalAutomatico(j: Juicio, p: PeriodoJuicios, orden: number) {
-  const m = marcasVigentes(j, p), logros = m.filter((x) => esLogro(x.marca)).length;
+  const m = marcasVigentes(j, p), logros = m.filter((x) => esFavorable(x.marca)).length;
   const lista = FINALES[p.tratoFinal];
   if (p.tipo === 'cierre') return elegir(lista.cierre, orden);
   const tono = m.length && m.every((x) => esLogro(x.marca)) && m.some((x) => x.marca === 'destaca') ? 'muy-bien' : logros * 2 >= m.length ? 'bien' : 'aliento';
   return elegir(lista[tono], orden);
 }
 
-function fraseDe(x: ReturnType<typeof marcasVigentes>[number], j: Juicio, trato: Trato, nombre: string, orden: number) {
+type Vigente = ReturnType<typeof marcasVigentes>[number];
+function fraseDe(x: Vigente, grupo: Vigente[], j: Juicio, trato: Trato, nombre: string, orden: number) {
+  const n = orden + numeroDe(x.aspecto.id) + (j.variantes[x.aspecto.id] ?? 0);
+  if (esDeRecorrido(x.marca)) {
+    // Los aspectos de una misma parte con la misma marca van en una sola frase: «ha mejorado en la división y la geometría».
+    const s = enumerar(grupo.map((g) => delBanco(g.aspecto.id)?.sustantivo ?? g.aspecto.nombre.trim().toLowerCase()));
+    const propio = grupo.some((g) => !delBanco(g.aspecto.id));
+    const v = orden + ORDEN.indexOf(x.marca) + grupo.reduce((t, g) => t + (j.variantes[g.aspecto.id] ?? 0), 0);
+    return elegir(FRASES_RECORRIDO[x.marca], v).replace('{S}', () => (propio ? `lo siguiente: ${s}` : s));
+  }
   const banco = delBanco(x.aspecto.id)?.frases[x.marca] ?? FRASES_PROPIAS[x.marca].map((f) => f.replace('{A}', () => x.aspecto.nombre.trim().toLowerCase()));
   // El orden en la lista hace que dos alumnos seguidos con la misma marca no tengan la misma frase.
-  return concordar(elegir(usables(banco, trato), orden + numeroDe(x.aspecto.id) + (j.variantes[x.aspecto.id] ?? 0)), trato, nombre);
+  return concordar(elegir(usables(banco, trato), n), trato, nombre);
 }
 
 /** «Aunque» solo une con lo que falta, no con un avance («…, aunque se anima cada vez más» no tendría sentido). */
-const PIDE_AUNQUE = /^(aún|todavía|necesita|puede mejorar|requiere)|\b(aún|todavía)\b|suele (requerir|solicitar)|seguimos trabajando para que/;
+const PIDE_AUNQUE = /^(aún|todavía|necesita|puede mejorar|requiere|ha bajado|muestra un descenso|en el último tiempo bajó)|\b(aún|todavía)\b|suele (requerir|solicitar)|seguimos trabajando para que/;
 
 /** Las oraciones de una parte: logros (de a dos) y después lo que falta, a veces unido con «aunque». */
 function parrafo(parte: (typeof PARTES)[number], j: Juicio, p: PeriodoJuicios, trato: Trato, nombre: string, orden: number) {
@@ -91,7 +102,9 @@ function parrafo(parte: (typeof PARTES)[number], j: Juicio, p: PeriodoJuicios, t
   type Oracion = { texto: string; evidencias: string[]; logro: boolean; unida: boolean };
   const oraciones: Oracion[] = [];
   for (const x of m) {
-    const texto = fraseDe(x, j, trato, nombre, orden), logro = esLogro(x.marca), ev = limpiar(x.evidencia);
+    const grupo = esDeRecorrido(x.marca) ? m.filter((y) => y.marca === x.marca) : [x];
+    if (grupo[0] !== x) continue;
+    const texto = fraseDe(x, grupo, j, trato, nombre, orden), logro = esLogro(x.marca), evs = grupo.map((g) => limpiar(g.evidencia)).filter(Boolean);
     const previa = oraciones[oraciones.length - 1];
     const sirve = previa && !previa.unida && !previa.evidencias.length && previa.texto.length + texto.length < 170;
     if (sirve && previa.logro && logro && !/ [ye] /.test(previa.texto) && !texto.includes(':') && !previa.texto.includes(':')) {
@@ -103,7 +116,7 @@ function parrafo(parte: (typeof PARTES)[number], j: Juicio, p: PeriodoJuicios, t
     } else {
       oraciones.push({ texto, evidencias: [], logro, unida: false });
     }
-    if (ev) oraciones[oraciones.length - 1].evidencias.push(ev);
+    oraciones[oraciones.length - 1].evidencias.push(...evs);
   }
   return oraciones
     .map((o, i) => [conPunto(i === 0 ? mayuscula(elegir(parte.entradas, orden) + o.texto) : mayuscula(o.texto)), ...o.evidencias.map((e) => conPunto(`Por ejemplo, ${e.startsWith(nombre) ? e : e.charAt(0).toLowerCase() + e.slice(1)}`))].join(' '))
@@ -128,11 +141,16 @@ export function redactar(j: Juicio, p: PeriodoJuicios, alumno: Alumno, orden: nu
     const avance = j.avance ? `A lo largo del año ${inicio ? 'ha demostrado' : `${nombre} ha demostrado`} un avance ${j.avance} en sus aprendizajes.` : '';
     parrafos.push([inicio, avance].filter(Boolean).join(' '));
     const logros = m.filter((x) => x.marca === 'destaca').concat(m.filter((x) => x.marca === 'logra')).slice(0, 4);
-    const faltan = m.filter((x) => !esLogro(x.marca)).slice(0, 3);
-    const evidencias = m.map((x) => limpiar(x.evidencia)).filter(Boolean).slice(0, 1).map((e) => conPunto(`Por ejemplo, ${e.charAt(0).toLowerCase() + e.slice(1)}`));
+    const mejoras = m.filter((x) => x.marca === 'ascenso').slice(0, 3);
+    // Si son muchas, quedan las que más apoyo necesitan.
+    const faltan = m.filter((x) => !esFavorable(x.marca)).sort((a, b) => ORDEN.indexOf(b.marca) - ORDEN.indexOf(a.marca)).slice(0, 3);
+    // El ejemplo va pegado a lo que ejemplifica: uno de los logros y uno de los avances.
+    const ejemplo = (l: typeof m) => l.map((x) => limpiar(x.evidencia)).filter(Boolean).slice(0, 1).map((e) => conPunto(`Por ejemplo, ${e.startsWith(nombre) ? e : e.charAt(0).toLowerCase() + e.slice(1)}`));
     parrafos.push([
       logros.length ? `Entre sus logros ${logros.length > 1 || /^(las|los) /.test(sustantivos(logros)[0]) ? 'se destacan' : 'se destaca'} ${enumerar(sustantivos(logros))}.` : '',
-      ...evidencias,
+      ...ejemplo(logros),
+      mejoras.length ? `Se observan avances en ${enumerar(sustantivos(mejoras))}.` : '',
+      ...ejemplo(mejoras),
       faltan.length ? `El próximo año será importante seguir trabajando en ${enumerar(sustantivos(faltan))}.` : '',
     ].filter(Boolean).join(' '));
   } else {

@@ -1,6 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db, nuevoId, type Alumno, type Grupo, type Juicio, type ParteJuicio, type PeriodoJuicios } from './db';
-import { BANCO } from './frasesJuicios';
+import { BANCO, MARCAS } from './frasesJuicios';
 import { redactar } from './redactar';
 import { hoyIso } from './planSemanal';
 
@@ -24,6 +24,7 @@ export function periodoNuevo(grupo: Grupo, anterior?: PeriodoJuicios): PeriodoJu
     id: nuevoId(), grupoKey: grupo.id, nombre: '', desde: `${hoy.slice(0, 4)}-03-01`, hasta: hoy, tipo: 'durante',
     partes: anterior?.partes ?? (['habitos', 'lengua', 'matematica', 'ciencias', 'convivencia'] satisfies ParteJuicio[]),
     aspectos: anterior?.aspectos ?? BANCO.filter((a) => a.grados.some((g) => grupo.grados.includes(g))).map(({ id, parte, nombre }) => ({ id, parte, nombre })),
+    criterios: anterior?.criterios ?? MARCAS.map((m) => m.id),
     tratoFinal: anterior?.tratoFinal ?? 'tu', escala: anterior?.escala ?? ESCALA, maxCaracteres: anterior?.maxCaracteres ?? 0, creada: ahora, modificada: ahora,
   };
 }

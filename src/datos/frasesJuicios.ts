@@ -16,12 +16,27 @@ export const PARTES: { id: ParteJuicio; nombre: string; entradas: string[] }[] =
   { id: 'convivencia', nombre: 'Convivencia', entradas: ['En la convivencia, ', 'En lo grupal, '] },
 ];
 
-export const MARCAS: { id: MarcaJuicio; nombre: string; simbolo: string }[] = [
-  { id: 'destaca', nombre: 'Se destaca', simbolo: '★' },
-  { id: 'logra', nombre: 'Lo logra', simbolo: '✓' },
-  { id: 'proceso', nombre: 'En proceso', simbolo: '~' },
-  { id: 'dificultad', nombre: 'Con dificultad', simbolo: '!' },
+/** Las palabras para marcar cada aspecto, en el orden en que se muestran, con lo que quieren decir. */
+export const MARCAS: { id: MarcaJuicio; nombre: string; significa: string }[] = [
+  { id: 'destaca', nombre: 'Destacado', significa: 'Va más allá de lo esperado. En el texto aparece primero, como fortaleza.' },
+  { id: 'logra', nombre: 'Logrado', significa: 'Alcanza lo esperado para este momento del año.' },
+  { id: 'ascenso', nombre: 'En ascenso', significa: 'Mejoró respecto a cómo venía, aunque todavía pueda seguir creciendo.' },
+  { id: 'proceso', nombre: 'En proceso', significa: 'Está cerca: lo hace en parte o con alguna ayuda.' },
+  { id: 'incipiente', nombre: 'Incipiente', significa: 'Recién empieza: aparecen los primeros intentos.' },
+  { id: 'descenso', nombre: 'En descenso', significa: 'Bajó respecto a cómo venía.' },
+  { id: 'dificultad', nombre: 'No logrado', significa: 'Todavía no lo alcanza y necesita más apoyo. En el texto se dice con cuidado, como algo a acompañar.' },
 ];
+/** Las que ofrece un período (las creadas antes de poder elegirlas ofrecen todas). */
+export const marcasDe = (p: { criterios?: MarcaJuicio[] }) => (p.criterios?.length ? MARCAS.filter((m) => p.criterios!.includes(m.id)) : MARCAS);
+
+/** Estas tres hablan de un recorrido y se dicen igual en cualquier aspecto. {S} es el aspecto, o varios: «la división y la geometría». */
+export type MarcaDeRecorrido = 'ascenso' | 'incipiente' | 'descenso';
+export const FRASES_RECORRIDO: Record<MarcaDeRecorrido, string[]> = {
+  ascenso: ['ha mejorado en {S}', 'muestra avances en {S}', 'se observa un progreso en {S}'],
+  incipiente: ['da sus primeros pasos en {S}', 'comienza a mostrar avances en {S}', 'sus logros son incipientes en {S}'],
+  descenso: ['ha bajado su desempeño en {S}', 'muestra un descenso en {S}', 'en el último tiempo bajó su desempeño en {S}'],
+};
+export const esDeRecorrido = (m: MarcaJuicio): m is MarcaDeRecorrido => m in FRASES_RECORRIDO;
 
 export type AspectoBanco = {
   id: string;
@@ -31,7 +46,7 @@ export type AspectoBanco = {
   sustantivo: string;
   /** Grados en los que viene marcado de entrada. */
   grados: number[];
-  frases: Record<MarcaJuicio, string[]>;
+  frases: Record<Exclude<MarcaJuicio, MarcaDeRecorrido>, string[]>;
 };
 
 const TODOS = [1, 2, 3, 4, 5, 6];
@@ -223,7 +238,7 @@ export const BANCO: AspectoBanco[] = [
 export const delBanco = (id: string) => BANCO.find((a) => a.id === id);
 
 /** Modelos para los aspectos que agrega la docente: solo cuentan con su nombre. */
-export const FRASES_PROPIAS: Record<MarcaJuicio, string[]> = {
+export const FRASES_PROPIAS: Record<Exclude<MarcaJuicio, MarcaDeRecorrido>, string[]> = {
   destaca: ['se destaca en este aspecto: {A}', 'muestra un desempeño destacado en lo siguiente: {A}'],
   logra: ['muestra un buen desempeño en este aspecto: {A}', 'ha logrado lo esperado en lo siguiente: {A}'],
   proceso: ['avanza en este aspecto: {A}', 'sigue afianzando lo siguiente: {A}'],
