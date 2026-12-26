@@ -3365,7 +3365,9 @@ const DIAGRAMAS={
 function diagLayout(it,w){
   const D=DIAGRAMAS[it.diag], bank = it.banco ? 8+wrapText(it.words.join('   ·   '),12,w-32).length*5.5+4 : 0;
   if (D.lista){ const sc=(w-12)/D.dw; return { D, sc, bank, h: 9 + bank + D.dh*sc + 4 + 2*9 + 9 }; }
-  const alto= it.solo && !OPT.media ? 135 : 100, sc=Math.min(w*(D.ancho||.54)/D.dw, alto/D.dh);
+  // las copias repetidas se achican lo necesario para que entren dos por hoja
+  const mitad=(contentEnd()-headerTop(false))/2-4-(15+bank)-1;
+  const alto= it.par && !OPT.media ? Math.max(44, Math.min(100, mitad)) : it.solo && !OPT.media ? 135 : 100, sc=Math.min(w*(D.ancho||.54)/D.dw, alto/D.dh);
   return { D, sc, bank, h: 9 + bank + D.dh*sc + 6 };
 }
 BLOCKS.esquema = { full:true,
@@ -3409,9 +3411,11 @@ BLOCKS.esquema = { full:true,
     });
   } };
 GEN.esquemas = function(sel,count){
-  const ds=shuffle([...sel.diagramas]).slice(0,count), items=[];
+  // si se piden más esquemas de los marcados, se repiten (p. ej. el mismo dos veces en la hoja)
+  const base=shuffle([...sel.diagramas]), items=[];
+  const ds=base.length ? Array.from({length:count},(_,k)=>base[k%base.length]) : [], repetido=count>base.length;
   ds.forEach(id=>{ const D=DIAGRAMAS[id], words= D.lista || D.partes.map(p=>p.n);
-    items.push({ type:'esquema', diag:id, banco: sel.banco==='si', solo: ds.length===1, words:shuffle([...words]) }); });
+    items.push({ type:'esquema', diag:id, banco: sel.banco==='si', solo: ds.length===1, par: repetido, words:shuffle([...words]) }); });
   return { kind:'blocks', cols:1, items };
 };
 
