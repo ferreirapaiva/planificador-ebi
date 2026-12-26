@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 
-type Opciones = { titulo: string; mensaje?: string; aceptar?: string; peligro?: boolean };
+type Opciones = { titulo: string; mensaje?: string; aceptar?: string; cancelar?: string; peligro?: boolean };
 type Pedido = Opciones & { resolver: (ok: boolean) => void };
 
 const Contexto = createContext<(o: Opciones) => Promise<boolean>>(async () => false);
@@ -49,7 +49,7 @@ export function ConfirmarProvider({ children }: { children: ReactNode }) {
                 onClick={() => responder(false)}
                 className="min-h-11 rounded-full border-[1.5px] border-slate-200 bg-white px-5 text-sm font-extrabold text-slate-900 hover:bg-slate-50"
               >
-                Cancelar
+                {pedido.cancelar ?? 'Cancelar'}
               </button>
               <button
                 type="button"

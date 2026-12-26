@@ -2,7 +2,16 @@
 
 Marcás logros y dificultades de cada alumno, la app arma un borrador, lo revisás y lo copiás en GURÍ.
 
-Estado: diseño, sin desarrollar. Los puntos marcados con ⚠️ dependen de confirmar cómo está hoy GURÍ o el reglamento (sección 12).
+Estado: **etapa 1 desarrollada**, más parte de las siguientes.
+
+| Hecho | Pendiente |
+|---|---|
+| Sección en el menú, lista del grupo, períodos, aspectos, inicio propio, borrador, edición, avisos, copiado, respaldo | Marcas sugeridas desde las evaluaciones (hoy se muestran al lado, sin marcar solas) |
+| «Otra redacción» por aspecto y aviso de inicios repetidos | Grilla de todo el grupo y pantalla «Inicios del grupo» |
+| Apoyos traídos del proyecto personalizado | Editar el banco de frases y usar criterios del programa |
+| Corregir un nombre ya no separa al alumno de sus datos | Incluir el juicio en el informe para familias y recordatorio en Inicio |
+
+En pantalla, «en proceso» se muestra con `~`. Las pruebas de redacción se corren con `npm run probar`. Los puntos marcados con ⚠️ dependen de confirmar cómo está hoy GURÍ o el reglamento (sección 12).
 
 ## 1. Decisiones principales
 

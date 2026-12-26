@@ -16,6 +16,7 @@ Los PDF de los programas (`PROGRAMAS/`) no se suben al repositorio: son document
 | `npm run dev` | Abre la app en http://localhost:5173 |
 | `npm run extraer` | Extrae el texto de los PDF de `PROGRAMAS/` a `data/raw/`. |
 | `npm run validar` | Verifica que los JSON de `data/programas/` estén completos y sean coherentes. |
+| `npm run probar` | Prueba la redacción de los juicios (con `-- --ver` muestra ejemplos). |
 | `npm run build` | Genera la versión para publicar en `dist/`. |
 
 ## Estructura

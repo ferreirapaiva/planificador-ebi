@@ -23,6 +23,32 @@ export function textoAAlumnos(texto: string, previos: Alumno[] = []): Alumno[] {
   }
   return lista;
 }
+
+/** Qué tan parecidos son dos nombres, de 0 a 1 (por letras cambiadas, sin importar tildes). */
+function parecido(a: string, b: string) {
+  const x = normalizar(a.trim()), y = normalizar(b.trim());
+  let fila = Array.from({ length: y.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= x.length; i++) {
+    const nueva = [i];
+    for (let k = 1; k <= y.length; k++) nueva[k] = Math.min(nueva[k - 1] + 1, fila[k] + 1, fila[k - 1] + (x[i - 1] === y[k - 1] ? 0 : 1));
+    fila = nueva;
+  }
+  return 1 - fila[y.length] / Math.max(x.length, y.length, 1);
+}
+/** Nombres que salieron de la lista y se parecen a uno que entró: quizás es una corrección y no otro alumno. */
+export function posiblesCorrecciones(previos: Alumno[], nuevos: Alumno[]) {
+  const salieron = previos.filter((a) => !nuevos.some((b) => b.id === a.id));
+  const entraron = nuevos.filter((a) => !previos.some((b) => b.id === a.id));
+  const usados = new Set<string>();
+  const pares: { antes: Alumno; ahora: Alumno }[] = [];
+  for (const antes of salieron) {
+    const mejor = entraron.filter((b) => !usados.has(b.id)).map((b) => ({ b, n: parecido(antes.nombre, b.nombre) })).sort((p, q) => q.n - p.n)[0];
+    if (!mejor || mejor.n < 0.6) continue;
+    usados.add(mejor.b.id);
+    pares.push({ antes, ahora: mejor.b });
+  }
+  return pares;
+}
 export const alumnosATexto = (alumnos: Alumno[] = []) => alumnos.map((a) => a.nombre).join('\n');
 
 /**
