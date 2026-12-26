@@ -33,7 +33,7 @@ function Descargar() {
   return (
     <Tarjeta titulo="Descargar una copia" icono="descargar">
       <p className="text-sm text-slate-600">
-        Se guarda un archivo con todo: planificaciones, planes anuales, horarios, grupos y avance del programa. Guardalo en tu computadora, un pendrive o enviatelo por
+        Se guarda un archivo con todo: planificaciones, planes anuales, horarios, grupos con sus registros, juicios, avance del programa y lo que guardaste en Hojas de actividades. Guardalo en tu computadora, un pendrive o enviatelo por
         correo: lo mejor es tenerlo en dos lugares.
       </p>
       <label className="flex cursor-pointer items-start gap-3">

@@ -21,7 +21,7 @@ export const PASOS_GUIA: Paso[] = [
     icono: 'grupo',
     color: 'bg-menta-500 text-white',
     titulo: 'Elegí tu grupo',
-    texto: 'Cargá tus grupos (4.º A, 5.º B…) y elegí con cuál trabajás: cada uno tiene sus planificaciones, horarios y avance del programa. Si das clase a un solo grupo, podés saltear este paso.',
+    texto: 'Cargá tus grupos (4.º A, 5.º B…) y elegí con cuál trabajás: cada uno tiene sus planificaciones, horarios y avance del programa. Con la lista de alumnos, que se carga una sola vez, pasás asistencia, evaluás y escribís los juicios.',
     enlace: { to: '/grupos', texto: 'Cargar mis grupos' },
   },
   {
@@ -37,6 +37,13 @@ export const PASOS_GUIA: Paso[] = [
     titulo: 'Organizá la semana',
     texto: 'En «Nueva planificación» elegís «Plan semanal» o «Plan diario» y armás el horario con las clases de tus planificaciones. Después lo imprimís en una sola hoja, listo para pegar en el aula.',
     enlace: { to: '/nueva', texto: 'Ir a Nueva planificación' },
+  },
+  {
+    icono: 'juicio',
+    color: 'bg-blue-600 text-white',
+    titulo: 'Seguí a tu grupo',
+    texto: 'En «Mi grupo» están la asistencia, las evaluaciones, el diario de clase, los informes y los juicios para copiar en GURÍ. En Inicio ves lo de hoy: el horario, la asistencia, lo que quedó pendiente y los juicios que faltan.',
+    enlace: { to: '/clase', texto: 'Ir a Mi grupo' },
   },
   {
     icono: 'hoja',

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { db, type Alumno, type Asistencia, type Grupo, type PTP, type RegistroEvaluacion } from '../datos/db';
+import { useSearchParams } from 'react-router-dom';
+import { db, nivelesActuales, type Alumno, type Asistencia, type Grupo, type PTP, type RegistroEvaluacion } from '../datos/db';
 import { textoApoyo, usePTPs } from '../datos/ptp';
 import { fechaCorta, fechaLarga, resumenAsistencia, useAsistencias, useRegistros } from '../datos/aula';
 import { hoyIso } from '../datos/planSemanal';
@@ -17,7 +18,7 @@ function contenidoInforme(alumno: Alumno, asistencias: Asistencia[], o: Opciones
     .map((r) => {
       const filas = r.criterios.flatMap((criterio, i) => {
         const v = r.resultados[alumno.id]?.[i];
-        return v === undefined ? [] : [{ criterio, nivel: r.niveles[v], logrado: v >= r.logro }];
+        return v === undefined ? [] : [{ criterio, nivel: nivelesActuales(r.niveles)[v], logrado: v >= r.logro }];
       });
       return { registro: r, filas };
     })
@@ -128,7 +129,10 @@ function textoPlano(grupo: Grupo, alumno: Alumno, asistencias: Asistencia[], o: 
 export function Informe({ grupo, alumnos }: ContextoClase & { grupo: Grupo }) {
   const asistencias = useAsistencias(grupo.id);
   const todos = useRegistros(grupo.id);
-  const [alumnoId, setAlumnoId] = useState(alumnos[0]?.id ?? '');
+  // En la dirección va el alumno abierto: al recargar se sigue con el mismo.
+  const [params, setParams] = useSearchParams();
+  const alumnoId = params.get('alumno') ?? '';
+  const setAlumnoId = (alumno: string) => setParams({ ver: 'informe', alumno }, { replace: true });
   const [desde, setDesde] = useState(() => `${hoyIso().slice(0, 4)}-01-01`);
   const [hasta, setHasta] = useState(hoyIso);
   const [conAsistencia, setConAsistencia] = useState(true);

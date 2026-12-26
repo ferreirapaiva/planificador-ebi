@@ -29,12 +29,12 @@ export function MiClase() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-[30px] font-extrabold tracking-tight text-slate-900">Mi clase</h1>
+        <h1 className="text-[30px] font-extrabold tracking-tight text-slate-900">Mi grupo</h1>
         <p className="mt-1 max-w-2xl text-slate-600">
           La asistencia, los resultados de cada evaluación, los proyectos personalizados y el diario de tu grupo{activo ? <b> {activo.nombre}</b> : ''}, todo en un solo lugar.
         </p>
       </div>
-      <div className="flex flex-wrap gap-2" role="group" aria-label="Secciones de Mi clase">
+      <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 whitespace-nowrap [&>*]:shrink-0 sm:mx-0 sm:flex-wrap sm:px-0" role="group" aria-label="Secciones de Mi grupo">
         {PESTANAS.map((p) => (
           <Pildora key={p.id} activa={p.id === pestana.id} onClick={() => setParams({ ver: p.id }, { replace: true })}>
             {p.nombre}

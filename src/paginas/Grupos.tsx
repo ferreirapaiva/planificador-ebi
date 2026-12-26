@@ -7,6 +7,8 @@ import { normalizar } from '../datos/programas';
 import { AreaTexto, Aviso, Boton, Campo } from '../componentes/ui';
 import { alumnosATexto, posiblesCorrecciones, textoAAlumnos } from '../datos/aula';
 import { useConfirmar } from '../componentes/Confirmar';
+import { useDeshacer } from '../componentes/Deshacer';
+import { borrarGrupo } from '../datos/borrar';
 import { Icono } from '../componentes/Iconos';
 import { SelectorGrado } from '../componentes/SelectorGrado';
 
@@ -60,6 +62,7 @@ export function Grupos() {
   const { grupos, activo, elegir } = useGrupos();
   const navegar = useNavigate();
   const confirmar = useConfirmar();
+  const deshacer = useDeshacer();
   const [editando, setEditando] = useState<string | 'nuevo' | null>(null);
   const planificaciones = useLiveQuery(() => db.planificaciones.toArray(), []) ?? [];
   const anuales = useLiveQuery(() => db.planesAnuales.toArray(), []) ?? [];
@@ -100,20 +103,13 @@ export function Grupos() {
       peligro: true,
     });
     if (!ok) return;
-    for (const t of [db.planificaciones, db.planesAnuales, db.planesSemanales] as (typeof db.planificaciones)[]) {
-      await t.toCollection().filter((x) => x.grupoId === g.id).modify((x) => {
-        delete x.grupoId;
-      });
-    }
-    await db.seguimiento.where('grupoKey').equals(g.id).delete();
-    await db.asistencia.where('grupoKey').equals(g.id).delete();
-    await db.evaluaciones.where('grupoKey').equals(g.id).delete();
-    await db.diario.where('grupoKey').equals(g.id).delete();
-    await db.ptps.where('grupoKey').equals(g.id).delete();
-    await db.juicios.where('grupoKey').equals(g.id).delete();
-    await db.periodosJuicios.where('grupoKey').equals(g.id).delete();
-    await db.grupos.delete(g.id);
-    if (activo?.id === g.id) elegir(null);
+    const volver = await borrarGrupo(g.id);
+    const enUso = activo?.id === g.id;
+    deshacer(`Se eliminó el grupo «${g.nombre}».`, async () => {
+      await volver();
+      if (enUso) elegir(g.id);
+    });
+    if (enUso) elegir(null);
   };
 
   return (
@@ -122,7 +118,7 @@ export function Grupos() {
         <div className="mr-auto">
           <h1 className="text-[30px] font-extrabold tracking-tight text-slate-900">Mis grupos</h1>
           <p className="mt-1 max-w-2xl text-slate-600">
-            Cargá tus grupos (4.º A, 5.º B…). Al elegir uno en la barra lateral, la app muestra solo sus planificaciones, horarios y avance del programa, y lo que
+            Cargá tus grupos (4.º A, 5.º B…). Al elegir uno arriba, en el menú, la app muestra solo sus planificaciones, horarios y avance del programa, y lo que
             creás sale con su grupo, escuela y docente.
           </p>
         </div>
@@ -162,7 +158,7 @@ export function Grupos() {
       {grupos.length === 0 && editando !== 'nuevo' ? (
         <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center">
           <p className="text-[21px] font-extrabold text-slate-900">Todavía no cargaste grupos</p>
-          <p className="mt-1 text-slate-600">Si das clase a un solo grupo, no hace falta: podés usar la app sin grupos. Si tenés varios, cargalos para tener todo ordenado.</p>
+          <p className="mt-1 text-slate-600">Con tu grupo y su lista de alumnos podés pasar asistencia, evaluar, escribir juicios y sacar hojas con los nombres. La lista se carga una sola vez.</p>
         </div>
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

@@ -44,13 +44,6 @@ export const cambioDespuesDeCopiar = (j: Juicio, texto: string) => !!j.textoCopi
 
 export const guardarJuicio = (j: Juicio) => db.juicios.put({ ...j, modificada: Date.now() });
 
-export async function borrarPeriodo(id: string) {
-  await db.transaction('rw', db.periodosJuicios, db.juicios, async () => {
-    await db.juicios.where('periodoId').equals(id).delete();
-    await db.periodosJuicios.delete(id);
-  });
-}
-
 /** Cambia un dato del alumno en la lista del grupo (trato, cómo se lo nombra). */
 export const guardarAlumno = (grupoId: string, alumnoId: string, cambios: Partial<Alumno>) =>
   db.transaction('rw', db.grupos, async () => {

@@ -319,6 +319,13 @@
   .week-row select{width:100%; padding:10px 12px; border:2px solid var(--line); border-radius:11px; background:#fff}
   .week-row select:focus{border-color:var(--c); outline:none}
   .week-tip{margin:10px 0 0}
+  .busca{margin:0 0 14px}
+  .busca label{display:block; font-weight:800; margin-bottom:6px}
+  .busca input{width:100%; min-height:46px; padding:8px 16px; border:1.5px solid var(--line); border-radius:14px; background:var(--card,#fff); color:var(--ink); font:inherit}
+  .busca input:focus{outline:2px solid #5B4BF5; outline-offset:-2px}
+  .busca .items{margin-top:10px}
+  .busca .items[hidden]{display:none}
+  .busca small{font-weight:600; opacity:.75; margin-left:4px}
   .intro{background:var(--ink); color:#fff; border-radius:16px; padding:14px 16px}
   .intro[hidden]{display:none}
   .intro .mini{color:var(--ink)}
@@ -375,7 +382,7 @@
     <div class="vinc" id="vinc" hidden></div>
     <div class="intro" id="intro" hidden>
       <b>Cómo se usa</b>
-      <p>Seguí los pasos del 1 al 5. A la derecha ves la hoja tal como se va a imprimir, y se actualiza con cada cambio.</p>
+      <p>Seguí los pasos del 1 al 3. El título, el tamaño de letra, las versiones y lo demás están en «Más opciones», por si los necesitás. A la derecha ves la hoja tal como se va a imprimir, y se actualiza con cada cambio.</p>
       <button type="button" class="mini" id="introOk">Entendido</button>
     </div>
     <div>
@@ -383,6 +390,12 @@
         <b>¿Para qué grado?</b>
         <div class="items" id="grados" role="group" aria-label="Elegí el grado"></div>
         <p class="help" id="gradoHelp"></p>
+      </div>
+      <div class="busca">
+        <label for="buscaAct">Buscar una actividad</label>
+        <input type="search" id="buscaAct" autocomplete="off" placeholder="Ej.: fracciones, tildes, mapa, reloj…">
+        <div class="items" id="buscaRes" role="group" aria-label="Actividades encontradas" hidden></div>
+        <p class="help" id="buscaNada" role="status" hidden></p>
       </div>
       <div class="folders" id="areas" role="tablist" aria-label="Áreas"></div>
       <div class="panel activity">
@@ -395,16 +408,6 @@
     <div class="panel" id="optsPanel">
       <h2><span class="n">2</span>Ajustá los ejercicios</h2>
       <div id="opts"></div>
-    </div>
-
-    <div class="panel">
-      <h2><span class="n">3</span>Escribí el encabezado</h2>
-      <label class="field">Título
-        <input type="text" id="title" maxlength="60">
-      </label>
-      <label class="field">Consigna <span class="hint">· la indicación que lee el alumno</span>
-        <input type="text" id="consigna" maxlength="120">
-      </label>
       <div class="row2">
         <label class="field"><span id="countLabel">Cantidad de ejercicios</span>
           <select id="count"></select>
@@ -418,8 +421,18 @@
       </div>
     </div>
 
-    <div class="panel">
-      <h2><span class="n">4</span>Elegí el formato</h2>
+    <details class="panel fold" id="encPanel">
+      <summary><span class="fold-t">Más opciones: título y consigna</span><span class="fold-d">Ya vienen escritos; cambialos si querés</span></summary>
+      <label class="field">Título
+        <input type="text" id="title" maxlength="60">
+      </label>
+      <label class="field">Consigna <span class="hint">· la indicación que lee el alumno</span>
+        <input type="text" id="consigna" maxlength="120">
+      </label>
+    </details>
+
+    <details class="panel fold" id="formatoPanel">
+      <summary><span class="fold-t">Más opciones: formato</span><span class="fold-d">Papel, letra, versiones, nivel, escuela, versión adaptada y respuestas</span></summary>
       <div class="row2 first">
         <label class="field">Tipo de hoja
           <select id="sheetType">
@@ -483,10 +496,10 @@
         <p class="help">Sirve para alumnos con dificultades de lectura o baja visión, y para fotocopiar sin gastar tinta.</p>
       </details>
       <label class="check"><input type="checkbox" id="withKey" checked> Agregar al final la hoja de respuestas para el docente</label>
-    </div>
+    </details>
 
     <div class="panel final">
-      <h2><span class="n">5</span>Descargá</h2>
+      <h2><span class="n">3</span>Descargá</h2>
       <p class="summary" id="summary"></p>
       <div class="actions">
         <button class="btn primary" id="download" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5"/><path d="M5 20h14"/></svg>
@@ -584,7 +597,7 @@
         <label class="field">Largo
           <select id="weekSize">
             <option value="corta">Corta (pocos ejercicios)</option>
-            <option value="normal">La cantidad del paso 3</option>
+            <option value="normal">La cantidad del paso 2</option>
           </select>
         </label>
       </div>
@@ -3900,7 +3913,7 @@ BLOCKS.tarjetas = { full:true,
 GEN.hojaEscuela = function(sel,count){
   const hay=OPT.esc.escuela||OPT.esc.grupo||OPT.esc.docente;
   return { kind:'blocks', cols:1, sinRespuestas:true, items:Array.from({length:count},()=>({ type:'hojaBase', tipo:sel.tipo })), keyItems:SIN_RESP,
-    warn: hay ? '' : 'Completá "Encabezado de la escuela" en el paso 4 para que aparezcan la escuela, el grupo y la docente.' };
+    warn: hay ? '' : 'Completá "Encabezado de la escuela" en «Más opciones: formato» para que aparezcan la escuela, el grupo y la docente.' };
 };
 BLOCKS.hojaBase = { full:true,
   h:(it,w)=> areaAvail(false)-6,
@@ -5584,7 +5597,7 @@ GEN.autoeval=function(sel,count){
   const propios=(sel.criterios||'').split('\n').map(t=>t.trim()).filter(Boolean), base=propios.length ? propios : (sel.quien==='coeval' ? CRIT_COEV : CRIT_AUTO);
   return { kind:'blocks', cols:1, items:[{ type:'autoeval', quien:sel.quien, escala:sel.escala, crit:base.slice(0,count), refl:sel.refl==='si' }], sinRespuestas:true, keyItems:SIN_RESP };
 };
-const ESCALAS={ caritas:[['feliz','Siempre'],['neutro','A veces'],['triste','Todavía no']], niveles:[['','En inicio'],['','En proceso'],['','Logrado'],['','Destacado']], sino:[['','Sí'],['','No']] };
+const ESCALAS={ caritas:[['feliz','Siempre'],['neutro','A veces'],['triste','Todavía no']], niveles:[['','Incipiente'],['','En proceso'],['','Logrado'],['','Destacado']], sino:[['','Sí'],['','No']] };
 BLOCKS.autoeval={ full:true,
   h:(it,w)=> (it.quien==='coeval'?12:0) + 20 + it.crit.reduce((t,c)=>t+Math.max(10,wrapText(c,11.5,w*.5-3).length*5+5),0) + (it.refl?3*25+4:0) + 4,
   draw(els,it,idx,x,y,w){
@@ -7062,6 +7075,35 @@ function elegirGrado(g){
 }
 renderGrados();
 
+/* ---------- Buscar una actividad por nombre, tema o tipo de ejercicio ---------- */
+function buscarActividades(texto){
+  const palabras=norm(texto).split(/\s+/).filter(Boolean); if (!palabras.length) return [];
+  const r=[];
+  CATALOG.forEach(a=>a.items.forEach(it=>{
+    if (!it.ready) return;
+    const nombre=norm(it.name), desc=norm(a.name+' '+(DESC[it.id]||''));
+    const ops=norm(((ACTIVITIES[it.id]||{}).groups||[]).map(g=>(g.label||'')+' '+(g.options||[]).map(o=>o.t||'').join(' ')).join(' '));
+    let puntos=0;
+    for (const w0 of palabras){
+      const w=w0.length>4 ? w0.replace(/(es|s)$/,'') : w0;   // «tildes» encuentra «tilde»
+      const p=nombre.includes(w)?6:desc.includes(w)?3:ops.includes(w)?1:0;
+      if (!p) return; puntos+=p;
+    }
+    r.push({ id:it.id, area:a, nombre:it.name, puntos:puntos+(paraGrado(it.id)?.5:0) });
+  }));
+  return r.sort((x,y)=>y.puntos-x.puntos).slice(0,12);
+}
+function renderBusca(){
+  const t=$('buscaAct').value.trim(), l=buscarActividades(t), box=$('buscaRes'); box.innerHTML='';
+  box.hidden=!l.length; $('buscaNada').hidden=!t || !!l.length;
+  $('buscaNada').textContent = t && !l.length ? 'No encontramos una actividad con esas palabras. Probá con otra o elegí una carpeta.' : '';
+  l.forEach(x=>{ const b=document.createElement('button'); b.type='button'; b.className='item';
+    b.innerHTML=`${esc(x.nombre)}<small>${esc(x.area.name)}${paraGrado(x.id)?'':' · para otro grado'}</small>`;
+    b.onclick=()=>{ if (!paraGrado(x.id)) elegirGrado(0); state.area=x.area.id; renderAreas(); selectActivity(x.id); save(); $('buscaAct').value=''; renderBusca(); $('optsPanel').scrollIntoView({behavior:'smooth',block:'start'}); };
+    box.appendChild(b); });
+}
+$('buscaAct').oninput=renderBusca;
+
 loadBanks();
 loadCombo();
 loadWeek();
@@ -7075,6 +7117,13 @@ if (OPT.esc.escuela||OPT.esc.grupo||OPT.esc.docente) $('escDet').open=true;
 ensurePer(state.activity);
 renderAreas(); selectActivity(state.activity); renderCombo(); renderWeekUI(); renderFavs();
 renderPreguntas(); renderHist(); renderPaqueteUI(); syncAlumnosUI(); syncAdaptUI();
+/* El grado del grupo elegido en la app: se toma cuando cambia el grupo (o su grado); si después se elige otro a mano, se respeta. */
+{ const qs=new URLSearchParams(location.search), g=Number(qs.get('g')), de=(qs.get('de')||'')+'|'+g; let ultimo='';
+  try{ ultimo=localStorage.getItem('hojas-grado-grupo')||''; }catch(e){}
+  if (g>=1 && g<=6 && ultimo!==de){
+    try{ localStorage.setItem('hojas-grado-grupo', de); }catch(e){}
+    if (OPT.grado!==g) elegirGrado(g);
+  } }
 aplicarApoyo();
 vincular();
 bannerApoyo();

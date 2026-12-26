@@ -9,7 +9,7 @@
     "preview": "vite preview",
     "extraer": "node scripts/extraer-texto.mjs",
     "validar": "tsx scripts/validar-programas.ts",
-    "probar": "tsx scripts/probar-juicios.ts"
+    "probar": "tsx scripts/probar-juicios.ts && node scripts/con-vite.mjs scripts/probar-datos.ts"
   },
   "dependencies": {
     "@fontsource-variable/nunito": "^5.3.0",

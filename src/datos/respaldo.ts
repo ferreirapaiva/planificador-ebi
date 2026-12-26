@@ -1,5 +1,6 @@
 import { db, type Juicio, type PeriodoJuicios, type PTP, type Asistencia, type EntradaDiario, type Grupo, type RegistroEvaluacion, type PlanAnual, type PlanSemanal, type Planificacion, type Seguimiento } from './db';
 import { registrarCopia } from './copias';
+import { cuantasHojas, leerHojas, restaurarHojas, type HojasGuardadas } from './hojasGuardadas';
 
 export type Respaldo = {
   app: 'planificador-ebi';
@@ -23,6 +24,8 @@ export type Respaldo = {
   /** Desde que existen los juicios. */
   periodosJuicios?: PeriodoJuicios[];
   juicios?: Juicio[];
+  /** Lo guardado en Hojas de actividades: fichas favoritas, banco de preguntas, temas propios e historial. */
+  hojas?: HojasGuardadas;
 };
 
 /** Copia protegida con contraseña: AES-GCM de 256 bits con la clave derivada por PBKDF2. */
@@ -40,13 +43,14 @@ async function sha256(texto: string) {
   const h = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(texto)));
   return [...h].map((b) => b.toString(16).padStart(2, '0')).join('');
 }
-type ParaHuella = Pick<Respaldo, 'planificaciones' | 'planesAnuales' | 'planesSemanales' | 'grupos' | 'seguimiento' | 'asistencia' | 'evaluaciones' | 'diario' | 'ptps' | 'periodosJuicios' | 'juicios'>;
+type ParaHuella = Pick<Respaldo, 'planificaciones' | 'planesAnuales' | 'planesSemanales' | 'grupos' | 'seguimiento' | 'asistencia' | 'evaluaciones' | 'diario' | 'ptps' | 'periodosJuicios' | 'juicios' | 'hojas'>;
 /** Los respaldos anteriores no traen asistencia, evaluaciones ni diario: su huella se calculó sin ellos y se sigue verificando igual. */
 const textoDeHuella = (r: ParaHuella) => {
   const base = [r.planificaciones, r.planesAnuales, r.planesSemanales ?? [], r.grupos ?? [], r.seguimiento ?? []];
   const aula = r.asistencia || r.evaluaciones || r.diario ? [...base, r.asistencia ?? [], r.evaluaciones ?? [], r.diario ?? []] : base;
   const conPtps = r.ptps ? [...aula, r.ptps] : aula;
-  return JSON.stringify(r.periodosJuicios || r.juicios ? [...conPtps, r.periodosJuicios ?? [], r.juicios ?? []] : conPtps);
+  const conJuicios = r.periodosJuicios || r.juicios ? [...conPtps, r.periodosJuicios ?? [], r.juicios ?? []] : conPtps;
+  return JSON.stringify(r.hojas ? [...conJuicios, r.hojas] : conJuicios);
 };
 
 async function claveDe(clave: string, sal: Uint8Array, iteraciones: number) {
@@ -86,7 +90,8 @@ export async function armarRespaldo(): Promise<Respaldo> {
     db.periodosJuicios.toArray(),
     db.juicios.toArray(),
   ]);
-  const base = { planificaciones, planesAnuales, planesSemanales, grupos, seguimiento, asistencia, evaluaciones, diario, ptps, periodosJuicios, juicios };
+  const hojas = leerHojas();
+  const base = { planificaciones, planesAnuales, planesSemanales, grupos, seguimiento, asistencia, evaluaciones, diario, ptps, periodosJuicios, juicios, ...(hojas ? { hojas } : {}) };
   return { app: 'planificador-ebi', version: 2, fecha: new Date().toISOString(), huella: await sha256(textoDeHuella(base)), ...base };
 }
 
@@ -110,6 +115,7 @@ export const resumenDe = (r: Respaldo) => ({
   diario: r.diario?.length ?? 0,
   ptps: r.ptps?.length ?? 0,
   juicios: r.juicios?.length ?? 0,
+  hojas: cuantasHojas(r.hojas),
 });
 export type Resumen = ReturnType<typeof resumenDe>;
 const cuenta = (n: number, uno: string, varios: string) => `${n} ${n === 1 ? uno : varios}`;
@@ -126,6 +132,7 @@ export const textoDeResumen = (n: Resumen) =>
     ...(n.diario ? [cuenta(n.diario, 'día del diario de clase', 'días del diario de clase')] : []),
     ...(n.ptps ? [cuenta(n.ptps, 'proyecto de trabajo personalizado', 'proyectos de trabajo personalizados')] : []),
     ...(n.juicios ? [cuenta(n.juicios, 'juicio', 'juicios')] : []),
+    ...(n.hojas ? [`${n.hojas} ${n.hojas === 1 ? 'elemento guardado' : 'elementos guardados'} en Hojas de actividades`] : []),
   ].join(', ');
 
 /** Descarga un archivo .json con todo lo de este navegador; con contraseña, queda protegido. */
@@ -208,6 +215,7 @@ export async function restaurarDatos(datos: Respaldo) {
       }
     }
   });
+  agregadas += restaurarHojas(datos.hojas);
   return { agregadas, actualizadas };
 }
 

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from './db';
+import { cuantasHojas, leerHojas } from './hojasGuardadas';
 
 const CLAVE_ULTIMA = 'planificador-ebi:ultima-copia';
 const CLAVE_FRECUENCIA = 'planificador-ebi:frecuencia-copia';
@@ -64,7 +65,10 @@ export function useEstadoCopia() {
       window.removeEventListener('storage', f);
     };
   }, []);
-  const cuantos = useLiveQuery(async () => (await db.planificaciones.count()) + (await db.planesAnuales.count()) + (await db.planesSemanales.count()), []);
+  const cuantos = useLiveQuery(async () => {
+    const tablas = [db.planificaciones, db.planesAnuales, db.planesSemanales, db.grupos, db.seguimiento, db.asistencia, db.evaluaciones, db.diario, db.ptps, db.juicios] as (typeof db.planificaciones)[];
+    return (await Promise.all(tablas.map((t) => t.count()))).reduce((a, b) => a + b, 0) + cuantasHojas(leerHojas());
+  }, []);
   const ultima = leerUltimaCopia();
   const dias = ultima ? diasDesde(ultima.fecha) : null;
   const frecuencia = leerFrecuencia();

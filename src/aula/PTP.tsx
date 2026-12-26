@@ -13,6 +13,8 @@ import {
 } from '../datos/ptp';
 import { Aviso, AreaTexto, Boton, Campo, Pildora } from '../componentes/ui';
 import { useConfirmar } from '../componentes/Confirmar';
+import { reponer, useDeshacer, useDeshacerAca } from '../componentes/Deshacer';
+import { borrarItem } from '../datos/borrar';
 import { CLASE_FECHA, CLASE_SELECT } from './comun';
 import { GraficoAsistencia, GraficoAvance, GraficoCriterio, LeyendaGrafico } from './GraficosPTP';
 import { DOC_COMPLETO, DOC_FAMILIA, PTPDocumento, type OpcionesDocPTP } from './PTPDocumento';
@@ -34,6 +36,19 @@ const METAS = [{ v: 1 / 3, t: 'En proceso' }, { v: 2 / 3, t: 'Logrado' }, { v: 1
 const ESTADOS_OBJ = [{ v: 'en-curso', t: 'En curso' }, { v: 'logrado', t: 'Logrado' }, { v: 'ajustar', t: 'Hay que ajustarlo' }] as const;
 const colorPartida = (n: number | null) => (n === null ? 'bg-slate-100 text-slate-600' : n < 1 / 3 ? 'bg-coral-50 text-coral-700' : n < 2 / 3 ? 'bg-amarillo-50 text-amarillo-800' : 'bg-menta-50 text-menta-700');
 
+type CambiarPTP = (x: Partial<PTP> | ((x: PTP) => Partial<PTP>)) => void;
+type ListaPTP = 'objetivos' | 'acciones' | 'puntos' | 'revisiones';
+/** Quita algo del proyecto y ofrece deshacerlo. */
+function useQuitar(cambiar: CambiarPTP) {
+  const deshacer = useDeshacerAca();
+  return (campo: ListaPTP, item: { id: string }, texto: string) => {
+    let lugar = 0;
+    const poner = (f: (l: { id: string }[]) => { id: string }[]) => cambiar((x) => ({ [campo]: f(x[campo]) }) as Partial<PTP>);
+    poner((l) => { lugar = Math.max(0, l.findIndex((y) => y.id === item.id)); return l.filter((y) => y.id !== item.id); });
+    deshacer(texto, () => poner((l) => reponer(l, item, lugar)));
+  };
+}
+
 function descargar(texto: string, nombre: string) {
   const url = URL.createObjectURL(new Blob([texto], { type: 'application/json' }));
   const a = document.createElement('a');
@@ -51,6 +66,7 @@ export function ProyectoPersonalizado({ grupo, alumnos }: { grupo: Grupo | null;
   const [params, setParams] = useSearchParams();
   const { grupos } = useGrupos();
   const confirmar = useConfirmar();
+  const deshacer = useDeshacer();
   const todos = usePTPs();
   const registros = useRegistros(grupo?.id ?? '');
   const [msg, setMsg] = useState<{ texto: string; tono: 'exito' | 'alerta' } | null>(null);
@@ -172,7 +188,7 @@ export function ProyectoPersonalizado({ grupo, alumnos }: { grupo: Grupo | null;
           )}
         </section>
       )}
-      {!grupo && <Aviso>Elegí un grupo en la barra lateral para crear proyectos de sus alumnos. Los proyectos recibidos se pueden abrir sin grupo.</Aviso>}
+      {!grupo && <Aviso>Elegí un grupo en el menú para crear proyectos de sus alumnos. Los proyectos recibidos se pueden abrir sin grupo.</Aviso>}
 
       <div className="flex flex-wrap gap-2" role="group" aria-label="Estado de los proyectos">
         <Pildora activa={!verCerrados} onClick={() => setVerCerrados(false)}>En marcha</Pildora>
@@ -182,7 +198,7 @@ export function ProyectoPersonalizado({ grupo, alumnos }: { grupo: Grupo | null;
         <Aviso>{verCerrados ? 'No hay proyectos cerrados.' : 'Todavía no hay proyectos en marcha. Creá uno arriba o abrí uno que te hayan enviado.'}</Aviso>
       ) : (
         <ul className="m-0 grid list-none gap-4 p-0 md:grid-cols-2">
-          {lista.map((p) => <TarjetaPTP key={p.id} p={p} onAbrir={() => abrir(p.id)} onEliminar={async () => { if (await confirmar({ titulo: `¿Eliminar el proyecto de ${p.alumnoNombre}?`, mensaje: 'Se borra con todo su seguimiento. Si lo compartiste, la otra copia queda como está.', aceptar: 'Eliminar', peligro: true })) await db.ptps.delete(p.id); }} />)}
+          {lista.map((p) => <TarjetaPTP key={p.id} p={p} onAbrir={() => abrir(p.id)} onEliminar={async () => { if (await confirmar({ titulo: `¿Eliminar el proyecto de ${p.alumnoNombre}?`, mensaje: 'Se borra con todo su seguimiento. Si lo compartiste, la otra copia queda como está.', aceptar: 'Eliminar', peligro: true })) deshacer(`Se eliminó el proyecto de ${p.alumnoNombre}.`, await borrarItem(db.ptps, p.id)); }} />)}
         </ul>
       )}
     </div>
@@ -238,7 +254,7 @@ function Editor({ id, onVolver }: { id: string; onVolver: () => void }) {
   };
   useEffect(() => () => { void guardarYa(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const cambiar = (patch: Partial<PTP> | ((x: PTP) => Partial<PTP>)) => {
+  const cambiar: CambiarPTP = (patch) => {
     const actual = pRef.current;
     if (!actual) return;
     const n = { ...actual, ...(typeof patch === 'function' ? patch(actual) : patch) };
@@ -248,6 +264,7 @@ function Editor({ id, onVolver }: { id: string; onVolver: () => void }) {
     window.clearTimeout(temporizador.current);
     temporizador.current = window.setTimeout(() => void guardarYa(), 600);
   };
+  const quitar = useQuitar(cambiar);
 
   const auto = useMemo(() => (p?.alumnoId ? puntosDeRegistros(registros, p.alumnoId) : []), [registros, p?.alumnoId]);
   const estados = useMemo(() => (p?.alumnoId ? estadoPorCriterio(registros, p.alumnoId) : []), [registros, p?.alumnoId]);
@@ -340,7 +357,7 @@ function Editor({ id, onVolver }: { id: string; onVolver: () => void }) {
               <section key={o.id} className={TARJETA}>
                 <div className="flex items-center gap-2">
                   <h3 className="m-0 mr-auto text-[17px] font-extrabold text-slate-900">Objetivo {i + 1}</h3>
-                  <Boton variante="peligro" onClick={() => cambiar((x) => ({ objetivos: x.objetivos.filter((y) => y.id !== o.id) }))}>Quitar</Boton>
+                  <Boton variante="peligro" onClick={() => quitar('objetivos', o, 'Se quitó el objetivo.')}>Quitar</Boton>
                 </div>
                 <Campo etiqueta="Criterio" valor={o.criterio} onCambio={(v) => set({ criterio: v })} placeholder="Ej.: Resuelve restas con canje" />
                 <AreaTexto etiqueta="Qué se espera lograr" valor={o.texto} onCambio={(v) => set({ texto: v })} filas={2} placeholder="Ej.: Resuelve restas de dos cifras con canje usando material concreto" />
@@ -415,7 +432,7 @@ function Editor({ id, onVolver }: { id: string; onVolver: () => void }) {
                   <input value={a.texto} onChange={(e) => set({ texto: e.target.value })} aria-label="Acción" className={`min-w-0 flex-1 basis-56 ${CLASE_FECHA}`} />
                   <input type="date" value={a.fecha} onChange={(e) => set({ fecha: e.target.value })} aria-label="Fecha" className={CLASE_FECHA} />
                   <input value={a.responsable} onChange={(e) => set({ responsable: e.target.value })} aria-label="Quién" placeholder="Quién" className={`w-36 ${CLASE_FECHA}`} />
-                  <Boton variante="peligro" onClick={() => cambiar((x) => ({ acciones: x.acciones.filter((y) => y.id !== a.id) }))}>Quitar</Boton>
+                  <Boton variante="peligro" onClick={() => quitar('acciones', a, 'Se quitó la acción.')}>Quitar</Boton>
                 </li>
               );
             })}
@@ -453,7 +470,8 @@ function Editor({ id, onVolver }: { id: string; onVolver: () => void }) {
 
 /* ---------- Seguimiento: puntos y revisiones ---------- */
 
-function Seguimiento({ p, auto, asis, cambiar }: { p: PTP; auto: PuntoPTP[]; asis: { mes: string; pct: number; dias: number }[]; cambiar: (x: Partial<PTP> | ((x: PTP) => Partial<PTP>)) => void }) {
+function Seguimiento({ p, auto, asis, cambiar }: { p: PTP; auto: PuntoPTP[]; asis: { mes: string; pct: number; dias: number }[]; cambiar: CambiarPTP }) {
+  const quitar = useQuitar(cambiar);
   const [criterio, setCriterio] = useState(p.objetivos[0]?.criterio ?? '');
   const [nivel, setNivel] = useState('0.6666666666666666');
   const [fecha, setFecha] = useState(hoyIso());
@@ -518,7 +536,7 @@ function Seguimiento({ p, auto, asis, cambiar }: { p: PTP; auto: PuntoPTP[]; asi
             {manuales.map((m) => (
               <li key={m.id} className="flex flex-wrap items-center gap-2 border-b border-slate-200 py-1.5">
                 <span className="min-w-0 flex-1 basis-56"><b>{fechaCorta(m.fecha)}</b> · {m.criterio} · <b>{nombreNivel(m.nivel)}</b>{m.nota && ` · ${m.nota}`}{m.autor && <span className="text-slate-500"> ({m.autor})</span>}</span>
-                <Boton variante="texto" onClick={() => cambiar((x) => ({ puntos: x.puntos.filter((y) => y.id !== m.id) }))}>Quitar</Boton>
+                <Boton variante="texto" onClick={() => quitar('puntos', m, 'Se quitó la anotación.')}>Quitar</Boton>
               </li>
             ))}
           </ul>
@@ -544,7 +562,7 @@ function Seguimiento({ p, auto, asis, cambiar }: { p: PTP; auto: PuntoPTP[]; asi
           {[...p.revisiones].sort((a, b) => b.fecha.localeCompare(a.fecha)).map((r) => (
             <li key={r.id} className="flex flex-wrap items-start gap-2 border-b border-slate-200 py-1.5">
               <span className="min-w-0 flex-1 basis-56 whitespace-pre-wrap"><b>{fechaCorta(r.fecha)}</b>{r.autor && <span className="text-slate-500"> · {r.autor}</span>}: {r.nota}</span>
-              <Boton variante="texto" onClick={() => cambiar((x) => ({ revisiones: x.revisiones.filter((y) => y.id !== r.id) }))}>Quitar</Boton>
+              <Boton variante="texto" onClick={() => quitar('revisiones', r, 'Se quitó la revisión.')}>Quitar</Boton>
             </li>
           ))}
         </ul>
@@ -592,7 +610,7 @@ function Compartir({ p, auto, asistencias, registros }: { p: PTP; auto: PuntoPTP
       <section className={TARJETA}>
         <h3 className="m-0 text-[19px] font-extrabold text-slate-900">Compartir con la docente de apoyo</h3>
         <p className="m-0 text-sm text-slate-600">
-          Se descarga un archivo con el proyecto, el nombre del alumno, los puntos del seguimiento y la asistencia. La docente de apoyo lo abre en su Planificador (Mi clase → Proyecto personalizado → «Abrir un proyecto recibido»),
+          Se descarga un archivo con el proyecto, el nombre del alumno, los puntos del seguimiento y la asistencia. La docente de apoyo lo abre en su Planificador (Mi grupo → Proyecto personalizado → «Abrir un proyecto recibido»),
           anota lo suyo y te devuelve el archivo: al abrirlo acá, se suma lo nuevo sin perder lo tuyo.
         </p>
         <Campo etiqueta="Contraseña (recomendada)" tipo="password" valor={clave} onCambio={setClave} ayuda="Protege el archivo si lo mandás por mail o por mensaje. Pasale la contraseña por otro medio." />

@@ -70,6 +70,23 @@ export function feriadoOficial(fecha: string): string | null {
   return FERIADOS_OFICIALES[Number(fecha.slice(0, 4))]?.find(([f]) => f === fecha)?.[1] ?? null;
 }
 
+/** Feriados que caen el mismo día todos los años y en los que nunca hay clase. */
+const FERIADOS_FIJOS: Record<string, string> = { '01-01': 'Año Nuevo', '05-01': 'Día de los Trabajadores', '07-18': 'Jura de la Constitución', '08-25': 'Declaratoria de la Independencia', '12-25': 'Navidad / Día de la Familia' };
+/** Otros feriados: en los años sin lista oficial cargada la fecha puede correrse. */
+const SUELEN_SER_FERIADO = new Set(['Carnaval', 'Desembarco de los Treinta y Tres Orientales', 'Batalla de Las Piedras', 'Natalicio de José Artigas', 'Día de la Diversidad Cultural', 'Día de los Difuntos']);
+
+/** Por qué ese día no hay clase (fin de semana, feriado o vacaciones), o null. `seguro` es falso si la fecha es aproximada. */
+export function motivoSinClase(fecha: string, cal: CalendarioEscolar | undefined): { texto: string; seguro: boolean } | null {
+  const anio = Number(fecha.slice(0, 4)), dia = desdeIso(fecha).getDay();
+  if (dia === 0 || dia === 6) return { texto: dia === 0 ? 'Es domingo' : 'Es sábado', seguro: true };
+  const feriado = feriadoOficial(fecha) ?? FERIADOS_FIJOS[fecha.slice(5)] ?? cal?.efemerides.find((e) => e.feriado && e.fecha === fecha)?.nombre;
+  if (feriado) return { texto: `Es feriado: ${feriado}`, seguro: true };
+  const periodo = cal?.sinClases.find((p) => p.desde && p.desde <= fecha && fecha <= (p.hasta || p.desde));
+  if (periodo) return { texto: `Sin clases: ${periodo.nombre}`, seguro: anio in LECTIVO_OFICIAL };
+  const quizas = !(anio in FERIADOS_OFICIALES) && cal?.efemerides.find((e) => e.fecha === fecha && SUELEN_SER_FERIADO.has(e.nombre));
+  return quizas ? { texto: `Puede ser feriado: ${quizas.nombre}`, seguro: false } : null;
+}
+
 /**
  * Calendario de partida para un año. Las fechas de inicio, fin y vacaciones son aproximadas
  * (cada año las fija ANEP): el docente las ajusta en la pantalla de datos del plan anual.

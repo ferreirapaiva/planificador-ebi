@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { claseVacia, type Clase } from '../datos/db';
 import { buscarUC } from '../datos/consultas';
 import { AreaTexto, Aviso, Boton, Campo, Pildora } from '../componentes/ui';
+import { reponer, useDeshacerAca } from '../componentes/Deshacer';
 import { alternar, type PropsPaso } from './tipos';
 
 const METODOLOGIAS_GENERALES = [
@@ -70,6 +71,7 @@ export function PasoEnsenanza({ plan, cambiar }: PropsPaso) {
   const deProgramas = [...new Set(plan.ucIds.flatMap((id) => buscarUC(id)?.metodologiasSugeridas ?? []))];
   const opciones = [...new Set([...deProgramas, ...METODOLOGIAS_GENERALES, ...plan.metodologias])];
   const [otra, setOtra] = useState('');
+  const deshacer = useDeshacerAca();
   const moverClase = (i: number, d: number) => {
     const c = [...plan.clases];
     [c[i], c[i + d]] = [c[i + d], c[i]];
@@ -140,7 +142,10 @@ export function PasoEnsenanza({ plan, cambiar }: PropsPaso) {
             total={plan.clases.length}
             onCambio={(nueva) => cambiar({ clases: plan.clases.map((x) => (x.id === c.id ? nueva : x)) })}
             onMover={(d) => moverClase(i, d)}
-            onBorrar={() => cambiar({ clases: plan.clases.filter((x) => x.id !== c.id) })}
+            onBorrar={() => {
+              cambiar((p) => ({ clases: p.clases.filter((x) => x.id !== c.id) }));
+              deshacer(`Se eliminó «${c.titulo || `Clase ${i + 1}`}».`, () => cambiar((p) => ({ clases: reponer(p.clases, c, i) })));
+            }}
           />
         ))}
       </section>

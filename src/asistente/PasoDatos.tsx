@@ -1,6 +1,6 @@
 import { TIPOS, type TipoPlanificacion } from '../datos/db';
 import { ESPACIOS, programasDeGrados, ucIdsParaGrados } from '../datos/programas';
-import { Aviso, Campo, TarjetaCasilla } from '../componentes/ui';
+import { Aviso, Campo, Pildora, TarjetaCasilla } from '../componentes/ui';
 import { SelectorGrado } from '../componentes/SelectorGrado';
 import { alternar, type PropsPaso } from './tipos';
 import { Icono } from '../componentes/Iconos';
@@ -10,28 +10,19 @@ export function PasoDatos({ plan, cambiar }: PropsPaso) {
   const multigrado = plan.grados.length > 1;
   return (
     <div className="space-y-8">
-      <section>
-        <h3 className="mb-3 font-semibold text-slate-900">¿Qué vas a planificar?</h3>
-        <div className="grid gap-3 sm:grid-cols-3">
+      <details className="group">
+        <summary className="flex cursor-pointer list-none flex-wrap items-center gap-2.5 text-[15px] text-slate-700 [&::-webkit-details-marker]:hidden">
+          <span className="flex h-9 w-9 items-center justify-center rounded-[12px] bg-blue-100 text-blue-700"><Icono nombre={TIPOS[plan.tipo].icono} tamano={20} grosor={2.2} /></span>
+          <span>Estás armando: <b className="text-slate-900">{TIPOS[plan.tipo].nombre}</b></span>
+          <span className="inline-flex min-h-9 items-center rounded-lg px-1 text-sm font-extrabold text-blue-700 underline">Cambiar</span>
+        </summary>
+        <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Tipo de planificación">
           {(Object.keys(TIPOS) as TipoPlanificacion[]).map((t) => (
-            <button
-              key={t}
-              type="button"
-              aria-pressed={plan.tipo === t}
-              onClick={() => cambiar({ tipo: t })}
-              className={`flex flex-col items-start gap-1.5 rounded-[20px] p-[18px] text-left transition ${
-                plan.tipo === t ? 'border-2 border-blue-600 bg-blue-100 shadow-suave' : 'border-[1.5px] border-slate-200 bg-white hover:border-blue-300'
-              }`}
-            >
-              <span className={`mb-1 flex h-11 w-11 items-center justify-center rounded-[14px] ${plan.tipo === t ? 'bg-blue-600 text-white' : 'bg-blue-100 text-blue-700'}`}>
-                <Icono nombre={TIPOS[t].icono} tamano={22} grosor={2.2} />
-              </span>
-              <span className="block text-[17px] font-extrabold text-slate-900">{TIPOS[t].nombre}</span>
-              <span className="text-sm text-slate-600">{TIPOS[t].descripcion}</span>
-            </button>
+            <Pildora key={t} activa={plan.tipo === t} onClick={() => cambiar({ tipo: t })}>{TIPOS[t].nombre}</Pildora>
           ))}
         </div>
-      </section>
+        <p className="mt-2 mb-0 text-sm text-slate-600">{TIPOS[plan.tipo].descripcion} Al cambiar no se pierde nada de lo que cargaste.</p>
+      </details>
 
       <section className="grid gap-4 sm:grid-cols-2">
         <div className="sm:col-span-2">

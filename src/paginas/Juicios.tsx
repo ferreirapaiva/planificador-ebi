@@ -2,7 +2,9 @@ import { useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { db, type Grupo } from '../datos/db';
 import { useGrupos } from '../datos/grupos';
-import { borrarPeriodo, periodoNuevo, useJuicios, usePeriodos } from '../datos/juicios';
+import { borrarPeriodo } from '../datos/borrar';
+import { useDeshacer } from '../componentes/Deshacer';
+import { periodoNuevo, useJuicios, usePeriodos } from '../datos/juicios';
 import { Aviso, Boton, Pildora } from '../componentes/ui';
 import { useConfirmar } from '../componentes/Confirmar';
 import { CLASE_SELECT, FaltaLista } from '../aula/comun';
@@ -15,6 +17,7 @@ import { filasDe } from '../juicios/comun';
 function JuiciosDelGrupo({ grupo }: { grupo: Grupo }) {
   const [params, setParams] = useSearchParams();
   const confirmar = useConfirmar();
+  const deshacer = useDeshacer();
   const periodos = usePeriodos(grupo.id);
   const periodo = periodos?.find((p) => p.id === params.get('periodo')) ?? periodos?.[0];
   const juicios = useJuicios(periodo?.id ?? '');
@@ -53,8 +56,8 @@ function JuiciosDelGrupo({ grupo }: { grupo: Grupo }) {
           ir({});
         }}
         onEliminar={async () => {
-          if (!(await confirmar({ titulo: `¿Eliminar «${periodo.nombre}»?`, mensaje: 'Se borran todos los juicios de este período. No se puede deshacer.', aceptar: 'Eliminar', peligro: true }))) return;
-          await borrarPeriodo(periodo.id);
+          if (!(await confirmar({ titulo: `¿Eliminar «${periodo.nombre}»?`, mensaje: 'Se borran todos los juicios de este período.', aceptar: 'Eliminar', peligro: true }))) return;
+          deshacer(`Se eliminó «${periodo.nombre}» con sus juicios.`, await borrarPeriodo(periodo.id));
           setParams({});
         }}
       />

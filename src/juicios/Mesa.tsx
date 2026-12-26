@@ -221,7 +221,7 @@ export function Mesa({ grupo, periodo, fila, filas, onIr, onVolver }: { grupo: G
             </label>
           </section>
           {/* En pantallas chicas el borrador queda debajo de las marcas: este botón lleva hasta ahí. */}
-          <button type="button" onClick={() => document.getElementById('borrador-juicio')?.scrollIntoView({ behavior: 'smooth' })} className="sticky bottom-4 z-10 self-end min-h-11 rounded-full bg-blue-600 px-5 text-sm font-extrabold text-white shadow-elevada lg:hidden">
+          <button type="button" onClick={() => document.getElementById('borrador-juicio')?.scrollIntoView({ behavior: 'smooth' })} className="sticky bottom-[calc(5rem+env(safe-area-inset-bottom))] lg:bottom-4 z-10 self-end min-h-11 rounded-full bg-blue-600 px-5 text-sm font-extrabold text-white shadow-elevada lg:hidden">
             Ver el juicio ↓
           </button>
         </div>

@@ -22,21 +22,10 @@ export function Configurar({ inicial, nuevo, onGuardar, onCancelar, onEliminar }
   };
   const falta = !p.nombre.trim() ? 'Poné un nombre al período.' : p.desde > p.hasta ? 'La fecha «desde» es posterior a «hasta».' : !p.partes.length ? 'Elegí al menos una parte.' : !criterios.length ? 'Elegí al menos una palabra para marcar.' : '';
 
-  return (
-    <div className="space-y-5">
+  const opciones = (
+    <>
       <section className={TARJETA}>
-        <h2 className={TITULO}>{nuevo ? 'Preparar un período' : 'Configurar el período'}</h2>
-        <div className="flex flex-wrap items-end gap-3">
-          <div className="min-w-[14rem] flex-1"><Campo etiqueta="Nombre" valor={p.nombre} onCambio={(nombre) => set({ nombre })} placeholder="Ej.: Marzo - abril" /></div>
-          <label className="block">
-            <span className="text-sm font-bold text-slate-700">Desde</span>
-            <input type="date" value={p.desde} onChange={(e) => e.target.value && set({ desde: e.target.value })} className={`mt-1 block ${CLASE_FECHA}`} />
-          </label>
-          <label className="block">
-            <span className="text-sm font-bold text-slate-700">Hasta</span>
-            <input type="date" value={p.hasta} onChange={(e) => e.target.value && set({ hasta: e.target.value })} className={`mt-1 block ${CLASE_FECHA}`} />
-          </label>
-        </div>
+        <h2 className={TITULO}>Tipo de juicio y mensaje final</h2>
         <div className="flex flex-wrap gap-2" role="group" aria-label="Tipo de juicio">
           <Pildora activa={p.tipo === 'durante'} onClick={() => set({ tipo: 'durante' })}>Durante el año: recorre las áreas</Pildora>
           <Pildora activa={p.tipo === 'cierre'} onClick={() => set({ tipo: 'cierre' })}>Cierre de año: más breve, resume el recorrido</Pildora>
@@ -113,6 +102,34 @@ export function Configurar({ inicial, nuevo, onGuardar, onCancelar, onEliminar }
           );
         })}
       </section>
+    </>
+  );
+
+  return (
+    <div className="space-y-5">
+      <section className={TARJETA}>
+        <h2 className={TITULO}>{nuevo ? 'Preparar un período' : 'Configurar el período'}</h2>
+        <div className="flex flex-wrap items-end gap-3">
+          <div className="min-w-[14rem] flex-1"><Campo etiqueta="Nombre" valor={p.nombre} onCambio={(nombre) => set({ nombre })} placeholder="Ej.: Marzo - abril" /></div>
+          <label className="block">
+            <span className="text-sm font-bold text-slate-700">Desde</span>
+            <input type="date" value={p.desde} onChange={(e) => e.target.value && set({ desde: e.target.value })} className={`mt-1 block ${CLASE_FECHA}`} />
+          </label>
+          <label className="block">
+            <span className="text-sm font-bold text-slate-700">Hasta</span>
+            <input type="date" value={p.hasta} onChange={(e) => e.target.value && set({ hasta: e.target.value })} className={`mt-1 block ${CLASE_FECHA}`} />
+          </label>
+        </div>
+      </section>
+
+      {nuevo ? (
+        <details className="rounded-[24px] bg-slate-100 p-4 [&[open]>summary]:mb-4">
+          <summary className="cursor-pointer text-[15px] font-extrabold text-slate-900">
+            Más opciones <span className="font-semibold text-slate-600">· {p.tipo === 'cierre' ? 'cierre de año' : 'durante el año'}, notas, palabras para marcar y qué se valora. Ya vienen listas; las podés cambiar también después.</span>
+          </summary>
+          <div className="space-y-5">{opciones}</div>
+        </details>
+      ) : opciones}
 
       {falta && <Aviso tono="alerta">{falta}</Aviso>}
       <div className="flex flex-wrap gap-2">
