@@ -224,8 +224,8 @@ ortografia:{
 
 /* ---------- Palabras de cada letra (con dibujo). «ñ», «w» y «x» también dentro de la palabra ---------- */
 letras:{ a:'abeja árbol:arbol auto avión:avion araña:arana', b:'banana barco bicicleta bota', c:'casa cama conejo cuna', d:'dado delfín:delfin', e:'estrella elefante escoba', f:'flor foca frutilla fuego', g:'gato guitarra globo gallina',
-  h:'helado huevo hormiga hospital', i:'isla imán:iman', j:'jirafa jabón:jabon', k:'kiwi koala', l:'luna libro lápiz:lapiz león:leon', m:'manzana mariposa mono mesa', n:'nube naranja nido', 'ñ':'araña:arana moño:mono_lazo montaña:montana',
-  o:'oso oveja ojo', p:'perro pelota pato pera', q:'queso paquete mosquito', r:'rosa reloj ratón:raton', s:'sol sapo silla sandía:sandia', t:'taza tomate tortuga tren', u:'uva unicornio', v:'vaca vaso violín:violin', w:'sándwich:sandwich kiwi', x:'taxi saxofón:saxofon', y:'yoyó:yoyo payaso', z:'zapato zorro zanahoria' },
+  h:'helado huevo hormiga hospital', i:'isla imán:iman', j:'jirafa jabón:jabon', k:'kiwi koala', l:'luna libro lápiz:lapiz león:leon', m:'manzana mariposa mono mesa', n:'nube naranja nido', 'ñ':'ñandú:nandu ñoquis:noquis',
+  o:'oso oveja ojo', p:'perro pelota pato pera', q:'queso', r:'rosa reloj ratón:raton', s:'sol sapo silla sandía:sandia', t:'taza tomate tortuga tren', u:'uva unicornio', v:'vaca vaso violín:violin', w:'waffle', x:'xilófono:xilofono', y:'yoyó:yoyo', z:'zapato zorro zanahoria' },
 
 /* ---------- Lecturas con preguntas ----------
    a = pregunta abierta [pregunta, respuesta] · v = verdadero o falso [afirmación, sí/no, corrección]
