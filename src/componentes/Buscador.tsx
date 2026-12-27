@@ -10,7 +10,7 @@ import { ZONAS } from './secciones';
 type Resultado = { to: string; titulo: string; detalle: string; icono: NombreIcono };
 const SECCIONES = ZONAS.flatMap((z) => z.secciones.map((s) => ({ s, zona: z.titulo })));
 
-/** Un solo buscador para toda la app: secciones, planificaciones propias y hojas de actividades. */
+/** Un solo buscador para toda la app: alumnos del grupo, secciones, planificaciones propias y hojas de actividades. */
 export function Buscador() {
   const navegar = useNavigate();
   const { pathname, search } = useLocation();
@@ -38,6 +38,7 @@ export function Buscador() {
     const palabras = normalizar(pedido).split(/\s+/);
     const esta = (t: string) => palabras.every((p) => normalizar(t).includes(p));
     return [
+      ...(activo?.alumnos ?? []).filter((a) => esta(a.nombre)).slice(0, 4).map((a) => ({ to: `/clase?alumno=${a.id}`, titulo: a.nombre, detalle: 'De tu grupo', icono: 'grupo' as const })),
       ...SECCIONES.filter(({ s }) => esta(`${s.etiqueta} ${s.buscar ?? ''}`)).slice(0, 4).map(({ s, zona }) => ({ to: s.to, titulo: s.etiqueta, detalle: zona, icono: s.icono })),
       ...(planificaciones ?? [])
         .filter((p) => perteneceAlGrupo(p, activo) && esta(p.titulo))

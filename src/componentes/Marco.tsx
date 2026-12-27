@@ -7,7 +7,7 @@ import { GuiaInicial } from './GuiaInicial';
 import { Icono } from './Iconos';
 import { MenuGrupo } from './MenuGrupo';
 import { RespaldoAutomatico } from './RespaldoAutomatico';
-import { ZONAS, type Zona } from './secciones';
+import { esMiGrupo, ZONAS, type Zona } from './secciones';
 
 export function Logo() {
   return (
@@ -92,7 +92,7 @@ export function Marco() {
         </div>
       </header>
       <main className="mx-auto max-w-[1360px] min-w-0 px-4 pt-6 pb-[calc(6.5rem+env(safe-area-inset-bottom))] sm:px-8 lg:pb-32 print:p-0">
-        {zona && zona.secciones.length > 1 && <Secciones zona={zona} ruta={pathname} ver={ver} />}
+        {zona && zona.secciones.length > 1 && !esMiGrupo(pathname, ver) && <Secciones zona={zona} ruta={pathname} ver={ver} />}
         <Outlet />
       </main>
       <Barra actual={zona?.id} />

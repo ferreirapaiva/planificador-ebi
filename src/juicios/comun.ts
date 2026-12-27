@@ -15,9 +15,9 @@ export type EstadoFila = 'sin-empezar' | Juicio['estado'];
 export const estadoDe = (f: Fila): EstadoFila => (!f.juicio || !f.texto ? 'sin-empezar' : f.juicio.estado);
 export const ESTADOS: Record<EstadoFila, { nombre: string; clase: string }> = {
   'sin-empezar': { nombre: 'Sin empezar', clase: 'bg-slate-100 text-slate-700' },
-  borrador: { nombre: 'Borrador', clase: 'bg-amarillo-50 text-amarillo-800' },
-  revisado: { nombre: 'Revisado', clase: 'bg-blue-100 text-blue-800' },
-  'en-guri': { nombre: 'Ya está en GURÍ', clase: 'bg-menta-50 text-menta-700' },
+  borrador: { nombre: 'Borrador', clase: 'bg-sol text-tinta' },
+  revisado: { nombre: 'Revisado', clase: 'bg-cielo text-tinta' },
+  'en-guri': { nombre: 'Ya está en GURÍ', clase: 'bg-pasto text-tinta' },
 };
 export const cambiado = (f: Fila) => !!f.juicio && cambioDespuesDeCopiar(f.juicio, f.texto);
 

@@ -73,7 +73,7 @@ export function ProyectoPersonalizado({ grupo, alumnos }: { grupo: Grupo | null;
   const [archivo, setArchivo] = useState<string | null>(null);
   const [clave, setClave] = useState('');
   const [verCerrados, setVerCerrados] = useState(false);
-  const [alumnoNuevo, setAlumnoNuevo] = useState('');
+  const [alumnoNuevo, setAlumnoNuevo] = useState(() => params.get('para') ?? '');
   const abierto = params.get('ptp');
   const nuevoDe = params.get('nuevo');
   const abrir = (id: string | null) => setParams(id ? { ver: 'ptp', ptp: id } : { ver: 'ptp' }, { replace: true });

@@ -4,13 +4,15 @@ export type Seccion = { to: string; etiqueta: string; icono: NombreIcono; activa
 export type Zona = { id: 'semana' | 'material' | 'grupo' | 'planificar' | 'app'; titulo: string; icono: NombreIcono; to: string; secciones: Seccion[] };
 
 const empieza = (...inicios: string[]) => (ruta: string) => inicios.some((i) => ruta === i || ruta.startsWith(`${i}/`));
+/** La entrada a «Grupo»: ahí las secciones están como tarjetas y no hace falta repetirlas arriba. */
+export const esMiGrupo = (ruta: string, ver: string | null) => ruta === '/clase' && !ver;
 /** Las secciones de «Mi grupo» (ruta /clase), cada una con su lugar en el menú. */
 const deClase = (id: string, etiqueta: string, icono: NombreIcono, buscar: string): Seccion => ({
   to: `/clase?ver=${id}`,
   etiqueta,
   icono,
   buscar,
-  activa: (r, ver) => r === '/clase' && (ver ?? 'asistencia') === id,
+  activa: (r, ver) => r === '/clase' && ver === id,
 });
 
 /** Todo lo que tiene la app, en cuatro zonas (la barra de abajo) y «Mi app» (el botón del grupo). */
@@ -27,8 +29,9 @@ export const ZONAS: Zona[] = [
     id: 'grupo',
     titulo: 'Grupo',
     icono: 'grupo',
-    to: '/clase?ver=asistencia',
+    to: '/clase',
     secciones: [
+      { to: '/clase', etiqueta: 'Mi grupo', icono: 'grupo', activa: esMiGrupo, buscar: 'alumnos ficha todo junto' },
       deClase('asistencia', 'Pasar la lista', 'check', 'asistencia faltas presentes'),
       deClase('evaluaciones', 'Evaluaciones', 'estrella', 'notas niveles rúbrica resultados'),
       deClase('diario', 'Diario de clase', 'reloj', 'anotar pendiente cómo salió'),

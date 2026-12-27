@@ -6,6 +6,7 @@ import { Evaluaciones } from '../aula/Evaluaciones';
 import { Informe } from '../aula/Informe';
 import { Diario } from '../aula/Diario';
 import { ProyectoPersonalizado } from '../aula/PTP';
+import { MiGrupo } from '../aula/MiGrupo';
 import { FaltaLista } from '../aula/comun';
 
 const PESTANAS = [
@@ -19,11 +20,12 @@ const PESTANAS = [
 export function MiClase() {
   const { activo } = useGrupos();
   const [params] = useSearchParams();
-  const pestana = PESTANAS.find((p) => p.id === params.get('ver')) ?? PESTANAS[0];
+  const pestana = PESTANAS.find((p) => p.id === params.get('ver'));
   // Al llegar desde una clase de la semana se abre ese día; desde el menú, el de hoy.
   const dia = params.get('dia') ?? 'hoy';
   const alumnos = activo?.alumnos ?? [];
   const grupoKey = claveGrupo(activo);
+  if (!pestana) return <MiGrupo grupo={activo} grupoKey={grupoKey} alumnos={alumnos} />;
   const falta = pestana.necesitaLista ? FaltaLista({ grupo: activo, alumnos }) : null;
   const ctx = { grupo: activo, grupoKey, alumnos };
 
