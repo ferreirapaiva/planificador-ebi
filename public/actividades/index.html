@@ -8,6 +8,9 @@
 <script src="dibujos.js"></script>
 <script src="esquemas.js"></script>
 <script src="contenidos.js"></script>
+<script src="pictogramas.js"></script>
+<script src="pictogramas-bn.js"></script>
+<script src="apoyos.js"></script>
 <script>if (window.self !== window.top) document.documentElement.classList.add("embebido");</script>
 <script>
 /* Tema claro u oscuro: el mismo que eligió la app (se guarda en este navegador). */
@@ -121,6 +124,16 @@
   body[data-area="juegos"]{ --c:var(--juegos); --c-soft:var(--sopas-soft); }
   body[data-area="evaluar"]{ --c:var(--evaluar); --c-soft:var(--cruci-soft); }
   body[data-area="aula"]{ --c:var(--aula); --c-soft:var(--repaso-soft); }
+  body[data-area="apoyos"]{ --c:#00796b; --c-soft:#dff3ef; }
+  .area[data-a="apoyos"]{--ac:#00796b}
+  .apoyo-panel{border:2px solid #00796b; border-radius:16px; background:#f2fbf9; padding:12px 14px; margin:0 0 14px}
+  .apoyo-panel .field{margin:0}
+  #apoyoElegir .ya{flex-direction:row; flex-wrap:wrap}
+  .trabajar{margin:0 0 14px}
+  .trabajar b{display:block; margin-bottom:8px}
+  .trabajar .items{display:flex; flex-wrap:wrap; gap:8px}
+  .trabajar .item.sel{background:#00796b; border-color:#00796b; color:#fff}
+  .apoyo-panel summary{cursor:pointer}
 
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
@@ -412,6 +425,7 @@
       </div>
       <p class="help" id="gradoHelp"></p>
       <nav class="folders" id="areas" aria-label="Materias"></nav>
+      <div id="apoyoElegir" hidden></div>
       <div class="temas" id="items"></div>
       <div id="bancoEvaluar"></div>
     </div>
@@ -440,6 +454,7 @@
           <h2 class="act-nombre" id="actNombre"></h2>
           <p class="act-desc" id="actDesc"></p>
         </div>
+        <div id="apoyoAjustar"></div>
         <div class="panel" id="optsPanel">
           <div class="row2 first">
             <label class="field" id="nivelField">Dificultad
@@ -1769,6 +1784,7 @@ function renderItems(){
       b.onclick=()=>abrirHoja(it.id); s.lastChild.appendChild(b); });
     box.appendChild(s);
   });
+  APOYOS.pintarPaneles();
   ubicarBanco();
 }
 
@@ -1916,7 +1932,9 @@ function header(els, isKey, pageNo, total){
     if (P.alumno) els.push({t:'text', x:M+nw+2, y:34.6, s:Math.min(13, 13*(fx-sep-M-nw-3)/Math.max(1,measure(P.alumno,13))), b:true, str:P.alumno});
     els.push({t:'text', x:fx, y:35, s:12, str:lab});
     els.push({t:'line', x1:fx+fw, y1:35.8, x2:W-M, y2:35.8, w:.3, c:'#555'});
-    if (P.consigna.trim()) wrapText(P.consigna.trim(),12,W-2*M).forEach((ln,j)=> els.push({t:'text', x:M, y:46+j*5, s:12, str:ln}));
+    const pics=picsConsigna(P), off=pics.length*13;
+    pics.forEach((p,i)=>els.push({t:'img', dib:'p_'+p, x:M+i*13, y:37.5, w:11, h:11}));
+    if (P.consigna.trim()) wrapText(P.consigna.trim(),12,W-2*M-off).forEach((ln,j)=> els.push({t:'text', x:M+off+(off?1:0), y:46+j*5, s:12, str:ln}));
    }
   } else els.push({t:'text', x:W/2, y:31, s:11, str:'Para el docente', a:'center', c:'#777'});
   const ry=headerTop(isKey)-6;
@@ -1924,13 +1942,18 @@ function header(els, isKey, pageNo, total){
   if (total>1) els.push({t:'text', x:W/2, y:H-4, s:8, str:`Página ${pageNo} de ${total}`, a:'center', c:'#888'});
   if (OPT.tarea && !isKey) footer(els);
 }
+/* Pictogramas junto a la consigna de las hojas comunes, cuando el apoyo lo pide */
+const PICS_HOJA={ comprension:['leer','escribir'], lecturaIni:['leer','marcar'], fonologica:['escuchar','marcar'], silabasPal:['leer','escribir'], letras:['mirar','escribir'], caligrafia:['mirar','copiar'], nombrarDib:['mirar','escribir'],
+  unir:['mirar','unir'], completar:['leer','completar'], ordenarOr:['leer','ordenar'], pintarNum:['calcular','pintar'], sopaL:['buscar','marcar'], sopaN:['buscar','marcar'], cuentaDib:['contar','escribir'], conteoDib:['contar','escribir'], sumas:['calcular','escribir'], restas:['calcular','escribir'] };
+const picsConsigna = P => (OPT.ap && OPT.ap.pictosHoja && !(P.data && (P.data.ap || P.data.limpia))) ? (PICS_HOJA[P.activity]||['leer','escribir']) : [];
 /* Dónde empieza el contenido: la consigna larga ocupa más de un renglón */
 function headerTop(isKey){
   if (SH.data && SH.data.sinTitulo && !isKey) return 12;
+  if (SH.data && SH.data.ap && !(SH.consigna||'').trim()) return isKey ? 40 : SH.data.limpia ? 34 : 45;
   if (SH.data && SH.data.limpia) return isKey ? 40 : 34;
   const c=(SH.consigna||'').trim();
   if (isKey || !c) return 56;
-  return 56 + (wrapText(c,12,W-2*M).length-1)*5;
+  return 56 + (wrapText(c,12,W-2*M-picsConsigna(SH).length*13).length-1)*5;
 }
 /* Dibujos de dibujos.js: dos versiones de cada uno, a color y para pintar */
 const DIBUJOS=window.DIBUJOS||{};
@@ -1940,6 +1963,7 @@ function dibUrl(id,pintar){ const c=id+(pintar?1:0);
   if (!dibVista[c]){ const b=atob(DIBUJOS[id][pintar?1:0]); dibVista[c]=URL.createObjectURL(new Blob([Uint8Array.from(b,x=>x.charCodeAt(0))],{type:'image/png'})); }
   return dibVista[c]; }
 const CREDITO_DIB='Dibujos adaptados de OpenMoji (openmoji.org), licencia CC BY-SA 4.0';
+const CREDITO_PIC='Pictogramas: Sergio Palao. Origen: ARASAAC (arasaac.org). Licencia: CC BY-NC-SA. Propiedad: Gobierno de Aragón';
 function scaleEl(e,f){
   const o={...e};
   if (o.t==='text'){ o.x*=f; o.y*=f; o.s*=f; }
@@ -2060,7 +2084,9 @@ function layoutOps(exs, isKey){
   });
   return pageRows.map((pr,p)=>{
     const els=[]; header(els,isKey,p+1,pageRows.length);
-    pr.forEach(({r,y})=> r.forEach((o,k)=> draw(els, o.ex, o.idx, M+k*cellW, y, cellW, isKey)));
+    pr.forEach(({r,y})=> r.forEach((o,k)=>{ const ej=!!(OPT.ap && OPT.ap.ejemplo && o.idx===0);
+      draw(els, o.ex, o.idx, M+k*cellW, y, cellW, isKey||ej);
+      if (OPT.ap && (OPT.ap.recuadros || OPT.ap.casilla || ej)) marcoApoyo(els,{ x:M+k*cellW+3, w:cellW-6, idx:o.idx }, y-1, Math.max(...r.map(z=>hOf(z.ex)))-2, isKey); }));
     return els;
   });
 }
@@ -4312,6 +4338,13 @@ function desajuste(els,x,w){
   return mal;
 }
 const LIBRES=new Set(['marcapaginas']);   // ocupan todo el ancho de la hoja a propósito
+/* Apoyos en las hojas comunes: recuadro por ejercicio, casilla para tildar y primer ejercicio resuelto */
+function marcoApoyo(els,m,y,h,isKey){
+  const A=OPT.ap; if (!A) return;
+  if (A.recuadros) els.push({t:'rect', x:m.x-2.5, y:y-1.5, w:m.w+5, h:h+2.5, r:3, stroke:'#555555', lw:.5});
+  if (A.casilla && !isKey) els.push({t:'rect', x:m.x+m.w-5.5, y:y+.5, w:5.5, h:5.5, r:1, stroke:'#111111', lw:.5, fill:'#ffffff'});
+  if (A.ejemplo && !isKey && m.idx===0) els.push({t:'text', x:m.x+m.w-(A.casilla?8:1), y:y+4.5, s:9, b:true, a:'right', str:'Ejemplo resuelto', c:'#c0392b'});
+}
 function bloqueAMedida(o,x,w,isKey,alto){
   const B=BLOCKS[o.it.type], W0=W, H0=H, M0=M, area0=AREA_FIJA, area=areaAvail(false); let mejor=null;
   for (const f of [1,.95,.9,.85,.8,.75,.7,.65,.6,.55,.5,.45,.4]){
@@ -4329,6 +4362,7 @@ function bloqueAMedida(o,x,w,isKey,alto){
   return mejor;
 }
 function layoutBlocks(d, isKey){
+  if (d.ap && !(isKey && d.keyItems)) return d.items.map((it,p)=>{ const els=[]; header(els,isKey,p+1,d.items.length); BLOCKS.ap.draw(els,it,p,M,headerTop(isKey),W-2*M,isKey); return els; });
   const ITEMS=(isKey && d.keyItems) ? d.keyItems : d.items;
   const startY=headerTop(isKey), endY=contentEnd(), cols=W>=160?(d.cols||1):((d.cols||1)>1 && ITEMS.some(it=>(it.type==='fill'||it.type==='reloj') && !it.full) ? 2 : 1), cw=(W-2*M-(cols-1)*8)/cols, fullW=W-2*M;
   const rows=[]; let curRow=[];
@@ -4344,13 +4378,15 @@ function layoutBlocks(d, isKey){
   rows.forEach(r=>{
     const single = r.length===1 && (cols===1 || r[0].it.full || BLOCKS[r[0].it.type].full);
     const w = single ? fullW : cw;
-    const m = r.map((o,k)=>bloqueAMedida(o,M+k*(cw+8),w,isKey,avail-4)), h=Math.max(...m.map(b=>b.h+4*b.f));
+    const m = r.map((o,k)=>{ const x=M+k*(cw+8), ej=!!(OPT.ap && OPT.ap.ejemplo && !d.sinRespuestas && o.idx===0), b=bloqueAMedida(o,x,w,isKey||ej,avail-4);
+      if (ej){ b.els.forEach(z=>bajar(z,5)); b.h+=5; }   // lugar para el cartel «Ejemplo resuelto»
+      return o.idx>=0 && OPT.ap && (OPT.ap.recuadros || OPT.ap.casilla || ej) ? { ...b, marco:{ x, w, idx:o.idx } } : b; }), h=Math.max(...m.map(b=>b.h+4*b.f));
     if (y+h>endY+.5 && pages[pages.length-1].length){ pages.push([]); y=startY; }
     pages[pages.length-1].push({m,y}); y+=h;
   });
   return pages.map((pg,p)=>{
     const els=[]; header(els,isKey,p+1,pages.length);
-    pg.forEach(e=> e.m.forEach(b=> b.els.forEach(x=>{ bajar(x,e.y); els.push(x); })));
+    pg.forEach(e=> e.m.forEach(b=>{ b.els.forEach(x=>{ bajar(x,e.y); els.push(x); }); if (b.marco) marcoApoyo(els,b.marco,e.y,b.h,isKey); }));
     return els;
   });
 }
@@ -4399,9 +4435,14 @@ function renderSheet(snap, isKey, pw=PAGE_W, ph=PAGE_H){
       pages = layoutBlocks(d,isKey);
     }
   } finally { W=PAGE_W; H=PAGE_H; M=15; }
-  return pages.map(els=>{ const cred= els.some(e=>e.t==='img' && !e.dib.startsWith('esq_')) ? [{t:'text', x:pw/2/k, y:(ph-4-6.5*k)/k, s:6/k, str:CREDITO_DIB, a:'center', c:'#777777'}] : [];
+  return pages.map(els=>{ const creditos=[];
+   if (els.some(e=>e.t==='img' && !/^(esq|p|f|s)_/.test(e.dib))) creditos.push(CREDITO_DIB);
+   if (els.some(e=>e.t==='img' && /^[ps]_/.test(e.dib))) creditos.push(CREDITO_PIC);
+   const cred=creditos.map((str,i)=>({t:'text', x:pw/2/k, y:(ph-4-6.5*k-i*2.6)/k, s:Math.min(6.05,6.05*(pw-16)/measure(str,6.05))/k, str, a:'center', c:'#777777'}));
    return [...els,...cred].flatMap(trazarFlecha).map(e=>{
     const o=adaptEl(scaleEl(e,k));
+    if (OPT.ap && OPT.ap.contraste && o.t==='img' && o.fijo===undefined && o.dib.startsWith('p_') && OPT.dibujos!=='pintar') o.fijo=0;   // a color se ven mejor
+    if (OPT.ap && OPT.ap.grueso){ if (o.t==='line') o.w=(o.w||.3)*1.8; else if (o.t==='rect' && o.stroke) o.lw=(o.lw||.3)*1.8; }
     if (o.t==='text' && OPT.upper) o.str=String(o.str).toUpperCase();
     return o;
   }); });
@@ -4415,7 +4456,9 @@ function sheetPages(snap, isKey){
 }
 function sheetPagesOne(snap, isKey){
   if (OPT.media && !isKey){
-    return renderSheet(snap,false,PAGE_H/2,PAGE_W).map(els=>{
+    // los materiales de «Apoyos» se arman en la hoja entera y se reducen: así nada queda apretado
+    const medias=snap.data && snap.data.ap ? renderSheet(snap,false).map(els=>els.map(e=>scaleEl(e,PAGE_H/2/PAGE_W))) : renderSheet(snap,false,PAGE_H/2,PAGE_W);
+    return medias.map(els=>{
       const half=PAGE_H/2, shifted=els.map(e=>{ const o={...e};
         if (o.t==='line'){ o.x1+=half; o.x2+=half; } else o.x+=half; return o; });
       return { w:PAGE_H, h:PAGE_W, els:[...els, ...shifted,
@@ -4433,7 +4476,7 @@ function toSVG(pg){
   const out=[`<svg viewBox="0 0 ${pg.w} ${pg.h}" xmlns="http://www.w3.org/2000/svg"><rect width="${pg.w}" height="${pg.h}" fill="#fff"/>`];
   els.forEach(e=>{
     if (e.t==='line') out.push(`<line x1="${e.x1}" y1="${e.y1}" x2="${e.x2}" y2="${e.y2}" stroke="${e.c||'#000'}" stroke-width="${e.w||.3}"${e.dash?' stroke-dasharray="2 1.6"':''}/>`);
-    else if (e.t==='img') out.push(`<image href="${dibUrl(e.dib,dibPintar())}" x="${e.x}" y="${e.y}" width="${e.w}" height="${e.h}"/>`);
+    else if (e.t==='img') out.push(`<image href="${dibUrl(e.dib,e.fijo===undefined?dibPintar():e.fijo)}" x="${e.x}" y="${e.y}" width="${e.w}" height="${e.h}"/>`);
     else if (e.t==='rect') out.push(`<rect x="${e.x}" y="${e.y}" width="${e.w}" height="${e.h}" rx="${e.r||0}" fill="${e.fill||'none'}" stroke="${e.stroke||'none'}" stroke-width="${e.lw||.3}"/>`);
     else {
       const anchor=e.a==='center'?'middle':e.a==='right'?'end':'start';
@@ -4444,6 +4487,7 @@ function toSVG(pg){
   out.push('</svg>'); return out.join('');
 }
 function describeData(act, d){
+  if (d.ap) return d.items.length===1 ? 'Material listo' : d.items.length+' materiales distintos';
   if (d.kind==='ops') return d.list.length+' ejercicios';
   if (d.kind==='sopa') return d.items.length+(act==='sopaL'?' palabras':' números')+' para buscar';
   if (d.kind==='cruci') return d.words.length+' palabras';
@@ -4469,7 +4513,7 @@ function renderPreview(){
   const what = describeData(state.activity, d);
   const nv=(state.variants||[]).length;
   $('meta').textContent = `${n} ${n===1?'hoja':'hojas'}`;
-  const nk = $('withKey').checked ? layout(true).length : 0;
+  const nk = $('withKey').checked && !(state.data && state.data.sinRespuestas) ? layout(true).length : 0;
   $('summary').textContent = `${what}${nv>1?` × ${nv} versiones`:''}. ${n} ${n===1?'hoja':'hojas'} para imprimir${nk?` y ${nk} de respuestas`:''}.`;
 }
 
@@ -4492,7 +4536,7 @@ function buildPDF(snaps, week){
         if (e.dash) doc.setLineDashPattern([2,1.6],0);
         doc.line(e.x1,e.y1,e.x2,e.y2);
         if (e.dash) doc.setLineDashPattern([],0); }
-      else if (e.t==='img'){ const v=dibPintar()?1:0; doc.addImage('data:image/png;base64,'+DIBUJOS[e.dib][v],'PNG',e.x,e.y,e.w,e.h,e.dib+v,'FAST'); }
+      else if (e.t==='img'){ const v=(e.fijo===undefined?dibPintar():e.fijo)?1:0; doc.addImage('data:image/png;base64,'+DIBUJOS[e.dib][v],'PNG',e.x,e.y,e.w,e.h,e.dib+v,'FAST'); }
       else if (e.t==='rect'){
         let style='';
         if (e.fill){ doc.setFillColor(...hex(e.fill)); style+='F'; }
@@ -4581,6 +4625,7 @@ function buildData(actId, P, count, nivel='propio'){
   const A=ACTIVITIES[actId];
   const sel = (nivel==='facil' || nivel==='dificil') ? selConNivel(actId, P.sel, nivel) : P.sel;
   const ctx={ bank: sel.tema ? findBank(sel.tema) : null, comp:P.comp };
+  if (OPT.ap && OPT.ap.pocos && !/^ap[A-Z]/.test(actId)) count=Math.max(Math.min(count,A.count.options[0]), Math.ceil(count/2));
   const res=completar(actId, GEN[actId](sel, count, ctx), count, ()=>GEN[actId](sel, count, ctx));
   if (!Array.isArray(res)) return res;
   if ($('order').value==='facil') res.sort((a,b)=>a.diff-b.diff); else shuffle(res);
@@ -7483,6 +7528,7 @@ const NOMBRE_CORTO={ multiplos:'Múltiplos y divisores', enteros:'Enteros y rect
     const it=todas.get(x); todas.delete(x); return it && { ...it, name:NOMBRE_CORTO[x]||it.name, tema }; })).filter(Boolean) }));
   todas.forEach(it=>nuevo[nuevo.length-1].items.push({ ...it, tema:'Otras' }));
   CATALOG.splice(0,CATALOG.length,...nuevo); }
+APOYOS.registrar();   // el menú «Apoyos» va al final, con sus propias hojas
 
 /* En qué grados tiene sentido cada actividad (las demás se ocultan al elegir un grado). */
 const RANGO={ mult:[2,6], div:[2,6], tablas:[2,6], medidas:[2,6], logica:[2,6], ortografia:[2,6], acentos:[3,6], verbos:[3,6],
@@ -7697,6 +7743,7 @@ loadCombo();
 loadFavs();
 loadPreguntas(); loadHist(); refreshBancoTemas();
 loadSaved();
+APOYOS.iniciar();
 $('upper').checked=OPT.upper; $('dibujos').value=OPT.dibujos; $('scale').value=String(OPT.scale);
 $('versions').value=String(OPT.versions); $('sheetType').value=OPT.tarea?'tarea':'clase'; $('paper').value=OPT.media?'media':'entera'; syncTareaUI();
 $('nivel').value=OPT.nivel; $('escEscuela').value=OPT.esc.escuela; $('escGrupo').value=OPT.esc.grupo; $('escDocente').value=OPT.esc.docente;
