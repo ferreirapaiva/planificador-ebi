@@ -1,12 +1,14 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { HashRouter, Route, Routes } from 'react-router-dom';
-import '@fontsource-variable/nunito';
+import '@fontsource-variable/inter';
+import '@fontsource-variable/space-grotesk';
 import './index.css';
 import { Marco } from './componentes/Marco';
 import { ConfirmarProvider } from './componentes/Confirmar';
 import { DeshacerProvider } from './componentes/Deshacer';
-import { Inicio } from './paginas/Inicio';
+import { Semana } from './paginas/Semana';
+import { Bienvenida } from './paginas/Bienvenida';
 import { Programas } from './paginas/Programas';
 import { ExploradorUC } from './paginas/ExploradorUC';
 import { Asistente } from './paginas/Asistente';
@@ -30,8 +32,9 @@ createRoot(document.getElementById('root')!).render(
     <GruposProvider>
     <HashRouter>
       <Routes>
+        <Route path="bienvenida" element={<Bienvenida />} />
         <Route element={<Marco />}>
-          <Route index element={<Inicio />} />
+          <Route index element={<Semana />} />
           <Route path="programas" element={<Programas />} />
           <Route path="programas/:ucId" element={<ExploradorUC />} />
           <Route path="nueva" element={<NuevaPlanificacion />} />

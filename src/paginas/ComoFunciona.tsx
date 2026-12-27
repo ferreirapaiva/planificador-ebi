@@ -11,7 +11,7 @@ const SECCIONES: Seccion[] = [
     titulo: 'Tus grupos',
     puntos: [
       'Cargá tus grupos (4.º A, 5.º B…) con su grado, escuela y docente.',
-      'Elegí con qué grupo trabajás en el menú (en el celular, arriba): la app muestra solo sus planificaciones, horarios y avance.',
+      'Elegí con qué grupo trabajás en el botón de arriba a la derecha: la app muestra solo sus planificaciones, horarios y avance.',
       'Lo que creás sale con el grupo, la escuela y la docente ya completados.',
       'Cargá la lista de alumnos una sola vez: se usa en planillas, listas de cotejo, carnés y bingo ya con los nombres, y también en la asistencia, las evaluaciones y los juicios.',
     ],
@@ -57,6 +57,7 @@ const SECCIONES: Seccion[] = [
     titulo: 'Plan diario y semanal',
     puntos: [
       'Se crean desde «Nueva planificación» y se encuentran después en «Mis planificaciones».',
+      'En «Semana» los ves de lunes a viernes: tocás una clase y abrís su planificación, preparás la hoja, pasás la lista o anotás cómo salió.',
       'Armá el horario del día o de la semana trayendo las clases de tus planificaciones, o agregando actividades y rutinas. En la computadora ves los cinco días juntos.',
       'La app junta los materiales que tenés que preparar.',
       '«Horario para pegar en el aula» lo muestra en una sola hoja A4 horizontal, con colores por área, listo para imprimir.',
@@ -77,15 +78,15 @@ const SECCIONES: Seccion[] = [
   {
     icono: 'grupo',
     tile: 'bg-menta-500 text-white',
-    titulo: 'Mi grupo: asistencia, evaluaciones, informes y diario',
+    titulo: 'Grupo: lista, evaluaciones, informes y diario',
     puntos: [
-      'Asistencia diaria: tocá «Vinieron todos», o solo el nombre de quien faltó (otro toque: falta justificada). Te avisa si es feriado. Mirá también el resumen del mes por alumno.',
+      'Pasar la lista: tocá «Vinieron todos», o solo el nombre de quien faltó (otro toque: falta justificada). Te avisa si es feriado. Mirá también el resumen del mes por alumno.',
       'Evaluaciones: registrá el nivel de cada alumno en cada criterio (desde una rúbrica de tus planificaciones o en blanco). Con «Poner a todos» completás de una vez y cambiás solo las excepciones. Después mirá quién lo logró y a quién reforzar.',
       'Informe para las familias: con la asistencia y los resultados, listo para imprimir, guardar en PDF o copiar; uno por alumno o de todo el grupo.',
       'Proyecto de trabajo personalizado: para un alumno que necesita más apoyo, con objetivos por criterio, apoyos y adaptaciones, acciones y un seguimiento con gráficos. Se arma desde los registros de evaluación y se comparte con la docente de apoyo en un archivo.',
       'Diario de clase: anotá lo que planeaste, lo que hiciste de verdad y lo que quedó pendiente, y pasalo al día siguiente con un toque.',
     ],
-    enlaces: [{ to: '/clase', texto: 'Ir a la asistencia' }],
+    enlaces: [{ to: '/clase', texto: 'Pasar la lista' }],
   },
   {
     icono: 'juicio',
@@ -135,11 +136,11 @@ const SECCIONES: Seccion[] = [
     titulo: 'Tus datos y la copia de seguridad',
     puntos: [
       'Todo se guarda en este navegador y funciona sin conexión; se puede instalar como aplicación.',
-      'En «Respaldo y seguridad» descargás una copia con todo: planificaciones, planes, grupos con sus registros, juicios, avance y lo que guardaste en Hojas de actividades. Podés protegerla con contraseña.',
+      'En «Copia de seguridad» descargás una copia con todo: planificaciones, planes, grupos con sus registros, juicios, avance y lo que guardaste en Hojas de actividades. Podés protegerla con contraseña.',
       'La app te recuerda hacer la copia cada cierto tiempo, y en Chrome o Edge puede guardar sola una copia por día en una carpeta que elijas (por ejemplo, la de Drive o OneDrive).',
       'Antes de restaurar, te muestra lo que tiene la copia y comprueba que no esté dañada. Con ese archivo recuperás todo o lo pasás a otro equipo.',
     ],
-    enlaces: [{ to: '/respaldo', texto: 'Respaldo y seguridad' }],
+    enlaces: [{ to: '/respaldo', texto: 'Copia de seguridad' }],
   },
 ];
 
@@ -148,13 +149,14 @@ export function ComoFunciona() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-end gap-3">
         <div className="mr-auto">
-          <h1 className="text-[30px] font-extrabold tracking-tight text-slate-900">Cómo funciona</h1>
+          <h1 className="text-[32px] leading-[1.1] font-bold tracking-tight sm:text-[40px] text-slate-900">Cómo funciona</h1>
           <p className="mt-1 max-w-2xl text-slate-600">Todo lo que podés hacer con el Planificador EBI, explicado en pocas palabras.</p>
         </div>
+        <Link to="/bienvenida" className="inline-flex min-h-11 items-center rounded-[12px] border-2 border-slate-900 bg-white px-5 text-sm font-extrabold text-slate-900 hover:bg-slate-100">Ver la bienvenida</Link>
         <button
           type="button"
           onClick={abrirGuia}
-          className="inline-flex min-h-11 items-center gap-2 rounded-full bg-blue-600 px-5 text-sm font-extrabold text-white shadow-[0_8px_20px_rgb(91_75_245/0.28)] hover:bg-blue-700"
+          className="inline-flex min-h-11 items-center gap-2 rounded-[12px] bg-blue-600 px-5 text-sm font-extrabold text-white hover:bg-blue-700"
         >
           <Icono nombre="ayuda" tamano={18} grosor={2.4} />
           Ver la guía de primer uso
@@ -162,7 +164,7 @@ export function ComoFunciona() {
       </div>
       <div className="grid gap-4 md:grid-cols-2">
         {SECCIONES.map((s) => (
-          <section key={s.titulo} className="flex flex-col rounded-[24px] bg-white p-5 shadow-suave">
+          <section key={s.titulo} className="flex flex-col rounded-[16px] bg-white p-5 shadow-suave">
             <h2 className="flex items-center gap-3 text-[19px] font-extrabold text-slate-900">
               <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] ${s.tile}`}><Icono nombre={s.icono} tamano={22} grosor={2.2} /></span>
               {s.titulo}

@@ -65,7 +65,7 @@ export function Asistente() {
             {TIPOS[plan.tipo].nombre} · {plan.grados.map((g) => `${g}.º`).join(' y ')}
             {plan.grupo && ` · ${plan.grupo}`}
           </p>
-          <h1 className="m-0 text-[30px] font-extrabold tracking-tight text-slate-900">{plan.titulo || 'Nueva planificación'}</h1>
+          <h1 className="m-0 text-[32px] leading-[1.1] font-bold tracking-tight sm:text-[40px] text-slate-900">{plan.titulo || 'Nueva planificación'}</h1>
         </div>
         <span
           className={`inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-[13px] font-extrabold ${estado === 'guardado' ? 'bg-menta-50 text-menta-700' : 'bg-slate-100 text-slate-500'}`}
@@ -78,7 +78,7 @@ export function Asistente() {
 
       <Pasos pasos={PASOS} actual={paso} onIr={irAPaso} puedeIr={(i) => i === 0 || plan.ucIds.length > 0} />
 
-      <section className="rounded-[28px] bg-white p-5 shadow-suave sm:p-7 print:rounded-none print:p-0 print:shadow-none">
+      <section className="rounded-[16px] bg-white p-5 shadow-suave sm:p-7 print:rounded-none print:p-0 print:shadow-none">
         <h2 className="no-imprimir mb-5 text-[26px] font-extrabold tracking-tight text-slate-900">{PASOS[paso].pregunta}</h2>
         {paso === 0 && <PasoDatos {...props} />}
         {paso === 1 && <PasoLogros {...props} />}

@@ -31,12 +31,12 @@ export function MenuMas({ de, opciones }: { de: string; opciones: OpcionMenu[] }
         aria-expanded={abierto}
         aria-label={`Más acciones para ${de}`}
         onClick={() => setAbierto(!abierto)}
-        className="inline-flex min-h-11 items-center gap-1.5 rounded-full border-[1.5px] border-slate-200 bg-white px-5 text-sm font-extrabold text-slate-900 hover:border-blue-300 hover:bg-blue-50"
+        className="inline-flex min-h-11 items-center gap-1.5 rounded-[12px] border-2 border-slate-900 bg-white px-5 text-sm font-extrabold text-slate-900 hover:border-blue-300 hover:bg-blue-50"
       >
         Más <span aria-hidden>▾</span>
       </button>
       {abierto && (
-        <ul className="absolute bottom-full left-0 z-30 m-0 mb-1.5 w-64 list-none rounded-[18px] border-[1.5px] border-slate-200 bg-white p-1.5 shadow-elevada">
+        <ul className="absolute bottom-full left-0 z-30 m-0 mb-1.5 w-64 list-none rounded-[18px] border-[1.5px] border-slate-900 bg-white p-1.5 shadow-elevada">
           {opciones.map((o) => (
             <li key={o.texto}>
               <button

@@ -61,7 +61,7 @@ function Tarjeta({ p }: { p: Planificacion }) {
     setAviso(`Listo: ${n} ${n === 1 ? 'contenido marcado' : 'contenidos marcados'} en el avance del programa.`);
   };
   return (
-    <article className="flex flex-col rounded-[24px] bg-white p-5 shadow-suave">
+    <article className="flex flex-col rounded-[16px] bg-white p-5 shadow-suave">
       <p className="m-0 flex items-center gap-2 text-[11px] font-extrabold tracking-[0.08em] text-blue-600 uppercase">
         <span className="flex h-8 w-8 items-center justify-center rounded-[10px] bg-blue-100 text-blue-700">
           <Icono nombre={TIPOS[p.tipo].icono} tamano={18} />
@@ -101,7 +101,7 @@ function TarjetaAnual({ p }: { p: PlanAnual }) {
   const [reutilizando, setReutilizando] = useState(false);
   const ubicados = Object.values(p.distribucion).filter((m) => m.length).length;
   return (
-    <article className="flex flex-col rounded-[24px] bg-gradient-to-br from-blue-100 to-coral-50 p-5">
+    <article className="flex flex-col rounded-[16px] bg-gradient-to-br from-blue-100 to-coral-50 p-5">
       <p className="m-0 flex items-center gap-2 text-[11px] font-extrabold tracking-[0.08em] text-coral-700 uppercase">
         <span className="flex h-8 w-8 items-center justify-center rounded-[10px] bg-white text-coral-700">
           <Icono nombre="calendario" tamano={18} />
@@ -172,7 +172,7 @@ function rangoFiltro(f: string): [string, string] | null {
 function Respaldo() {
   const { ultima, dias, vencida } = useEstadoCopia();
   return (
-    <section id="copia" className={`scroll-mt-24 rounded-[24px] p-5 shadow-suave ${vencida ? 'bg-amarillo-50' : 'bg-white'}`}>
+    <section id="copia" className={`scroll-mt-24 rounded-[16px] p-5 shadow-suave ${vencida ? 'bg-amarillo-50' : 'bg-white'}`}>
       <h2 className="font-semibold text-slate-900">Copia de seguridad</h2>
       <p className="mt-1 text-sm text-slate-600">
         Tus planificaciones se guardan solo en este navegador y en este equipo. Hacé una copia de vez en cuando —podés protegerla con contraseña o dejar que se guarde sola en
@@ -180,9 +180,9 @@ function Respaldo() {
         {ultima && dias !== null && <> Última copia: {haceCuanto(dias)}.</>}
       </p>
       <div className="mt-3">
-        <Link to="/respaldo" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-blue-600 px-5 text-sm font-extrabold text-white shadow-[0_8px_20px_rgb(91_75_245/0.28)] hover:bg-blue-700">
+        <Link to="/respaldo" className="inline-flex min-h-11 items-center gap-2 rounded-[12px] bg-blue-600 px-5 text-sm font-extrabold text-white hover:bg-blue-700">
           <Icono nombre="descargar" tamano={18} grosor={2.4} />
-          Respaldo y seguridad
+          Copia de seguridad
         </Link>
       </div>
     </section>
@@ -240,20 +240,20 @@ export function MisPlanificaciones() {
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center gap-3">
-        <h1 className="mr-auto text-[30px] font-extrabold tracking-tight text-slate-900">Mis planificaciones</h1>
+        <h1 className="mr-auto text-[32px] leading-[1.1] font-bold tracking-tight sm:text-[40px] text-slate-900">Mis planificaciones</h1>
         {activo && (
           <span className="inline-flex items-center gap-2 rounded-full bg-blue-100 px-3.5 py-1.5 text-sm font-extrabold text-blue-800">
             Grupo: {activo.nombre}
             <button type="button" onClick={() => elegir(null)} className="rounded-full px-1.5 text-blue-700 underline hover:text-blue-900">ver todos</button>
           </span>
         )}
-        <Link to="/nueva" className="inline-flex min-h-11 items-center rounded-full bg-blue-600 px-5 text-sm font-extrabold text-white shadow-[0_8px_20px_rgb(91_75_245/0.28)] hover:bg-blue-700">
+        <Link to="/nueva" className="inline-flex min-h-11 items-center rounded-[12px] bg-blue-600 px-5 text-sm font-extrabold text-white hover:bg-blue-700">
           + Nueva planificación
         </Link>
       </div>
 
       {hayAlgo && (
-        <section aria-label="Buscar y filtrar" className="space-y-3 rounded-[24px] bg-white p-4 shadow-suave sm:p-5">
+        <section aria-label="Buscar y filtrar" className="space-y-3 rounded-[16px] bg-white p-4 shadow-suave sm:p-5">
           <div className="flex flex-wrap gap-3">
             <input
               type="search"
@@ -293,7 +293,7 @@ export function MisPlanificaciones() {
             <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center">
               <p className="text-[19px] font-extrabold text-slate-900">Todavía no tenés planificaciones{activo ? ` para ${activo.nombre}` : ''}</p>
               <p className="mt-1 text-slate-600">Creá la primera: el asistente te guía paso a paso desde los criterios de logro del programa.</p>
-              <Link to="/nueva" className="mt-4 inline-flex min-h-11 items-center rounded-full bg-blue-600 px-5 text-sm font-extrabold text-white hover:bg-blue-700">Empezar</Link>
+              <Link to="/nueva" className="mt-4 inline-flex min-h-11 items-center rounded-[12px] bg-blue-600 px-5 text-sm font-extrabold text-white hover:bg-blue-700">Empezar</Link>
             </div>
           ) : (
             <div className={GRILLA}>{verDidacticas.map((p) => <Tarjeta key={p.id} p={p} />)}</div>

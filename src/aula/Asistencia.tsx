@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { diaAnterior, diaSiguiente, ETIQUETA_ASISTENCIA, fechaLarga, idAsistencia, marcarAsistencia, pasarLista, resumenAsistencia, useAsistenciaDelDia, useAsistencias } from '../datos/aula';
 import { motivoSinClase } from '../datos/calendario';
 import { borrarItem } from '../datos/borrar';
@@ -11,17 +12,19 @@ import { useDeshacer } from '../componentes/Deshacer';
 import { CLASE_FECHA, type ContextoClase } from './comun';
 
 const ESTILOS: Record<EstadoAsistencia, string> = {
-  P: 'border-menta-500/60 bg-menta-50 text-menta-700',
-  F: 'border-coral-500 bg-coral-50 text-coral-700',
-  J: 'border-amarillo-400 bg-amarillo-50 text-amarillo-800',
+  P: 'bg-pasto text-tinta',
+  F: 'bg-teja text-tinta',
+  J: 'bg-sol text-tinta',
 };
 /** Con cada toque: presente → falta → falta justificada → presente. */
 const SIGUIENTE: Record<EstadoAsistencia, EstadoAsistencia> = { P: 'F', F: 'J', J: 'P' };
 const contar = (n: number, uno: string, varios: string) => `${n} ${n === 1 ? uno : varios}`;
 
 export function Asistencia({ grupo, grupoKey, alumnos }: ContextoClase) {
-  const [fecha, setFecha] = useState(hoyIso);
-  const [mes, setMes] = useState(() => hoyIso().slice(0, 7));
+  const [params] = useSearchParams();
+  const pedida = params.get('dia') ?? '';
+  const [fecha, setFecha] = useState(() => (/^\d{4}-\d{2}-\d{2}$/.test(pedida) ? pedida : hoyIso()));
+  const [mes, setMes] = useState(() => fecha.slice(0, 7));
   const confirmar = useConfirmar();
   const deshacer = useDeshacer();
   const dia = useAsistenciaDelDia(grupoKey, fecha);
@@ -45,13 +48,20 @@ export function Asistencia({ grupo, grupoKey, alumnos }: ContextoClase) {
 
   return (
     <div className="space-y-6">
-      <section className="space-y-3.5 rounded-[24px] bg-white p-4 shadow-suave sm:p-5">
-        <div className="flex flex-wrap items-center gap-2">
-          <Boton variante="secundario" onClick={() => setFecha(diaAnterior(fecha))} title="Día de clase anterior">←<span className="sr-only">Día de clase anterior</span></Boton>
-          <input type="date" aria-label="Día" value={fecha} onChange={(e) => e.target.value && setFecha(e.target.value)} className={`min-w-0 flex-1 sm:flex-none ${CLASE_FECHA}`} />
-          <Boton variante="secundario" onClick={() => setFecha(diaSiguiente(fecha))} title="Día de clase siguiente">→<span className="sr-only">Día de clase siguiente</span></Boton>
-          {fecha !== hoyIso() && <Boton variante="secundario" onClick={() => setFecha(hoyIso())}>Hoy</Boton>}
-          <p className="m-0 basis-full text-sm font-semibold text-slate-700 first-letter:uppercase">{fechaLarga(fecha)}</p>
+      <section aria-labelledby="titulo-lista" className="flex flex-col gap-4">
+        <div className="flex flex-wrap items-end gap-x-5 gap-y-3">
+          <div className="mr-auto min-w-0">
+            <h1 id="titulo-lista" className="m-0 text-[32px] leading-[1.1] font-bold tracking-tight text-slate-900 sm:text-[40px]">{fecha === hoyIso() ? '¿Quién vino hoy?' : '¿Quién vino ese día?'}</h1>
+            <p className="m-0 mt-1.5 text-[15px] font-semibold text-slate-600">
+              <span className="inline-block first-letter:uppercase">{fechaLarga(fecha)}</span>{grupo && `, ${grupo.nombre}`}
+            </p>
+          </div>
+          <div className="flex w-full items-center gap-2 sm:w-auto">
+            <Boton variante="secundario" onClick={() => setFecha(diaAnterior(fecha))} title="Día de clase anterior">←<span className="sr-only">Día de clase anterior</span></Boton>
+            <input type="date" aria-label="Día" value={fecha} onChange={(e) => e.target.value && setFecha(e.target.value)} className={`min-w-0 flex-1 sm:flex-none ${CLASE_FECHA}`} />
+            <Boton variante="secundario" onClick={() => setFecha(diaSiguiente(fecha))} title="Día de clase siguiente">→<span className="sr-only">Día de clase siguiente</span></Boton>
+            {fecha !== hoyIso() && <Boton variante="secundario" onClick={() => setFecha(hoyIso())}>Hoy</Boton>}
+          </div>
         </div>
 
         {sinClase && (
@@ -60,48 +70,53 @@ export function Asistencia({ grupo, grupoKey, alumnos }: ContextoClase) {
           </Aviso>
         )}
 
-        {pasada ? (
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <p className="m-0 mr-auto text-[15px] font-extrabold text-slate-900" aria-live="polite">
-              {contar(cuenta('P'), 'presente', 'presentes')} · {contar(cuenta('F'), 'falta', 'faltas')}
-              {cuenta('J') > 0 && ` · ${contar(cuenta('J'), 'justificada', 'justificadas')}`}
-              {sinMarcar.length > 0 && ` · ${sinMarcar.length} sin marcar`}
-            </p>
-            {sinMarcar.length > 0 && <Boton variante="texto" onClick={() => pasarLista(grupoKey, fecha, sinMarcar)}>Marcar presentes a los que faltan</Boton>}
-            <Boton variante="texto" onClick={async () => deshacer('Se borró la asistencia de este día.', await borrarItem(db.asistencia, idAsistencia(grupoKey, fecha)))}>Borrar este día</Boton>
-          </div>
-        ) : (
-          <div className="flex flex-wrap items-center gap-3 rounded-[18px] bg-blue-100 p-3.5">
-            <Boton onClick={() => empezar()}>Vinieron todos</Boton>
-            <p className="m-0 min-w-0 flex-1 basis-52 text-sm text-blue-900">
-              <b>Todavía no pasaste la asistencia.</b> Si faltó alguien, tocá solo su nombre: los demás quedan presentes.
-            </p>
-          </div>
-        )}
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          {(!pasada || sinMarcar.length > 0) && (
+            <button
+              type="button"
+              onClick={() => (pasada ? pasarLista(grupoKey, fecha, sinMarcar) : empezar())}
+              className="min-h-[52px] w-full rounded-[12px] bg-blue-600 px-6 text-[17px] font-bold text-white hover:bg-blue-700 sm:w-auto"
+            >
+              {pasada ? 'Los demás vinieron' : 'Vinieron todos'}
+            </button>
+          )}
+          <p className="m-0 min-w-0 flex-[1_1_14rem] text-[15px] text-slate-700" aria-live="polite">
+            {pasada ? (
+              <b className="text-[17px] text-slate-900">
+                {contar(cuenta('P'), 'presente', 'presentes')}, {contar(cuenta('F'), 'falta', 'faltas')}
+                {cuenta('J') > 0 && `, ${contar(cuenta('J'), 'justificada', 'justificadas')}`}
+                {sinMarcar.length > 0 && `, ${sinMarcar.length} sin marcar`}
+              </b>
+            ) : (
+              'Si faltó alguien, tocá solo su nombre: los demás quedan presentes.'
+            )}
+          </p>
+          {pasada && <Boton variante="texto" onClick={async () => deshacer('Se borró la lista de este día.', await borrarItem(db.asistencia, idAsistencia(grupoKey, fecha)))}>Borrar este día</Boton>}
+        </div>
 
-        <ul className="m-0 grid list-none grid-cols-2 gap-2 p-0 md:grid-cols-3 xl:grid-cols-4">
+        <ul className="m-0 grid list-none grid-cols-2 gap-2.5 p-0 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
           {alumnos.map((a) => {
             const e = estados[a.id];
-            const texto = e ? ETIQUETA_ASISTENCIA[e] : pasada ? 'Sin marcar' : '';
+            const texto = e ? ETIQUETA_ASISTENCIA[e] : 'Sin marcar';
             return (
               <li key={a.id} className="min-w-0">
                 <button
                   type="button"
                   onClick={() => tocar(a)}
-                  aria-label={`${a.nombre}: ${texto || 'todavía sin pasar'}. Tocá para ${!pasada ? 'marcar que faltó' : e ? `cambiar a ${ETIQUETA_ASISTENCIA[SIGUIENTE[e]].toLowerCase()}` : 'marcar presente'}`}
-                  className={`flex min-h-[52px] w-full flex-col items-start justify-center rounded-[16px] border-[1.5px] px-3 py-1.5 text-left transition ${e ? ESTILOS[e] : 'border-slate-200 bg-white text-slate-600 hover:border-blue-300'}`}
+                  aria-label={`${a.nombre}: ${texto.toLowerCase()}. Tocá para ${!pasada ? 'marcar que faltó' : e ? `cambiar a ${ETIQUETA_ASISTENCIA[SIGUIENTE[e]].toLowerCase()}` : 'marcar presente'}`}
+                  className={`flex h-full min-h-[84px] w-full flex-col items-start justify-between gap-1.5 rounded-[14px] border-2 border-slate-900 px-3.5 py-3 text-left transition-colors ${e ? ESTILOS[e] : 'bg-white text-slate-900 hover:bg-slate-100'}`}
                 >
-                  <span className="w-full text-[14px] leading-tight font-bold break-words text-slate-900">{a.nombre}</span>
-                  {texto && <span className="text-xs font-extrabold">{texto}</span>}
+                  <span className="font-titulo w-full text-[17px] leading-tight font-bold break-words">{a.nombre}</span>
+                  <span className="text-[13px] font-semibold">{texto}</span>
                 </button>
               </li>
             );
           })}
         </ul>
-        {pasada && <p className="m-0 text-sm text-slate-600">Tocá un nombre para cambiarlo: presente, falta, falta justificada. Se guarda solo.</p>}
+        {pasada && <p className="m-0 text-[15px] text-slate-600">Tocá un nombre para cambiarlo: presente, falta, falta justificada. Se guarda solo.</p>}
       </section>
 
-      <details className="rounded-[24px] bg-white p-5 shadow-suave">
+      <details className="rounded-[16px] bg-white p-5 shadow-suave">
         <summary className="cursor-pointer text-[19px] font-extrabold text-slate-900">Resumen del mes</summary>
         <div className="mt-3 space-y-3">
           <label className="block">

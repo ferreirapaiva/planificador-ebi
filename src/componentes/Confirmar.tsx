@@ -37,7 +37,7 @@ export function ConfirmarProvider({ children }: { children: ReactNode }) {
             aria-modal="true"
             aria-labelledby="confirmar-titulo"
             aria-describedby="confirmar-mensaje"
-            className="w-full max-w-md rounded-[28px] bg-white p-7 shadow-elevada"
+            className="w-full max-w-md rounded-[16px] bg-white p-7 shadow-elevada"
             onClick={(e) => e.stopPropagation()}
           >
             <h2 id="confirmar-titulo" className="text-[21px] font-extrabold text-slate-900">{pedido.titulo}</h2>
@@ -47,7 +47,7 @@ export function ConfirmarProvider({ children }: { children: ReactNode }) {
                 ref={botonCancelar}
                 type="button"
                 onClick={() => responder(false)}
-                className="min-h-11 rounded-full border-[1.5px] border-slate-200 bg-white px-5 text-sm font-extrabold text-slate-900 hover:bg-slate-50"
+                className="min-h-11 rounded-[12px] border-2 border-slate-900 bg-white px-5 text-sm font-extrabold text-slate-900 hover:bg-slate-50"
               >
                 {pedido.cancelar ?? 'Cancelar'}
               </button>

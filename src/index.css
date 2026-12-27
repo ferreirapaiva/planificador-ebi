@@ -1,61 +1,86 @@
 @import "tailwindcss";
 
 /*
- * Identidad visual del Planificador EBI (propuesta aprobada):
- * violeta como color principal, acentos coral, menta y amarillo,
- * grises con tono "tinta" y tipografía Nunito.
+ * Identidad visual del Planificador EBI: fondo blanco, bordes negros, amarillo para lo elegido,
+ * azul para la acción principal y un color por materia. Títulos en Space Grotesk y textos en Inter.
  * Los azules y grises de Tailwind se redefinen para que toda la app tome la paleta.
  */
 @theme {
-  --font-sans: "Nunito Variable", "Nunito", system-ui, "Segoe UI", sans-serif;
+  --font-sans: "Inter Variable", "Inter", system-ui, "Segoe UI", sans-serif;
+  --font-titulo: "Space Grotesk Variable", "Space Grotesk", "Inter Variable", system-ui, sans-serif;
 
-  --color-blue-50: #f4f2ff;
-  --color-blue-100: #eeebff;
-  --color-blue-200: #dcd6ff;
-  --color-blue-300: #bdb3ff;
-  --color-blue-400: #8f82fa;
-  --color-blue-500: #7062f7;
-  --color-blue-600: #5b4bf5;
-  --color-blue-700: #4a3bdb;
-  --color-blue-800: #3b2db8;
-  --color-blue-900: #2a208a;
-  --color-blue-950: #1b1840;
+  --color-blue-50: #f3f6ff;
+  --color-blue-100: #e3ebff;
+  --color-blue-200: #c9d8ff;
+  --color-blue-300: #a3bcff;
+  --color-blue-400: #6f90f0;
+  --color-blue-500: #3d63dd;
+  --color-blue-600: #1b43c4;
+  --color-blue-700: #1636a0;
+  --color-blue-800: #122c82;
+  --color-blue-900: #0e2163;
+  --color-blue-950: #0a1745;
 
-  --color-slate-50: #f6f5fb;
-  --color-slate-100: #efeef7;
-  --color-slate-200: #e7e5f3;
-  --color-slate-300: #d3d0e6;
-  --color-slate-400: #a6a2c2;
-  --color-slate-500: #6b6890;
-  --color-slate-600: #5f5c84;
-  --color-slate-700: #45426a;
-  --color-slate-800: #2e2b55;
-  --color-slate-900: #1b1840;
-  --color-slate-950: #110f2b;
+  --color-slate-50: #f4f6fb;
+  --color-slate-100: #eaeef6;
+  --color-slate-200: #d5dae5;
+  --color-slate-300: #b4bbc9;
+  --color-slate-400: #7d828e;
+  --color-slate-500: #5f6068;
+  --color-slate-600: #55534d;
+  --color-slate-700: #3b3a36;
+  --color-slate-800: #262522;
+  --color-slate-900: #141413;
+  --color-slate-950: #000000;
 
   --color-coral-50: #ffede7;
   --color-coral-500: #ff7a59;
-  --color-coral-700: #c2410c;
-  --color-menta-50: #e1f8f1;
-  --color-menta-500: #1fbf9a;
-  --color-menta-700: #0b6e57;
-  --color-amarillo-50: #fff6dc;
-  --color-amarillo-400: #ffc93c;
-  --color-amarillo-800: #7a5300;
+  --color-coral-700: #b23a0b;
+  --color-menta-50: #e1f8ec;
+  --color-menta-500: #1fa97c;
+  --color-menta-700: #0b6449;
+  --color-amarillo-50: #fff6cc;
+  --color-amarillo-400: #ffe14d;
+  --color-amarillo-800: #6b4a00;
 
-  --shadow-suave: 0 4px 16px rgb(59 45 184 / 0.08);
-  --shadow-elevada: 0 16px 40px rgb(59 45 184 / 0.18);
+  /* No cambian con el tema oscuro: encima siempre va texto en tinta. */
+  --color-tinta: #141413;
+  --color-sol: #ffe14d;
+  --color-cielo: #cfe0ff;
+  --color-pasto: #c6efd8;
+  --color-durazno: #ffd4c7;
+  --color-lila: #e6d9ff;
+  --color-agua: #c1ebf0;
+  --color-teja: #ffb5a0;
+  --color-papel: #f3f5fb;
+
+  --shadow-suave: 0 0 0 1.5px var(--color-slate-900);
+  --shadow-elevada: 6px 6px 0 rgb(20 20 19 / 0.9);
 }
 
 :root {
   font-family: var(--font-sans);
   color: var(--color-slate-900);
-  background: var(--color-slate-50);
+  background: #fff;
 }
 
 body {
   margin: 0;
-  background: var(--color-slate-50);
+  background: #fff;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-titulo);
+    letter-spacing: -0.01em;
+  }
+  .documento :is(h1, h2, h3),
+  .papel :is(h1, h2, h3) {
+    font-family: inherit;
+    letter-spacing: normal;
+  }
 }
 
 @media print {
@@ -104,21 +129,25 @@ body {
  * La paleta se invierte con las mismas variables de Tailwind; lo que no se puede resolver con variables se ajusta clase por clase.
  */
 @media screen {
+  html[data-theme="dark"],
+  html[data-theme="dark"] body {
+    background: #141413;
+  }
   html[data-theme="dark"] {
     color-scheme: dark;
-    --color-slate-50: #12102a;
-    --color-slate-100: #26234f;
-    --color-slate-200: #34306a;
-    --color-slate-300: #4a4680;
-    --color-slate-400: #7f7cab;
-    --color-slate-500: #a29fc7;
-    --color-slate-600: #bdbadb;
-    --color-slate-700: #d0cdea;
-    --color-slate-800: #e4e2f4;
-    --color-slate-900: #f2f1fb;
+    --color-slate-50: #1a1a18;
+    --color-slate-100: #2c2c29;
+    --color-slate-200: #42413d;
+    --color-slate-300: #5d5b55;
+    --color-slate-400: #8f8c83;
+    --color-slate-500: #aeaba1;
+    --color-slate-600: #c4c1b7;
+    --color-slate-700: #d6d3c9;
+    --color-slate-800: #e8e6de;
+    --color-slate-900: #f5f4ee;
     --color-slate-950: #ffffff;
-    --color-blue-50: #1f1c4d;
-    --color-blue-100: #2a2666;
+    --color-blue-50: #1a2140;
+    --color-blue-100: #1f2a55;
     --color-coral-50: #3d1f1b;
     --color-menta-50: #123a30;
     --color-amarillo-50: #3a3010;
@@ -136,20 +165,26 @@ body {
     --color-emerald-100: #174a3b;
     --color-red-50: #3d1b22;
     --color-red-200: #6b2b35;
-    --shadow-suave: 0 4px 16px rgb(0 0 0 / 0.35);
-    --shadow-elevada: 0 16px 40px rgb(0 0 0 / 0.55);
+    --shadow-elevada: 0 0 0 1.5px var(--color-slate-900);
   }
   html[data-theme="dark"] .bg-white {
-    background-color: #1d1a42;
+    background-color: #1f1f1d;
+  }
+  /* Lo elegido y los colores de cada materia no cambian: su texto tampoco. */
+  html[data-theme="dark"] .bg-amarillo-400.text-slate-900 {
+    color: #141413;
+  }
+  html[data-theme="dark"] .barra {
+    border-color: #8f8c83;
   }
   html[data-theme="dark"] .bg-white\/95 {
-    background-color: rgb(29 26 66 / 0.95);
+    background-color: rgb(31 31 29 / 0.95);
   }
   html[data-theme="dark"] .bg-slate-900 {
-    background-color: #2a2666;
+    background-color: #35342f;
   }
   html[data-theme="dark"] .bg-slate-900[aria-pressed="true"] {
-    background-color: #5b4bf5;
+    background-color: #1b43c4;
   }
   html[data-theme="dark"] .bg-slate-900\/40,
   html[data-theme="dark"] .bg-slate-900\/50 {
@@ -161,7 +196,7 @@ body {
   html[data-theme="dark"] .text-blue-900,
   html[data-theme="dark"] .hover\:text-blue-700:hover,
   html[data-theme="dark"] .hover\:text-blue-900:hover {
-    color: #b7aeff;
+    color: #a9c1ff;
   }
   html[data-theme="dark"] .text-menta-700 { color: #5fe0bf; }
   html[data-theme="dark"] .text-coral-700 { color: #ffa58a; }
@@ -183,17 +218,17 @@ body {
   /* Hojas que representan papel (documentos y horario para imprimir): siguen claras. */
   html[data-theme="dark"] .papel {
     background-color: #fff;
-    color: #1b1840;
-    --color-slate-50: #f6f5fb;
-    --color-slate-100: #efeef7;
-    --color-slate-200: #e7e5f3;
-    --color-slate-300: #d3d0e6;
-    --color-slate-400: #a6a2c2;
-    --color-slate-500: #6b6890;
-    --color-slate-600: #5f5c84;
-    --color-slate-700: #45426a;
-    --color-slate-800: #2e2b55;
-    --color-slate-900: #1b1840;
+    color: #141413;
+    --color-slate-50: #f4f6fb;
+    --color-slate-100: #eaeef6;
+    --color-slate-200: #d5dae5;
+    --color-slate-300: #b4bbc9;
+    --color-slate-400: #7d828e;
+    --color-slate-500: #5f6068;
+    --color-slate-600: #55534d;
+    --color-slate-700: #3b3a36;
+    --color-slate-800: #262522;
+    --color-slate-900: #141413;
   }
   html[data-theme="dark"] .papel .bg-white {
     background-color: #fff;

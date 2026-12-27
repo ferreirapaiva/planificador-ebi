@@ -1,7 +1,6 @@
 import { useSearchParams } from 'react-router-dom';
 import { useGrupos } from '../datos/grupos';
 import { claveGrupo } from '../datos/seguimiento';
-import { Pildora } from '../componentes/ui';
 import { Asistencia } from '../aula/Asistencia';
 import { Evaluaciones } from '../aula/Evaluaciones';
 import { Informe } from '../aula/Informe';
@@ -10,7 +9,7 @@ import { ProyectoPersonalizado } from '../aula/PTP';
 import { FaltaLista } from '../aula/comun';
 
 const PESTANAS = [
-  { id: 'asistencia', nombre: 'Asistencia', necesitaLista: true },
+  { id: 'asistencia', nombre: 'Pasar la lista', necesitaLista: true },
   { id: 'evaluaciones', nombre: 'Evaluaciones', necesitaLista: true },
   { id: 'informe', nombre: 'Informe para familias', necesitaLista: true },
   { id: 'ptp', nombre: 'Proyecto personalizado', necesitaLista: false },
@@ -19,8 +18,10 @@ const PESTANAS = [
 
 export function MiClase() {
   const { activo } = useGrupos();
-  const [params, setParams] = useSearchParams();
+  const [params] = useSearchParams();
   const pestana = PESTANAS.find((p) => p.id === params.get('ver')) ?? PESTANAS[0];
+  // Al llegar desde una clase de la semana se abre ese día; desde el menú, el de hoy.
+  const dia = params.get('dia') ?? 'hoy';
   const alumnos = activo?.alumnos ?? [];
   const grupoKey = claveGrupo(activo);
   const falta = pestana.necesitaLista ? FaltaLista({ grupo: activo, alumnos }) : null;
@@ -28,22 +29,10 @@ export function MiClase() {
 
   return (
     <div className="space-y-5">
-      <div>
-        <h1 className="text-[30px] font-extrabold tracking-tight text-slate-900">Mi grupo</h1>
-        <p className="mt-1 max-w-2xl text-slate-600">
-          La asistencia, los resultados de cada evaluación, los proyectos personalizados y el diario de tu grupo{activo ? <b> {activo.nombre}</b> : ''}, todo en un solo lugar.
-        </p>
-      </div>
-      <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 whitespace-nowrap [&>*]:shrink-0 sm:mx-0 sm:flex-wrap sm:px-0" role="group" aria-label="Secciones de Mi grupo">
-        {PESTANAS.map((p) => (
-          <Pildora key={p.id} activa={p.id === pestana.id} onClick={() => setParams({ ver: p.id }, { replace: true })}>
-            {p.nombre}
-          </Pildora>
-        ))}
-      </div>
+      {(falta || pestana.id !== 'asistencia') && <h1 className="text-[32px] leading-[1.1] font-bold tracking-tight text-slate-900 sm:text-[40px]">{pestana.nombre}</h1>}
       {falta ??
         (pestana.id === 'asistencia' ? (
-          <Asistencia {...ctx} />
+          <Asistencia key={dia} {...ctx} />
         ) : pestana.id === 'evaluaciones' ? (
           <Evaluaciones {...ctx} />
         ) : pestana.id === 'ptp' ? (
@@ -51,7 +40,7 @@ export function MiClase() {
         ) : pestana.id === 'informe' && activo ? (
           <Informe {...ctx} grupo={activo} />
         ) : (
-          <Diario grupoKey={grupoKey} />
+          <Diario key={dia} grupoKey={grupoKey} />
         ))}
     </div>
   );

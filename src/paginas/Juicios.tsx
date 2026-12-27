@@ -80,7 +80,7 @@ function JuiciosDelGrupo({ grupo }: { grupo: Grupo }) {
         <Pildora activa={ver === 'copiar'} onClick={() => ir({ ver: 'copiar' })}>Copiar en GURÍ</Pildora>
       </div>
       {ver === 'copiar' ? <CopiarEnGuri filas={filas} onAbrir={(alumno) => ir({ alumno })} /> : <Tablero filas={filas} periodo={periodo} onAbrir={(alumno) => ir({ alumno })} />}
-      <Aviso>Los juicios se guardan solo en este equipo. Al terminar un período, hacé una copia con contraseña en «Respaldo y seguridad».</Aviso>
+      <Aviso>Los juicios se guardan solo en este equipo. Al terminar un período, hacé una copia con contraseña en «Copia de seguridad».</Aviso>
     </div>
   );
 }
@@ -90,7 +90,7 @@ export function Juicios() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-[30px] font-extrabold tracking-tight text-slate-900">Juicios</h1>
+        <h1 className="text-[32px] leading-[1.1] font-bold tracking-tight sm:text-[40px] text-slate-900">Juicios</h1>
         <p className="mt-1 max-w-2xl text-slate-600">
           Marcá logros y dificultades de cada alumno{activo ? <> de <b>{activo.nombre}</b></> : ''}, revisá el borrador y copialo en GURÍ. El texto se arma solo con lo que vos marcás.
         </p>

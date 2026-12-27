@@ -11,7 +11,7 @@ type Props =
   | { tipo: 'anual'; item: PlanAnual; onCerrar: () => void }
   | { tipo: 'semanal'; item: PlanSemanal; onCerrar: () => void };
 
-const CAMPO = 'mt-1 w-full min-h-11 rounded-[14px] border-[1.5px] border-slate-200 bg-white px-3.5 py-2 text-[15px] text-slate-900 focus:border-blue-500 focus:outline-none';
+const CAMPO = 'mt-1 w-full min-h-11 rounded-[14px] border-[1.5px] border-slate-900 bg-white px-3.5 py-2 text-[15px] text-slate-900 focus:border-blue-500 focus:outline-none';
 
 function Opcion({ activa, onClick, children }: { activa: boolean; onClick: () => void; children: ReactNode }) {
   return (
@@ -20,7 +20,7 @@ function Opcion({ activa, onClick, children }: { activa: boolean; onClick: () =>
       aria-pressed={activa}
       onClick={onClick}
       className={`min-h-11 flex-1 rounded-[14px] px-3.5 py-2 text-left text-sm font-bold transition ${
-        activa ? 'border-2 border-blue-600 bg-blue-100 text-blue-900' : 'border-[1.5px] border-slate-200 bg-white text-slate-700 hover:border-blue-300'
+        activa ? 'border-2 border-blue-600 bg-blue-100 text-blue-900' : 'border-[1.5px] border-slate-900 bg-white text-slate-700 hover:border-blue-300'
       }`}
     >
       {children}
@@ -83,7 +83,7 @@ export function DialogoReutilizar(props: Props) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="reutilizar-titulo"
-        className="max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-[28px] bg-white p-7 shadow-elevada"
+        className="max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-[16px] bg-white p-7 shadow-elevada"
         onClick={(e) => e.stopPropagation()}
       >
         <h2 id="reutilizar-titulo" className="text-[21px] font-extrabold text-slate-900">Reutilizar {nombreTipo}</h2>
@@ -139,14 +139,14 @@ export function DialogoReutilizar(props: Props) {
         )}
 
         <div className="mt-6 flex justify-end gap-2">
-          <button type="button" onClick={onCerrar} className="min-h-11 rounded-full border-[1.5px] border-slate-200 bg-white px-5 text-sm font-extrabold text-slate-900 hover:bg-slate-50">
+          <button type="button" onClick={onCerrar} className="min-h-11 rounded-[12px] border-2 border-slate-900 bg-white px-5 text-sm font-extrabold text-slate-900 hover:bg-slate-50">
             Cancelar
           </button>
           <button
             type="button"
             onClick={hacer}
             disabled={trabajando}
-            className="min-h-11 rounded-full bg-blue-600 px-5 text-sm font-extrabold text-white hover:bg-blue-700 disabled:bg-blue-300"
+            className="min-h-11 rounded-[12px] bg-blue-600 px-5 text-sm font-extrabold text-white hover:bg-blue-700 disabled:bg-blue-300"
           >
             {modo === 'mover' ? 'Pasar al grupo' : 'Crear la copia'}
           </button>

@@ -10,7 +10,7 @@ export function FaltaLista({ grupo, alumnos, para = 'llevar su asistencia y sus 
   if (!grupo) {
     return (
       <Aviso tono="alerta">
-        Elegí un grupo en el menú para {para}. Si todavía no cargaste ninguno, hacelo en{' '}
+        Elegí un grupo arriba a la derecha para {para}. Si todavía no cargaste ninguno, hacelo en{' '}
         <Link to="/grupos" className="font-bold underline">Mis grupos</Link>.
       </Aviso>
     );
@@ -26,5 +26,5 @@ export function FaltaLista({ grupo, alumnos, para = 'llevar su asistencia y sus 
   return null;
 }
 
-export const CLASE_SELECT = 'min-h-11 rounded-[14px] border-[1.5px] border-slate-200 bg-white px-3 text-[15px] text-slate-900 focus:border-blue-500 focus:outline-none';
-export const CLASE_FECHA = 'min-h-11 rounded-[14px] border-[1.5px] border-slate-200 bg-white px-3.5 text-[15px] text-slate-900 focus:border-blue-500 focus:outline-none';
+export const CLASE_SELECT = 'min-h-11 rounded-[14px] border-[1.5px] border-slate-900 bg-white px-3 text-[15px] text-slate-900 focus:border-blue-500 focus:outline-none';
+export const CLASE_FECHA = 'min-h-11 rounded-[14px] border-[1.5px] border-slate-900 bg-white px-3.5 text-[15px] text-slate-900 focus:border-blue-500 focus:outline-none';

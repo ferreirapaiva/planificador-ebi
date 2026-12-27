@@ -12,7 +12,7 @@ type Mensaje = { texto: string; error?: boolean } | null;
 
 function Tarjeta({ titulo, icono, children }: { titulo: string; icono: 'descargar' | 'carpeta' | 'check' | 'estrella'; children: ReactNode }) {
   return (
-    <section className="rounded-[24px] bg-white p-5 shadow-suave sm:p-6">
+    <section className="rounded-[16px] bg-white p-5 shadow-suave sm:p-6">
       <h2 className="flex items-center gap-3 text-[19px] font-extrabold text-slate-900">
         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[13px] bg-blue-100 text-blue-700"><Icono nombre={icono} tamano={20} grosor={2.2} /></span>
         {titulo}
@@ -140,7 +140,7 @@ function Restaurar() {
           }}
         >
           <div className="min-w-56 flex-1"><Campo etiqueta="Este archivo tiene contraseña" tipo="password" valor={clave} onCambio={setClave} /></div>
-          <button type="submit" disabled={!clave || ocupado} className="mb-0.5 min-h-11 rounded-full bg-blue-600 px-5 text-sm font-extrabold text-white hover:bg-blue-700 disabled:bg-blue-300">Abrir la copia</button>
+          <button type="submit" disabled={!clave || ocupado} className="mb-0.5 min-h-11 rounded-[12px] bg-blue-600 px-5 text-sm font-extrabold text-white hover:bg-blue-700 disabled:bg-blue-300">Abrir la copia</button>
         </form>
       )}
       {previa && (
@@ -304,14 +304,14 @@ export function RespaldoYSeguridad() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-[30px] font-extrabold tracking-tight text-slate-900">Respaldo y seguridad</h1>
+        <h1 className="text-[32px] leading-[1.1] font-bold tracking-tight sm:text-[40px] text-slate-900">Copia de seguridad</h1>
         <p className="mt-1 max-w-3xl text-slate-600">
           Tus planificaciones se guardan solo en este navegador y en este equipo. Si se borra el historial, se formatea la computadora o se rompe, se pierden. Con una copia
           de seguridad no perdés nada.
         </p>
       </div>
 
-      <section className={`rounded-[24px] p-5 sm:p-6 ${vencida ? 'bg-amarillo-50' : 'bg-white shadow-suave'}`}>
+      <section className={`rounded-[16px] p-5 sm:p-6 ${vencida ? 'bg-amarillo-50' : 'bg-white shadow-suave'}`}>
         <h2 className="text-[19px] font-extrabold text-slate-900">
           {!hayDatos ? 'Todavía no tenés nada para respaldar' : vencida ? (ultima ? `Hace ${dias} días que no hacés una copia` : 'Todavía no hiciste una copia') : 'Tu copia está al día'}
         </h2>

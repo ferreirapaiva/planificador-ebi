@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-const CAMPO = 'mt-1 w-full min-h-11 rounded-[14px] border-[1.5px] border-slate-200 bg-white px-3.5 py-2 text-[15px] text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none';
+const CAMPO = 'mt-1 w-full min-h-11 rounded-[14px] border-[1.5px] border-slate-900 bg-white px-3.5 py-2 text-[15px] text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none';
 
 export function Campo({
   etiqueta,
@@ -64,16 +64,16 @@ export function TarjetaCasilla({
 }) {
   return (
     <label
-      className={`flex cursor-pointer gap-3.5 rounded-[20px] px-[18px] py-4 transition ${
+      className={`flex cursor-pointer gap-3.5 rounded-[16px] px-[18px] py-4 transition ${
         marcada
-          ? 'border-2 border-blue-600 bg-blue-100 shadow-suave'
+          ? 'border-2 border-slate-900 bg-sol'
           : destacada
             ? 'border-[1.5px] border-menta-500/60 bg-menta-50 hover:border-menta-500'
-            : 'border-[1.5px] border-slate-200 bg-white hover:border-blue-300'
+            : 'border-[1.5px] border-slate-900 bg-white hover:border-blue-300'
       }`}
     >
       <input type="checkbox" checked={marcada} onChange={(e) => onCambio(e.target.checked)} className="mt-0.5 h-[22px] w-[22px] shrink-0 accent-blue-600" />
-      <span className={`text-[15px] leading-relaxed text-slate-900 ${marcada ? 'font-semibold' : ''}`}>{children}</span>
+      <span className={`text-[15px] leading-relaxed ${marcada ? 'font-semibold text-tinta' : 'text-slate-900'}`}>{children}</span>
     </label>
   );
 }
@@ -92,9 +92,9 @@ export function Boton({
   title?: string;
 }) {
   const estilos = {
-    primario: 'min-h-11 rounded-full bg-blue-600 px-5 text-white shadow-[0_8px_20px_rgb(91_75_245/0.28)] hover:bg-blue-700 disabled:bg-blue-300 disabled:shadow-none',
-    secundario: 'min-h-11 rounded-full border-[1.5px] border-slate-200 bg-white px-5 text-slate-900 hover:border-blue-300 hover:bg-blue-50 disabled:opacity-50',
-    peligro: 'min-h-11 rounded-full border-[1.5px] border-red-200 bg-white px-5 text-red-700 hover:bg-red-50',
+    primario: 'min-h-11 rounded-[12px] bg-blue-600 px-5 text-white hover:bg-blue-700 disabled:bg-blue-300',
+    secundario: 'min-h-11 rounded-[12px] border-2 border-slate-900 bg-white px-5 text-slate-900 hover:border-blue-300 hover:bg-blue-50 disabled:opacity-50',
+    peligro: 'min-h-11 rounded-[12px] border-2 border-red-700 bg-white px-5 text-red-700 hover:bg-red-50',
     texto: 'rounded-lg px-1 text-blue-700 hover:underline',
   }[variante];
   return (
@@ -119,8 +119,8 @@ export function Pildora({ children, activa, onClick }: { children: ReactNode; ac
       type="button"
       aria-pressed={activa}
       onClick={onClick}
-      className={`inline-flex min-h-9 items-center rounded-full px-3.5 text-sm font-bold transition ${
-        activa ? 'bg-slate-900 text-white' : 'border-[1.5px] border-slate-200 bg-white text-slate-700 hover:border-blue-400'
+      className={`inline-flex min-h-10 items-center rounded-[12px] border-2 px-3.5 text-sm font-bold transition ${
+        activa ? 'border-slate-900 bg-sol text-tinta' : 'border-slate-900 bg-white text-slate-900 hover:bg-slate-100'
       }`}
     >
       {children}

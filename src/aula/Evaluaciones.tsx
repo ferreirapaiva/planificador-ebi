@@ -68,7 +68,7 @@ function Editor({ registro, alumnos, onCerrar }: { registro: RegistroEvaluacion;
         <Boton variante="secundario" onClick={onCerrar}>← Volver a los registros</Boton>
       </div>
 
-      <section aria-label="Marcar a todos de una vez" className="flex flex-wrap items-end gap-3 rounded-[24px] bg-blue-100 p-4">
+      <section aria-label="Marcar a todos de una vez" className="flex flex-wrap items-end gap-3 rounded-[16px] bg-blue-100 p-4">
         <label className="block min-w-0">
           <span className="text-sm font-bold text-blue-900">Poner a todos</span>
           <select value={nivelTodos} onChange={(e) => setNivelTodos(Number(e.target.value))} className={`mt-1 block ${CLASE_SELECT}`}>
@@ -88,7 +88,7 @@ function Editor({ registro, alumnos, onCerrar }: { registro: RegistroEvaluacion;
         </p>
       </section>
 
-      <div className="overflow-x-auto rounded-[20px] border-[1.5px] border-slate-200 bg-white">
+      <div className="overflow-x-auto rounded-[16px] border-[1.5px] border-slate-900 bg-white">
         <table className="w-full border-collapse text-left text-sm">
           <thead>
             <tr className="border-b-2 border-slate-200 text-slate-700">
@@ -126,7 +126,7 @@ function Editor({ registro, alumnos, onCerrar }: { registro: RegistroEvaluacion;
         </table>
       </div>
 
-      <section className="space-y-3 rounded-[24px] bg-white p-5 shadow-suave">
+      <section className="space-y-3 rounded-[16px] bg-white p-5 shadow-suave">
         <h2 className="m-0 text-[19px] font-extrabold text-slate-900">Quién logró cada criterio</h2>
         <ul className="m-0 grid list-none gap-3 p-0 md:grid-cols-2">
           {r.criterios.map((c, i) => {
@@ -178,7 +178,7 @@ function Nuevo({ grupoKey, onCrear, onCancelar }: { grupoKey: string; onCrear: (
 
   return (
     <div className="space-y-5">
-      <section className="space-y-3 rounded-[24px] bg-white p-5 shadow-suave">
+      <section className="space-y-3 rounded-[16px] bg-white p-5 shadow-suave">
         <h2 className="m-0 text-[19px] font-extrabold text-slate-900">Desde una rúbrica de tus planificaciones</h2>
         {instrumentos.length === 0 ? (
           <p className="m-0 text-sm text-slate-600">Cuando armes una rúbrica o una lista de cotejo en el paso «¿Cómo sabré que lo lograron?» de una planificación, aparece acá para registrar los resultados.</p>
@@ -196,7 +196,7 @@ function Nuevo({ grupoKey, onCrear, onCancelar }: { grupoKey: string; onCrear: (
           </ul>
         )}
       </section>
-      <section className="space-y-3 rounded-[24px] bg-white p-5 shadow-suave">
+      <section className="space-y-3 rounded-[16px] bg-white p-5 shadow-suave">
         <h2 className="m-0 text-[19px] font-extrabold text-slate-900">O armarlo en blanco</h2>
         <Campo etiqueta="Título" valor={titulo} onCambio={setTitulo} placeholder="Ej.: Evaluación de matemática de octubre" />
         <AreaTexto etiqueta="Criterios" valor={criterios} onCambio={setCriterios} filas={5} placeholder={'Ej.: Resuelve sumas con llevada\nExplica cómo lo pensó'} ayuda="Lo que vas a mirar, uno por renglón. Pueden ser los temas de la hoja de evaluación." />
@@ -249,7 +249,7 @@ export function Evaluaciones({ grupoKey, alumnos }: ContextoClase) {
           {ordenados.map((r) => {
             const evaluados = alumnos.filter((a) => r.resultados[a.id]).length;
             return (
-              <li key={r.id} className="flex flex-col rounded-[24px] bg-white p-5 shadow-suave">
+              <li key={r.id} className="flex flex-col rounded-[16px] bg-white p-5 shadow-suave">
                 <p className="m-0 text-[11px] font-extrabold tracking-[0.08em] text-blue-600 uppercase">{fechaCorta(r.fecha)}</p>
                 <h2 className="mt-1 text-[19px] font-extrabold text-slate-900">{r.titulo}</h2>
                 <p className="mt-1 text-sm text-slate-600">{r.criterios.length} criterios · {evaluados} de {alumnos.length} alumnos con resultados</p>
