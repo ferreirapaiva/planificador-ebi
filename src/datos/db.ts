@@ -116,6 +116,8 @@ export type BloqueHorario = {
   actividad: string;
   detalle: string;
   materiales: string;
+  /** Contenidos del programa que se trabajan en este momento (ids). */
+  contenidos?: string[];
   /** Si se trajo de una planificación: de dónde viene (el texto se copia y se puede cambiar). */
   origen?: { planificacionId: string; claseId: string; titulo: string };
 };

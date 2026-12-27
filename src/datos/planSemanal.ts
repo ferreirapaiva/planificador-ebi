@@ -1,5 +1,5 @@
 import { nuevoId, type BloqueHorario, type Clase, type DiaPlan, type PlanSemanal, type Planificacion } from './db';
-import { buscarUC } from './consultas';
+import { buscarContenido, buscarUC } from './consultas';
 
 // ---------- Fechas (siempre en hora local, como "AAAA-MM-DD") ----------
 
@@ -104,6 +104,16 @@ export function clasesConFecha(plan: PlanSemanal, planificaciones: Planificacion
   const ya = new Set(plan.dias.flatMap((d) => d.bloques.map((b) => b.origen?.claseId)));
   const fechas = new Set(plan.dias.map((d) => d.fecha));
   return planificaciones.flatMap((p) => p.clases.filter((c) => c.fecha && fechas.has(c.fecha) && !ya.has(c.id)).map((c) => ({ plan: p, clase: c })));
+}
+
+/** Los contenidos del programa elegidos para un momento, en palabras. */
+export const textosContenidos = (b: Pick<BloqueHorario, 'contenidos'>) => (b.contenidos ?? []).map((id) => buscarContenido(id)?.contenido.texto).filter((t): t is string => !!t);
+
+/** Dirección para armar una hoja de actividades con lo que dice un momento del horario. */
+export function hojaPara(b: BloqueHorario) {
+  const contenidos = textosContenidos(b);
+  const nombre = b.actividad.trim() || contenidos[0] || '';
+  return `/actividades?${new URLSearchParams({ q: [b.actividad, b.detalle, ...contenidos].join(' ').trim().slice(0, 400), c: nombre.slice(0, 80), uc: b.area })}`;
 }
 
 // ---------- Materiales ----------

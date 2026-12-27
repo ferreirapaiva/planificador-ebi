@@ -9,7 +9,7 @@ import { posponerRecordatorio, useEstadoCopia } from '../datos/copias';
 import { db, TIPOS, type BloqueHorario, type Grupo, type PlanSemanal } from '../datos/db';
 import { perteneceAlGrupo, useGrupos } from '../datos/grupos';
 import { cobertura, porcentaje } from '../datos/planAnual';
-import { fechasDel, hoyIso, lunesDe, nombreDia, ordenarBloques, sumarDias, tituloPlan } from '../datos/planSemanal';
+import { fechasDel, hojaPara, hoyIso, lunesDe, nombreDia, ordenarBloques, sumarDias, textosContenidos, tituloPlan } from '../datos/planSemanal';
 import { pendientesPTP, usePTPs } from '../datos/ptp';
 import { copiarPlanSemanal } from '../datos/reutilizar';
 import { claveGrupo } from '../datos/seguimiento';
@@ -54,7 +54,8 @@ function Paso({ to, icono, titulo, texto }: { to: string; icono: NombreIcono; ti
 /** Al costado (o debajo, en el celular): lo que se puede hacer con la clase tocada. */
 function ClaseElegida({ clase, conGrupo, lugar }: { clase: Clase; conGrupo: boolean; lugar: string }) {
   const { b, plan, fecha } = clase;
-  const hoja = `/actividades?${new URLSearchParams({ q: `${b.actividad} ${b.detalle}`.trim().slice(0, 400), c: b.actividad.trim().slice(0, 80), uc: b.area })}`;
+  const hoja = hojaPara(b);
+  const contenidos = textosContenidos(b);
   const enHorario = `/plan-semanal/${plan.id}?momento=${b.id}`;
   return (
     <aside aria-label="Clase elegida" className={`${lugar} ${CAJA} min-w-0 flex-[1_1_18rem] flex-col gap-3 p-5 shadow-[7px_7px_0_var(--color-sol)]`}>
@@ -65,6 +66,7 @@ function ClaseElegida({ clase, conGrupo, lugar }: { clase: Clase; conGrupo: bool
         {b.actividad.trim() && b.area.trim() && <p className="m-0 text-[15px] font-semibold text-slate-900">{b.area}</p>}
         <h2 className="m-0 text-[26px] leading-tight font-bold break-words text-slate-900">{nombreClase(b)}</h2>
         {b.detalle.trim() && <p className="m-0 mt-1.5 line-clamp-3 text-[14px] whitespace-pre-line text-slate-600">{b.detalle.trim()}</p>}
+        {contenidos.length > 0 && <p className="m-0 mt-1.5 line-clamp-3 text-[14px] text-slate-600"><b className="text-slate-900">Contenidos:</b> {contenidos.map((t) => t.replace(/\.$/, '')).join('; ')}</p>}
         {b.materiales.trim() && <p className="m-0 mt-1.5 text-[14px] text-slate-600"><b className="text-slate-900">Materiales:</b> {b.materiales.trim().replace(/\n+/g, ', ')}</p>}
       </div>
       {b.origen && <Paso to={`/planificacion/${b.origen.planificacionId}`} icono="libro" titulo="Ver la planificación" texto={b.origen.titulo} />}

@@ -1,6 +1,6 @@
 import { forwardRef } from 'react';
 import type { PlanSemanal } from '../datos/db';
-import { materialesParaPreparar, nombreDia, ordenarBloques, tituloPlan } from '../datos/planSemanal';
+import { materialesParaPreparar, nombreDia, ordenarBloques, textosContenidos, tituloPlan } from '../datos/planSemanal';
 
 const Lineas = ({ texto }: { texto: string }) => (
   <>
@@ -54,6 +54,7 @@ export const DocumentoSemanal = forwardRef<HTMLDivElement, { plan: PlanSemanal; 
                     <td>{b.area}</td>
                     <td>
                       {b.actividad && <p><strong>{b.actividad}</strong></p>}
+                      {textosContenidos(b).length > 0 && <p>Contenidos: {textosContenidos(b).map((t) => t.replace(/\.$/, '')).join('; ')}.</p>}
                       <Lineas texto={b.detalle} />
                       {b.origen && <p className="doc-ce">De: {b.origen.titulo}</p>}
                     </td>
