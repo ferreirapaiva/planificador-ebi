@@ -1842,6 +1842,11 @@ function renderOptions(){
     if (g.showIf && !g.showIf(P.sel)) return;
     const wrap=document.createElement('div'); wrap.className='group';
     wrap.innerHTML=`<h4>${g.label} ${g.type==='multi'?'<span class="hint">· podés marcar varias</span>':''}</h4>`;
+    if (g.type==='grupo'){
+      const p=document.createElement('p'); p.className='help';
+      p.textContent = LISTA.nombres.length ? `${LISTA.grupo||'Tu grupo'}: ${LISTA.nombres.length} alumnos, tomados de «Mis grupos».` : 'No hay una lista de alumnos cargada. Cargala en «Mis grupos» y los nombres salen solos.';
+      wrap.appendChild(p); box.appendChild(wrap); return;
+    }
     if (g.type==='comp'){ wrap.appendChild(compUI(P)); box.appendChild(wrap); return; }
     if (g.type==='texto'){
       if (g.id==='nombres' && LISTA.nombres.length && !P.nomTocado && !P.sel[g.id]) P.sel[g.id]=LISTA.nombres.join('\n');
@@ -7532,18 +7537,18 @@ const NOMBRE_CORTO={ multiplos:'Múltiplos y divisores', enteros:'Enteros y rect
   CATALOG.splice(0,CATALOG.length,...nuevo); }
 /* ---------- Etiquetas para obras de arte: 20 por hoja, una por alumno ---------- */
 CATALOG.find(a=>a.id==='aula').items.some(i=>i.id==='etiquetasArte') || CATALOG.find(a=>a.id==='aula').items.push({ id:'etiquetasArte', name:'Etiquetas para obras de arte', tema:'Familias y cartelera', ready:true });
-ACTIVITIES.etiquetasArte={ title:'Etiquetas para obras de arte', consigna:'', single:true, cols:1, count:{ label:'Etiquetas (si no cargás nombres)', options:[20,40], def:20 }, groups:[
+ACTIVITIES.etiquetasArte={ title:'Etiquetas para obras de arte', consigna:'', single:true, cols:1, count:{ label:'Etiquetas (solo si no hay lista)', options:[20,40], def:20 }, groups:[
   { id:'obra', label:'Nombre de la obra', type:'texto', rows:2, def:'', placeholder:'Ej.: El jardín de mi casa' },
   { id:'numero', label:'Número de arte', type:'texto', rows:1, def:'', placeholder:'Ej.: 1', help:'Si lo dejás vacío, queda una línea para escribirlo.' },
   { id:'fecha', label:'Fecha', type:'texto', rows:1, def:'', placeholder:'Ej.: 12 de mayo', help:'Si la dejás vacía, queda una línea para escribirla.' },
-  { id:'nombres', label:'Nombres (uno por renglón)', type:'texto', rows:8, def:'' },
-  { id:'sobran', label:'Si sobran lugares en la hoja', type:'single', options:[{v:'blanco',t:'Etiquetas sin nombre'},{v:'nada',t:'Dejar vacío'}], def:'blanco' },
+  { id:'grupo', label:'Alumnos', type:'grupo' },
+  { id:'sobran', label:'Si sobran lugares en la hoja', type:'single', options:[{v:'nada',t:'Solo las de mis alumnos'},{v:'blanco',t:'Sumar etiquetas sin nombre'}], def:'nada' },
 ] };
 DESC.etiquetasArte='Veinte etiquetas por hoja con el nombre de la obra, la fecha y cada alumno, para recortar y pegar.';
 GEN.etiquetasArte=(sel,count)=>{
-  const uno=s=>String(s||'').replace(/\s+/g,' ').trim(), nombres=String(sel.nombres||'').split('\n').map(uno).filter(Boolean);
+  const uno=s=>String(s||'').replace(/\s+/g,' ').trim(), nombres=LISTA.nombres.map(uno).filter(Boolean);   // salen directo de «Mis grupos»
   const lista=nombres.length ? [...nombres] : Array(count).fill('');
-  if (sel.sobran!=='nada') while (lista.length%20) lista.push('');
+  if (sel.sobran==='blanco') while (lista.length%20) lista.push('');
   const items=[]; for (let i=0;i<lista.length;i+=20) items.push({ type:'etiquetas', full:true, obra:uno(sel.obra), numero:uno(sel.numero), fecha:uno(sel.fecha), nombres:lista.slice(i,i+20) });
   return { kind:'blocks', ap:true, limpia:true, sinTitulo:true, sinRespuestas:true, cols:1, items, keyItems:SIN_RESP };
 };
