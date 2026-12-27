@@ -53,21 +53,7 @@ export function HojasActividades() {
 
   return (
     <div className={`flex flex-col gap-3 ${movil ? 'pb-24' : ''}`}>
-      <div className="flex flex-wrap items-end gap-3">
-        <div className="mr-auto">
-          <h1 className="text-[26px] font-extrabold tracking-tight text-slate-900 sm:text-[30px]">Hojas de actividades</h1>
-          <p className="mt-1 text-slate-600">Elegí una hoja, ajustala y descargala en PDF, con su hoja de respuestas.</p>
-        </div>
-        <a
-          href={destino}
-          target="_blank"
-          rel="noopener"
-          className="inline-flex min-h-11 items-center gap-2 rounded-[12px] border-2 border-slate-900 bg-white px-5 text-sm font-extrabold text-slate-900 hover:border-blue-300 hover:bg-blue-50"
-        >
-          Abrir en pantalla completa
-          <Icono nombre="flecha" tamano={18} grosor={2.4} />
-        </a>
-      </div>
+      <h1 className="sr-only">Hojas de actividades</h1>
       {listo && <iframe
         ref={marco}
         src={destino}
@@ -76,6 +62,10 @@ export function HojasActividades() {
         style={alto ? { height: `${alto}px` } : undefined}
         className="h-[calc(100dvh-11rem)] min-h-[34rem] w-full border-0 bg-transparent"
       />}
+
+      <a href={destino} target="_blank" rel="noopener" className="self-start text-sm font-semibold text-slate-600 underline underline-offset-4 hover:text-slate-900">
+        Abrir en pantalla completa
+      </a>
 
       {/* Celular y tablet: acciones siempre a mano */}
       {movil && (

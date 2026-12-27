@@ -628,7 +628,7 @@ const TRABAJAR=[
   ['recortar','Para recortar y plastificar',null],
 ];
 const AJUSTES=[['pocos','Menos ejercicios'],['grande','Letra grande'],['mayus','Mayúscula de imprenta'],['separada','Letras más separadas'],['bn','Alto contraste (texto y líneas en negro)'],['grueso','Líneas gruesas'],['pictos','Pictogramas en la consigna'],['recuadros','Cada ejercicio en un recuadro'],['casilla','Casilla para marcar lo hecho'],['ejemplo','Primer ejercicio resuelto como ejemplo'],['facil','Nivel fácil']];
-let EST={ s:[], previo:null }, FILTRO='todo', abierto=false;
+let EST={ s:[], previo:null }, abierto=false;
 function aplicar(){
   const on=k=>EST.s.includes(k);
   const ahora={ scale:OPT.scale, upper:OPT.upper, disl:OPT.adapt.disl, bn:OPT.adapt.bn, nivel:OPT.nivel };
@@ -650,27 +650,12 @@ function panel(){
   const q=d.querySelector('button'); if (q) q.onclick=()=>cambiar([]);
   return d;
 }
-function idsDe(f){ return f[2] ? f[2].split(' ') : ORDEN.filter(id=>AP[id].tema===6); }
-function lista(titulo, ids){
-  const todas=new Map(CATALOG.flatMap(c=>c.items).map(i=>[i.id,i]));
-  const s=document.createElement('section'); s.className='tema'; s.innerHTML='<h3></h3><div class="ya"></div>'; s.firstChild.textContent=titulo;
-  ids.map(id=>todas.get(id)).filter(it=>it && paraGrado(it.id)).forEach(it=>{ const b=document.createElement('button'); b.type='button'; b.textContent=it.name; b.title=DESC[it.id]||''; b.onclick=()=>abrirHoja(it.id); s.lastChild.appendChild(b); });
-  return s;
-}
 function pintarPaneles(){
   const a=$('apoyoAjustar'); if (a){ a.innerHTML=''; a.appendChild(panel()); }
-  const e=$('apoyoElegir'); if (!e) return;
-  const aqui=state.area==='apoyos', f=TRABAJAR.find(x=>x[0]===FILTRO);
-  e.innerHTML=''; e.hidden=!aqui; $('items').hidden=aqui && !!f; if (!aqui) return;
-  const nav=document.createElement('div'); nav.className='trabajar';
-  nav.innerHTML='<b id="trabajarT">¿Qué querés trabajar?</b><div class="items" role="group" aria-labelledby="trabajarT"></div>';
-  [['todo','Todo']].concat(TRABAJAR).forEach(([k,t])=>{ const b=document.createElement('button'); b.type='button'; b.className='item'+(k===FILTRO?' sel':''); b.setAttribute('aria-pressed',k===FILTRO); b.textContent=t; b.dataset.k=k;
-    b.onclick=()=>{ FILTRO=k; pintarPaneles(); $('apoyoElegir').querySelector(`[data-k="${k}"]`).focus(); }; nav.lastChild.appendChild(b); });
-  e.appendChild(nav); e.appendChild(panel());
-  if (f) e.appendChild(lista(f[1], idsDe(f)));
 }
 
 window.APOYOS={
+  TRABAJAR,
   pintarPaneles,
   /* se llama una vez, antes de dibujar la pantalla */
   registrar(){
