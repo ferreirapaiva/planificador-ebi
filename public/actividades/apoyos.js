@@ -1,6 +1,6 @@
 /* «Apoyos»: materiales para estudiantes con dificultades en el aprendizaje.
    Menú propio dentro de Hojas. Cada actividad es una hoja entera que se dibuja sola.
-   Usa los pictogramas de pictogramas.js. El perfil de apoyo nunca se imprime. */
+   Se busca por lo que se quiere trabajar, sin nombres de diagnósticos. Usa los pictogramas de pictogramas.js. */
 (function(){
 'use strict';
 const TEMAS=['Atención','Funciones ejecutivas','Memoria y razonamiento','Motricidad y percepción','Lenguaje y comunicación','Emociones y convivencia','Para recortar y plastificar'];
@@ -608,50 +608,66 @@ def('apMesa',{ tema:6, name:'Ayudas de mesa', desc:'Ventanita de lectura, tira d
     const fh=(h-10)/6; ['a e i o u','1 2 3 4 5','m p s l t','6 7 8 9 0','A E I O U',''].forEach((t,i)=>{ const py=y+10+i*fh, c=fh*.28; [0,1,2].forEach(k=>linea(els,x,py+c*(k+.4),x+w,py+c*(k+.4),k===2?.6:.3,k===2?'#333':'#aaa',k===1));
       t.split(' ').filter(Boolean).forEach((ch,j)=>txt(els,ch,x+10+j*(w/5),py+c*2.4,c*5.2,{c:'#c4c4c4'})); }); } });
 
-/* =============== Perfiles y ajustes de apoyo =============== */
+/* =============== Qué se quiere trabajar, y cómo sale la hoja =============== */
 const SIN_CONSIGNA=['apAgenda','apPrimero','apRutina','apPedir','apCalma','apJuegos','apMoviles','apMate','apMesa','apSociales'];
-const AJUSTES=[['pocos','Pocos ejercicios'],['grande','Letra grande'],['mayus','Mayúscula de imprenta'],['separada','Letras más separadas'],['bn','Alto contraste (texto y líneas en negro)'],['grueso','Líneas gruesas'],['pictos','Pictogramas en la consigna'],['recuadros','Cada ejercicio en un recuadro'],['casilla','Casilla para marcar lo hecho'],['ejemplo','Primer ejercicio resuelto como ejemplo'],['facil','Nivel fácil']];
-const PERFILES={
-  ninguno:{ t:'Sin apoyo', s:[] },
-  tdah:{ t:'TDAH (atención)', s:['pocos','recuadros','casilla','pictos'], tip:'Conviene darle una hoja por vez y marcar juntos lo que ya hizo.' },
-  visual:{ t:'Dificultades visuales', s:['grande','bn','grueso','pocos'], tip:'Imprimí en A4 entera. Si hace falta, ampliá en la fotocopiadora a A3.' },
-  cognitivo:{ t:'Dificultades cognitivas', s:['pocos','grande','mayus','ejemplo','pictos','facil'], tip:'Mostrá el ejemplo y hagan juntos el primero.' },
-  autismo:{ t:'Autismo', s:['recuadros','casilla','pictos','ejemplo'], tip:'Usá siempre el mismo formato y anticipá con la agenda visual.' },
-  retraso:{ t:'Retraso generalizado', s:['pocos','grande','mayus','ejemplo','pictos','facil','recuadros'], tip:'En «Mi grado» podés elegir un grado anterior: el número no se imprime.' },
-};
-const vacio=()=>({ perfil:'ninguno', s:[], previo:null });
-let EST=vacio();
+/* Cada hoja puede servir para varias cosas. Incluye las hojas comunes que conviene tener a mano. */
+const TRABAJAR=[
+  ['atencion','Atención','apTachar apDistinto apContar apDiferencias apLaberinto apInstrucciones apMenos apColores apSombra apCompras sopaL'],
+  ['memoria','Memoria','apMemoria apCompras apInstrucciones apSeries apJuegos apContrario'],
+  ['autocontrol','Autocontrol','apMenos apContrario apColores apSituaciones apSiento apSociales apCalma'],
+  ['flexibilidad','Flexibilidad','apRegla apSeries apSituaciones apContrario apSociales'],
+  ['planificar','Planificar y organizar','apPasos apTamano apMochila apSemana apNecesito apLaberinto apAgenda apPrimero apRutina ordenarOr'],
+  ['razonar','Razonamiento','apSeries apClasificar apFalta apSudoku apAdivinanzas apSituaciones apTamano apRegla'],
+  ['lenguaje','Lenguaje','apAcciones apContrarios apFrases apEspacio apAdivinanzas apInstrucciones fonologica silabasPal letras nombrarDib lecturaIni comprension ordenarOr unir completar'],
+  ['motricidad','Motricidad','apCaminos apCopiar apPuntos apLaberinto apClasificar apSemana caligrafia pintarNum apMesa'],
+  ['percepcion','Percepción visual','apSombra apDiferencias apDistinto apTachar apCopiar apEspacio apPuntos'],
+  ['emociones','Emociones y convivencia','apEmociones apSiento apSociales apAuto apSituaciones apCalma'],
+  ['rutinas','Rutinas y comunicación','apAgenda apPrimero apRutina apPasos apNecesito apPedir apSociales'],
+  ['lectura','Lectura y escritura','fonologica silabasPal letras caligrafia nombrarDib lecturaIni comprension ordenarOr sopaL completar unir apMoviles apMesa apFrases apAcciones'],
+  ['matematica','Matemática','cuentaDib conteoDib sumas restas numCien hora dinero pintarNum apContar apTamano apSeries apMate'],
+  ['recortar','Para recortar y plastificar',null],
+];
+const AJUSTES=[['pocos','Menos ejercicios'],['grande','Letra grande'],['mayus','Mayúscula de imprenta'],['separada','Letras más separadas'],['bn','Alto contraste (texto y líneas en negro)'],['grueso','Líneas gruesas'],['pictos','Pictogramas en la consigna'],['recuadros','Cada ejercicio en un recuadro'],['casilla','Casilla para marcar lo hecho'],['ejemplo','Primer ejercicio resuelto como ejemplo'],['facil','Nivel fácil']];
+let EST={ s:[], previo:null }, FILTRO='todo', abierto=false;
 function aplicar(){
   const on=k=>EST.s.includes(k);
-  if (!EST.previo && EST.s.length) EST.previo={ scale:OPT.scale, upper:OPT.upper, disl:OPT.adapt.disl, bn:OPT.adapt.bn, nivel:OPT.nivel };
-  const p=EST.previo||{ scale:OPT.scale, upper:OPT.upper, disl:OPT.adapt.disl, bn:OPT.adapt.bn, nivel:OPT.nivel };
-  if (EST.previo){ OPT.scale=on('grande')?Math.max(p.scale,1.2):p.scale; OPT.upper=on('mayus')||p.upper; OPT.adapt.disl=on('separada')||p.disl; OPT.adapt.bn=on('bn')||p.bn; OPT.nivel=on('facil')?'facil':p.nivel; }
+  const ahora={ scale:OPT.scale, upper:OPT.upper, disl:OPT.adapt.disl, bn:OPT.adapt.bn, nivel:OPT.nivel };
+  if (!EST.previo && EST.s.length) EST.previo=ahora;
+  const p=EST.previo;
+  if (p){ OPT.scale=on('grande')?Math.max(p.scale,1.2):p.scale; OPT.upper=on('mayus')||p.upper; OPT.adapt.disl=on('separada')||p.disl; OPT.adapt.bn=on('bn')||p.bn; OPT.nivel=on('facil')?'facil':p.nivel; }
   OPT.ap={ pocos:on('pocos'), contraste:on('bn'), pictosHoja:on('pictos'), recuadros:on('recuadros'), casilla:on('casilla'), ejemplo:on('ejemplo'), grueso:on('grueso') };
   if (!EST.s.length) EST.previo=null;
   [['scale','value',String(OPT.scale)],['upper','checked',OPT.upper],['nivel','value',OPT.nivel],['adDisl','checked',OPT.adapt.disl],['adBn','checked',OPT.adapt.bn]].forEach(([id,k,v])=>{ if ($(id)) $(id)[k]=v; });
 }
 function guardar(){ try{ localStorage.setItem('hojas-apoyo', JSON.stringify(EST)); }catch(e){} }
-function cambiar(){ aplicar(); guardar(); pintarPaneles(); save(); if (state.data) regenerate(); }
-function panel(abierto){
+function cambiar(s){ EST.s=s; aplicar(); guardar(); pintarPaneles(); save(); if (state.data) regenerate(); }
+function panel(){
   const d=document.createElement('div'); d.className='apoyo-panel';
-  const tip=PERFILES[EST.perfil]?.tip;
-  d.innerHTML=`<label class="field">Perfil de apoyo<select>${Object.entries(PERFILES).map(([k,p])=>`<option value="${k}" ${k===EST.perfil?'selected':''}>${p.t}</option>`).join('')}${EST.perfil==='propio'?'<option value="propio" selected>A medida</option>':''}</select></label>
-    <p class="help">${tip?tip+' ':''}Se aplica a todas las hojas hasta que elijas «Sin apoyo». El perfil no se imprime.</p>
-    <details class="subfold" ${abierto?'open':''}><summary>Ajustes <span class="hint">· ${EST.s.length?EST.s.length+' activados':'ninguno activado'}</span></summary>${AJUSTES.map(([k,t])=>`<label class="check"><input type="checkbox" value="${k}" ${EST.s.includes(k)?'checked':''}> ${t}</label>`).join('')}</details>`;
-  d.querySelector('select').onchange=e=>{ const v=e.target.value; EST.perfil=v; EST.s=[...(PERFILES[v]?.s||[])]; cambiar(); };
-  d.querySelectorAll('input[type=checkbox]').forEach(i=>i.onchange=()=>{ EST.s=AJUSTES.map(a=>a[0]).filter(k=>k===i.value?i.checked:EST.s.includes(k)); EST.perfil=EST.s.length?'propio':'ninguno'; const abierto=true; aplicar(); guardar(); pintarPaneles(abierto); save(); if (state.data) regenerate(); });
+  d.innerHTML=`<details ${abierto?'open':''}><summary><b>Cómo sale la hoja</b> <span class="hint">· ${EST.s.length?EST.s.length+(EST.s.length===1?' ajuste activado':' ajustes activados'):'sin ajustes'}</span></summary>${AJUSTES.map(([k,t])=>`<label class="check"><input type="checkbox" value="${k}" ${EST.s.includes(k)?'checked':''}> ${t}</label>`).join('')}
+    <p class="help">Se aplica a todas las hojas hasta que lo quites.</p>${EST.s.length?'<button type="button" class="btn">Quitar todos los ajustes</button>':''}</details>`;
+  d.querySelector('details').ontoggle=e=>{ abierto=e.target.open; };
+  d.querySelectorAll('input').forEach(i=>i.onchange=()=>{ abierto=true; cambiar(AJUSTES.map(a=>a[0]).filter(k=>k===i.value?i.checked:EST.s.includes(k))); });
+  const q=d.querySelector('button'); if (q) q.onclick=()=>cambiar([]);
   return d;
 }
-const YA=L('fonologica silabasPal letras caligrafia nombrarDib lecturaIni comprension ordenarOr cuentaDib conteoDib sumas restas numCien hora dinero esquemas sopaL pintarNum unir completar');
-function pintarPaneles(abierto){
-  const a=$('apoyoAjustar'); if (a){ a.innerHTML=''; a.appendChild(panel(abierto)); }
-  const e=$('apoyoElegir'); if (!e) return;
-  e.innerHTML=''; e.hidden=state.area!=='apoyos'; if (e.hidden) return;
-  e.appendChild(panel(abierto));
-  const s=document.createElement('section'); s.className='tema'; s.innerHTML='<h3>Hojas que ya conocés, con el apoyo aplicado</h3><div class="ya"></div>';
+function idsDe(f){ return f[2] ? f[2].split(' ') : ORDEN.filter(id=>AP[id].tema===6); }
+function lista(titulo, ids){
   const todas=new Map(CATALOG.flatMap(c=>c.items).map(i=>[i.id,i]));
-  YA.map(id=>todas.get(id)).filter(it=>it && paraGrado(it.id)).forEach(it=>{ const b=document.createElement('button'); b.type='button'; b.textContent=it.name; b.onclick=()=>abrirHoja(it.id); s.lastChild.appendChild(b); });
-  e.appendChild(s);
+  const s=document.createElement('section'); s.className='tema'; s.innerHTML='<h3></h3><div class="ya"></div>'; s.firstChild.textContent=titulo;
+  ids.map(id=>todas.get(id)).filter(it=>it && paraGrado(it.id)).forEach(it=>{ const b=document.createElement('button'); b.type='button'; b.textContent=it.name; b.title=DESC[it.id]||''; b.onclick=()=>abrirHoja(it.id); s.lastChild.appendChild(b); });
+  return s;
+}
+function pintarPaneles(){
+  const a=$('apoyoAjustar'); if (a){ a.innerHTML=''; a.appendChild(panel()); }
+  const e=$('apoyoElegir'); if (!e) return;
+  const aqui=state.area==='apoyos', f=TRABAJAR.find(x=>x[0]===FILTRO);
+  e.innerHTML=''; e.hidden=!aqui; $('items').hidden=aqui && !!f; if (!aqui) return;
+  const nav=document.createElement('div'); nav.className='trabajar';
+  nav.innerHTML='<b id="trabajarT">¿Qué querés trabajar?</b><div class="items" role="group" aria-labelledby="trabajarT"></div>';
+  [['todo','Todo']].concat(TRABAJAR).forEach(([k,t])=>{ const b=document.createElement('button'); b.type='button'; b.className='item'+(k===FILTRO?' sel':''); b.setAttribute('aria-pressed',k===FILTRO); b.textContent=t; b.dataset.k=k;
+    b.onclick=()=>{ FILTRO=k; pintarPaneles(); $('apoyoElegir').querySelector(`[data-k="${k}"]`).focus(); }; nav.lastChild.appendChild(b); });
+  e.appendChild(nav); e.appendChild(panel());
+  if (f) e.appendChild(lista(f[1], idsDe(f)));
 }
 
 window.APOYOS={
@@ -670,7 +686,7 @@ window.APOYOS={
       draw(els,it,idx,x,y,w,isKey){ sinPic=it.sinPic; AP[it.k].draw(els,it.d,x,y,w,contentEnd()-y-(OPT.ap && OPT.ap.grueso ? 3 : 2),isKey); sinPic=false; } };
   },
   iniciar(){
-    try{ const g=JSON.parse(localStorage.getItem('hojas-apoyo')||'null'); if (g && Array.isArray(g.s)) EST={ perfil:g.perfil||'propio', s:g.s, previo:g.previo||null }; }catch(e){}
+    try{ const g=JSON.parse(localStorage.getItem('hojas-apoyo')||'null'); if (g && Array.isArray(g.s)) EST={ s:g.s, previo:g.previo||null }; }catch(e){}
     aplicar();
   },
 };

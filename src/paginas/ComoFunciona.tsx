@@ -115,7 +115,7 @@ const SECCIONES: Seccion[] = [
       'En «Evaluar» están la evaluación diagnóstica de cada grado, las evaluaciones con rúbrica, los tickets de salida y tu banco de preguntas. En «Mi aula», las planillas, notas para las familias, diplomas y carteles.',
       'Con la lista de alumnos de tu grupo, las hojas salen con los nombres, y podés imprimir una hoja por alumno.',
       'En «Apoyos» hay materiales para estudiantes con dificultades en el aprendizaje: hojas de atención, funciones ejecutivas, memoria, motricidad, lenguaje y emociones, y materiales para recortar y plastificar, con pictogramas.',
-      'En «Apoyos» podés elegir un perfil (TDAH, dificultades visuales o cognitivas, autismo, retraso generalizado) o ajustes sueltos. Se aplica también a las demás hojas hasta que elijas «Sin apoyo», y el perfil no se imprime.',
+      'En «Apoyos» podés filtrar por lo que querés trabajar (atención, memoria, planificar, lenguaje y más) y elegir cómo sale la hoja: menos ejercicios, letra grande, recuadros, ejemplo resuelto. Los ajustes se aplican a todas las hojas hasta que los quites.',
       'Los pictogramas son de ARASAAC (autor: Sergio Palao, propiedad del Gobierno de Aragón, licencia CC BY-NC-SA). Son de uso gratuito: las hojas que los llevan no se pueden vender.',
       '«Mi cuadernillo» junta varias hojas en un solo PDF, seguidas o una para cada día de la semana. En «Mis hojas» quedan las que guardaste y las que ya descargaste.',
     ],
