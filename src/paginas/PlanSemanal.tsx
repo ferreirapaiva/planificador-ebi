@@ -54,7 +54,10 @@ export function NuevoPlanSemanal() {
     if (creado.current) return;
     creado.current = true;
     datosGrupoActivo().then(async (g) => {
-      const base = planSemanalVacio(leerPerfil(), parametros.get('alcance') === 'dia' ? 'dia' : 'semana');
+      const vacio = planSemanalVacio(leerPerfil(), parametros.get('alcance') === 'dia' ? 'dia' : 'semana');
+      const pedida = parametros.get('fecha') ?? '';
+      const dias = /^\d{4}-\d{2}-\d{2}$/.test(pedida) ? fechasDel(vacio.alcance, pedida) : null;
+      const base = dias ? { ...vacio, fecha: dias[0], dias: dias.map((fecha) => ({ fecha, bloques: [] })) } : vacio;
       const p = g ? { ...base, grupoId: g.grupoId, grupo: g.grupo, escuela: g.escuela ?? base.escuela, docente: g.docente ?? base.docente } : base;
       await db.planesSemanales.add(p);
       navegar(`/plan-semanal/${p.id}`, { replace: true });
@@ -70,7 +73,7 @@ export function TarjetaSemanal({ p }: { p: PlanSemanal }) {
   const [reutilizando, setReutilizando] = useState(false);
   const bloques = p.dias.reduce((n, d) => n + d.bloques.length, 0);
   return (
-    <article className="flex flex-col rounded-[24px] bg-menta-50 p-5">
+    <article className="flex flex-col rounded-[16px] bg-menta-50 p-5">
       <p className="m-0 flex items-center gap-2 text-[11px] font-extrabold tracking-[0.08em] text-menta-700 uppercase">
         <span className="flex h-8 w-8 items-center justify-center rounded-[10px] bg-white text-menta-700">
           <Icono nombre="reloj" tamano={18} />
@@ -129,17 +132,17 @@ export function PlanesSemanales() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-end gap-3">
         <div className="mr-auto">
-          <h1 className="text-[30px] font-extrabold tracking-tight text-slate-900">Plan diario y semanal</h1>
+          <h1 className="text-[32px] leading-[1.1] font-bold tracking-tight sm:text-[40px] text-slate-900">Plan diario y semanal</h1>
           <p className="mt-1 max-w-2xl text-slate-600">
             Armá el horario del día o de la semana con las clases de tus secuencias, unidades y proyectos. Cada momento lleva su horario y sus
             materiales, y la app junta todo lo que tenés que preparar.
           </p>
         </div>
-        <Link to="/nuevo-plan-semanal?alcance=dia" className="inline-flex min-h-11 items-center gap-2 rounded-full border-[1.5px] border-slate-200 bg-white px-5 text-sm font-extrabold text-slate-900 hover:border-blue-300 hover:bg-blue-50">
+        <Link to="/nuevo-plan-semanal?alcance=dia" className="inline-flex min-h-11 items-center gap-2 rounded-[12px] border-2 border-slate-900 bg-white px-5 text-sm font-extrabold text-slate-900 hover:border-blue-300 hover:bg-blue-50">
           <Icono nombre="nueva" tamano={18} grosor={2.4} />
           Plan del día
         </Link>
-        <Link to="/nuevo-plan-semanal?alcance=semana" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-blue-600 px-5 text-sm font-extrabold text-white shadow-[0_8px_20px_rgb(91_75_245/0.28)] hover:bg-blue-700">
+        <Link to="/nuevo-plan-semanal?alcance=semana" className="inline-flex min-h-11 items-center gap-2 rounded-[12px] bg-blue-600 px-5 text-sm font-extrabold text-white hover:bg-blue-700">
           <Icono nombre="nueva" tamano={18} grosor={2.4} />
           Plan de la semana
         </Link>
@@ -152,7 +155,7 @@ export function PlanesSemanales() {
 function EditorBloque({ bloque, onCambio, onBorrar }: { bloque: BloqueHorario; onCambio: (b: BloqueHorario) => void; onBorrar: () => void }) {
   const set = (k: keyof BloqueHorario) => (v: string) => onCambio({ ...bloque, [k]: v });
   return (
-    <div id={`momento-${bloque.id}`} className="scroll-mt-28 rounded-[20px] border-[1.5px] border-slate-200 bg-white p-4 focus-within:border-blue-300">
+    <div id={`momento-${bloque.id}`} className="scroll-mt-28 rounded-[16px] border-[1.5px] border-slate-900 bg-white p-4 focus-within:border-blue-300">
       <div className="flex flex-wrap items-end gap-3">
         <div className="flex items-end gap-2">
           <label className="block">
@@ -198,7 +201,7 @@ function EditorBloque({ bloque, onCambio, onBorrar }: { bloque: BloqueHorario; o
         <div className="mt-3">
           <Link
             to={`/actividades?${new URLSearchParams({ q: `${bloque.actividad} ${bloque.detalle}`.trim().slice(0, 400), c: bloque.actividad.trim().slice(0, 80), uc: bloque.area })}`}
-            className="inline-flex min-h-11 items-center gap-2 rounded-full border-[1.5px] border-slate-200 bg-white px-5 text-sm font-extrabold text-slate-900 hover:border-blue-300 hover:bg-blue-50"
+            className="inline-flex min-h-11 items-center gap-2 rounded-[12px] border-2 border-slate-900 bg-white px-5 text-sm font-extrabold text-slate-900 hover:border-blue-300 hover:bg-blue-50"
           >
             <Icono nombre="hoja" tamano={18} grosor={2.2} />
             Hoja de actividades para este momento
@@ -213,7 +216,7 @@ function EditorBloque({ bloque, onCambio, onBorrar }: { bloque: BloqueHorario; o
 function ElegirClase({ dia, planificaciones, enUso, onElegir, onCerrar }: { dia: DiaPlan; planificaciones: Planificacion[]; enUso: Set<string>; onElegir: (p: Planificacion, c: Planificacion['clases'][number]) => void; onCerrar: () => void }) {
   const conClases = planificaciones.filter((p) => p.clases.length > 0);
   return (
-    <div className="rounded-[20px] border-2 border-blue-600 bg-blue-50 p-4">
+    <div className="rounded-[16px] border-2 border-blue-600 bg-blue-50 p-4">
       <div className="mb-3 flex items-center justify-between gap-2">
         <h4 className="font-extrabold text-slate-900">Traer una clase para el {diaCorto(dia.fecha).toLowerCase()}</h4>
         <Boton variante="texto" onClick={onCerrar}>Cerrar</Boton>
@@ -268,7 +271,7 @@ function SemanaALaVista({ plan, avisos, elegido, onElegir }: { plan: PlanSemanal
             {avisos[d.fecha]?.map((a) => <span key={a} className="block text-xs font-semibold text-slate-600">{a}</span>)}
           </button>
           {ordenarBloques(d.bloques).map((b) => (
-            <button key={b.id} type="button" onClick={() => onElegir(i, b.id)} title="Editar este momento" className="min-w-0 rounded-[12px] border-[1.5px] border-slate-200 bg-white px-2.5 py-1.5 text-left hover:border-blue-300">
+            <button key={b.id} type="button" onClick={() => onElegir(i, b.id)} title="Editar este momento" className="min-w-0 rounded-[12px] border-[1.5px] border-slate-900 bg-white px-2.5 py-1.5 text-left hover:border-blue-300">
               <span className="block text-xs font-bold text-slate-500">{b.inicio}{b.fin && `–${b.fin}`}</span>
               <span className="line-clamp-2 text-[13px] leading-snug font-bold break-words text-slate-900">{b.actividad || b.area || 'Sin nombre'}</span>
               {b.actividad && b.area && <span className="block truncate text-xs text-slate-600">{b.area}</span>}
@@ -299,6 +302,16 @@ export function EditorPlanSemanal() {
   const calendario = useCalendario(anio, plan ?? null);
 
   useEffect(() => setDiaSel(0), [id]);
+  // Desde «Semana» se llega a una clase: se abre su día y se la muestra.
+  const pedido = parametros.get('momento');
+  const cargado = !!plan;
+  useEffect(() => {
+    const i = pedido && plan ? plan.dias.findIndex((d) => d.bloques.some((b) => b.id === pedido)) : -1;
+    if (i < 0) return;
+    setDiaSel(i);
+    setMomento(pedido);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pedido, cargado, id]);
   useEffect(() => {
     if (!momento) return;
     const caja = document.getElementById(`momento-${momento}`);
@@ -385,7 +398,7 @@ export function EditorPlanSemanal() {
             {plan.alcance === 'dia' ? 'Plan diario' : 'Plan semanal'}
             {plan.grupo && ` · ${plan.grupo}`}
           </p>
-          <h1 className="m-0 text-[30px] font-extrabold tracking-tight text-slate-900">{tituloPlan(plan)}</h1>
+          <h1 className="m-0 text-[32px] leading-[1.1] font-bold tracking-tight sm:text-[40px] text-slate-900">{tituloPlan(plan)}</h1>
         </div>
         <span className={`inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-[13px] font-extrabold ${estado === 'guardado' ? 'bg-menta-50 text-menta-700' : 'bg-slate-100 text-slate-500'}`} aria-live="polite">
           {estado === 'guardado' && <Icono nombre="check" tamano={16} grosor={2.6} />}
@@ -406,13 +419,13 @@ export function EditorPlanSemanal() {
             <BotonesExportar documento={documento} titulo={`${plan.alcance === 'dia' ? 'plan-diario' : 'plan-semanal'}-${plan.fecha}-${plan.grupo}`} />
             <AreaTexto etiqueta="Observaciones" valor={plan.notas} onCambio={(v) => cambiar({ notas: v })} filas={4} />
           </aside>
-          <div className="papel rounded-[20px] border-[1.5px] border-slate-200 bg-white p-6 shadow-sm sm:p-10 print:border-0 print:p-0 print:shadow-none">
+          <div className="papel rounded-[16px] border-[1.5px] border-slate-900 bg-white p-6 shadow-sm sm:p-10 print:border-0 print:p-0 print:shadow-none">
             <DocumentoSemanal ref={documento} plan={plan} avisos={avisos} />
           </div>
         </div>
       ) : vista === 'horario' ? (
         <section className="space-y-4">
-          <div className="no-imprimir flex flex-wrap items-center gap-3 rounded-[28px] bg-white p-5 shadow-suave sm:p-6">
+          <div className="no-imprimir flex flex-wrap items-center gap-3 rounded-[16px] bg-white p-5 shadow-suave sm:p-6">
             <div className="mr-auto">
               <h2 className="text-[21px] font-extrabold text-slate-900">Horario para pegar en el aula</h2>
               <p className="mt-1 max-w-2xl text-sm text-slate-600">
@@ -426,7 +439,7 @@ export function EditorPlanSemanal() {
             </Boton>
           </div>
           {plan.dias.every((d) => d.bloques.length === 0) && <Aviso tono="alerta">Todavía no cargaste momentos en el horario. Volvé a «Armar el horario» para agregarlos.</Aviso>}
-          <div className="papel no-imprimir overflow-x-auto rounded-[20px] border-[1.5px] border-slate-200 bg-white p-4 shadow-sm sm:p-6">
+          <div className="papel no-imprimir overflow-x-auto rounded-[16px] border-[1.5px] border-slate-900 bg-white p-4 shadow-sm sm:p-6">
             <div style={{ minWidth: '820px' }}>
               <HorarioImpreso plan={plan} />
             </div>
@@ -435,7 +448,7 @@ export function EditorPlanSemanal() {
       ) : (
         <>
           {/* Datos */}
-          <section className="rounded-[28px] bg-white p-5 shadow-suave sm:p-7">
+          <section className="rounded-[16px] bg-white p-5 shadow-suave sm:p-7">
             <div className="flex flex-wrap items-end gap-4">
               <div>
                 <span className="text-sm font-bold text-slate-700">¿Qué querés armar?</span>
@@ -488,7 +501,7 @@ export function EditorPlanSemanal() {
           )}
 
           {/* Días */}
-          <section className="rounded-[28px] bg-white p-5 shadow-suave sm:p-7">
+          <section className="rounded-[16px] bg-white p-5 shadow-suave sm:p-7">
             {plan.alcance === 'semana' && (
               <SemanaALaVista
                 plan={plan}
@@ -592,7 +605,7 @@ export function EditorPlanSemanal() {
           </section>
 
           {/* Materiales */}
-          <section className="grid gap-5 rounded-[28px] bg-white p-5 shadow-suave sm:p-7 lg:grid-cols-2">
+          <section className="grid gap-5 rounded-[16px] bg-white p-5 shadow-suave sm:p-7 lg:grid-cols-2">
             <div>
               <h2 className="text-[21px] font-extrabold text-slate-900">Materiales para preparar</h2>
               <p className="mt-1 text-sm text-slate-600">Se juntan solos a partir de los materiales de cada momento.</p>
@@ -617,7 +630,7 @@ export function EditorPlanSemanal() {
           </section>
 
           <footer className="flex flex-wrap justify-between gap-2">
-            <Link to="/plan-semanal" className="inline-flex min-h-11 items-center gap-2 rounded-full border-[1.5px] border-slate-200 bg-white px-5 text-sm font-extrabold text-slate-900 hover:bg-blue-50">
+            <Link to="/plan-semanal" className="inline-flex min-h-11 items-center gap-2 rounded-[12px] border-2 border-slate-900 bg-white px-5 text-sm font-extrabold text-slate-900 hover:bg-blue-50">
               <Icono nombre="atras" tamano={18} grosor={2.4} />
               Mis planes del día y la semana
             </Link>

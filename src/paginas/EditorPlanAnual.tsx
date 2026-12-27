@@ -52,8 +52,8 @@ export function AbrirPlanAnual() {
   if (!falta) return <p className="text-slate-500">Abriendo plan anual…</p>;
   return (
     <div className="space-y-5">
-      <h1 className="text-[30px] font-extrabold tracking-tight text-slate-900">Plan anual</h1>
-      <section className="flex flex-col items-start gap-3 rounded-[24px] bg-white p-6 shadow-suave">
+      <h1 className="text-[32px] leading-[1.1] font-bold tracking-tight sm:text-[40px] text-slate-900">Plan anual</h1>
+      <section className="flex flex-col items-start gap-3 rounded-[16px] bg-white p-6 shadow-suave">
         <h2 className="m-0 text-[21px] font-extrabold text-slate-900">Todavía no tenés un plan anual{activo ? ` para ${activo.nombre}` : ''}</h2>
         <p className="m-0 max-w-2xl text-slate-600">
           Te ayuda a repartir los contenidos del programa en los meses del año, con el calendario escolar a la vista, y a ver qué te falta planificar.
@@ -96,7 +96,7 @@ export function EditorPlanAnual() {
       <header className="no-imprimir flex flex-wrap items-start justify-between gap-3">
         <div>
           <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Plan anual</p>
-          <h1 className="text-[30px] font-extrabold tracking-tight text-slate-900">
+          <h1 className="text-[32px] leading-[1.1] font-bold tracking-tight sm:text-[40px] text-slate-900">
             {plan.anio} · {plan.grados.map((g) => `${g}.º`).join(' y ')}
             {plan.grupo && ` · ${plan.grupo}`}
           </h1>
@@ -108,7 +108,7 @@ export function EditorPlanAnual() {
 
       <Pasos pasos={PASOS} actual={paso} onIr={irAPaso} />
 
-      <section className="rounded-[28px] bg-white p-5 shadow-suave sm:p-7 print:rounded-none print:p-0 print:shadow-none">
+      <section className="rounded-[16px] bg-white p-5 shadow-suave sm:p-7 print:rounded-none print:p-0 print:shadow-none">
         <h2 className="no-imprimir mb-5 text-[26px] font-extrabold tracking-tight text-slate-900">{PASOS[paso].pregunta}</h2>
         {paso === 0 && <PasoDatosAnual {...props} />}
         {paso === 1 && <PasoDistribucion {...props} />}

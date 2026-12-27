@@ -52,9 +52,9 @@ const ORGANIZAR: Opcion[] = [
 
 function Tarjeta({ o }: { o: Opcion }) {
   return (
-    <Link to={o.to} className={`group flex flex-col gap-3.5 rounded-[28px] p-[22px] text-slate-900 transition hover:-translate-y-0.5 ${o.fondo}`}>
+    <Link to={o.to} className={`group flex flex-col gap-3.5 rounded-[16px] p-[22px] text-slate-900 transition hover:-translate-y-0.5 ${o.fondo}`}>
       <span className="flex items-center justify-between">
-        <span className={`flex h-[52px] w-[52px] items-center justify-center rounded-[20px] ${o.tile}`}>
+        <span className={`flex h-[52px] w-[52px] items-center justify-center rounded-[16px] ${o.tile}`}>
           <Icono nombre={o.icono} tamano={26} grosor={2.2} />
         </span>
         <span className={`flex h-9 w-9 items-center justify-center rounded-full bg-white transition group-hover:translate-x-0.5 ${o.flecha}`}>
@@ -72,7 +72,7 @@ export function NuevaPlanificacion() {
   return (
     <div className="space-y-7">
       <div>
-        <h1 className="text-[30px] font-extrabold tracking-tight text-slate-900">Nueva planificación</h1>
+        <h1 className="text-[32px] leading-[1.1] font-bold tracking-tight sm:text-[40px] text-slate-900">Nueva planificación</h1>
         <p className="mt-1 max-w-2xl text-slate-600">¿Qué querés armar? Elegí una opción y te guiamos.</p>
       </div>
       <section aria-labelledby="didacticas" className="space-y-3">

@@ -4,7 +4,7 @@ import { BANCO, MARCAS, marcasDe, PARTES } from '../datos/frasesJuicios';
 import { Aviso, Boton, Campo, Pildora } from '../componentes/ui';
 import { CLASE_FECHA, CLASE_SELECT } from '../aula/comun';
 
-const TARJETA = 'flex flex-col gap-4 rounded-[24px] bg-white p-5 shadow-suave';
+const TARJETA = 'flex flex-col gap-4 rounded-[16px] bg-white p-5 shadow-suave';
 const TITULO = 'm-0 text-[19px] font-extrabold text-slate-900';
 
 export function Configurar({ inicial, nuevo, onGuardar, onCancelar, onEliminar }: { inicial: PeriodoJuicios; nuevo: boolean; onGuardar: (p: PeriodoJuicios) => void; onCancelar?: () => void; onEliminar?: () => void }) {
@@ -123,7 +123,7 @@ export function Configurar({ inicial, nuevo, onGuardar, onCancelar, onEliminar }
       </section>
 
       {nuevo ? (
-        <details className="rounded-[24px] bg-slate-100 p-4 [&[open]>summary]:mb-4">
+        <details className="rounded-[16px] bg-slate-100 p-4 [&[open]>summary]:mb-4">
           <summary className="cursor-pointer text-[15px] font-extrabold text-slate-900">
             Más opciones <span className="font-semibold text-slate-600">· {p.tipo === 'cierre' ? 'cierre de año' : 'durante el año'}, notas, palabras para marcar y qué se valora. Ya vienen listas; las podés cambiar también después.</span>
           </summary>

@@ -32,7 +32,7 @@ export function DeshacerProvider({ children }: { children: ReactNode }) {
   return (
     <Ctx.Provider value={valor}>
       {children}
-      <div role="status" className="no-imprimir pointer-events-none fixed inset-x-0 top-[4.75rem] z-40 flex justify-center px-3 lg:top-auto lg:bottom-6">
+      <div role="status" className="no-imprimir pointer-events-none fixed inset-x-0 top-[4.75rem] z-40 flex justify-center px-3 lg:top-auto lg:bottom-24">
         {pedido && (
           <div
             onMouseEnter={() => setQuieto(true)}

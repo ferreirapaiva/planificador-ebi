@@ -11,6 +11,7 @@
 <script src="pictogramas.js"></script>
 <script src="pictogramas-bn.js"></script>
 <script src="apoyos.js"></script>
+<script src="material.js"></script>
 <script>if (window.self !== window.top) document.documentElement.classList.add("embebido");</script>
 <script>
 /* Tema claro u oscuro: el mismo que eligió la app (se guarda en este navegador). */
@@ -34,14 +35,14 @@
     src:url(nunito-latin-wght-normal.woff2) format('woff2-variations');
     unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
   :root{
-    --paper:#F6F5FB;      /* fondo del Planificador */
-    --grid:#ECEAF6;       /* cuadriculado suave */
-    --ink:#1B1840;        /* tinta */
-    --muted:#6B6890;
-    --line:#E7E5F3;
+    --paper:#FFFFFF;      /* fondo del Planificador */
+    --grid:#EEF1F8;       /* cuadriculado suave */
+    --ink:#141413;        /* tinta */
+    --muted:#55534D;
+    --line:#C9CEDA;
     --card:#FFFFFF;
-    --desk:#EEEBFF;       /* mesa donde apoya la hoja */
-    --mate:#5B4BF5; --mate-soft:#EEEBFF;
+    --desk:#E3EBFF;       /* mesa donde apoya la hoja */
+    --mate:#1B43C4; --mate-soft:#E3EBFF;
     --sopas:#D99100; --sopas-soft:#FFF5D6;
     --cruci:#13926F; --cruci-soft:#E3F8F1;
     --repaso:#E5552F; --repaso-soft:#FFEDE6;
@@ -61,17 +62,17 @@
   .embebido body, body.embebido, .embebido{background:transparent}
   .embebido body{background:transparent; background-image:none}
   .embebido main{max-width:none; padding:0 0 16px}
-  .embebido .panel{border:none; border-radius:28px; box-shadow:0 4px 16px rgb(59 45 184 / .08); padding:22px 22px 24px}
+  .embebido .panel{border:none; border-radius:16px; box-shadow:0 0 0 1.5px var(--ink); padding:22px 22px 24px}
   .embebido .panel h2{font-weight:800; font-size:1.15rem}
   .embebido .item, .embebido .opt span{border-width:1.5px; border-radius:999px}
   .embebido .opt span{padding:7px 14px}
   .embebido label.field input[type=text], .embebido label.field select, .embebido .bank-sel{border-width:1.5px; border-radius:14px}
   .embebido .group{border-top-color:var(--line)}
-  .embebido .preview{background:#EEEBFF; border-radius:28px; padding:20px; position:static; max-height:none}
+  .embebido .preview{background:#E3EBFF; border-radius:28px; padding:20px; position:static; max-height:none}
   .embebido .pages{overflow:visible}
   .embebido .tabs{border-radius:999px}
   .embebido .tabs button{border-radius:999px; font-weight:800}
-  .embebido .intro{background:#fff; color:var(--ink); border-radius:28px; padding:18px 22px; box-shadow:0 4px 16px rgb(59 45 184 / .08); border-left:6px solid #5B4BF5}
+  .embebido .intro{background:#fff; color:var(--ink); border-radius:28px; padding:18px 22px; box-shadow:0 0 0 1.5px var(--ink); border-left:6px solid #1B43C4}
   .embebido .intro p{color:var(--muted)}
   .embebido .intro .mini{border-radius:999px}
   .embebido .btn.ghost{border-width:1.5px}
@@ -82,8 +83,8 @@
   /* ---------- Tema oscuro (solo en pantalla: la hoja de vista previa y el PDF siguen claros) ---------- */
   @media screen{
     html[data-theme="dark"]{ color-scheme:dark;
-      --paper:#12102a; --grid:#1b1840; --ink:#f2f1fb; --muted:#a29fc7; --line:#34306a; --card:#1d1a42; --desk:#26224f;
-      --mate-soft:#2a2666; --sopas-soft:#3a3010; --cruci-soft:#123a30; --repaso-soft:#3d1f1b; --lengua-soft:#1d2f57; --ciencias-soft:#3d1b33; }
+      --paper:#141413; --grid:#1f1f1d; --ink:#f5f4ee; --muted:#aeaba1; --line:#42413d; --card:#1f1f1d; --desk:#2c2c29;
+      --mate-soft:#1f2a55; --sopas-soft:#3a3010; --cruci-soft:#123a30; --repaso-soft:#3d1f1b; --lengua-soft:#1d2f57; --ciencias-soft:#3d1b33; }
     html[data-theme="dark"] .fav-new input, html[data-theme="dark"] .fav-list li, html[data-theme="dark"] .txt-area,
     html[data-theme="dark"] .item:not(.sel):not([disabled]), html[data-theme="dark"] .opt input:not(:checked) + span,
     html[data-theme="dark"] label.field input[type=text], html[data-theme="dark"] label.field select, html[data-theme="dark"] .bank-sel,
@@ -97,7 +98,7 @@
     html[data-theme="dark"] .group, html[data-theme="dark"] .combo-list li { border-color:var(--line); }
     html[data-theme="dark"] .mbar { background:rgba(29,26,66,.96); }
     html[data-theme="dark"]:not(.embebido) .intro { background:#2a2666; }
-    html[data-theme="dark"] .mini.primary { background:#5B4BF5; border-color:#5B4BF5; }
+    html[data-theme="dark"] .mini.primary { background:#1B43C4; border-color:#1B43C4; }
     html[data-theme="dark"] #msg { background:#34306a; }
     html[data-theme="dark"] #msg.err { background:var(--err); } html[data-theme="dark"] #msg.ok { background:var(--ok); }
   }
@@ -128,11 +129,7 @@
   .area[data-a="apoyos"]{--ac:#00796b}
   .apoyo-panel{border:2px solid #00796b; border-radius:16px; background:#f2fbf9; padding:12px 14px; margin:0 0 14px}
   .apoyo-panel .field{margin:0}
-  #apoyoElegir .ya{flex-direction:row; flex-wrap:wrap}
-  .trabajar{margin:0 0 14px}
-  .trabajar b{display:block; margin-bottom:8px}
-  .trabajar .items{display:flex; flex-wrap:wrap; gap:8px}
-  .trabajar .item.sel{background:#00796b; border-color:#00796b; color:#fff}
+
   .apoyo-panel summary{cursor:pointer}
 
   *{box-sizing:border-box}
@@ -150,7 +147,7 @@
   @media (prefers-reduced-motion: reduce){ *{transition:none!important; animation:none!important; scroll-behavior:auto!important} }
 
   /* ---------- Encabezado ---------- */
-  .top{background:linear-gradient(110deg,#5B4BF5 0%,#8A55FF 55%,#FF7A59 100%); color:#fff}
+  .top{background:#1B43C4; color:#fff}
   .top-in{max-width:1240px; margin:0 auto; padding:14px 24px; display:flex; align-items:center; gap:14px}
   .logo{width:38px; height:38px; flex:none}
   .brand h1{margin:0; font-family:var(--display); font-weight:800; font-size:1.35rem; letter-spacing:-.01em; line-height:1.1}
@@ -242,7 +239,7 @@
   .btn{white-space:nowrap; border:none; border-radius:999px; font-weight:800 !important; padding:13px 16px; cursor:pointer; font-weight:700; display:inline-flex; align-items:center; justify-content:center; gap:8px; transition:transform .1s, background .15s}
   .btn:active{transform:translateY(1px)}
   .btn svg{width:18px; height:18px; flex:none}
-  .btn.primary{background:#5B4BF5; color:#fff; flex:1; box-shadow:0 8px 20px rgb(91 75 245 / .28)}
+  .btn.primary{background:#1B43C4; color:#fff; flex:1; box-shadow:0 8px 20px rgb(27 67 196 / .28)}
   .btn.primary:hover{background:#3B2DB8}
   .btn.ghost{background:#fff; border:2px solid var(--line)}
   .btn.ghost:hover{border-color:var(--ink)}
@@ -285,7 +282,7 @@
   .preview-head{display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px}
   .tabs{display:flex; background:#fff; border-radius:12px; padding:4px; gap:2px}
   .tabs button{border:none; background:none; padding:7px 14px; border-radius:9px; cursor:pointer; font-weight:700; color:var(--muted)}
-  .tabs button.sel{background:#5B4BF5; color:#fff}
+  .tabs button.sel{background:#1B43C4; color:#fff}
   .meta{color:var(--muted); font-size:.9rem; font-weight:700}
   .acciones{margin-bottom:14px}
   .acciones .actions{margin-top:0}
@@ -341,7 +338,7 @@
   .week-row select:focus{border-color:var(--c); outline:none}
   .busca label{display:block; font-weight:800; margin-bottom:6px}
   .busca input{width:100%; min-height:46px; padding:8px 16px; border:1.5px solid var(--line); border-radius:14px; background:var(--card,#fff); color:var(--ink); font:inherit}
-  .busca input:focus{outline:2px solid #5B4BF5; outline-offset:-2px}
+  .busca input:focus{outline:2px solid #1B43C4; outline-offset:-2px}
   .busca .items{margin-top:10px}
   .busca .items[hidden]{display:none}
   .busca small{font-weight:600; opacity:.75; margin-left:4px}
@@ -375,6 +372,7 @@
   #msg.err{background:var(--err); color:#fff} #msg.ok{background:var(--ok); color:#fff}
   @media (max-width:900px){ #msg{bottom:84px} }
 </style>
+<link rel="stylesheet" href="material.css">
 </head>
 <body data-area="mate">
 <header class="top">
@@ -404,14 +402,13 @@
   <!-- 1. Elegir: grado, materia y hoja -->
   <section id="vElegir" aria-label="Elegir una hoja">
     <div class="una-col">
-      <div class="intro" id="intro" hidden>
-        <b>Cómo se usa</b>
-        <p>Elegí el grado, la materia y la hoja. Después la ajustás y la descargás en PDF. Si querés juntar varias, agregalas a «Mi cuadernillo».</p>
-        <button type="button" class="mini" id="introOk">Entendido</button>
+      <div class="ele-cab">
+        <h2 id="eleT">Armá material en tres preguntas</h2>
+        <button type="button" class="btn ghost" id="eleModo">Ver todas las hojas</button>
       </div>
       <div class="filtros">
         <div class="grado-bar">
-          <b id="gradoT">Mi grado</b>
+          <b id="gradoT">Grado</b>
           <div class="items" id="grados" role="group" aria-labelledby="gradoT"></div>
         </div>
         <div class="busca">
@@ -423,11 +420,17 @@
         <div class="items" id="buscaRes" role="group" aria-label="Hojas encontradas" hidden></div>
         <p class="help" id="buscaNada" role="status" hidden></p>
       </div>
+      <nav class="folders" id="areas" aria-label="Materias" hidden></nav>
+      <div id="elegirCuerpo">
+        <section id="preguntas" aria-label="Preguntas"></section>
+        <button type="button" class="btn primary" id="verRes">Ver las hojas</button>
+        <section class="resultados" aria-label="Hojas">
+          <div><h3 id="resT" role="status"></h3><p class="help" id="resD"></p></div>
+          <div id="bancoEvaluar"></div>
+          <div class="temas" id="items"></div>
+        </section>
+      </div>
       <p class="help" id="gradoHelp"></p>
-      <nav class="folders" id="areas" aria-label="Materias"></nav>
-      <div id="apoyoElegir" hidden></div>
-      <div class="temas" id="items"></div>
-      <div id="bancoEvaluar"></div>
     </div>
   </section>
 
@@ -454,6 +457,7 @@
           <h2 class="act-nombre" id="actNombre"></h2>
           <p class="act-desc" id="actDesc"></p>
         </div>
+        <div id="paraQuien" hidden></div>
         <div id="apoyoAjustar"></div>
         <div class="panel" id="optsPanel">
           <div class="row2 first">
@@ -470,6 +474,13 @@
             </label>
           </div>
           <p class="help" id="nivelHelp" hidden></p>
+        <label class="field">Tamaño de letra
+          <select id="scale">
+            <option value="1">Normal</option>
+            <option value="1.2">Grande</option>
+            <option value="1.4">Muy grande</option>
+          </select>
+        </label>
           <div id="opts"></div>
           <label class="field" id="orderField">Orden
             <select id="order">
@@ -487,7 +498,7 @@
         </div>
 
         <details class="panel fold" id="masPanel">
-          <summary><span class="fold-t">Más ajustes</span><span class="fold-d">Título, letra, papel, versiones, escuela, versión adaptada y respuestas</span></summary>
+          <summary><span class="fold-t">Más ajustes</span><span class="fold-d">Título, papel, versiones, escuela, versión adaptada y respuestas</span></summary>
       <label class="field">Título
         <input type="text" id="title" maxlength="60">
       </label>
@@ -514,13 +525,6 @@
         <input type="text" id="nota" maxlength="120">
       </label>
       <div class="row2">
-        <label class="field">Tamaño de letra
-          <select id="scale">
-            <option value="1">Normal</option>
-            <option value="1.2">Grande</option>
-            <option value="1.4">Muy grande</option>
-          </select>
-        </label>
         <label class="field">Versiones distintas
           <select id="versions">
             <option value="1">Una sola</option>
@@ -603,6 +607,7 @@
         <div class="actions">
           <button class="btn primary" id="download" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5"/><path d="M5 20h14"/></svg>
           Descargar PDF</button>
+          <button class="btn ghost" id="imprimir" type="button">Imprimir</button>
           <button class="btn add" id="addCombo" type="button">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
           Agregar a mi cuadernillo</button>
@@ -1763,36 +1768,15 @@ function save(){
 }
 
 /* ================= Menús ================= */
-function renderAreas(){
-  const box=$('areas'); box.innerHTML='';
-  document.body.dataset.area=state.area;
-  CATALOG.forEach(a=>{
-    const n=a.items.filter(i=>paraGrado(i.id)).length; if (!n) return;   // materia sin hojas para este grado
-    const b=document.createElement('button'); b.type='button';
-    b.className='area'+(a.id===state.area?' sel':''); b.dataset.a=a.id; b.setAttribute('aria-pressed', a.id===state.area);
-    b.innerHTML=`<b>${a.name}</b><small>${n} ${n===1?'hoja':'hojas'}</small>`;
-    b.onclick=()=>{ state.area=a.id; renderAreas(); renderItems(); box.querySelector('.sel').focus(); };
-    box.appendChild(b);
-  });
-}
-function renderItems(){
-  const area=CATALOG.find(a=>a.id===state.area), box=$('items'), visibles=area.items.filter(it=>paraGrado(it.id)); box.innerHTML='';
-  [...new Set(visibles.map(it=>it.tema))].forEach(t=>{
-    const s=document.createElement('section'); s.className='tema'; s.innerHTML=`<h3>${t}</h3><div></div>`;
-    visibles.filter(it=>it.tema===t).forEach(it=>{
-      const b=document.createElement('button'); b.type='button'; b.textContent=it.name; b.title=DESC[it.id]||'';
-      b.onclick=()=>abrirHoja(it.id); s.lastChild.appendChild(b); });
-    box.appendChild(s);
-  });
-  APOYOS.pintarPaneles();
-  ubicarBanco();
-}
+/* Lo que se ve en «Elegir» lo dibuja material.js */
+function renderAreas(){ document.body.dataset.area=state.area; }
+function renderItems(){ MATERIAL.pintar(); APOYOS.pintarPaneles(); }
 
 /* ================= Vistas: elegir, ajustar, mis hojas y mi cuadernillo ================= */
 /* El banco de preguntas aparece en «Evaluar» y al ajustar las hojas que lo usan */
 function ubicarBanco(){
   const p=$('bancoPanel'), enAjustar=state.vista==='ajustar' && ['misPreguntas','evaluacion','tickets'].includes(state.activity);
-  p.hidden=!(enAjustar || (state.vista==='elegir' && state.area==='evaluar'));
+  p.hidden=!(enAjustar || (state.vista==='elegir' && MATERIAL.area()==='evaluar'));
   const lugar=$(enAjustar?'bancoAjustar':'bancoEvaluar'); if (p.parentNode!==lugar) lugar.appendChild(p);
 }
 function mostrar(v){
@@ -4399,7 +4383,7 @@ function layoutBlocks(d, isKey){
 
 function snapshot(){
   const P=cur();
-  return JSON.parse(JSON.stringify({ activity:state.activity, title:P.title, consigna:P.consigna, nota:P.nota, alumno:OPT.apoyoAlumno||undefined, sel:P.sel, data:state.data,
+  return JSON.parse(JSON.stringify({ activity:state.activity, title:P.title, consigna:P.consigna, nota:P.nota, alumno:OPT.apoyoAlumno||((OPT.para||[]).length===1?OPT.para[0]:undefined), sel:P.sel, data:state.data,
     variants: (state.variants && state.variants.length>1) ? state.variants : null,
     versionLabels: (state.variants && state.variants.length>1) ? (state.versionLabels||null) : null }));
 }
@@ -4502,7 +4486,7 @@ function describeData(act, d){
   if (its[0] && its[0].type==='unir') return its[0].left.length+' pares para unir';
   if (act==='comprension') return its.length+' preguntas';
   if (act==='problemas') return its.length+' problemas';
-  return its.length+' ejercicios';
+  return its.length+(its.length===1?' ejercicio':' ejercicios');
 }
 function renderPreview(){
   if (state.vista==='cuad'){
@@ -4744,8 +4728,6 @@ $('comboClear').onclick=()=>{
 };
 
 $('withKey').addEventListener('change',()=>renderPreview());
-try{ if (!localStorage.getItem('hojas-intro')) $('intro').hidden=false; }catch(e){ $('intro').hidden=false; }
-$('introOk').onclick=()=>{ $('intro').hidden=true; try{ localStorage.setItem('hojas-intro','1'); }catch(e){} };
 $('mView').onclick=()=> $('preview').scrollIntoView({behavior:'smooth', block:'start'});
 $('mDownload').onclick=()=> $(state.vista==='cuad' ? 'comboDownload' : 'download').click();
 
@@ -6082,20 +6064,37 @@ function renderHist(){
 }
 $('histClear').onclick=()=>{ historial=[]; saveHist(); renderHist(); renderSumar(); };
 // cada descarga queda en el historial
-$('download').onclick=()=>{ registrarHistorial(); doDownload([snapshot()], cur().title.trim()); };
+/* Lo que se descarga o se imprime: una hoja, o una por alumno si se eligió un equipo */
+const esEquipo=()=>!OPT.apoyoAlumno && (OPT.para||[]).length>1 && state.activity!=='etiquetasArte';
+$('download').onclick=()=>{ if (esEquipo()){ $('dlAlumnos').onclick(); return; } registrarHistorial(); doDownload([snapshot()], cur().title.trim()); };
+$('imprimir').onclick=()=>{
+  const snaps=esEquipo()?porAlumno():[snapshot()]; registrarHistorial(esEquipo()?'una hoja por alumno':'');
+  const conResp=$('withKey').checked ? snaps.filter(sn=>!(sn.data && sn.data.sinRespuestas) && !sn.noKey) : [];
+  const pags=[...snaps.flatMap(sn=>sheetPages(sn,false)), ...conResp.flatMap(sn=>sheetPages(sn,true))];
+  const viejo=$('marcoImprimir'); if (viejo) viejo.remove();
+  const f=document.createElement('iframe'); f.id='marcoImprimir'; f.title='Hojas para imprimir'; f.setAttribute('aria-hidden','true'); f.tabIndex=-1;
+  f.style.cssText='position:fixed;left:-300mm;top:0;width:210mm;height:297mm;border:0';
+  f.onload=()=>{ try{ f.contentWindow.focus(); f.contentWindow.print(); }catch(e){ flash('No se pudo imprimir desde acá. Descargá el PDF.','err'); } };
+  f.srcdoc=`<!DOCTYPE html><meta charset="utf-8"><title>${esc(cur().title||'Hoja')}</title><style>@page{size:A4;margin:0}@page h{size:A4 landscape;margin:0}*{margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}div{width:210mm;height:296.5mm;overflow:hidden;break-after:page}div.h{page:h;width:297mm;height:209.5mm}div:last-child{break-after:auto}svg{display:block;width:100%;height:auto}</style>${pags.map(p=>`<div${p.w>p.h?' class="h"':''}>${toSVG(p)}</div>`).join('')}`;
+  document.body.appendChild(f);
+};
 
 /* ---------- Hojas con los nombres de los alumnos, una por alumno ---------- */
 function syncAlumnosUI(){
-  const n=LISTA.nombres.length; $('alumnosRow').hidden=!n || state.activity==='etiquetasArte';
+  const para=OPT.apoyoAlumno?[]:(OPT.para||[]), n=para.length>1?para.length:LISTA.nombres.length;
+  $('alumnosRow').hidden=!n || para.length===1 || state.activity==='etiquetasArte';
   if (n) $('dlAlumnosTxt').textContent=`Una hoja por alumno (${n})`;
 }
-$('dlAlumnos').onclick=()=>{
-  if (!LISTA.nombres.length) return;
-  const P=cur(), distintos=$('porAlumnoModo').value==='distintos', base=snapshot(), nv=OPT.nivel==='ambos'?'propio':OPT.nivel;
-  const snaps=LISTA.nombres.map((nom,i)=>{
+function porAlumno(){
+  const nombres=esEquipo()?OPT.para:LISTA.nombres, P=cur(), distintos=$('porAlumnoModo').value==='distintos', base=snapshot(), nv=OPT.nivel==='ambos'?'propio':OPT.nivel;
+  return nombres.map((nom,i)=>{
     const sn=JSON.parse(JSON.stringify(base));
     if (distintos && i){ sn.data=buildData(state.activity,P,P.count,nv); sn.variants=null; sn.versionLabels=null; }
     sn.alumno=nom; if (!distintos && i) sn.noKey=true; return sn; });
+}
+$('dlAlumnos').onclick=()=>{
+  if (!LISTA.nombres.length) return;
+  const P=cur(), snaps=porAlumno();
   registrarHistorial('una hoja por alumno');
   doDownload(snaps, (P.title.trim()||'hojas')+' por alumno');
   flash(`Se arman ${snaps.length} hojas, una por alumno.`,'ok');
@@ -7799,6 +7798,7 @@ renderPreguntas(); renderHist(); renderSumar(); syncAlumnosUI(); syncAdaptUI();
     try{ localStorage.setItem('hojas-grado-grupo', de); }catch(e){}
     if (OPT.grado!==g) elegirGrado(g);
   } }
+MATERIAL.iniciar();
 pasarSemanaAlCuad(); renderCombo();
 mostrar('elegir');
 aplicarApoyo();

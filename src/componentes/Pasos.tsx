@@ -13,7 +13,7 @@ export function Pasos({
   puedeIr?: (i: number) => boolean;
 }) {
   return (
-    <nav aria-label="Pasos" className="no-imprimir rounded-[24px] bg-white px-4 py-4 shadow-suave sm:px-[22px]">
+    <nav aria-label="Pasos" className="no-imprimir rounded-[16px] bg-white px-4 py-4 shadow-suave sm:px-[22px]">
       <ol className="m-0 flex list-none flex-wrap items-center gap-x-2.5 gap-y-3 p-0">
         {pasos.map((p, i) => {
           const hecho = i < actual;

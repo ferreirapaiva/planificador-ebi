@@ -18,7 +18,7 @@ export function CampoGrupo({ valor, onCambio }: { valor: Datos; onCambio: (p: Pa
           if (g) onCambio({ grupo: g.nombre, grupoId: g.id, escuela: valor.escuela || g.escuela, docente: valor.docente || g.docente });
           else if (e.target.value === '') onCambio({ grupo: '', grupoId: undefined });
         }}
-        className="mt-1 w-full min-h-11 rounded-[14px] border-[1.5px] border-slate-200 bg-white px-3.5 py-2 text-[15px] text-slate-900 focus:border-blue-500 focus:outline-none"
+        className="mt-1 w-full min-h-11 rounded-[14px] border-[1.5px] border-slate-900 bg-white px-3.5 py-2 text-[15px] text-slate-900 focus:border-blue-500 focus:outline-none"
       >
         <option value="">Sin grupo</option>
         {!actual && valor.grupo && <option value="__texto">{valor.grupo} (sin cargar en Mis grupos)</option>}

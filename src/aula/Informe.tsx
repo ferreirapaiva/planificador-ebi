@@ -185,7 +185,7 @@ export function Informe({ grupo, alumnos }: ContextoClase & { grupo: Grupo }) {
         document.body,
       )}
 
-      <section className="space-y-4 rounded-[24px] bg-white p-5 shadow-suave">
+      <section className="space-y-4 rounded-[16px] bg-white p-5 shadow-suave">
         <div className="flex flex-wrap items-end gap-3">
           <label className="block">
             <span className="text-sm font-bold text-slate-700">Alumno</span>
@@ -237,7 +237,7 @@ export function Informe({ grupo, alumnos }: ContextoClase & { grupo: Grupo }) {
             </div>
           </fieldset>
         )}
-        {todos.length === 0 && <Aviso>Todavía no hay registros de evaluación: el informe va a mostrar solo la asistencia. Cargalos en la pestaña «Evaluaciones».</Aviso>}
+        {todos.length === 0 && <Aviso>Todavía no hay registros de evaluación: el informe va a mostrar solo la asistencia. Cargalos en «Evaluaciones».</Aviso>}
         <div onBlur={guardarObs}>
           <AreaTexto etiqueta={`Observaciones para la familia de ${alumno.nombre}`} valor={obs} onCambio={setObs} filas={3} ayuda="Se guardan con el alumno y salen al final del informe." />
         </div>
@@ -261,7 +261,7 @@ export function Informe({ grupo, alumnos }: ContextoClase & { grupo: Grupo }) {
         {aviso && <p className="m-0 text-sm font-semibold text-menta-700" role="status">{aviso}</p>}
       </section>
 
-      <div className="papel rounded-[24px] bg-white p-6 shadow-suave sm:p-8">
+      <div className="papel rounded-[16px] bg-white p-6 shadow-suave sm:p-8">
         <HojaInforme grupo={grupo} alumno={conObs(alumno)} asistencias={asistencias} opciones={opciones} />
       </div>
     </div>

@@ -16,7 +16,7 @@ export function Tablero({ filas, periodo, onAbrir }: { filas: Fila[]; periodo: P
   const visibles = filas.filter((f) => (filtro === 'todos' ? true : filtro === 'inicio' ? faltaInicio(f) : estadoDe(f) === filtro));
   return (
     <div className="space-y-4">
-      <section className="rounded-[24px] bg-white p-5 shadow-suave">
+      <section className="rounded-[16px] bg-white p-5 shadow-suave">
         <p className="m-0 font-bold text-slate-900">{listos} de {filas.length} revisados · {cuantos('en-guri')} en GURÍ</p>
         <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-slate-100" aria-hidden>
           <div className="h-full rounded-full bg-menta-500" style={{ width: `${filas.length ? (listos / filas.length) * 100 : 0}%` }} />
@@ -38,7 +38,7 @@ export function Tablero({ filas, periodo, onAbrir }: { filas: Fila[]; periodo: P
             const conMarcas = partes.filter((p) => marcas.some((m) => m.aspecto.parte === p.id)).map((p) => p.nombre.split(' ')[0]);
             return (
               <li key={f.alumno.id}>
-                <button type="button" onClick={() => onAbrir(f.alumno.id)} className="flex w-full flex-wrap items-center gap-x-4 gap-y-2 rounded-[20px] border-[1.5px] border-transparent bg-white px-5 py-3.5 text-left shadow-suave hover:border-blue-300">
+                <button type="button" onClick={() => onAbrir(f.alumno.id)} className="flex w-full flex-wrap items-center gap-x-4 gap-y-2 rounded-[16px] border-[1.5px] border-transparent bg-white px-5 py-3.5 text-left shadow-suave hover:border-blue-300">
                   <b className="min-w-0 flex-1 basis-44 text-[16px] text-slate-900">{f.alumno.nombre}</b>
                   <span className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-slate-500">
                     {faltaInicio(f) && <span>Falta su inicio</span>}
@@ -70,7 +70,7 @@ export function CopiarEnGuri({ filas, onAbrir }: { filas: Fila[]; onAbrir: (alum
         {listos.map((f) => {
           const j = f.juicio!, listo = j.estado === 'en-guri';
           return (
-            <li key={f.alumno.id} className="rounded-[24px] bg-white p-5 shadow-suave">
+            <li key={f.alumno.id} className="rounded-[16px] bg-white p-5 shadow-suave">
               <div className="flex flex-wrap items-center gap-2">
                 <h2 className="m-0 mr-auto text-[18px] font-extrabold text-slate-900">{f.alumno.nombre}{j.calificacion && <span className="ml-2 text-sm text-slate-600">Nota: {j.calificacion}</span>}</h2>
                 <Boton variante={listo ? 'secundario' : 'primario'} onClick={async () => setAviso({ id: f.alumno.id, ok: await copiarJuicio(j, f.texto) })}>Copiar</Boton>

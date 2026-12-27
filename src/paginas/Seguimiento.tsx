@@ -10,7 +10,7 @@ import { Icono } from '../componentes/Iconos';
 
 const TEXTO_ESTADO: Record<EstadoSeg | 'pendiente', string> = { pendiente: 'Sin trabajar', 'en-curso': 'En curso', dado: 'Trabajado' };
 const ESTILO_ESTADO: Record<EstadoSeg | 'pendiente', string> = {
-  pendiente: 'border-[1.5px] border-slate-200 bg-white text-slate-600 hover:border-blue-300',
+  pendiente: 'border-[1.5px] border-slate-900 bg-white text-slate-600 hover:border-blue-300',
   'en-curso': 'border-[1.5px] border-amarillo-400 bg-amarillo-50 text-amarillo-800',
   dado: 'border-[1.5px] border-menta-500 bg-menta-50 text-menta-700',
 };
@@ -107,14 +107,14 @@ export function Seguimiento() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-[30px] font-extrabold tracking-tight text-slate-900">Avance del programa</h1>
+        <h1 className="text-[32px] leading-[1.1] font-bold tracking-tight sm:text-[40px] text-slate-900">Avance del programa</h1>
         <p className="mt-1 max-w-2xl text-slate-600">
           Marcá qué contenidos ya trabajaste con tu grupo y mirá cuánto del programa llevás en cada unidad curricular. Tocá un contenido para pasarlo de «sin
           trabajar» a «en curso» y a «trabajado».
         </p>
       </div>
 
-      <section className="flex flex-wrap items-end gap-4 rounded-[28px] bg-white p-5 shadow-suave sm:p-6">
+      <section className="flex flex-wrap items-end gap-4 rounded-[16px] bg-white p-5 shadow-suave sm:p-6">
         {grupos.length > 0 && (
           <label className="block min-w-48">
             <span className="text-sm font-bold text-slate-700">Grupo</span>
@@ -125,7 +125,7 @@ export function Seguimiento() {
                 const g = grupos.find((x) => x.id === e.target.value);
                 if (g) setGrado(g.grados[0] ?? 3);
               }}
-              className="mt-1 block min-h-11 w-full rounded-[14px] border-[1.5px] border-slate-200 bg-white px-3.5 text-[15px] focus:border-blue-500 focus:outline-none"
+              className="mt-1 block min-h-11 w-full rounded-[14px] border-[1.5px] border-slate-900 bg-white px-3.5 text-[15px] focus:border-blue-500 focus:outline-none"
             >
               <option value="">Sin grupo (registro general)</option>
               {grupos.map((g) => (
@@ -178,7 +178,7 @@ export function Seguimiento() {
                   return n;
                 });
               }}
-              className="rounded-[24px] bg-white p-5 shadow-suave"
+              className="rounded-[16px] bg-white p-5 shadow-suave"
             >
               <summary className="flex cursor-pointer list-none flex-wrap items-center gap-x-5 gap-y-2">
                 <span className="min-w-52 flex-1">

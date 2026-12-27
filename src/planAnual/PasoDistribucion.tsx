@@ -79,7 +79,7 @@ function ListaDistribucion({ plan, cambiar, combinacion }: PropsAnual & { combin
       {g.bloques.map((b) => {
         const ids = b.contenidos.map((c) => c.id);
         return (
-          <div key={b.id} className="rounded-[20px] border-[1.5px] border-slate-200 bg-white">
+          <div key={b.id} className="rounded-[16px] border-[1.5px] border-slate-900 bg-white">
             <div className="flex flex-wrap items-center gap-2 border-b border-slate-100 p-3">
               <p className="mr-auto text-sm font-semibold uppercase tracking-wide text-slate-700">
                 {b.titulo}

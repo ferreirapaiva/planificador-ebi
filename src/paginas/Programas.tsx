@@ -26,7 +26,7 @@ export function Programas() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-[30px] font-extrabold tracking-tight text-slate-900">Programas</h1>
+        <h1 className="text-[32px] leading-[1.1] font-bold tracking-tight sm:text-[40px] text-slate-900">Programas</h1>
         <p className="text-slate-600">Elegí el tramo y una unidad curricular para ver sus contenidos y criterios de logro.</p>
       </div>
       <div className="flex flex-wrap gap-2" role="group" aria-label="Tramo">
@@ -46,7 +46,7 @@ export function Programas() {
               const id = idUC(u.id, tramo);
               const cargada = PROGRAMAS.find((p) => p.id === id);
               return cargada ? (
-                <Link key={id} to={`/programas/${id}`} className={`rounded-[20px] border p-4 font-bold transition hover:-translate-y-0.5 hover:shadow-suave ${esp.suave}`}>
+                <Link key={id} to={`/programas/${id}`} className={`rounded-[16px] border p-4 font-bold transition hover:-translate-y-0.5 hover:shadow-suave ${esp.suave}`}>
                   {u.nombre}
                   <span className="mt-1 block text-xs font-normal opacity-75">
                     {cargada.grados.map((g) => `${g.grado}.º`).join(' y ')} · {cargada.revisado ? 'revisado' : 'en revisión'}

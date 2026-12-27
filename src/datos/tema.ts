@@ -27,7 +27,7 @@ export const esOscuro = (t: Tema) => t === 'oscuro' || (t === 'auto' && sistemaO
 export function aplicarTema(t: Tema) {
   const oscuro = esOscuro(t);
   document.documentElement.dataset.theme = oscuro ? 'dark' : 'light';
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', oscuro ? '#12102a' : '#1d4ed8');
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', oscuro ? '#141413' : '#ffffff');
 }
 
 export function guardarTema(t: Tema) {
@@ -41,7 +41,6 @@ export function guardarTema(t: Tema) {
   window.dispatchEvent(new Event(EVENTO));
 }
 
-export const siguienteTema = (t: Tema): Tema => (t === 'claro' ? 'oscuro' : t === 'oscuro' ? 'auto' : 'claro');
 
 /** Tema elegido y su efecto: con «automático» sigue al sistema aunque cambie con la app abierta. */
 export function useTema() {

@@ -31,7 +31,7 @@ const SECCIONES = [
 ] as const;
 type Seccion = (typeof SECCIONES)[number]['id'];
 
-const TARJETA = 'space-y-4 rounded-[24px] bg-white p-5 shadow-suave';
+const TARJETA = 'space-y-4 rounded-[16px] bg-white p-5 shadow-suave';
 const METAS = [{ v: 1 / 3, t: 'En proceso' }, { v: 2 / 3, t: 'Logrado' }, { v: 1, t: 'Destacado' }];
 const ESTADOS_OBJ = [{ v: 'en-curso', t: 'En curso' }, { v: 'logrado', t: 'Logrado' }, { v: 'ajustar', t: 'Hay que ajustarlo' }] as const;
 const colorPartida = (n: number | null) => (n === null ? 'bg-slate-100 text-slate-600' : n < 1 / 3 ? 'bg-coral-50 text-coral-700' : n < 2 / 3 ? 'bg-amarillo-50 text-amarillo-800' : 'bg-menta-50 text-menta-700');
@@ -141,7 +141,7 @@ export function ProyectoPersonalizado({ grupo, alumnos }: { grupo: Grupo | null;
         <p className="m-0 mr-auto max-w-2xl text-slate-600">
           Para un alumno que necesita más apoyo: objetivos por criterio, apoyos y adaptaciones, acciones, y un seguimiento con gráficos que se completa con los registros de evaluación.
         </p>
-        <label className="inline-flex min-h-11 cursor-pointer items-center rounded-full border-[1.5px] border-slate-200 bg-white px-5 text-sm font-extrabold text-slate-900 hover:border-blue-300 hover:bg-blue-50">
+        <label className="inline-flex min-h-11 cursor-pointer items-center rounded-[12px] border-2 border-slate-900 bg-white px-5 text-sm font-extrabold text-slate-900 hover:border-blue-300 hover:bg-blue-50">
           Abrir un proyecto recibido
           <input
             type="file"
@@ -188,7 +188,7 @@ export function ProyectoPersonalizado({ grupo, alumnos }: { grupo: Grupo | null;
           )}
         </section>
       )}
-      {!grupo && <Aviso>Elegí un grupo en el menú para crear proyectos de sus alumnos. Los proyectos recibidos se pueden abrir sin grupo.</Aviso>}
+      {!grupo && <Aviso>Elegí un grupo arriba a la derecha para crear proyectos de sus alumnos. Los proyectos recibidos se pueden abrir sin grupo.</Aviso>}
 
       <div className="flex flex-wrap gap-2" role="group" aria-label="Estado de los proyectos">
         <Pildora activa={!verCerrados} onClick={() => setVerCerrados(false)}>En marcha</Pildora>
@@ -210,7 +210,7 @@ function TarjetaPTP({ p, onAbrir, onEliminar }: { p: PTP; onAbrir: () => void; o
   const auto = useMemo(() => (p.alumnoId ? puntosDeRegistros(registros, p.alumnoId) : []), [registros, p.alumnoId]);
   const filas = resumenObjetivos(p, auto), logrados = filas.filter((f) => f.alcanzado).length, prox = pendientesPTP(p)[0];
   return (
-    <li className="flex flex-col rounded-[24px] bg-white p-5 shadow-suave">
+    <li className="flex flex-col rounded-[16px] bg-white p-5 shadow-suave">
       <p className="m-0 text-[11px] font-extrabold tracking-[0.08em] text-blue-600 uppercase">{p.grupoNombre}{p.grupoKey === 'externo' ? ' · recibido' : ''}</p>
       <h2 className="mt-1 text-[21px] font-extrabold text-slate-900">{p.alumnoNombre}</h2>
       <p className="mt-1 text-sm text-slate-600">{filas.length} {filas.length === 1 ? 'objetivo' : 'objetivos'} · {logrados} {logrados === 1 ? 'alcanzado' : 'alcanzados'}{p.apoyo ? ` · con ${p.apoyo}` : ''}</p>
@@ -626,7 +626,7 @@ function Compartir({ p, auto, asistencias, registros }: { p: PTP; auto: PuntoPTP
         {msg && <p className="m-0 text-sm font-semibold text-menta-700" role="status">{msg}</p>}
       </section>
 
-      <div className="papel rounded-[24px] bg-white p-6 shadow-suave sm:p-8">{doc}</div>
+      <div className="papel rounded-[16px] bg-white p-6 shadow-suave sm:p-8">{doc}</div>
     </div>
   );
 }

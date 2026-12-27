@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db, type EntradaDiario } from '../datos/db';
 import { diaSiguiente, entradaVacia, fechaCorta, fechaLarga, guardarEntradaDiario, pasarPendiente, useDiario, useEntradaDiario } from '../datos/aula';
@@ -9,7 +10,9 @@ import { CLASE_FECHA } from './comun';
 
 export function Diario({ grupoKey }: { grupoKey: string }) {
   const { activo } = useGrupos();
-  const [fecha, setFecha] = useState(hoyIso);
+  const [params] = useSearchParams();
+  const pedida = params.get('dia') ?? '';
+  const [fecha, setFecha] = useState(() => (/^\d{4}-\d{2}-\d{2}$/.test(pedida) ? pedida : hoyIso()));
   const guardada = useEntradaDiario(grupoKey, fecha);
   const todas = useDiario(grupoKey);
   const planes = useLiveQuery(() => db.planesSemanales.toArray(), []) ?? [];
@@ -24,18 +27,29 @@ export function Diario({ grupoKey }: { grupoKey: string }) {
     setE(guardada ?? entradaVacia(grupoKey, fecha));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [guardada?.modificada, fecha, grupoKey]);
-  useEffect(() => () => window.clearTimeout(temporizador.current), []);
+  // Si se sale enseguida de escribir, lo último también se guarda.
+  const sinGuardar = useRef<EntradaDiario | null>(null);
+  useEffect(
+    () => () => {
+      window.clearTimeout(temporizador.current);
+      if (sinGuardar.current) void guardarEntradaDiario(sinGuardar.current);
+    },
+    [],
+  );
 
   const cambiar = (p: Partial<EntradaDiario>) => {
     const nueva = { ...e, ...p, pasado: p.pendiente !== undefined && p.pendiente !== e.pendiente ? false : e.pasado };
     setE(nueva);
+    sinGuardar.current = nueva;
     window.clearTimeout(temporizador.current);
     temporizador.current = window.setTimeout(async () => {
+      sinGuardar.current = null;
       ultima.current = await guardarEntradaDiario(nueva);
     }, 500);
   };
   const guardarYa = async (x: EntradaDiario) => {
     window.clearTimeout(temporizador.current);
+    sinGuardar.current = null;
     ultima.current = await guardarEntradaDiario(x);
     return x;
   };
@@ -60,7 +74,7 @@ export function Diario({ grupoKey }: { grupoKey: string }) {
 
   return (
     <div className="space-y-5">
-      <section className="space-y-4 rounded-[24px] bg-white p-5 shadow-suave">
+      <section className="space-y-4 rounded-[16px] bg-white p-5 shadow-suave">
         <div className="flex flex-wrap items-end gap-3">
           <label className="block">
             <span className="text-sm font-bold text-slate-700">Día</span>
@@ -137,7 +151,7 @@ export function Diario({ grupoKey }: { grupoKey: string }) {
       </section>
 
       {recientes.length > 0 && (
-        <section className="space-y-2 rounded-[24px] bg-white p-5 shadow-suave">
+        <section className="space-y-2 rounded-[16px] bg-white p-5 shadow-suave">
           <h2 className="m-0 text-[19px] font-extrabold text-slate-900">Días anteriores</h2>
           <ul className="m-0 grid list-none gap-2 p-0">
             {recientes.map((x) => (

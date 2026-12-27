@@ -19,7 +19,7 @@ function Formulario({ inicial, onGuardar, onCancelar }: { inicial: Grupo; onGuar
   const set = (p: Partial<Grupo>) => setG((x) => ({ ...x, ...p }));
   return (
     <form
-      className="space-y-4 rounded-[24px] bg-white p-5 shadow-suave"
+      className="space-y-4 rounded-[16px] bg-white p-5 shadow-suave"
       onSubmit={(e) => {
         e.preventDefault();
         if (g.nombre.trim()) onGuardar({ ...g, nombre: g.nombre.trim(), alumnos: textoAAlumnos(lista, g.alumnos), modificada: Date.now() });
@@ -48,7 +48,7 @@ function Formulario({ inicial, onGuardar, onCancelar }: { inicial: Grupo; onGuar
         <button
           type="submit"
           disabled={!g.nombre.trim()}
-          className="min-h-11 rounded-full bg-blue-600 px-5 text-sm font-extrabold text-white shadow-[0_8px_20px_rgb(91_75_245/0.28)] hover:bg-blue-700 disabled:bg-blue-300 disabled:shadow-none"
+          className="min-h-11 rounded-[12px] bg-blue-600 px-5 text-sm font-extrabold text-white hover:bg-blue-700 disabled:bg-blue-300"
         >
           Guardar grupo
         </button>
@@ -116,16 +116,16 @@ export function Grupos() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-end gap-3">
         <div className="mr-auto">
-          <h1 className="text-[30px] font-extrabold tracking-tight text-slate-900">Mis grupos</h1>
+          <h1 className="text-[32px] leading-[1.1] font-bold tracking-tight sm:text-[40px] text-slate-900">Mis grupos</h1>
           <p className="mt-1 max-w-2xl text-slate-600">
-            Cargá tus grupos (4.º A, 5.º B…). Al elegir uno arriba, en el menú, la app muestra solo sus planificaciones, horarios y avance del programa, y lo que
+            Cargá tus grupos (4.º A, 5.º B…). Al elegir uno arriba a la derecha, la app muestra solo sus planificaciones, horarios y avance del programa, y lo que
             creás sale con su grupo, escuela y docente.
           </p>
         </div>
         <button
           type="button"
           onClick={() => setEditando('nuevo')}
-          className="inline-flex min-h-11 items-center gap-2 rounded-full bg-blue-600 px-5 text-sm font-extrabold text-white shadow-[0_8px_20px_rgb(91_75_245/0.28)] hover:bg-blue-700"
+          className="inline-flex min-h-11 items-center gap-2 rounded-[12px] bg-blue-600 px-5 text-sm font-extrabold text-white hover:bg-blue-700"
         >
           <Icono nombre="nueva" tamano={18} grosor={2.4} />
           Agregar grupo
@@ -168,7 +168,7 @@ export function Grupos() {
             const na = anuales.filter((x) => perteneceAlGrupo(x, g)).length;
             const ns = semanales.filter((x) => perteneceAlGrupo(x, g)).length;
             return (
-              <article key={g.id} className={`flex flex-col rounded-[24px] p-5 shadow-suave ${activo?.id === g.id ? 'bg-blue-100 ring-2 ring-blue-600' : 'bg-white'}`}>
+              <article key={g.id} className={`flex flex-col rounded-[16px] p-5 shadow-suave ${activo?.id === g.id ? 'bg-blue-100 ring-2 ring-blue-600' : 'bg-white'}`}>
                 <p className="m-0 flex items-center gap-2 text-[11px] font-extrabold tracking-[0.08em] text-blue-600 uppercase">
                   <span className="flex h-8 w-8 items-center justify-center rounded-[10px] bg-blue-100 text-blue-700"><Icono nombre="grupo" tamano={18} /></span>
                   {g.grados.map((x) => `${x}.º`).join(' y ')}

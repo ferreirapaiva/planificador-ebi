@@ -17,7 +17,7 @@ function Metas({ combinacion, plan, cambiar }: PropsPaso & { combinacion: Combin
     cambiar({ metas });
   };
   return (
-    <section className="rounded-[20px] border-[1.5px] border-blue-200 bg-blue-50 p-4">
+    <section className="rounded-[16px] border-[1.5px] border-blue-200 bg-blue-50 p-4">
       <h4 className="m-0 text-[15px] font-extrabold text-slate-900">Metas de aprendizaje ({elegidos.length})</h4>
       <p className="mt-1 mb-3 text-sm text-slate-600">
         Cada meta une el criterio de logro con su competencia específica. Te proponemos una redacción: cambiala a tu gusto.
@@ -36,7 +36,7 @@ function Metas({ combinacion, plan, cambiar }: PropsPaso & { combinacion: Combin
                 value={metaDe(plan, id)}
                 onChange={(e) => escribir(id, e.target.value)}
                 aria-label={`Meta para el criterio: ${r!.criterio.texto}`}
-                className="mt-2 w-full rounded-[12px] border-[1.5px] border-slate-200 bg-white px-3 py-2 text-[15px] focus:border-blue-500 focus:outline-none"
+                className="mt-2 w-full rounded-[12px] border-[1.5px] border-slate-900 bg-white px-3 py-2 text-[15px] focus:border-blue-500 focus:outline-none"
               />
               {propia && (
                 <button type="button" className="mt-1 text-xs font-semibold text-blue-700 hover:underline" onClick={() => escribir(id, undefined)}>
@@ -134,7 +134,7 @@ export function PasoLogros(props: PropsPaso) {
           </PestanasUC>
         </div>
       </div>
-      <aside className="flex h-fit flex-col gap-4 rounded-[28px] bg-slate-900 p-6 text-white xl:sticky xl:top-6">
+      <aside className="flex h-fit flex-col gap-4 rounded-[16px] bg-slate-900 p-6 text-white xl:sticky xl:top-6">
         <p className="m-0 text-[19px] font-extrabold">Lo que vas a movilizar</p>
         <p className="m-0 flex items-baseline gap-2.5">
           <span className="text-[52px] leading-none font-black text-amarillo-400">{plan.criterios.length}</span>

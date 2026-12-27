@@ -20,8 +20,8 @@ export default defineConfig({
         start_url: './',
         scope: './',
         display: 'standalone',
-        background_color: '#f8fafc',
-        theme_color: '#1d4ed8',
+        background_color: '#ffffff',
+        theme_color: '#141413',
         icons: [
           { src: 'pwa-64x64.png', sizes: '64x64', type: 'image/png' },
           { src: 'pwa-192x192.png', sizes: '192x192', type: 'image/png' },
@@ -31,7 +31,7 @@ export default defineConfig({
       },
       workbox: {
         // Todo queda guardado en el equipo para funcionar sin conexión (incluida la generación de PDF).
-        globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,webp,ico,woff2}'],
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
         // El generador de hojas de actividades es una página aparte: no se reemplaza por la app.
         navigateFallbackDenylist: [/\/actividades\//],

@@ -11,7 +11,7 @@ import { useConfirmar } from '../componentes/Confirmar';
 import { CLASE_FECHA, CLASE_SELECT } from '../aula/comun';
 import { copiarJuicio, ESTADOS, type Fila } from './comun';
 
-const TARJETA = 'flex flex-col gap-3 rounded-[24px] bg-white p-5 shadow-suave';
+const TARJETA = 'flex flex-col gap-3 rounded-[16px] bg-white p-5 shadow-suave';
 const TITULO = 'm-0 text-[18px] font-extrabold text-slate-900';
 const AVANCES: AvanceJuicio[] = ['mínimo', 'escaso', 'moderado', 'significativo', 'destacado'];
 const COLOR: Record<MarcaJuicio, string> = {
@@ -107,7 +107,7 @@ export function Mesa({ grupo, periodo, fila, filas, onIr, onVolver }: { grupo: G
           </section>
 
           {(evaluado.length > 0 || asis.dias > 0 || ptp) && (
-            <details open className="rounded-[24px] bg-blue-100 px-5 py-4 text-sm text-blue-900">
+            <details open className="rounded-[16px] bg-blue-100 px-5 py-4 text-sm text-blue-900">
               <summary className="cursor-pointer font-extrabold">Lo que ya registraste en este período</summary>
               {asis.dias > 0 && <p className="mt-2 mb-0"><b>Asistencia:</b> vino {asis.presentes} de {asis.dias} días registrados ({asis.porcentaje} %).</p>}
               {evaluado.length > 0 && (
@@ -141,7 +141,7 @@ export function Mesa({ grupo, periodo, fila, filas, onIr, onVolver }: { grupo: G
             />
           </section>
 
-          <details className="rounded-[24px] bg-white px-5 py-4 text-sm text-slate-700 shadow-suave">
+          <details className="rounded-[16px] bg-white px-5 py-4 text-sm text-slate-700 shadow-suave">
             <summary className="cursor-pointer text-[16px] font-extrabold text-slate-900">Qué significa cada palabra</summary>
             <dl className="mt-3 mb-0 space-y-2.5">
               {ofrecidas.map((x) => (
@@ -221,7 +221,7 @@ export function Mesa({ grupo, periodo, fila, filas, onIr, onVolver }: { grupo: G
             </label>
           </section>
           {/* En pantallas chicas el borrador queda debajo de las marcas: este botón lleva hasta ahí. */}
-          <button type="button" onClick={() => document.getElementById('borrador-juicio')?.scrollIntoView({ behavior: 'smooth' })} className="sticky bottom-[calc(5rem+env(safe-area-inset-bottom))] lg:bottom-4 z-10 self-end min-h-11 rounded-full bg-blue-600 px-5 text-sm font-extrabold text-white shadow-elevada lg:hidden">
+          <button type="button" onClick={() => document.getElementById('borrador-juicio')?.scrollIntoView({ behavior: 'smooth' })} className="sticky bottom-[calc(5rem+env(safe-area-inset-bottom))] lg:bottom-24 z-10 self-end min-h-11 rounded-[12px] bg-blue-600 px-5 text-sm font-extrabold text-white shadow-elevada lg:hidden">
             Ver el juicio ↓
           </button>
         </div>
@@ -239,7 +239,7 @@ export function Mesa({ grupo, periodo, fila, filas, onIr, onVolver }: { grupo: G
             spellCheck
             rows={16}
             placeholder="Elegí su inicio y marcá algunos aspectos: el borrador aparece acá y lo podés editar."
-            className="w-full rounded-[14px] border-[1.5px] border-slate-200 bg-white px-3.5 py-3 text-[15px] leading-relaxed text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none"
+            className="w-full rounded-[14px] border-[1.5px] border-slate-900 bg-white px-3.5 py-3 text-[15px] leading-relaxed text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none"
           />
           {j.editado && j.base !== generado && (
             <Aviso tono="alerta">

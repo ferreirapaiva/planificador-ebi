@@ -130,7 +130,7 @@ export function PasoDocumentoAnual({ plan, cambiar }: PropsAnual) {
         <BotonesExportar documento={ref} titulo={`plan-anual-${plan.anio}-${plan.grupo}`} />
         <AreaTexto etiqueta="Observaciones" valor={plan.notas} onCambio={(v) => cambiar({ notas: v })} filas={4} />
       </aside>
-      <div className="papel rounded-[20px] border-[1.5px] border-slate-200 bg-white p-6 shadow-sm sm:p-10 print:border-0 print:p-0 print:shadow-none">
+      <div className="papel rounded-[16px] border-[1.5px] border-slate-900 bg-white p-6 shadow-sm sm:p-10 print:border-0 print:p-0 print:shadow-none">
         <DocumentoAnual ref={ref} plan={plan} />
       </div>
     </div>

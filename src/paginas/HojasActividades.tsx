@@ -52,22 +52,8 @@ export function HojasActividades() {
   const accion = (a: 'ver' | 'descargar') => marco.current?.contentWindow?.postMessage({ tipo: 'hojas-accion', accion: a }, '*');
 
   return (
-    <div className={`flex flex-col gap-3 ${movil ? 'pb-20' : ''}`}>
-      <div className="flex flex-wrap items-end gap-3">
-        <div className="mr-auto">
-          <h1 className="text-[26px] font-extrabold tracking-tight text-slate-900 sm:text-[30px]">Hojas de actividades</h1>
-          <p className="mt-1 text-slate-600">Elegí una hoja, ajustala y descargala en PDF, con su hoja de respuestas.</p>
-        </div>
-        <a
-          href={destino}
-          target="_blank"
-          rel="noopener"
-          className="inline-flex min-h-11 items-center gap-2 rounded-full border-[1.5px] border-slate-200 bg-white px-5 text-sm font-extrabold text-slate-900 hover:border-blue-300 hover:bg-blue-50"
-        >
-          Abrir en pantalla completa
-          <Icono nombre="flecha" tamano={18} grosor={2.4} />
-        </a>
-      </div>
+    <div className={`flex flex-col gap-3 ${movil ? 'pb-24' : ''}`}>
+      <h1 className="sr-only">Hojas de actividades</h1>
       {listo && <iframe
         ref={marco}
         src={destino}
@@ -77,20 +63,24 @@ export function HojasActividades() {
         className="h-[calc(100dvh-11rem)] min-h-[34rem] w-full border-0 bg-transparent"
       />}
 
+      <a href={destino} target="_blank" rel="noopener" className="self-start text-sm font-semibold text-slate-600 underline underline-offset-4 hover:text-slate-900">
+        Abrir en pantalla completa
+      </a>
+
       {/* Celular y tablet: acciones siempre a mano */}
       {movil && (
-        <div className="no-imprimir fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-20 flex gap-2 border-t border-slate-200 bg-white/95 px-3 py-2 backdrop-blur lg:bottom-0 lg:left-[264px]">
+        <div className="no-imprimir fixed inset-x-0 bottom-0 z-20 flex justify-center gap-2 border-t-2 border-slate-900 bg-white px-3 pt-2 pb-[calc(4.75rem+env(safe-area-inset-bottom))] lg:pb-24">
           <button
             type="button"
             onClick={() => accion('ver')}
-            className="min-h-12 flex-1 rounded-full border-[1.5px] border-slate-200 bg-white px-3 text-[15px] font-extrabold text-slate-900"
+            className="min-h-12 flex-1 rounded-[12px] border-2 border-slate-900 bg-white px-3 text-[15px] font-extrabold text-slate-900"
           >
             Ver hoja
           </button>
           <button
             type="button"
             onClick={() => accion('descargar')}
-            className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-blue-600 px-3 text-[15px] font-extrabold text-white shadow-suave"
+            className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-[12px] bg-blue-600 px-3 text-[15px] font-extrabold text-white shadow-suave"
           >
             <Icono nombre="descargar" tamano={18} grosor={2.4} />
             Descargar PDF
@@ -103,7 +93,7 @@ export function HojasActividades() {
           key={aviso.n}
           role="status"
           className={`no-imprimir fixed left-1/2 z-30 w-max max-w-[min(92vw,520px)] -translate-x-1/2 rounded-xl px-4 py-2.5 text-center text-sm font-bold text-white shadow-elevada ${
-            movil ? 'bottom-[calc(8.75rem+env(safe-area-inset-bottom))] lg:bottom-24' : 'bottom-[calc(5rem+env(safe-area-inset-bottom))] lg:bottom-6'
+            movil ? 'bottom-[calc(9rem+env(safe-area-inset-bottom))] lg:bottom-44' : 'bottom-[calc(5rem+env(safe-area-inset-bottom))] lg:bottom-24'
           } ${aviso.clase === 'err' ? 'bg-red-600' : aviso.clase === 'ok' ? 'bg-emerald-600' : 'bg-[#1b1840]'}`}
         >
           {aviso.texto}
