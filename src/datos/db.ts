@@ -4,8 +4,8 @@ import Dexie, { type EntityTable } from 'dexie';
 export type TipoPlanificacion = 'unidad' | 'proyecto' | 'secuencia';
 
 export const TIPOS: Record<TipoPlanificacion, { nombre: string; descripcion: string; icono: NombreIcono }> = {
-  unidad: { nombre: 'Unidad didáctica', descripcion: 'Un tema de una o más áreas durante algunas semanas.', icono: 'libro' },
-  proyecto: { nombre: 'Proyecto', descripcion: 'Parte de una pregunta o problema y termina en un producto final. Ideal para integrar áreas.', icono: 'objetivo' },
+  unidad: { nombre: 'Unidad didáctica', descripcion: 'Un tema de uno o más espacios durante algunas semanas.', icono: 'libro' },
+  proyecto: { nombre: 'Proyecto', descripcion: 'Parte de una pregunta o problema y termina en un producto final. Ideal para integrar espacios.', icono: 'objetivo' },
   secuencia: { nombre: 'Secuencia didáctica', descripcion: 'Una serie de clases encadenadas para lograr criterios concretos.', icono: 'grafico' },
 };
 
@@ -116,6 +116,8 @@ export type BloqueHorario = {
   actividad: string;
   detalle: string;
   materiales: string;
+  /** Contenidos del programa que se trabajan en este momento (ids). */
+  contenidos?: string[];
   /** Si se trajo de una planificación: de dónde viene (el texto se copia y se puede cambiar). */
   origen?: { planificacionId: string; claseId: string; titulo: string };
 };

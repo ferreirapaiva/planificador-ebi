@@ -8,6 +8,7 @@ import {
   bloqueVacio,
   clasesConFecha,
   fechasDel,
+  hojaPara,
   materialesParaPreparar,
   nombreDia,
   ordenarBloques,
@@ -19,7 +20,6 @@ import {
 import { useCalendario } from '../datos/useCalendario';
 import { semanalVacio } from '../datos/vacios';
 import { borrarItem } from '../datos/borrar';
-import { UC_BASE } from '../datos/programas';
 import { fecha as fechaCorta, ESTILOS_DOCUMENTO } from '../componentes/Documento';
 import { AreaTexto, Aviso, Boton, Campo, Pildora } from '../componentes/ui';
 import { BotonesExportar } from '../componentes/BotonesExportar';
@@ -29,6 +29,7 @@ import { MenuMas } from '../componentes/MenuMas';
 import { useAutoguardado } from '../componentes/useAutoguardado';
 import { Icono } from '../componentes/Iconos';
 import { DocumentoSemanal } from '../planSemanal/DocumentoSemanal';
+import { CampoArea, ContenidosDelMomento } from '../planSemanal/AreaYContenidos';
 import { HorarioImpreso } from '../planSemanal/HorarioImpreso';
 import { DialogoReutilizar } from '../componentes/Reutilizar';
 import { CampoGrupo } from '../componentes/CampoGrupo';
@@ -152,37 +153,35 @@ export function PlanesSemanales() {
   );
 }
 
-function EditorBloque({ bloque, onCambio, onBorrar }: { bloque: BloqueHorario; onCambio: (b: BloqueHorario) => void; onBorrar: () => void }) {
+const HORA = 'mt-1 block min-h-11 w-full min-w-0 rounded-[14px] border-[1.5px] border-slate-900 bg-white px-2 text-[15px] focus:border-blue-500 focus:outline-none';
+
+function EditorBloque({ bloque, grados, onCambio, onBorrar }: { bloque: BloqueHorario; grados: number[]; onCambio: (b: BloqueHorario) => void; onBorrar: () => void }) {
   const set = (k: keyof BloqueHorario) => (v: string) => onCambio({ ...bloque, [k]: v });
   return (
-    <div id={`momento-${bloque.id}`} className="scroll-mt-28 rounded-[16px] border-[1.5px] border-slate-900 bg-white p-4 focus-within:border-blue-300">
+    <div id={`momento-${bloque.id}`} className="scroll-mt-28 rounded-[16px] border-[1.5px] border-slate-900 bg-white p-3 focus-within:border-blue-300 sm:p-4">
       <div className="flex flex-wrap items-end gap-3">
-        <div className="flex items-end gap-2">
-          <label className="block">
+        <div className="grid min-w-0 flex-[1_1_15rem] grid-cols-[repeat(auto-fit,minmax(8.75rem,1fr))] gap-2 sm:max-w-80">
+          <label className="block min-w-0">
             <span className="text-sm font-bold text-slate-700">Desde</span>
-            <input type="time" value={bloque.inicio} onChange={(e) => set('inicio')(e.target.value)} className="mt-1 block min-h-11 rounded-[14px] border-[1.5px] border-slate-200 px-3 text-[15px] focus:border-blue-500 focus:outline-none" />
+            <input type="time" value={bloque.inicio} onChange={(e) => set('inicio')(e.target.value)} className={HORA} />
           </label>
-          <label className="block">
+          <label className="block min-w-0">
             <span className="text-sm font-bold text-slate-700">Hasta</span>
-            <input type="time" value={bloque.fin} onChange={(e) => set('fin')(e.target.value)} className="mt-1 block min-h-11 rounded-[14px] border-[1.5px] border-slate-200 px-3 text-[15px] focus:border-blue-500 focus:outline-none" />
+            <input type="time" value={bloque.fin} onChange={(e) => set('fin')(e.target.value)} className={HORA} />
           </label>
         </div>
-        <label className="block min-w-40 flex-1">
-          <span className="text-sm font-bold text-slate-700">Área</span>
-          <input
-            list="areas-ebi"
-            value={bloque.area}
-            onChange={(e) => set('area')(e.target.value)}
-            placeholder="Ej.: Matemática"
-            className="mt-1 block min-h-11 w-full rounded-[14px] border-[1.5px] border-slate-200 px-3.5 text-[15px] focus:border-blue-500 focus:outline-none"
-          />
-        </label>
-        <div className="min-w-48 flex-[2]">
-          <Campo etiqueta="Actividad" valor={bloque.actividad} onCambio={set('actividad')} placeholder="Ej.: ¿Cuánto mide el patio?" />
+        <div className="flex min-w-0 flex-[2_1_15rem] items-end gap-2">
+          <div className="min-w-0 flex-1">
+            <CampoArea bloque={bloque} onCambio={onCambio} />
+          </div>
+          <button type="button" onClick={onBorrar} aria-label="Quitar este momento del horario" title="Quitar" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-slate-500 hover:bg-red-50 hover:text-red-600">
+            ✕
+          </button>
         </div>
-        <button type="button" onClick={onBorrar} aria-label="Quitar este momento del horario" title="Quitar" className="mb-1 flex h-10 w-10 items-center justify-center rounded-full text-slate-400 hover:bg-red-50 hover:text-red-600">
-          ✕
-        </button>
+      </div>
+      <ContenidosDelMomento bloque={bloque} grados={grados} onCambio={onCambio} />
+      <div className="mt-3">
+        <Campo etiqueta="Actividad" valor={bloque.actividad} onCambio={set('actividad')} placeholder="Ej.: ¿Cuánto mide el patio?" />
       </div>
       {bloque.origen && (
         <p className="mt-2 flex items-center gap-1.5 text-xs font-bold text-blue-700">
@@ -197,10 +196,10 @@ function EditorBloque({ bloque, onCambio, onBorrar }: { bloque: BloqueHorario; o
         <AreaTexto etiqueta="Qué se hace" valor={bloque.detalle} onCambio={set('detalle')} filas={3} placeholder="Consigna, momentos, agrupamiento…" />
         <AreaTexto etiqueta="Materiales" valor={bloque.materiales} onCambio={set('materiales')} filas={3} placeholder="Uno por línea o separados por coma" />
       </div>
-      {(bloque.actividad.trim() || bloque.detalle.trim()) && (
+      {(bloque.actividad.trim() || bloque.detalle.trim() || !!bloque.contenidos?.length) && (
         <div className="mt-3">
           <Link
-            to={`/actividades?${new URLSearchParams({ q: `${bloque.actividad} ${bloque.detalle}`.trim().slice(0, 400), c: bloque.actividad.trim().slice(0, 80), uc: bloque.area })}`}
+            to={hojaPara(bloque)}
             className="inline-flex min-h-11 items-center gap-2 rounded-[12px] border-2 border-slate-900 bg-white px-5 text-sm font-extrabold text-slate-900 hover:border-blue-300 hover:bg-blue-50"
           >
             <Icono nombre="hoja" tamano={18} grosor={2.2} />
@@ -288,6 +287,7 @@ export function EditorPlanSemanal() {
   const { id } = useParams();
   const { plan, estado, cambiar } = useAutoguardado<PlanSemanal>(id!, db.planesSemanales, semanalVacio);
   const deshacer = useDeshacerAca();
+  const { grupos } = useGrupos();
   const [parametros] = useSearchParams();
   const [vista, setVista] = useState<'armar' | 'horario' | 'documento'>(parametros.get('vista') === 'horario' ? 'horario' : 'armar');
   const [diaSel, setDiaSel] = useState(0);
@@ -357,6 +357,7 @@ export function EditorPlanSemanal() {
 
   const dia = plan.dias[Math.min(diaSel, plan.dias.length - 1)];
   const iDia = plan.dias.indexOf(dia);
+  const grados = grupos.find((g) => perteneceAlGrupo(plan, g))?.grados ?? [];
   const enUso = new Set(plan.dias.flatMap((d) => d.bloques.map((b) => b.origen?.claseId).filter((x): x is string => !!x)));
   const pendientes = clasesConFecha(plan, planificaciones);
   const ubicarPendientes = () => {
@@ -386,12 +387,6 @@ export function EditorPlanSemanal() {
         </div>,
         document.body,
       )}
-      <datalist id="areas-ebi">
-        {UC_BASE.map((u) => (
-          <option key={u.id} value={u.nombre} />
-        ))}
-      </datalist>
-
       <header className="no-imprimir flex flex-wrap items-end justify-between gap-3">
         <div className="flex flex-col gap-1.5">
           <p className="m-0 text-[11px] font-extrabold tracking-[0.08em] text-menta-700 uppercase">
@@ -429,7 +424,7 @@ export function EditorPlanSemanal() {
             <div className="mr-auto">
               <h2 className="text-[21px] font-extrabold text-slate-900">Horario para pegar en el aula</h2>
               <p className="mt-1 max-w-2xl text-sm text-slate-600">
-                Sale en una sola hoja A4 horizontal, con cada momento en su hora y un color por área. Si tu navegador no la pone horizontal, elegí «Horizontal» en las
+                Sale en una sola hoja A4 horizontal, con cada momento en su hora y un color por espacio. Si tu navegador no la pone horizontal, elegí «Horizontal» en las
                 opciones de impresión.
               </p>
             </div>
@@ -501,7 +496,7 @@ export function EditorPlanSemanal() {
           )}
 
           {/* Días */}
-          <section className="rounded-[16px] bg-white p-5 shadow-suave sm:p-7">
+          <section className="rounded-[16px] bg-white p-3 shadow-suave sm:p-7">
             {plan.alcance === 'semana' && (
               <SemanaALaVista
                 plan={plan}
@@ -556,6 +551,7 @@ export function EditorPlanSemanal() {
                 <EditorBloque
                   key={b.id}
                   bloque={b}
+                  grados={grados}
                   onCambio={(nuevo) => cambiarDia(iDia, dia.bloques.map((x) => (x.id === b.id ? nuevo : x)))}
                   onBorrar={() => quitarMomento(dia.fecha, b)}
                 />

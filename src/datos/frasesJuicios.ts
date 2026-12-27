@@ -12,7 +12,7 @@ export const PARTES: { id: ParteJuicio; nombre: string; entradas: string[] }[] =
   { id: 'habitos', nombre: 'Hábitos de trabajo', entradas: [''] },
   { id: 'lengua', nombre: 'Lengua', entradas: ['En Lengua, ', 'En el espacio de lengua, ', 'En el área de Lengua, '] },
   { id: 'matematica', nombre: 'Matemática', entradas: ['En Matemática, ', 'En el espacio matemático, ', 'En el área de Matemática, '] },
-  { id: 'ciencias', nombre: 'Ciencias y otras áreas', entradas: ['En Ciencias, ', 'En el espacio de ciencias, '] },
+  { id: 'ciencias', nombre: 'Ciencias y otros espacios', entradas: ['En Ciencias, ', 'En el espacio de ciencias, '] },
   { id: 'convivencia', nombre: 'Convivencia', entradas: ['En la convivencia, ', 'En lo grupal, '] },
 ];
 
