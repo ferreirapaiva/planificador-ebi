@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import type { AvanceJuicio, Grupo, Juicio, MarcaJuicio, PeriodoJuicios, Trato } from '../datos/db';
 import { fechaCorta, resumenAsistencia, useAsistencias, useRegistros } from '../datos/aula';
 import { estadoPorCriterio, usePTPs } from '../datos/ptp';
@@ -15,13 +16,13 @@ const TARJETA = 'flex flex-col gap-3 rounded-[16px] bg-white p-5 shadow-suave';
 const TITULO = 'm-0 text-[18px] font-extrabold text-slate-900';
 const AVANCES: AvanceJuicio[] = ['mínimo', 'escaso', 'moderado', 'significativo', 'destacado'];
 const COLOR: Record<MarcaJuicio, string> = {
-  destaca: 'border-blue-600 bg-blue-600 text-white',
-  logra: 'border-menta-500 bg-menta-50 text-menta-700',
-  ascenso: 'border-menta-500 bg-menta-50 text-menta-700',
-  proceso: 'border-amarillo-400 bg-amarillo-50 text-amarillo-800',
-  incipiente: 'border-amarillo-400 bg-amarillo-50 text-amarillo-800',
-  descenso: 'border-coral-500 bg-coral-50 text-coral-700',
-  dificultad: 'border-coral-500 bg-coral-50 text-coral-700',
+  destaca: 'border-slate-900 bg-cielo text-tinta',
+  logra: 'border-slate-900 bg-pasto text-tinta',
+  ascenso: 'border-slate-900 bg-pasto text-tinta',
+  proceso: 'border-slate-900 bg-sol text-tinta',
+  incipiente: 'border-slate-900 bg-sol text-tinta',
+  descenso: 'border-slate-900 bg-durazno text-tinta',
+  dificultad: 'border-slate-900 bg-durazno text-tinta',
 };
 
 /** Trabajo sobre un alumno. Se monta de nuevo con cada uno (key), así que lo que se escribe vive acá y se guarda al momento. */
@@ -70,6 +71,7 @@ export function Mesa({ grupo, periodo, fila, filas, onIr, onVolver }: { grupo: G
       <div className="flex flex-wrap items-center gap-2">
         <Boton variante="secundario" onClick={onVolver}>← Volver al grupo</Boton>
         <h2 className="m-0 mx-1 text-[22px] font-extrabold text-slate-900">{alumno.nombre}</h2>
+        <Link to={`/clase?alumno=${alumno.id}`} className="inline-flex min-h-11 items-center text-sm font-semibold text-slate-900 underline underline-offset-3 hover:text-blue-700">Ver su ficha</Link>
         <span className={`rounded-full px-3 py-1 text-xs font-extrabold ${ESTADOS[j.estado].clase}`}>{ESTADOS[j.estado].nombre}</span>
         <span className="ml-auto flex gap-2">
           <Boton variante="secundario" disabled={!anterior} onClick={() => anterior && onIr(anterior.alumno.id)}>Anterior</Boton>
@@ -146,7 +148,7 @@ export function Mesa({ grupo, periodo, fila, filas, onIr, onVolver }: { grupo: G
             <dl className="mt-3 mb-0 space-y-2.5">
               {ofrecidas.map((x) => (
                 <div key={x.id}>
-                  <dt className={`inline-block rounded-full border-[1.5px] px-3 py-0.5 font-bold ${COLOR[x.id]}`}>{x.nombre}</dt>
+                  <dt className={`inline-block rounded-[10px] border-2 px-3 py-0.5 font-bold ${COLOR[x.id]}`}>{x.nombre}</dt>
                   <dd className="m-0 mt-1">{x.significa}</dd>
                 </div>
               ))}
@@ -169,7 +171,7 @@ export function Mesa({ grupo, periodo, fila, filas, onIr, onVolver }: { grupo: G
                         <div className="mt-2 flex flex-wrap gap-1.5" role="group" aria-label={a.nombre}>
                           {MARCAS.filter((x) => ofrecidas.includes(x) || m?.marca === x.id).map((x) => (
                             <button key={x.id} type="button" title={x.significa} aria-pressed={m?.marca === x.id} onClick={() => marcar(a.id, x.id)}
-                              className={`min-h-10 rounded-full border-[1.5px] px-3.5 text-sm font-bold ${m?.marca === x.id ? COLOR[x.id] : 'border-slate-200 bg-white text-slate-700 hover:border-blue-300'}`}>
+                              className={`min-h-10 rounded-[12px] border-2 px-3.5 text-sm font-bold ${m?.marca === x.id ? COLOR[x.id] : 'border-slate-900 bg-white text-slate-900 hover:bg-slate-100'}`}>
                               {x.nombre}
                             </button>
                           ))}

@@ -1,5 +1,5 @@
 import { useLiveQuery } from 'dexie-react-hooks';
-import { db, nuevoId, NIVELES_POR_DEFECTO, type Alumno, type Asistencia, type EntradaDiario, type EstadoAsistencia, type Grupo, type Instrumento, type Planificacion, type RegistroEvaluacion } from './db';
+import { db, nuevoId, nivelesActuales, NIVELES_POR_DEFECTO, type Alumno, type Asistencia, type EntradaDiario, type EstadoAsistencia, type Grupo, type Instrumento, type Planificacion, type RegistroEvaluacion } from './db';
 import { buscarCriterio } from './consultas';
 import { normalizar } from './programas';
 import { hoyIso, sumarDias } from './planSemanal';
@@ -151,7 +151,47 @@ export function logrosDeCriterio(r: RegistroEvaluacion, alumnos: Alumno[], i: nu
   return { evaluados: evaluados.length, lograron, faltan: evaluados.filter((a) => r.resultados[a.id][i] < r.logro) };
 }
 
+/** Cómo le fue a un alumno en un registro: su nivel si hay un solo criterio, o cuántos logra. Null si no tiene marcas. */
+export function resumenDeRegistro(r: RegistroEvaluacion, alumnoId: string): { valor: string } | null {
+  const marcas = r.criterios.map((_, i) => r.resultados[alumnoId]?.[i]).filter((v) => v !== undefined);
+  if (!marcas.length) return null;
+  const nivel = nivelesActuales(r.niveles)[marcas[0]];
+  return { valor: marcas.length === 1 && nivel ? nivel : `Logra ${marcas.filter((v) => v >= r.logro).length} de ${marcas.length}` };
+}
+
 /* ---------- Diario de clase ---------- */
+
+export const COMO_SALIO = ['Salió bien', 'Faltó tiempo', 'Hay que repasar'] as const;
+export type ComoSalio = (typeof COMO_SALIO)[number];
+/** Una clase del horario: `linea` la distingue en el día y `nombre` es lo que se retoma otro día. */
+export type ClaseDelDia = { linea: string; nombre: string };
+const inicioDe = (c: ClaseDelDia, o: ComoSalio) => `${c.linea}: ${o}`;
+
+/** Cómo salió una clase, leído de lo que está escrito en «Lo que hice de verdad». */
+export const comoSalio = (hecho: string, c: ClaseDelDia) => COMO_SALIO.find((o) => hecho.split('\n').some((l) => l.startsWith(inicioDe(c, o))));
+
+/**
+ * Anota (o saca, si ya estaba) cómo salió una clase. Es texto común en el diario: se puede seguir escribiendo en el mismo renglón
+ * y no se pierde. Si faltó tiempo o hay que repasar, se suma a lo pendiente; al cambiar de idea se saca solo ese renglón.
+ */
+export function anotarComoSalio(e: Pick<EntradaDiario, 'hecho' | 'pendiente'>, clases: ClaseDelDia[], c: ClaseDelDia, o: ComoSalio) {
+  const antes = comoSalio(e.hecho, c), nueva = antes === o ? undefined : o;
+  let hecho = e.hecho;
+  if (antes) {
+    const lineas = hecho.split('\n'), k = lineas.findIndex((l) => l.startsWith(inicioDe(c, antes))), resto = lineas[k].slice(inicioDe(c, antes).length);
+    if (nueva) lineas[k] = inicioDe(c, nueva) + resto;
+    else if (resto.trim()) lineas[k] = c.linea + resto;
+    else lineas.splice(k, 1);
+    hecho = lineas.join('\n');
+  } else if (nueva) hecho = [hecho.trimEnd(), inicioDe(c, nueva)].filter(Boolean).join('\n');
+
+  let pendiente = e.pendiente;
+  const retomar = (x: ComoSalio) => `${x}: ${c.nombre}`;
+  const laUsaOtra = (x: ComoSalio) => clases.some((y) => y.linea !== c.linea && y.nombre === c.nombre && comoSalio(hecho, y) === x);
+  if (antes && antes !== 'Salió bien' && !laUsaOtra(antes)) pendiente = pendiente.split('\n').filter((l) => l !== retomar(antes)).join('\n');
+  if (nueva && nueva !== 'Salió bien' && !pendiente.split('\n').includes(retomar(nueva))) pendiente = [pendiente.trimEnd(), retomar(nueva)].filter(Boolean).join('\n');
+  return { hecho, pendiente };
+}
 
 export const idDiario = (grupoKey: string, fecha: string) => `${grupoKey}|${fecha}`;
 

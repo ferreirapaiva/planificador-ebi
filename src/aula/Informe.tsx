@@ -5,7 +5,7 @@ import { db, nivelesActuales, type Alumno, type Asistencia, type Grupo, type PTP
 import { textoApoyo, usePTPs } from '../datos/ptp';
 import { fechaCorta, fechaLarga, resumenAsistencia, useAsistencias, useRegistros } from '../datos/aula';
 import { hoyIso } from '../datos/planSemanal';
-import { Aviso, AreaTexto, Boton } from '../componentes/ui';
+import { Aviso, AreaTexto, Boton, Pildora } from '../componentes/ui';
 import { CLASE_FECHA, CLASE_SELECT, type ContextoClase } from './comun';
 
 type Opciones = { desde: string; hasta: string; asistencia: boolean; registros: RegistroEvaluacion[]; conPtp: boolean; ptps: PTP[] };
@@ -172,8 +172,13 @@ export function Informe({ grupo, alumnos }: ContextoClase & { grupo: Grupo }) {
   if (!alumno) return null;
   const aImprimir = imprimiendo === 'todos' ? alumnos.map(conObs) : [conObs(alumno)];
 
+  const elegir = (id: string) => {
+    void guardarObs();
+    setAlumnoId(id);
+  };
+
   return (
-    <div className="space-y-5">
+    <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,24rem)_minmax(0,1fr)]">
       {createPortal(
         <div className="solo-impresion">
           {aImprimir.map((a) => (
@@ -185,16 +190,19 @@ export function Informe({ grupo, alumnos }: ContextoClase & { grupo: Grupo }) {
         document.body,
       )}
 
-      <section className="space-y-4 rounded-[16px] bg-white p-5 shadow-suave">
+      <section aria-label="Opciones del informe" className="min-w-0 space-y-5 rounded-[16px] bg-white p-5 shadow-suave">
+        <div role="group" aria-label="Alumno" className="hidden lg:block">
+          <span className="text-sm font-bold text-slate-700">Alumno</span>
+          <div className="mt-1.5 flex flex-wrap gap-2">
+            {alumnos.map((a) => <Pildora key={a.id} activa={a.id === alumno.id} onClick={() => elegir(a.id)}>{a.nombre}</Pildora>)}
+          </div>
+        </div>
         <div className="flex flex-wrap items-end gap-3">
-          <label className="block">
+          <label className="block lg:hidden">
             <span className="text-sm font-bold text-slate-700">Alumno</span>
             <select
               value={alumno.id}
-              onChange={(e) => {
-                void guardarObs();
-                setAlumnoId(e.target.value);
-              }}
+              onChange={(e) => elegir(e.target.value)}
               className={`mt-1 block ${CLASE_SELECT}`}
             >
               {alumnos.map((a) => (
@@ -261,7 +269,7 @@ export function Informe({ grupo, alumnos }: ContextoClase & { grupo: Grupo }) {
         {aviso && <p className="m-0 text-sm font-semibold text-menta-700" role="status">{aviso}</p>}
       </section>
 
-      <div className="papel rounded-[16px] bg-white p-6 shadow-suave sm:p-8">
+      <div className="papel min-w-0 rounded-[16px] bg-white p-6 shadow-suave sm:p-8">
         <HojaInforme grupo={grupo} alumno={conObs(alumno)} asistencias={asistencias} opciones={opciones} />
       </div>
     </div>

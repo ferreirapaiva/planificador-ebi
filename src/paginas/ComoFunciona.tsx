@@ -80,13 +80,14 @@ const SECCIONES: Seccion[] = [
     tile: 'bg-menta-500 text-white',
     titulo: 'Grupo: lista, evaluaciones, informes y diario',
     puntos: [
+      'Al entrar ves cómo está cada cosa (si falta la lista de hoy, cuántos juicios tenés listos) y a todos tus alumnos. Tocá un nombre y encontrás juntas su asistencia, sus evaluaciones, su juicio, su informe y lo que conviene reforzar. También podés escribir el nombre en el buscador.',
       'Pasar la lista: tocá «Vinieron todos», o solo el nombre de quien faltó (otro toque: falta justificada). Te avisa si es feriado. Mirá también el resumen del mes por alumno.',
       'Evaluaciones: registrá el nivel de cada alumno en cada criterio (desde una rúbrica de tus planificaciones o en blanco). Con «Poner a todos» completás de una vez y cambiás solo las excepciones. Después mirá quién lo logró y a quién reforzar.',
       'Informe para las familias: con la asistencia y los resultados, listo para imprimir, guardar en PDF o copiar; uno por alumno o de todo el grupo.',
       'Proyecto de trabajo personalizado: para un alumno que necesita más apoyo, con objetivos por criterio, apoyos y adaptaciones, acciones y un seguimiento con gráficos. Se arma desde los registros de evaluación y se comparte con la docente de apoyo en un archivo.',
-      'Diario de clase: anotá lo que planeaste, lo que hiciste de verdad y lo que quedó pendiente, y pasalo al día siguiente con un toque.',
+      'Diario de clase: tocá cómo salió cada clase de tu horario (salió bien, faltó tiempo, hay que repasar) y se anota solo. También podés escribir lo que planeaste, lo que hiciste de verdad y lo que quedó pendiente, y pasalo al día siguiente con un toque.',
     ],
-    enlaces: [{ to: '/clase', texto: 'Pasar la lista' }],
+    enlaces: [{ to: '/clase', texto: 'Mi grupo' }, { to: '/clase?ver=asistencia', texto: 'Pasar la lista' }],
   },
   {
     icono: 'juicio',

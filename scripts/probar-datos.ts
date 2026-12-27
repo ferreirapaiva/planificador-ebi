@@ -6,7 +6,7 @@ const guardado = new Map<string, string>();
 Object.assign(globalThis, { localStorage: { getItem: (k: string) => guardado.get(k) ?? null, setItem: (k: string, v: string) => void guardado.set(k, v), removeItem: (k: string) => void guardado.delete(k) } });
 
 const { chequeosDe } = await import('../src/datos/avance');
-const { diaAnterior, diaSiguiente } = await import('../src/datos/aula');
+const { anotarComoSalio, comoSalio, diaAnterior, diaSiguiente, registroNuevo, resumenDeRegistro } = await import('../src/datos/aula');
 const { calendarioPorDefecto, motivoSinClase } = await import('../src/datos/calendario');
 const { nivelesActuales, planificacionVacia } = await import('../src/datos/db');
 const { mismoGrupo } = await import('../src/datos/grupos');
@@ -75,5 +75,25 @@ await prueba('feriados, fines de semana y vacaciones', () => {
 await prueba('«En inicio» se muestra como «Incipiente»', () => {
   assert.equal(nivelesActuales(['En inicio', 'En proceso', 'Logrado', 'Destacado'])[0], 'Incipiente');
   assert.deepEqual(nivelesActuales(['En inicio', 'Listo']), ['En inicio', 'Listo']);
+});
+await prueba('cómo salió cada clase queda en el diario', () => {
+  const a = { linea: '08:00–09:00 · Lengua · Cuento', nombre: 'Lengua, Cuento' }, b = { linea: '10:00–11:00 · Lengua · Cuento', nombre: 'Lengua, Cuento' }, cs = [a, b];
+  let e = anotarComoSalio({ hecho: 'Lindo día', pendiente: 'Traer tijeras' }, cs, a, 'Hay que repasar');
+  assert.deepEqual(e, { hecho: `Lindo día\n${a.linea}: Hay que repasar`, pendiente: 'Traer tijeras\nHay que repasar: Lengua, Cuento' });
+  e = anotarComoSalio(e, cs, b, 'Hay que repasar');
+  assert.equal(e.pendiente.split('Hay que').length, 2);
+  e = anotarComoSalio(e, cs, a, 'Salió bien');
+  assert.match(e.pendiente, /repasar/); // la otra clase todavía lo pide
+  e = anotarComoSalio({ ...e, hecho: e.hecho.replace('Salió bien', 'Salió bien, sobre todo en parejas') }, cs, a, 'Faltó tiempo');
+  assert.match(e.hecho, /Faltó tiempo, sobre todo en parejas/);
+  assert.equal(comoSalio(e.hecho, a), 'Faltó tiempo');
+  e = anotarComoSalio(anotarComoSalio(e, cs, a, 'Faltó tiempo'), cs, b, 'Hay que repasar');
+  assert.deepEqual(e, { hecho: `Lindo día\n${a.linea}, sobre todo en parejas`, pendiente: 'Traer tijeras' });
+});
+await prueba('resumen de una evaluación en la ficha', () => {
+  const r = registroNuevo('g', { titulo: 'x', criterios: ['a', 'b'], resultados: { z: { 0: 2, 1: 0 }, y: { 1: 0 } } });
+  assert.equal(resumenDeRegistro(r, 'z')?.valor, 'Logra 1 de 2');
+  assert.equal(resumenDeRegistro(r, 'y')?.valor, 'Incipiente');
+  assert.equal(resumenDeRegistro(r, 'nadie'), null);
 });
 console.log(`✓ ${n} pruebas de los datos`);

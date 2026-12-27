@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useEffect, useRef, useState } from 'react';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db, nivelesActuales, NIVELES_POR_DEFECTO, type RegistroEvaluacion } from '../datos/db';
 import { guardarRegistro, instrumentosDe, logrosDeCriterio, registroDesdeInstrumento, registroNuevo, useRegistros, fechaCorta } from '../datos/aula';
@@ -11,15 +11,20 @@ import { useDeshacer } from '../componentes/Deshacer';
 import { borrarItem } from '../datos/borrar';
 import { CLASE_FECHA, CLASE_SELECT, type ContextoClase } from './comun';
 
+/** Celeste: el nivel más alto. Verde: logrado. Amarillo: en camino. Durazno: el más bajo. */
 const colorCelda = (r: RegistroEvaluacion, nivel: number | undefined) =>
-  nivel === undefined ? 'bg-white text-slate-500' : nivel >= r.logro ? 'border-menta-500 bg-menta-50 text-menta-700' : 'border-coral-500 bg-coral-50 text-coral-700';
+  nivel === undefined ? 'bg-white text-slate-500' : nivel < r.logro ? (nivel === 0 ? 'bg-durazno text-tinta' : 'bg-sol text-tinta') : nivel > r.logro ? 'bg-cielo text-tinta' : 'bg-pasto text-tinta';
 
-function Editor({ registro, alumnos, onCerrar }: { registro: RegistroEvaluacion; alumnos: ContextoClase['alumnos']; onCerrar: () => void }) {
+function Editor({ registro, alumnos, alumnoId, onCerrar }: { registro: RegistroEvaluacion; /** Quien se estaba mirando en «Mi grupo»: su fila queda señalada. */ alumnoId: string | null; alumnos: ContextoClase['alumnos']; onCerrar: () => void }) {
   const r = { ...registro, niveles: nivelesActuales(registro.niveles) };
   const deshacer = useDeshacer();
   const [nivelTodos, setNivelTodos] = useState(r.logro);
   const [dondeTodos, setDondeTodos] = useState('todos');
   const navegar = useNavigate();
+  const suFila = useRef<HTMLTableRowElement>(null);
+  useEffect(() => {
+    suFila.current?.scrollIntoView({ block: 'center' });
+  }, []);
   const cambiar = (p: Partial<RegistroEvaluacion>) => guardarRegistro({ ...r, ...p });
   const poner = (alumnoId: string, i: number, v: string) => {
     const fila = { ...(r.resultados[alumnoId] ?? {}) };
@@ -68,27 +73,27 @@ function Editor({ registro, alumnos, onCerrar }: { registro: RegistroEvaluacion;
         <Boton variante="secundario" onClick={onCerrar}>← Volver a los registros</Boton>
       </div>
 
-      <section aria-label="Marcar a todos de una vez" className="flex flex-wrap items-end gap-3 rounded-[16px] bg-blue-100 p-4">
+      <section aria-label="Marcar a todos de una vez" className="flex flex-wrap items-end gap-3 rounded-[14px] border-2 border-slate-900 bg-slate-50 p-4">
         <label className="block min-w-0">
-          <span className="text-sm font-bold text-blue-900">Poner a todos</span>
+          <span className="text-sm font-bold text-slate-700">Poner a todos</span>
           <select value={nivelTodos} onChange={(e) => setNivelTodos(Number(e.target.value))} className={`mt-1 block ${CLASE_SELECT}`}>
             {r.niveles.map((n, i) => <option key={n + i} value={i}>{n}</option>)}
           </select>
         </label>
         <label className="block min-w-0 max-w-full">
-          <span className="text-sm font-bold text-blue-900">En</span>
+          <span className="text-sm font-bold text-slate-700">En</span>
           <select value={dondeTodos} onChange={(e) => setDondeTodos(e.target.value)} className={`mt-1 block max-w-full sm:max-w-72 ${CLASE_SELECT}`}>
             <option value="todos">Todos los criterios</option>
             {r.criterios.map((c, i) => <option key={i} value={i}>{c}</option>)}
           </select>
         </label>
         <Boton disabled={!faltan} onClick={ponerATodos}>{faltan ? `Poner «${r.niveles[nivelTodos]}»` : 'Ya está todo marcado'}</Boton>
-        <p className="m-0 min-w-0 flex-1 basis-56 text-sm text-blue-900">
+        <p className="m-0 min-w-0 flex-1 basis-56 text-sm text-slate-700">
           Se completa solo lo que está sin marcar. Después cambiás las excepciones{faltan ? `: ${faltan === 1 ? 'queda 1 lugar' : `quedan ${faltan} lugares`} sin marcar` : ''}. Si alguien no vino, dejalo en «—».
         </p>
       </section>
 
-      <div className="overflow-x-auto rounded-[16px] border-[1.5px] border-slate-900 bg-white">
+      <div className="overflow-x-auto rounded-[14px] border-2 border-slate-900 bg-white">
         <table className="w-full border-collapse text-left text-sm">
           <thead>
             <tr className="border-b-2 border-slate-200 text-slate-700">
@@ -100,8 +105,8 @@ function Editor({ registro, alumnos, onCerrar }: { registro: RegistroEvaluacion;
           </thead>
           <tbody>
             {alumnos.map((a) => (
-              <tr key={a.id} className="border-b border-slate-200">
-                <td className="sticky left-0 z-10 bg-white p-2.5 font-semibold text-slate-900">{a.nombre}</td>
+              <tr key={a.id} ref={a.id === alumnoId ? suFila : undefined} className="border-b border-slate-200">
+                <th scope="row" className={`sticky left-0 z-10 p-2.5 text-left font-semibold ${a.id === alumnoId ? 'bg-sol text-tinta' : 'bg-white text-slate-900'}`}>{a.nombre}</th>
                 {r.criterios.map((c, i) => {
                   const v = r.resultados[a.id]?.[i];
                   return (
@@ -110,7 +115,7 @@ function Editor({ registro, alumnos, onCerrar }: { registro: RegistroEvaluacion;
                         aria-label={`${a.nombre}: ${c}`}
                         value={v ?? ''}
                         onChange={(e) => poner(a.id, i, e.target.value)}
-                        className={`min-h-10 w-full rounded-[12px] border-[1.5px] border-slate-200 px-2 text-sm font-bold ${colorCelda(r, v)}`}
+                        className={`min-h-10 w-full rounded-[10px] border-2 border-slate-900 px-2 text-sm font-bold ${colorCelda(r, v)}`}
                       >
                         <option value="">—</option>
                         {r.niveles.map((n, k) => (
@@ -126,22 +131,22 @@ function Editor({ registro, alumnos, onCerrar }: { registro: RegistroEvaluacion;
         </table>
       </div>
 
-      <section className="space-y-3 rounded-[16px] bg-white p-5 shadow-suave">
-        <h2 className="m-0 text-[19px] font-extrabold text-slate-900">Quién logró cada criterio</h2>
+      <section className="flex flex-col gap-3 rounded-[16px] bg-white p-5 shadow-suave">
+        <h2 className="m-0 text-[20px] font-bold text-slate-900">Quién logró cada criterio</h2>
         <ul className="m-0 grid list-none gap-3 p-0 md:grid-cols-2">
           {r.criterios.map((c, i) => {
             const l = logrosDeCriterio(r, alumnos, i);
             const pct = l.evaluados ? Math.round((l.lograron.length / l.evaluados) * 100) : 0;
             return (
-              <li key={i} className="rounded-[18px] border-[1.5px] border-slate-200 p-3.5">
+              <li key={i} className="rounded-[14px] border-2 border-slate-900 p-3.5">
                 <p className="m-0 font-bold text-slate-900">{c}</p>
                 {l.evaluados === 0 ? (
                   <p className="mt-1 text-sm text-slate-500">Todavía sin marcas.</p>
                 ) : (
                   <>
                     <p className="mt-1 text-sm text-slate-700">Lo lograron {l.lograron.length} de {l.evaluados} ({pct} %)</p>
-                    <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-slate-100" aria-hidden>
-                      <div className="h-full rounded-full bg-menta-500" style={{ width: `${pct}%` }} />
+                    <div className="mt-1.5 h-3 overflow-hidden rounded-full bg-slate-100" aria-hidden>
+                      <div className="h-full rounded-full bg-blue-600" style={{ width: `${pct}%` }} />
                     </div>
                     {l.faltan.length > 0 && (
                       <p className="mt-2 text-sm text-slate-700">
@@ -152,6 +157,7 @@ function Editor({ registro, alumnos, onCerrar }: { registro: RegistroEvaluacion;
                             <button type="button" onClick={() => navegar(`/clase?ver=ptp&nuevo=${a.id}`)} title="Armar un proyecto de trabajo personalizado" className="rounded font-semibold text-blue-700 underline hover:text-blue-900">{a.nombre}</button>
                           </span>
                         ))}
+                        <Link to={`/actividades?${new URLSearchParams({ c: c.slice(0, 80), q: c.slice(0, 400) })}`} className="mt-1 flex min-h-11 w-fit items-center font-semibold text-slate-900 underline underline-offset-3 hover:text-blue-700">Buscar una hoja para reforzar</Link>
                       </p>
                     )}
                   </>
@@ -233,7 +239,7 @@ export function Evaluaciones({ grupoKey, alumnos }: ContextoClase) {
       />
     );
   }
-  if (actual) return <Editor key={actual.id} registro={actual} alumnos={alumnos} onCerrar={() => setAbierto(null)} />;
+  if (actual) return <Editor key={actual.id} registro={actual} alumnos={alumnos} alumnoId={params.get('alumno')} onCerrar={() => setAbierto(null)} />;
 
   const ordenados = [...registros].sort((a, b) => b.fecha.localeCompare(a.fecha) || b.modificada - a.modificada);
   return (

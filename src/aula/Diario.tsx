@@ -2,10 +2,10 @@ import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db, type EntradaDiario } from '../datos/db';
-import { diaSiguiente, entradaVacia, fechaCorta, fechaLarga, guardarEntradaDiario, pasarPendiente, useDiario, useEntradaDiario } from '../datos/aula';
+import { anotarComoSalio, COMO_SALIO, comoSalio, diaSiguiente, entradaVacia, fechaCorta, fechaLarga, guardarEntradaDiario, pasarPendiente, useDiario, useEntradaDiario } from '../datos/aula';
 import { perteneceAlGrupo, useGrupos } from '../datos/grupos';
 import { hoyIso, sumarDias } from '../datos/planSemanal';
-import { Aviso, AreaTexto, Boton } from '../componentes/ui';
+import { Aviso, AreaTexto, Boton, Pildora } from '../componentes/ui';
 import { CLASE_FECHA } from './comun';
 
 export function Diario({ grupoKey }: { grupoKey: string }) {
@@ -66,15 +66,19 @@ export function Diario({ grupoKey }: { grupoKey: string }) {
     .flatMap((p) => p.dias.filter((d) => d.fecha === fecha).flatMap((d) => d.bloques))
     .filter((b) => (b.actividad || b.area).trim() && !/^(recreo|comedor|almuerzo|merienda)$/i.test(b.area.trim()))
     .sort((a, b) => a.inicio.localeCompare(b.inicio));
-  const lineaDe = (b: (typeof delHorario)[number]) => [`${b.inicio}${b.fin ? '–' + b.fin : ''}`, b.area, b.actividad].filter((x) => x.trim()).join(' · ');
+  const clases = delHorario.map((b) => ({
+    id: b.id,
+    linea: [`${b.inicio}${b.fin ? '–' + b.fin : ''}`, b.area, b.actividad].filter((x) => x.trim()).join(' · '),
+    nombre: [b.area, b.actividad].filter((x) => x.trim()).join(', '),
+  }));
 
   // Lo que quedó pendiente en un día anterior y todavía no se pasó.
   const anterior = todas.filter((x) => x.fecha < fecha && x.pendiente.trim() && !x.pasado).sort((a, b) => b.fecha.localeCompare(a.fecha))[0];
-  const recientes = [...todas].sort((a, b) => b.fecha.localeCompare(a.fecha)).slice(0, 8);
+  const recientes = todas.filter((x) => x.fecha !== fecha).sort((a, b) => b.fecha.localeCompare(a.fecha)).slice(0, 8);
 
   return (
-    <div className="space-y-5">
-      <section className="space-y-4 rounded-[16px] bg-white p-5 shadow-suave">
+    <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(280px,340px)]">
+      <section className="flex min-w-0 flex-col gap-5 rounded-[16px] bg-white p-5 shadow-suave">
         <div className="flex flex-wrap items-end gap-3">
           <label className="block">
             <span className="text-sm font-bold text-slate-700">Día</span>
@@ -84,12 +88,12 @@ export function Diario({ grupoKey }: { grupoKey: string }) {
           <Boton variante="secundario" onClick={() => irA(sumarDias(fecha, 1))}>Siguiente →</Boton>
           <Boton variante="secundario" onClick={() => irA(hoyIso())}>Hoy</Boton>
         </div>
-        <p className="m-0 text-sm font-semibold capitalize text-slate-700">{fechaLarga(fecha)}</p>
+        <p className="m-0 text-[17px] font-bold text-slate-900 first-letter:uppercase">{fechaLarga(fecha)}</p>
 
         {anterior && (
           <Aviso tono="alerta">
             <span className="flex flex-wrap items-center gap-3">
-              <span className="min-w-0 flex-1">
+              <span className="min-w-0 flex-[1_1_14rem]">
                 <b>Quedó pendiente el {fechaCorta(anterior.fecha)}:</b> {anterior.pendiente.trim().split('\n').join(' · ')}
               </span>
               <Boton
@@ -106,24 +110,33 @@ export function Diario({ grupoKey }: { grupoKey: string }) {
           </Aviso>
         )}
 
-        {delHorario.length > 0 && (
-          <div className="rounded-[18px] border-[1.5px] border-slate-200 p-3.5">
-            <p className="m-0 text-sm font-bold text-slate-700">Según tu horario de este día</p>
-            <ul className="mt-1.5 grid list-none gap-1 p-0 text-sm text-slate-700">
-              {delHorario.map((b) => (
-                <li key={b.id}>{lineaDe(b)}</li>
-              ))}
+        {clases.length > 0 && (
+          <div>
+            <h2 className="m-0 text-[20px] font-bold text-slate-900">Tus clases de este día</h2>
+            <p className="m-0 mt-0.5 text-[15px] text-slate-600">Tocá cómo salió cada una: se anota abajo, y lo que falta terminar o repasar pasa a pendiente.</p>
+            <ul className="m-0 mt-3 grid list-none gap-2.5 p-0">
+              {clases.map((c) => {
+                const salio = comoSalio(e.hecho, c);
+                return (
+                  <li key={c.id} className="rounded-[14px] border-2 border-slate-900 bg-white p-3.5">
+                    <p className="m-0 text-[15px] font-bold break-words text-slate-900">{c.linea}</p>
+                    <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label={`Cómo salió ${c.nombre}`}>
+                      {COMO_SALIO.map((o) => <Pildora key={o} activa={salio === o} onClick={() => cambiar(anotarComoSalio(e, clases, c, o))}>{o}</Pildora>)}
+                    </div>
+                  </li>
+                );
+              })}
             </ul>
-            <div className="mt-2">
-              <Boton variante="secundario" onClick={() => cambiar({ planeado: [e.planeado.trim(), ...delHorario.map(lineaDe)].filter(Boolean).join('\n') })}>Copiar a «Lo planeado»</Boton>
+            <div className="mt-2.5">
+              <Boton variante="secundario" onClick={() => cambiar({ planeado: [e.planeado.trim(), ...clases.map((c) => c.linea)].filter(Boolean).join('\n') })}>Copiar las clases a «Lo que planeé»</Boton>
             </div>
           </div>
         )}
 
-        <div className="grid gap-4 lg:grid-cols-3">
-          <AreaTexto etiqueta="Lo que planeé" valor={e.planeado} onCambio={(v) => cambiar({ planeado: v })} filas={7} placeholder="Qué pensabas trabajar hoy." />
-          <AreaTexto etiqueta="Lo que hice de verdad" valor={e.hecho} onCambio={(v) => cambiar({ hecho: v })} filas={7} placeholder="Qué se trabajó realmente, cómo respondió el grupo." />
-          <AreaTexto etiqueta="Lo que quedó pendiente" valor={e.pendiente} onCambio={(v) => cambiar({ pendiente: v })} filas={7} placeholder="Lo que no llegó a hacerse o hay que retomar." />
+        <AreaTexto etiqueta="Lo que hice de verdad" valor={e.hecho} onCambio={(v) => cambiar({ hecho: v })} filas={6} placeholder="Qué se trabajó realmente, cómo respondió el grupo." />
+        <div className="grid gap-4 sm:grid-cols-2">
+          <AreaTexto etiqueta="Lo que quedó pendiente" valor={e.pendiente} onCambio={(v) => cambiar({ pendiente: v })} filas={5} placeholder="Lo que no llegó a hacerse o hay que retomar." />
+          <AreaTexto etiqueta="Lo que planeé" valor={e.planeado} onCambio={(v) => cambiar({ planeado: v })} filas={5} placeholder="Qué pensabas trabajar hoy." />
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
@@ -151,14 +164,14 @@ export function Diario({ grupoKey }: { grupoKey: string }) {
       </section>
 
       {recientes.length > 0 && (
-        <section className="space-y-2 rounded-[16px] bg-white p-5 shadow-suave">
-          <h2 className="m-0 text-[19px] font-extrabold text-slate-900">Días anteriores</h2>
+        <section className="flex min-w-0 flex-col gap-3 rounded-[16px] bg-white p-5 shadow-suave">
+          <h2 className="m-0 text-[20px] font-bold text-slate-900">Otros días</h2>
           <ul className="m-0 grid list-none gap-2 p-0">
             {recientes.map((x) => (
               <li key={x.id}>
-                <button type="button" onClick={() => irA(x.fecha)} className="flex w-full flex-wrap items-baseline gap-x-3 rounded-[14px] border-[1.5px] border-slate-200 px-3.5 py-2 text-left hover:border-blue-300">
-                  <b className="text-sm capitalize text-slate-900">{fechaCorta(x.fecha)}</b>
-                  <span className="min-w-0 flex-1 truncate text-sm text-slate-600">{(x.hecho || x.planeado).split('\n')[0] || 'Sin texto'}</span>
+                <button type="button" onClick={() => irA(x.fecha)} className="flex w-full flex-wrap items-baseline gap-x-3 rounded-[12px] border-2 border-slate-900 bg-white px-3.5 py-2.5 text-left hover:bg-slate-100">
+                  <b className="text-sm text-slate-900">{fechaCorta(x.fecha)}</b>
+                  <span className="min-w-0 flex-[1_1_8rem] truncate text-sm text-slate-600">{(x.hecho || x.planeado || x.pendiente).split('\n')[0] || 'Sin texto'}</span>
                   {x.pendiente.trim() && <span className={`text-xs font-bold ${x.pasado ? 'text-menta-700' : 'text-coral-700'}`}>{x.pasado ? 'Pendiente pasado' : 'Con pendientes'}</span>}
                 </button>
               </li>
