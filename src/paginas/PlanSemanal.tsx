@@ -424,7 +424,7 @@ export function EditorPlanSemanal() {
             <div className="mr-auto">
               <h2 className="text-[21px] font-extrabold text-slate-900">Horario para pegar en el aula</h2>
               <p className="mt-1 max-w-2xl text-sm text-slate-600">
-                Sale en una sola hoja A4 horizontal, con cada momento en su hora y un color por área. Si tu navegador no la pone horizontal, elegí «Horizontal» en las
+                Sale en una sola hoja A4 horizontal, con cada momento en su hora y un color por espacio. Si tu navegador no la pone horizontal, elegí «Horizontal» en las
                 opciones de impresión.
               </p>
             </div>

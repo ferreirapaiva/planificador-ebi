@@ -42,7 +42,7 @@ export const DocumentoSemanal = forwardRef<HTMLDivElement, { plan: PlanSemanal; 
               <thead>
                 <tr>
                   <th style={{ width: '13%' }}>Horario</th>
-                  <th style={{ width: '18%' }}>Área</th>
+                  <th style={{ width: '18%' }}>Espacio</th>
                   <th>Actividad</th>
                   <th style={{ width: '22%' }}>Materiales</th>
                 </tr>

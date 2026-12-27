@@ -33,7 +33,7 @@ export function CampoArea({ bloque, onCambio }: Props) {
   return (
     <>
       <label className="block">
-        <span className="text-sm font-bold text-slate-700">Área</span>
+        <span className="text-sm font-bold text-slate-700">Espacio</span>
         <select
           value={otra ? OTRA : (deLista?.nombre ?? '')}
           onChange={(e) => {
@@ -42,12 +42,12 @@ export function CampoArea({ bloque, onCambio }: Props) {
           }}
           className={CAMPO}
         >
-          <option value="">Elegí el área</option>
+          <option value="">Elegí el espacio</option>
           {UC_BASE.map((u) => <option key={u.id} value={u.nombre}>{u.nombre}</option>)}
-          <option value={OTRA}>Otra (la escribo yo)</option>
+          <option value={OTRA}>Otro (lo escribo yo)</option>
         </select>
       </label>
-      {otra && <input value={bloque.area} onChange={(e) => { setEscribe(true); onCambio({ ...bloque, area: e.target.value }); }} aria-label="Escribí el área" placeholder="Ej.: Educación Física" className={CAMPO} />}
+      {otra && <input value={bloque.area} onChange={(e) => { setEscribe(true); onCambio({ ...bloque, area: e.target.value }); }} aria-label="Escribí el espacio" placeholder="Ej.: Educación Física" className={CAMPO} />}
     </>
   );
 }

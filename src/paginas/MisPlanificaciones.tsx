@@ -259,12 +259,12 @@ export function MisPlanificaciones() {
               type="search"
               value={texto}
               onChange={(e) => setTexto(e.target.value)}
-              placeholder="Buscar por título, área, grupo o clase…"
+              placeholder="Buscar por título, espacio, grupo o clase…"
               aria-label="Buscar en mis planificaciones"
               className={`min-w-0 flex-[2] basis-60 ${CLASE_SELECT}`}
             />
-            <select value={area} onChange={(e) => setArea(e.target.value)} aria-label="Área" className={`min-w-0 flex-1 basis-36 ${CLASE_SELECT}`}>
-              <option value="">Todas las áreas</option>
+            <select value={area} onChange={(e) => setArea(e.target.value)} aria-label="Espacio" className={`min-w-0 flex-1 basis-48 ${CLASE_SELECT}`}>
+              <option value="">Todos los espacios</option>
               {[...new Set(UC_BASE.map((u) => u.nombre))].map((n) => <option key={n} value={n}>{n}</option>)}
             </select>
             <select value={fecha} onChange={(e) => setFecha(e.target.value)} aria-label="Fecha" className={`min-w-0 flex-1 basis-36 ${CLASE_SELECT}`}>

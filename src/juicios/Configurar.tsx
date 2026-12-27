@@ -27,7 +27,7 @@ export function Configurar({ inicial, nuevo, onGuardar, onCancelar, onEliminar }
       <section className={TARJETA}>
         <h2 className={TITULO}>Tipo de juicio y mensaje final</h2>
         <div className="flex flex-wrap gap-2" role="group" aria-label="Tipo de juicio">
-          <Pildora activa={p.tipo === 'durante'} onClick={() => set({ tipo: 'durante' })}>Durante el año: recorre las áreas</Pildora>
+          <Pildora activa={p.tipo === 'durante'} onClick={() => set({ tipo: 'durante' })}>Durante el año: recorre los espacios</Pildora>
           <Pildora activa={p.tipo === 'cierre'} onClick={() => set({ tipo: 'cierre' })}>Cierre de año: más breve, resume el recorrido</Pildora>
         </div>
         <div className="flex flex-wrap items-end gap-3">

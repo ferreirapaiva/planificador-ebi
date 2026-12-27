@@ -66,7 +66,7 @@ function Anual({ plan }: { plan: PlanAnual }) {
                   </span>
                 );
               })}
-              {areas.length > 4 && <span className="px-2 text-[13px] font-semibold text-slate-700">y {areas.length - 4} {areas.length === 5 ? 'área' : 'áreas'} más</span>}
+              {areas.length > 4 && <span className="px-2 text-[13px] font-semibold text-slate-700">y {areas.length - 4} {areas.length === 5 ? 'espacio' : 'espacios'} más</span>}
               {areas.length === 0 && <span className="rounded-[10px] border-2 border-dashed border-slate-400 p-2 text-[13px] font-semibold text-slate-600">Sin temas</span>}
             </li>
           );
