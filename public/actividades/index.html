@@ -1823,6 +1823,7 @@ function selectActivity(id){
   $('actNombre').textContent=nombreActividad(id); $('actDesc').textContent=DESC[id]||'';
   $('regenTxt').textContent = ['sopaN','sopaL','crucigrama','unir','completar','vf','ordenar'].includes(id) ? 'Mezclar de nuevo' : 'Cambiar los ejercicios';
   if (typeof syncNivelUI==='function') syncNivelUI();
+  syncAlumnosUI();
 }
 let taT;
 /* Lista de alumnos del grupo elegido en la app (se carga una vez en «Mis grupos»). */
@@ -4362,7 +4363,7 @@ function bloqueAMedida(o,x,w,isKey,alto){
   return mejor;
 }
 function layoutBlocks(d, isKey){
-  if (d.ap && !(isKey && d.keyItems)) return d.items.map((it,p)=>{ const els=[]; header(els,isKey,p+1,d.items.length); BLOCKS.ap.draw(els,it,p,M,headerTop(isKey),W-2*M,isKey); return els; });
+  if (d.ap && !(isKey && d.keyItems)) return d.items.map((it,p)=>{ const els=[]; header(els,isKey,p+1,d.items.length); BLOCKS[it.type].draw(els,it,p,M,headerTop(isKey),W-2*M,isKey); return els; });
   const ITEMS=(isKey && d.keyItems) ? d.keyItems : d.items;
   const startY=headerTop(isKey), endY=contentEnd(), cols=W>=160?(d.cols||1):((d.cols||1)>1 && ITEMS.some(it=>(it.type==='fill'||it.type==='reloj') && !it.full) ? 2 : 1), cw=(W-2*M-(cols-1)*8)/cols, fullW=W-2*M;
   const rows=[]; let curRow=[];
@@ -4487,6 +4488,7 @@ function toSVG(pg){
   out.push('</svg>'); return out.join('');
 }
 function describeData(act, d){
+  if (act==='etiquetasArte'){ const n=d.items.flatMap(i=>i.nombres).length; return n+' etiquetas'; }
   if (d.ap) return d.items.length===1 ? 'Material listo' : d.items.length+' materiales distintos';
   if (d.kind==='ops') return d.list.length+' ejercicios';
   if (d.kind==='sopa') return d.items.length+(act==='sopaL'?' palabras':' números')+' para buscar';
@@ -4645,7 +4647,7 @@ function regenerate(){
     state.versionLabels=null;
   }
   state.data = state.variants[0];
-  $('regen').hidden = state.activity==='comprension' && P.sel.fuente==='propio';
+  $('regen').hidden = state.activity==='etiquetasArte' || (state.activity==='comprension' && P.sel.fuente==='propio');
   fitOver=false; renderPreview(); save();
   if (state.data.warn) flash(state.data.warn,'err');
   else if (fitOver) flash('Son muchas secciones: no entran en una hoja ni achicando. Se imprime en más hojas; probá con menos secciones o ejercicios.','err');
@@ -6079,7 +6081,7 @@ $('download').onclick=()=>{ registrarHistorial(); doDownload([snapshot()], cur()
 
 /* ---------- Hojas con los nombres de los alumnos, una por alumno ---------- */
 function syncAlumnosUI(){
-  const n=LISTA.nombres.length; $('alumnosRow').hidden=!n;
+  const n=LISTA.nombres.length; $('alumnosRow').hidden=!n || state.activity==='etiquetasArte';
   if (n) $('dlAlumnosTxt').textContent=`Una hoja por alumno (${n})`;
 }
 $('dlAlumnos').onclick=()=>{
@@ -7520,7 +7522,7 @@ const MATERIAS=[
   ['ciencias','Ciencias',{ 'Naturaleza':'esquemas animales ciclos cadenas experimento', 'Historia y geografía':'orientacion lineas mapas mapasUY' }],
   ['juegos','Juegos y repaso',{ 'Con palabras':'sopaL crucigrama ahorcado ordenar', 'Con números':'pintarNum sopaN logica', 'Repasar cualquier tema':'unir completar vf', 'Jugar en grupo':'bingo tarjetas juegos' }],
   ['evaluar','Evaluar',{ 'Hojas de evaluación':'diagnostica evaluacion tickets misPreguntas', 'Para corregir y valorar':'rubrica autoeval' }],
-  ['aula','Mi aula',{ 'Organizar':'planilla registro hojaEscuela', 'Familias y cartelera':'notas diploma carteles' }],
+  ['aula','Mi aula',{ 'Organizar':'planilla registro hojaEscuela', 'Familias y cartelera':'notas diploma carteles etiquetasArte' }],
 ];
 const NOMBRE_CORTO={ multiplos:'Múltiplos y divisores', enteros:'Enteros y recta numérica', plano:'Plano y simetría', volumen:'Áreas y volumen', probabilidad:'Probabilidad y promedio', uruguay:'Problemas de Uruguay', vocabulario:'Sinónimos y antónimos', puntuacion:'Signos y mayúsculas', misPreguntas:'Mis preguntas', rubrica:'Rúbrica o lista de cotejo', planilla:'Planilla de tareas', juegos:'Memoria, dominó y más', hojaEscuela:'Hoja con encabezado', autoeval:'Autoevaluación', notas:'Notas para familias', lecturaIni:'Leer con dibujos', experimento:'Experimentos', animales:'Clasificar animales', mapasUY:'Ríos y cuchillas', porcentajes:'Porcentajes', logica:'Cuadrados mágicos', nombrarDib:'Escribí lo que ves' };
 { const todas=new Map(CATALOG.flatMap(a=>a.items).map(i=>[i.id,i]));
@@ -7528,6 +7530,40 @@ const NOMBRE_CORTO={ multiplos:'Múltiplos y divisores', enteros:'Enteros y rect
     const it=todas.get(x); todas.delete(x); return it && { ...it, name:NOMBRE_CORTO[x]||it.name, tema }; })).filter(Boolean) }));
   todas.forEach(it=>nuevo[nuevo.length-1].items.push({ ...it, tema:'Otras' }));
   CATALOG.splice(0,CATALOG.length,...nuevo); }
+/* ---------- Etiquetas para obras de arte: 20 por hoja, una por alumno ---------- */
+CATALOG.find(a=>a.id==='aula').items.some(i=>i.id==='etiquetasArte') || CATALOG.find(a=>a.id==='aula').items.push({ id:'etiquetasArte', name:'Etiquetas para obras de arte', tema:'Familias y cartelera', ready:true });
+ACTIVITIES.etiquetasArte={ title:'Etiquetas para obras de arte', consigna:'', single:true, cols:1, count:{ label:'Etiquetas (si no cargás nombres)', options:[20,40], def:20 }, groups:[
+  { id:'obra', label:'Nombre de la obra', type:'texto', rows:2, def:'', placeholder:'Ej.: El jardín de mi casa' },
+  { id:'numero', label:'Número de arte', type:'texto', rows:1, def:'', placeholder:'Ej.: 1', help:'Si lo dejás vacío, queda una línea para escribirlo.' },
+  { id:'fecha', label:'Fecha', type:'texto', rows:1, def:'', placeholder:'Ej.: 12 de mayo', help:'Si la dejás vacía, queda una línea para escribirla.' },
+  { id:'nombres', label:'Nombres (uno por renglón)', type:'texto', rows:8, def:'' },
+  { id:'sobran', label:'Si sobran lugares en la hoja', type:'single', options:[{v:'blanco',t:'Etiquetas sin nombre'},{v:'nada',t:'Dejar vacío'}], def:'blanco' },
+] };
+DESC.etiquetasArte='Veinte etiquetas por hoja con el nombre de la obra, la fecha y cada alumno, para recortar y pegar.';
+GEN.etiquetasArte=(sel,count)=>{
+  const uno=s=>String(s||'').replace(/\s+/g,' ').trim(), nombres=String(sel.nombres||'').split('\n').map(uno).filter(Boolean);
+  const lista=nombres.length ? [...nombres] : Array(count).fill('');
+  if (sel.sobran!=='nada') while (lista.length%20) lista.push('');
+  const items=[]; for (let i=0;i<lista.length;i+=20) items.push({ type:'etiquetas', full:true, obra:uno(sel.obra), numero:uno(sel.numero), fecha:uno(sel.fecha), nombres:lista.slice(i,i+20) });
+  return { kind:'blocks', ap:true, limpia:true, sinTitulo:true, sinRespuestas:true, cols:1, items, keyItems:SIN_RESP };
+};
+BLOCKS.etiquetas={ full:true, h:()=>areaAvail(false),
+  draw(els,it,idx,x,y,w){
+    const cw=w/2, ch=(contentEnd()-y)/10, cabe=(s,str,max,b)=>Math.min(s, s*max/Math.max(.1,measure(str,s,b)));
+    const txt=(str,px,py,s,o={})=>els.push({t:'text', x:px, y:py, s:cabe(s,str,o.max||cw-6,o.b), str, b:o.b, a:o.a||'center'});
+    const raya=(x1,x2,py)=>els.push({t:'line', x1, y1:py, x2, y2:py, w:.3, c:'#555'});
+    it.nombres.forEach((n,i)=>{
+      const px=x+(i%2)*cw, py=y+Math.floor(i/2)*ch, cx=px+cw/2;
+      [[px,py,px+cw,py],[px,py+ch,px+cw,py+ch],[px,py,px,py+ch],[px+cw,py,px+cw,py+ch]].forEach(([x1,y1,x2,y2])=>els.push({t:'line', x1, y1, x2, y2, w:.25, c:'#777', dash:true}));
+      if (it.obra){ let ls=wrapText(it.obra,12,cw-7); if (ls.length>2) ls=[ls[0],ls.slice(1).join(' ')];
+        ls.forEach((l,j)=>txt(l,cx,py+(ls.length>1 ? ch*.22+j*4.4 : ch*.3),ls.length>1?11:13,{b:true})); }
+      else { txt('Obra:',px+4,py+ch*.3,10,{a:'left'}); raya(px+16,px+cw-4,py+ch*.3+.8); }
+      if (n) txt(n,cx,py+ch*.63,12); else { txt('Nombre:',px+4,py+ch*.63,10,{a:'left'}); raya(px+20,px+cw-4,py+ch*.63+.8); }
+      const by=py+ch*.88;
+      txt('Arte n.º '+it.numero,px+4,by,9,{a:'left',max:cw*.42}); if (!it.numero) raya(px+19,px+32,by+.8);
+      if (it.fecha) txt('Fecha: '+it.fecha,px+cw-4,by,9,{a:'right',max:cw*.5}); else { txt('Fecha:',px+cw*.52,by,9,{a:'left'}); raya(px+cw*.52+12,px+cw-4,by+.8); }
+    });
+  } };
 APOYOS.registrar();   // el menú «Apoyos» va al final, con sus propias hojas
 
 /* En qué grados tiene sentido cada actividad (las demás se ocultan al elegir un grado). */

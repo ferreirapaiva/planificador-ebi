@@ -117,6 +117,7 @@ const SECCIONES: Seccion[] = [
       'En «Apoyos» hay materiales para estudiantes con dificultades en el aprendizaje: hojas de atención, funciones ejecutivas, memoria, motricidad, lenguaje y emociones, y materiales para recortar y plastificar, con pictogramas.',
       'En «Apoyos» podés filtrar por lo que querés trabajar (atención, memoria, planificar, lenguaje y más) y elegir cómo sale la hoja: menos ejercicios, letra grande, recuadros, ejemplo resuelto. Los ajustes se aplican a todas las hojas hasta que los quites.',
       'Los pictogramas son de ARASAAC (autor: Sergio Palao, propiedad del Gobierno de Aragón, licencia CC BY-NC-SA). Son de uso gratuito: las hojas que los llevan no se pueden vender.',
+      'En «Mi aula», «Etiquetas para obras de arte» saca 20 por hoja con el nombre de la obra, el número, la fecha y cada alumno de tu lista, para recortar y pegar.',
       '«Mi cuadernillo» junta varias hojas en un solo PDF, seguidas o una para cada día de la semana. En «Mis hojas» quedan las que guardaste y las que ya descargaste.',
     ],
     enlaces: [{ to: '/actividades', texto: 'Hojas de actividades' }],
