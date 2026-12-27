@@ -43,7 +43,7 @@ export function PasoDatos({ plan, cambiar }: PropsPaso) {
       </section>
 
       <section>
-        <h3 className="mb-2 font-semibold text-slate-900">Grado</h3>
+        <h3 className="mb-2 text-[20px] font-bold text-slate-900">Grado</h3>
         <SelectorGrado grados={plan.grados} onCambio={(grados) => cambiar({ grados, ucIds: ucIdsParaGrados(plan.ucIds, grados) })} />
         {multigrado && (
           <p className="mt-2 text-sm text-slate-600">En los pasos siguientes vas a elegir criterios y contenidos de cada grado por separado.</p>
@@ -51,12 +51,12 @@ export function PasoDatos({ plan, cambiar }: PropsPaso) {
       </section>
 
       <section>
-        <h3 className="mb-1 font-semibold text-slate-900">Unidades curriculares</h3>
+        <h3 className="mb-1 text-[20px] font-bold text-slate-900">Unidades curriculares</h3>
         <p className="mb-3 text-sm text-slate-600">Podés elegir varias para una propuesta interdisciplinaria.</p>
         <div className="space-y-4">
           {ESPACIOS.map((esp) => (
             <div key={esp.nombre}>
-              <p className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-slate-500">
+              <p className="mb-2 flex items-center gap-2 text-sm font-bold text-slate-700">
                 <span className={`h-2.5 w-2.5 rounded-full ${esp.color}`} aria-hidden /> {esp.nombre}
               </p>
               <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">

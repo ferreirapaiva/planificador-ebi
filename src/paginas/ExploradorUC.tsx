@@ -38,7 +38,7 @@ function Chip({ activo, onClick, children, title }: { activo: boolean; onClick: 
       aria-pressed={activo}
       onClick={onClick}
       className={`rounded-full border px-3 py-1 text-sm font-medium transition ${
-        activo ? 'border-blue-600 bg-blue-600 text-white' : 'border-slate-300 bg-white text-slate-700 hover:border-blue-400'
+        activo ? 'border-slate-900 bg-sol text-tinta' : 'border-slate-900 bg-white text-slate-900 hover:bg-slate-100'
       }`}
     >
       {children}
@@ -53,7 +53,7 @@ function ListaContenidos({ items, uc }: { items: Contenido[]; uc: UnidadCurricul
         <li key={c.id}>
           {c.texto} {c.ceVinculadas && <EtiquetasCE ces={c.ceVinculadas} uc={uc} />}
           {c.profundizacion && (
-            <p className="text-sm text-emerald-800">
+            <p className="text-sm text-slate-600">
               <span className="font-medium">Para profundizar:</span> {c.profundizacion.join(' · ')}
             </p>
           )}
@@ -102,7 +102,7 @@ function PanelGrado({ uc, grado, f }: { uc: UnidadCurricular; grado: GradoUC; f:
           {bloques.map((b) => (
             <article
               key={b.id}
-              className={`rounded-xl border p-4 ${b.transversal ? 'border-dashed border-slate-300 bg-slate-50' : 'border-slate-200 bg-white'}`}
+              className={`rounded-[14px] border-2 p-4 ${b.transversal ? 'border-dashed border-slate-900 bg-slate-50' : 'border-slate-900 bg-white'}`}
             >
               <div className="mb-2 flex flex-wrap items-center gap-2">
                 <h4 className="font-semibold uppercase tracking-wide text-slate-800">{b.titulo}</h4>
@@ -110,7 +110,7 @@ function PanelGrado({ uc, grado, f }: { uc: UnidadCurricular; grado: GradoUC; f:
                 {b.contenidoEstructurante && b.contenidoEstructurante !== b.titulo && (
                   <span className="rounded bg-slate-100 px-2 py-0.5 text-xs text-slate-600">{b.contenidoEstructurante}</span>
                 )}
-                {b.transversal && <span className="rounded bg-amber-100 px-2 py-0.5 text-xs text-amber-800">Transversal</span>}
+                {b.transversal && <span className="rounded-[6px] bg-lila px-2 py-0.5 text-xs font-bold text-tinta">Transversal</span>}
                 {b.ceVinculadas.length > 0 && (
                   <span className="ml-auto">
                     <EtiquetasCE ces={b.ceVinculadas} uc={uc} />
@@ -185,7 +185,7 @@ function Explorador({ ucId }: { ucId?: string }) {
       </header>
 
       {!uc.revisado && (
-        <div role="note" className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
+        <div role="note" className="rounded-[14px] bg-amarillo-50 p-4 text-sm text-amarillo-800">
           <strong>Programa en revisión.</strong> Los datos se cargaron desde el PDF y falta compararlos con el original.
           {uc.notasRevision.length > 0 && (
             <ul className="ml-5 mt-1 list-disc">
@@ -233,7 +233,7 @@ function Explorador({ ucId }: { ucId?: string }) {
             onChange={(e) => setF({ ...f, texto: e.target.value })}
             placeholder="Buscar (ej.: fracciones, ángulo…)"
             aria-label="Buscar en el programa"
-            className="ml-auto min-w-56 flex-1 rounded-lg border border-slate-300 px-3 py-1.5 text-sm sm:flex-none"
+            className="ml-auto min-w-56 flex-1 min-h-11 rounded-[12px] border-[1.5px] border-slate-900 bg-white px-3.5 text-[15px] sm:flex-none"
           />
         </div>
         {uc.ejes.length > 0 && (

@@ -12,18 +12,18 @@ function ResumenMeses({ plan }: PropsAnual) {
   const porMes = (m: number) => Object.entries(plan.distribucion).filter(([id, meses]) => meses.includes(m) && buscarContenido(id)).length;
   return (
     <div className="overflow-x-auto">
-      <div className="grid min-w-[720px] grid-cols-10 gap-1.5">
+      <div className="grid min-w-[1060px] grid-cols-10 gap-1.5">
         {MESES_LECTIVOS.map((m) => {
           const efem = efemeridesDelMes(plan.calendario, m);
           const periodos = periodosDelMes(plan.calendario, plan.anio, m);
           const n = porMes(m);
           return (
-            <div key={m} className="rounded-lg border border-slate-200 bg-white p-2 text-xs">
+            <div key={m} className="rounded-[12px] border-2 border-slate-900 bg-white p-2 text-xs">
               <p className="font-semibold text-slate-900">{NOMBRE_MES[m]}</p>
               <p className="text-slate-500">≈ {diasDeClase(plan.calendario, plan.anio, m)} días de clase</p>
               <p className={`mt-1 font-medium ${n ? 'text-blue-700' : 'text-slate-400'}`}>{n} contenido{n === 1 ? '' : 's'}</p>
               {periodos.map((p) => (
-                <p key={p.id} className="mt-1 rounded bg-amber-50 px-1 text-amber-800">{p.nombre}</p>
+                <p key={p.id} className="mt-1 rounded bg-sol px-1 text-tinta">{p.nombre}</p>
               ))}
               {efem.length > 0 && (
                 <p className="mt-1 text-slate-500" title={efem.map((e) => `${e.fecha.slice(8)}: ${e.nombre}`).join('\n')}>
@@ -74,7 +74,7 @@ function ListaDistribucion({ plan, cambiar, combinacion }: PropsAnual & { combin
     <div className="space-y-4">
       <p className="text-sm text-slate-600">
         {total.length - sinMes} de {total.length} contenidos ubicados en el año
-        {sinMes > 0 && <span className="text-amber-700"> · faltan {sinMes}</span>}
+        {sinMes > 0 && <span className="text-amarillo-800"> · faltan {sinMes}</span>}
       </p>
       {g.bloques.map((b) => {
         const ids = b.contenidos.map((c) => c.id);
@@ -83,14 +83,14 @@ function ListaDistribucion({ plan, cambiar, combinacion }: PropsAnual & { combin
             <div className="flex flex-wrap items-center gap-2 border-b border-slate-100 p-3">
               <p className="mr-auto text-sm font-semibold uppercase tracking-wide text-slate-700">
                 {b.titulo}
-                {b.transversal && <span className="ml-2 rounded bg-amber-100 px-1.5 text-[10px] text-amber-800">transversal</span>}
+                {b.transversal && <span className="ml-2 rounded bg-lila px-1.5 text-[12px] text-tinta">transversal</span>}
               </p>
               <label className="text-xs text-slate-500">
                 Todo el bloque en{' '}
                 <select
                   value=""
                   onChange={(e) => e.target.value && setMeses(ids, e.target.value === 'todo' ? MESES_LECTIVOS : [Number(e.target.value)])}
-                  className="rounded border border-slate-300 bg-white px-1 py-0.5 text-xs"
+                  className="min-h-9 rounded-[10px] border-[1.5px] border-slate-900 bg-white px-1.5 text-[13px]"
                 >
                   <option value="">elegir…</option>
                   {MESES_LECTIVOS.map((m) => (

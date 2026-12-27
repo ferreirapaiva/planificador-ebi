@@ -17,7 +17,7 @@ function Detalle({ c }: { c: Contenido }) {
           ))}
         </ul>
       )}
-      {c.profundizacion && <span className="mt-1 block text-xs text-emerald-800">Para profundizar: {c.profundizacion.join(' · ')}</span>}
+      {c.profundizacion && <span className="mt-1 block text-[13px] text-slate-600">Para profundizar: {c.profundizacion.join(' · ')}</span>}
     </>
   );
 }
@@ -53,7 +53,7 @@ function ListaContenidos({
       )}
       {g.bloques.map((b) => (
         <div key={b.id}>
-          <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">
+          <p className="mb-2 text-[17px] font-bold text-slate-900">
             {b.titulo}
             {b.transversal && ' · transversal'}
           </p>
@@ -62,10 +62,10 @@ function ListaContenidos({
               const sug = sugeridos.has(c.id);
               return (
                 <TarjetaCasilla key={c.id} marcada={plan.contenidos.includes(c.id)} destacada={sug} onCambio={(v) => cambiar({ contenidos: alternar(plan.contenidos, c.id, v) })}>
-                  {sug && <span className="mr-1 rounded bg-emerald-600 px-1.5 py-0.5 text-[10px] font-bold uppercase text-white">Sugerido</span>}
+                  {sug && <span className="mr-1.5 rounded-[6px] bg-pasto px-1.5 py-0.5 text-[12px] font-bold text-tinta">Sugerido</span>}
                   {c.texto}
                   {meses.has(c.id) && (
-                    <span className="ml-1 whitespace-nowrap rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-medium text-amber-800" title="Según tu plan anual">
+                    <span className="ml-1.5 whitespace-nowrap rounded-[6px] bg-durazno px-1.5 py-0.5 text-[12px] font-bold text-tinta" title="Según tu plan anual">
                       <Icono nombre="calendario" tamano={11} className="mr-0.5 inline align-[-1px]" />{[...meses.get(c.id)!].sort((a, b) => a - b).map((m) => NOMBRE_MES[m].slice(0, 3)).join(', ')}
                     </span>
                   )}

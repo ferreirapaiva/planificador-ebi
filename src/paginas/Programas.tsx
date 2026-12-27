@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ESPACIOS, PROGRAMAS, TRAMOS, UC_BASE, idUC } from '../datos/programas';
 import { Pildora } from '../componentes/ui';
+import { colorDeClase } from '../semana/colores';
 
 const CLAVE_TRAMO = 'programas-tramo';
 const tramoGuardado = () => {
@@ -38,22 +39,22 @@ export function Programas() {
       </div>
       {ESPACIOS.map((esp) => (
         <section key={esp.nombre}>
-          <h2 className="mb-2 flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-slate-500">
-            <span className={`h-3 w-3 rounded-full ${esp.color}`} aria-hidden /> Espacio {esp.nombre}
+          <h2 className="mb-3 text-[20px] font-bold text-slate-900">
+            {esp.nombre}
           </h2>
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
             {UC_BASE.filter((u) => u.espacio === esp.nombre).map((u) => {
               const id = idUC(u.id, tramo);
               const cargada = PROGRAMAS.find((p) => p.id === id);
               return cargada ? (
-                <Link key={id} to={`/programas/${id}`} className={`rounded-[16px] border p-4 font-bold transition hover:-translate-y-0.5 hover:shadow-suave ${esp.suave}`}>
+                <Link key={id} to={`/programas/${id}`} className={`flex min-h-[104px] flex-col justify-between gap-2 rounded-[14px] border-2 border-slate-900 p-4 text-[17px] leading-tight font-bold break-words transition-transform hover:-translate-y-0.5 ${colorDeClase({ area: u.nombre, actividad: '' })}`}>
                   {u.nombre}
-                  <span className="mt-1 block text-xs font-normal opacity-75">
+                  <span className="block text-[13px] font-semibold">
                     {cargada.grados.map((g) => `${g.grado}.º`).join(' y ')} · {cargada.revisado ? 'revisado' : 'en revisión'}
                   </span>
                 </Link>
               ) : (
-                <div key={id} className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-slate-400" aria-disabled>
+                <div key={id} className="rounded-[14px] border-2 border-dashed border-slate-400 p-4 text-slate-500" aria-disabled>
                   {u.nombre}
                   <span className="mt-1 block text-xs">Pendiente de carga</span>
                 </div>

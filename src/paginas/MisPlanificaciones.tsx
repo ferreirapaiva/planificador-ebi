@@ -63,7 +63,7 @@ function Tarjeta({ p }: { p: Planificacion }) {
   return (
     <article className="flex flex-col rounded-[16px] bg-white p-5 shadow-suave">
       <p className="m-0 flex items-center gap-2 text-[11px] font-extrabold tracking-[0.08em] text-blue-600 uppercase">
-        <span className="flex h-8 w-8 items-center justify-center rounded-[10px] bg-blue-100 text-blue-700">
+        <span className="flex h-8 w-8 items-center justify-center rounded-[10px] bg-cielo text-tinta">
           <Icono nombre={TIPOS[p.tipo].icono} tamano={18} />
         </span>
         {TIPOS[p.tipo].nombre} · {p.grados.map((g) => `${g}.º`).join(' y ')}
@@ -101,9 +101,9 @@ function TarjetaAnual({ p }: { p: PlanAnual }) {
   const [reutilizando, setReutilizando] = useState(false);
   const ubicados = Object.values(p.distribucion).filter((m) => m.length).length;
   return (
-    <article className="flex flex-col rounded-[16px] bg-gradient-to-br from-blue-100 to-coral-50 p-5">
-      <p className="m-0 flex items-center gap-2 text-[11px] font-extrabold tracking-[0.08em] text-coral-700 uppercase">
-        <span className="flex h-8 w-8 items-center justify-center rounded-[10px] bg-white text-coral-700">
+    <article className="flex flex-col rounded-[16px] bg-white p-5 shadow-suave">
+      <p className="m-0 flex items-center gap-2 text-[11px] font-extrabold tracking-[0.08em] text-blue-600 uppercase">
+        <span className="flex h-8 w-8 items-center justify-center rounded-[10px] bg-durazno text-tinta">
           <Icono nombre="calendario" tamano={18} />
         </span>
         Plan anual · {p.grados.map((g) => `${g}.º`).join(' y ')}
@@ -242,7 +242,7 @@ export function MisPlanificaciones() {
       <div className="flex flex-wrap items-center gap-3">
         <h1 className="mr-auto text-[32px] leading-[1.1] font-bold tracking-tight sm:text-[40px] text-slate-900">Mis planificaciones</h1>
         {activo && (
-          <span className="inline-flex items-center gap-2 rounded-full bg-blue-100 px-3.5 py-1.5 text-sm font-extrabold text-blue-800">
+          <span className="inline-flex items-center gap-2 rounded-[12px] border-2 border-slate-900 px-3.5 py-1.5 text-sm font-bold text-slate-900">
             Grupo: {activo.nombre}
             <button type="button" onClick={() => elegir(null)} className="rounded-full px-1.5 text-blue-700 underline hover:text-blue-900">ver todos</button>
           </span>
@@ -290,7 +290,7 @@ export function MisPlanificaciones() {
         <section className="space-y-3">
           <h2 className="text-[21px] font-extrabold text-slate-900">Unidades, proyectos y secuencias</h2>
           {didacticas.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center">
+            <div className="rounded-[14px] border-2 border-dashed border-slate-900 bg-white p-8 text-center">
               <p className="text-[19px] font-extrabold text-slate-900">Todavía no tenés planificaciones{activo ? ` para ${activo.nombre}` : ''}</p>
               <p className="mt-1 text-slate-600">Creá la primera: el asistente te guía paso a paso desde los criterios de logro del programa.</p>
               <Link to="/nueva" className="mt-4 inline-flex min-h-11 items-center rounded-[12px] bg-blue-600 px-5 text-sm font-extrabold text-white hover:bg-blue-700">Empezar</Link>

@@ -27,7 +27,7 @@ function Barra({ etiqueta, n, total, color }: { etiqueta: string; n: number; tot
 const Semaforo = ({ estado }: { estado: 'verde' | 'amarillo' | 'gris' }) => (
   <span
     aria-hidden
-    className={`mt-1.5 inline-block h-2.5 w-2.5 shrink-0 rounded-full ${estado === 'verde' ? 'bg-emerald-500' : estado === 'amarillo' ? 'bg-amber-400' : 'bg-slate-300'}`}
+    className={`mt-1.5 inline-block h-2.5 w-2.5 shrink-0 rounded-full ${estado === 'verde' ? 'bg-menta-500' : estado === 'amarillo' ? 'bg-amarillo-400' : 'bg-slate-300'}`}
   />
 );
 
@@ -47,8 +47,8 @@ function TarjetaUC({ c, soloPendientes, multigrado }: { c: CoberturaUC; soloPend
         {multigrado && <span className="text-sm font-normal text-slate-500">· {c.grado}.º</span>}
       </h4>
       <div className="space-y-2">
-        <Barra etiqueta="Contenidos ubicados en el año" n={ubicados} total={contenidos.length} color="bg-amber-400" />
-        <Barra etiqueta="Contenidos planificados en detalle" n={detallados} total={contenidos.length} color="bg-emerald-500" />
+        <Barra etiqueta="Contenidos ubicados en el año" n={ubicados} total={contenidos.length} color="bg-amarillo-400" />
+        <Barra etiqueta="Contenidos planificados en detalle" n={detallados} total={contenidos.length} color="bg-menta-500" />
         <Barra etiqueta="Criterios de logro trabajados" n={criteriosTrabajados} total={c.criterios.length} color="bg-blue-500" />
       </div>
       <button type="button" onClick={() => setAbierta(!abierta)} aria-expanded={abierta} className="mt-3 text-sm font-medium text-blue-700 hover:underline">
@@ -104,8 +104,8 @@ export function PasoCobertura({ plan }: PropsAnual) {
         <span className="ml-2 inline-flex items-center gap-1"><Semaforo estado="gris" /> sin planificar</span>
       </Aviso>
       <div className="grid gap-3 rounded-[16px] border-[1.5px] border-slate-900 bg-white p-4 sm:grid-cols-3">
-        <Barra etiqueta="Contenidos ubicados en el año" n={contenidos.filter((x) => x.meses.length).length} total={contenidos.length} color="bg-amber-400" />
-        <Barra etiqueta="Contenidos planificados en detalle" n={contenidos.filter((x) => x.en.length).length} total={contenidos.length} color="bg-emerald-500" />
+        <Barra etiqueta="Contenidos ubicados en el año" n={contenidos.filter((x) => x.meses.length).length} total={contenidos.length} color="bg-amarillo-400" />
+        <Barra etiqueta="Contenidos planificados en detalle" n={contenidos.filter((x) => x.en.length).length} total={contenidos.length} color="bg-menta-500" />
         <Barra etiqueta="Criterios de logro trabajados" n={criterios.filter((x) => x.en.length).length} total={criterios.length} color="bg-blue-500" />
       </div>
       <div className="flex flex-wrap items-center gap-2">

@@ -68,7 +68,7 @@ export function TarjetaCasilla({
         marcada
           ? 'border-2 border-slate-900 bg-sol'
           : destacada
-            ? 'border-[1.5px] border-menta-500/60 bg-menta-50 hover:border-menta-500'
+            ? 'border-[1.5px] border-slate-900 bg-menta-50 hover:border-blue-300'
             : 'border-[1.5px] border-slate-900 bg-white hover:border-blue-300'
       }`}
     >

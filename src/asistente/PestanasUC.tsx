@@ -1,7 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import type { UnidadCurricular } from '../datos/esquema';
 import { buscarUC, claveUCGrado } from '../datos/consultas';
-import { colorEspacio } from '../datos/programas';
 
 export type Combinacion = { uc: UnidadCurricular; grado: number; clave: string };
 
@@ -27,7 +26,7 @@ export function PestanasUC({
   return (
     <div>
       {combinaciones.length > 1 && (
-        <div role="tablist" className="mb-4 flex flex-wrap gap-2 border-b border-slate-200 pb-3">
+        <div role="tablist" className="mb-5 flex flex-wrap gap-2">
           {combinaciones.map((c) => {
             const n = contar(c);
             return (
@@ -37,14 +36,13 @@ export function PestanasUC({
                 type="button"
                 aria-selected={c.clave === actual.clave}
                 onClick={() => setActiva(c.clave)}
-                className={`flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium ${
-                  c.clave === actual.clave ? 'bg-slate-900 text-white' : 'bg-white text-slate-700 ring-1 ring-slate-200 hover:bg-slate-50'
+                className={`flex min-h-11 items-center gap-2 rounded-[12px] border-2 border-slate-900 px-3.5 text-left text-[15px] font-bold ${
+                  c.clave === actual.clave ? 'bg-sol text-tinta' : 'bg-white text-slate-900 hover:bg-slate-100'
                 }`}
               >
-                <span className={`h-2 w-2 rounded-full ${colorEspacio(c.uc.espacio).color}`} aria-hidden />
                 {c.uc.nombre}
                 {grados.length > 1 && ` · ${c.grado}.º`}
-                {n > 0 && <span className="rounded-full bg-blue-500 px-1.5 text-xs text-white">{n}</span>}
+                {n > 0 && <span className="rounded-full bg-tinta px-2 text-xs leading-5 text-[#ffffff]">{n}</span>}
               </button>
             );
           })}
