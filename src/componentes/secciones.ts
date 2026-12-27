@@ -4,8 +4,9 @@ export type Seccion = { to: string; etiqueta: string; icono: NombreIcono; activa
 export type Zona = { id: 'semana' | 'material' | 'grupo' | 'planificar' | 'app'; titulo: string; icono: NombreIcono; to: string; secciones: Seccion[] };
 
 const empieza = (...inicios: string[]) => (ruta: string) => inicios.some((i) => ruta === i || ruta.startsWith(`${i}/`));
-/** La entrada a «Grupo»: ahí las secciones están como tarjetas y no hace falta repetirlas arriba. */
-export const esMiGrupo = (ruta: string, ver: string | null) => ruta === '/clase' && !ver;
+const esMiGrupo = (ruta: string, ver: string | null) => ruta === '/clase' && !ver;
+/** En la entrada de cada zona las secciones ya están como tarjetas: no hace falta repetirlas arriba. */
+export const esEntrada = (ruta: string, ver: string | null) => esMiGrupo(ruta, ver) || ruta === '/nueva';
 /** Las secciones de «Mi grupo» (ruta /clase), cada una con su lugar en el menú. */
 const deClase = (id: string, etiqueta: string, icono: NombreIcono, buscar: string): Seccion => ({
   to: `/clase?ver=${id}`,
@@ -46,7 +47,7 @@ export const ZONAS: Zona[] = [
     icono: 'libro',
     to: '/nueva',
     secciones: [
-      { to: '/nueva', etiqueta: 'Nueva planificación', icono: 'nueva', activa: empieza('/nueva', '/planificacion', '/nuevo-plan-semanal'), buscar: 'crear unidad proyecto secuencia' },
+      { to: '/nueva', etiqueta: 'Crear', icono: 'nueva', activa: empieza('/nueva', '/planificacion', '/nuevo-plan-semanal'), buscar: 'nueva planificación unidad proyecto secuencia' },
       { to: '/mis-planificaciones', etiqueta: 'Mis planificaciones', icono: 'carpeta', activa: empieza('/mis-planificaciones', '/plan-semanal'), buscar: 'guardadas horario plan semanal diario' },
       { to: '/plan-anual', etiqueta: 'Plan anual', icono: 'calendario', activa: empieza('/plan-anual', '/nuevo-plan-anual'), buscar: 'año meses calendario' },
       { to: '/programas', etiqueta: 'Programas', icono: 'libro', activa: empieza('/programas'), buscar: 'contenidos criterios de logro' },

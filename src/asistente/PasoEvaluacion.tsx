@@ -40,7 +40,7 @@ function EditorInstrumento({ ins, onCambio, onBorrar }: { ins: Instrumento; onCa
           value={ins.titulo}
           onChange={(e) => onCambio({ ...ins, titulo: e.target.value })}
           aria-label="Título del instrumento"
-          className="flex-1 rounded-lg border border-slate-300 px-3 py-1.5 font-semibold"
+          className="min-w-0 flex-1 font-semibold min-h-11 rounded-[12px] border-[1.5px] border-slate-900 bg-white px-3.5 text-[15px]"
         />
         <Boton variante="peligro" onClick={onBorrar}>Eliminar</Boton>
       </div>
@@ -136,7 +136,7 @@ export function PasoEvaluacion({ plan, cambiar }: PropsPaso) {
         </div>
       </section>
       <section className="space-y-3">
-        <h3 className="font-semibold text-slate-900">Instrumentos de evaluación</h3>
+        <h3 className="text-[20px] font-bold text-slate-900">Instrumentos de evaluación</h3>
         {plan.criterios.length === 0 ? (
           <Aviso tono="alerta">Elegí criterios de logro en el paso 2 para generar instrumentos.</Aviso>
         ) : (

@@ -8,6 +8,7 @@ import { planAnualVacio } from '../datos/planAnual';
 import { datosGrupoActivo, leerGrupoActivo, perteneceAlGrupo, useGrupos } from '../datos/grupos';
 import { useAutoguardado } from '../componentes/useAutoguardado';
 import { Boton } from '../componentes/ui';
+import { Guardado } from '../componentes/Guardado';
 import { Pasos } from '../componentes/Pasos';
 import { Icono } from '../componentes/Iconos';
 import { PasoDatosAnual } from '../planAnual/PasoDatosAnual';
@@ -16,7 +17,7 @@ import { PasoCobertura } from '../planAnual/PasoCobertura';
 import { PasoDocumentoAnual } from '../planAnual/DocumentoAnual';
 
 const PASOS = [
-  { titulo: 'Datos y calendario', pregunta: 'Grupo, unidades curriculares y calendario del año' },
+  { titulo: 'Datos y calendario', pregunta: '¿Para qué grupo y qué año?' },
   { titulo: 'Distribución', pregunta: '¿Qué contenidos trabajo en cada mes?' },
   { titulo: 'Cobertura', pregunta: '¿Qué ya planifiqué y qué me falta?' },
   { titulo: 'Documento', pregunta: 'Revisá, descargá o imprimí' },
@@ -93,23 +94,16 @@ export function EditorPlanAnual() {
 
   return (
     <div ref={arriba} className="space-y-6">
-      <header className="no-imprimir flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Plan anual</p>
-          <h1 className="text-[32px] leading-[1.1] font-bold tracking-tight sm:text-[40px] text-slate-900">
-            {plan.anio} · {plan.grados.map((g) => `${g}.º`).join(' y ')}
-            {plan.grupo && ` · ${plan.grupo}`}
-          </h1>
+      <header className="no-imprimir flex flex-col gap-4">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+          <p className="m-0 text-[15px] font-bold text-blue-700">Plan anual {plan.anio}, {plan.grupo.trim() || plan.grados.map((g) => `${g}.º`).join(' y ')}</p>
+          <Guardado estado={estado} />
         </div>
-        <span className={`rounded-full px-3 py-1 text-xs ${estado === 'guardado' ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-500'}`} aria-live="polite">
-          {estado === 'guardado' ? '✔ Guardado en este equipo' : 'Guardando…'}
-        </span>
+        <Pasos pasos={PASOS} actual={paso} onIr={irAPaso} />
       </header>
 
-      <Pasos pasos={PASOS} actual={paso} onIr={irAPaso} />
-
-      <section className="rounded-[16px] bg-white p-5 shadow-suave sm:p-7 print:rounded-none print:p-0 print:shadow-none">
-        <h2 className="no-imprimir mb-5 text-[26px] font-extrabold tracking-tight text-slate-900">{PASOS[paso].pregunta}</h2>
+      <section className="min-w-0">
+        <h1 className="no-imprimir mb-5 text-[32px] leading-[1.1] font-bold tracking-tight text-slate-900 sm:text-[40px]">{PASOS[paso].pregunta}</h1>
         {paso === 0 && <PasoDatosAnual {...props} />}
         {paso === 1 && <PasoDistribucion {...props} />}
         {paso === 2 && <PasoCobertura {...props} />}
@@ -117,9 +111,9 @@ export function EditorPlanAnual() {
       </section>
 
       <footer className="no-imprimir flex flex-wrap items-center justify-between gap-2">
-        <Boton variante="secundario" onClick={() => (paso === 0 ? navegar('/mis-planificaciones') : irAPaso(paso - 1))}>
+        <Boton variante="secundario" onClick={() => (paso === 0 ? navegar('/nueva') : irAPaso(paso - 1))}>
           <Icono nombre="atras" tamano={18} grosor={2.4} />
-          {paso === 0 ? 'Mis planificaciones' : 'Anterior'}
+          {paso === 0 ? 'Volver a Planificar' : 'Anterior'}
         </Boton>
         {paso < PASOS.length - 1 && (
           <Boton onClick={() => irAPaso(paso + 1)}>

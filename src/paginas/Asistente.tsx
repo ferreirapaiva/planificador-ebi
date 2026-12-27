@@ -1,9 +1,12 @@
 import { useRef } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { db, estaVacia, TIPOS, type Planificacion } from '../datos/db';
-import { buscarContenido, buscarCriterio } from '../datos/consultas';
+import { fechaCorta } from '../datos/aula';
+import { chequeosDe } from '../datos/avance';
+import { buscarContenido, buscarCriterio, buscarUC } from '../datos/consultas';
 import { useAutoguardado } from '../componentes/useAutoguardado';
 import { Boton } from '../componentes/ui';
+import { Guardado } from '../componentes/Guardado';
 import { Pasos } from '../componentes/Pasos';
 import { Icono } from '../componentes/Iconos';
 import { PasoDatos } from '../asistente/PasoDatos';
@@ -21,6 +24,8 @@ const PASOS = [
   { titulo: 'Enseñanza', pregunta: '¿Cómo lo voy a enseñar?' },
   { titulo: 'Revisión', pregunta: 'Revisá, descargá o imprimí' },
 ];
+
+const contar = (n: number, uno: string, varios: string) => `${n} ${n === 1 ? uno : varios}`;
 
 /** Quita criterios y contenidos que ya no corresponden a las UC o grados elegidos. */
 function depurar(p: Planificacion): Planificacion {
@@ -56,45 +61,55 @@ export function Asistente() {
   const paso = plan.paso;
   const puedeAvanzar = paso !== 0 || plan.ucIds.length > 0;
   const props = { plan, cambiar };
+  const ultimo = PASOS.length - 1, chequeos = chequeosDe(plan);
+  const deQue = [TIPOS[plan.tipo].nombre, plan.grupo.trim() || plan.grados.map((g) => `${g}.º`).join(' y ')].join(', ');
 
   return (
-    <div ref={arriba} className="space-y-6">
-      <header className="no-imprimir flex flex-wrap items-end justify-between gap-3">
-        <div className="flex flex-col gap-1.5">
-          <p className="m-0 text-[11px] font-extrabold tracking-[0.08em] text-blue-600 uppercase">
-            {TIPOS[plan.tipo].nombre} · {plan.grados.map((g) => `${g}.º`).join(' y ')}
-            {plan.grupo && ` · ${plan.grupo}`}
-          </p>
-          <h1 className="m-0 text-[32px] leading-[1.1] font-bold tracking-tight sm:text-[40px] text-slate-900">{plan.titulo || 'Nueva planificación'}</h1>
+    <div ref={arriba} className="scroll-mt-4 space-y-6">
+      <header className="no-imprimir flex flex-col gap-4">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+          <p className="m-0 min-w-0 text-[15px] font-bold break-words text-blue-700">{[deQue, plan.titulo.trim()].filter(Boolean).join(': ')}</p>
+          <Guardado estado={estado} />
         </div>
-        <span
-          className={`inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-[13px] font-extrabold ${estado === 'guardado' ? 'bg-menta-50 text-menta-700' : 'bg-slate-100 text-slate-500'}`}
-          aria-live="polite"
-        >
-          {estado === 'guardado' ? <Icono nombre="check" tamano={16} grosor={2.6} /> : null}
-          {estado === 'guardado' ? 'Guardado en este equipo' : 'Guardando…'}
-        </span>
+        <Pasos pasos={PASOS} actual={paso} onIr={irAPaso} puedeIr={(i) => i === 0 || plan.ucIds.length > 0} hecho={(i) => { const l = chequeos.filter((c) => c.paso === i); return l.length > 0 && l.every((c) => c.ok); }} />
       </header>
 
-      <Pasos pasos={PASOS} actual={paso} onIr={irAPaso} puedeIr={(i) => i === 0 || plan.ucIds.length > 0} />
-
-      <section className="rounded-[16px] bg-white p-5 shadow-suave sm:p-7 print:rounded-none print:p-0 print:shadow-none">
-        <h2 className="no-imprimir mb-5 text-[26px] font-extrabold tracking-tight text-slate-900">{PASOS[paso].pregunta}</h2>
-        {paso === 0 && <PasoDatos {...props} />}
-        {paso === 1 && <PasoLogros {...props} />}
-        {paso === 2 && <PasoContenidos {...props} />}
-        {paso === 3 && <PasoEvaluacion {...props} />}
-        {paso === 4 && <PasoEnsenanza {...props} />}
-        {paso === 5 && <PasoRevision {...props} irAPaso={irAPaso} />}
-      </section>
+      <div className={paso < ultimo ? 'grid items-start gap-7 lg:grid-cols-[minmax(0,1fr)_minmax(280px,320px)]' : ''}>
+        <section className="min-w-0">
+          <h1 className="no-imprimir mb-5 text-[32px] leading-[1.1] font-bold tracking-tight text-slate-900 sm:text-[40px]">{PASOS[paso].pregunta}</h1>
+          {paso === 0 && <PasoDatos {...props} />}
+          {paso === 1 && <PasoLogros {...props} />}
+          {paso === 2 && <PasoContenidos {...props} />}
+          {paso === 3 && <PasoEvaluacion {...props} />}
+          {paso === 4 && <PasoEnsenanza {...props} />}
+          {paso === 5 && <PasoRevision {...props} irAPaso={irAPaso} />}
+        </section>
+        {paso < ultimo && (
+          <aside aria-label="Tu planificación" className="hidden flex-col gap-3 rounded-[14px] border-2 border-slate-900 bg-white p-5 shadow-[7px_7px_0_var(--color-sol)] lg:sticky lg:top-4 lg:flex">
+            <p className="m-0 text-[13px] font-bold text-blue-700">{deQue}</p>
+            <h2 className="m-0 text-[26px] leading-[1.1] font-bold break-words text-slate-900">{plan.titulo.trim() || 'Sin título todavía'}</h2>
+            <p className="m-0 text-[15px] text-slate-700">
+              {plan.ucIds.map((x) => buscarUC(x)?.nombre).filter(Boolean).join(', ') || 'Sin unidades curriculares'}.
+              {plan.desde && ` Desde el ${fechaCorta(plan.desde)}${plan.hasta ? ` hasta el ${fechaCorta(plan.hasta)}` : ''}`}
+            </p>
+            <ul className="m-0 list-none space-y-1 p-0 text-[16px] font-bold text-slate-900">
+              <li>{contar(plan.criterios.length, 'criterio de logro', 'criterios de logro')}</li>
+              <li>{contar(plan.contenidos.length, 'contenido', 'contenidos')}</li>
+              <li>{contar(plan.clases.length, 'clase', 'clases')}</li>
+            </ul>
+            <Boton disabled={!puedeAvanzar} onClick={() => irAPaso(paso + 1)}>Seguir a {PASOS[paso + 1].titulo.toLowerCase()}</Boton>
+            <Boton variante="secundario" onClick={() => navegar('/nueva')}>Guardar y salir</Boton>
+          </aside>
+        )}
+      </div>
 
       <footer className="no-imprimir flex flex-wrap items-center justify-between gap-2">
-        <Boton variante="secundario" onClick={() => (paso === 0 ? navegar('/mis-planificaciones') : irAPaso(paso - 1))}>
+        <Boton variante="secundario" onClick={() => (paso === 0 ? navegar('/nueva') : irAPaso(paso - 1))}>
           <Icono nombre="atras" tamano={18} grosor={2.4} />
-          {paso === 0 ? 'Mis planificaciones' : 'Anterior'}
+          {paso === 0 ? 'Volver a Planificar' : 'Anterior'}
         </Boton>
         {!puedeAvanzar && <span className="text-sm font-semibold text-amarillo-800">Elegí al menos una unidad curricular para seguir.</span>}
-        {paso < PASOS.length - 1 && (
+        {paso < ultimo && (
           <Boton disabled={!puedeAvanzar} onClick={() => irAPaso(paso + 1)}>
             Siguiente: {PASOS[paso + 1].titulo}
             <Icono nombre="flecha" tamano={18} grosor={2.4} />

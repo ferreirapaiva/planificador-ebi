@@ -156,7 +156,7 @@ export function Grupos() {
       )}
 
       {grupos.length === 0 && editando !== 'nuevo' ? (
-        <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center">
+        <div className="rounded-[14px] border-2 border-dashed border-slate-900 bg-white p-10 text-center">
           <p className="text-[21px] font-extrabold text-slate-900">Todavía no cargaste grupos</p>
           <p className="mt-1 text-slate-600">Con tu grupo y su lista de alumnos podés pasar asistencia, evaluar, escribir juicios y sacar hojas con los nombres. La lista se carga una sola vez.</p>
         </div>
@@ -168,9 +168,9 @@ export function Grupos() {
             const na = anuales.filter((x) => perteneceAlGrupo(x, g)).length;
             const ns = semanales.filter((x) => perteneceAlGrupo(x, g)).length;
             return (
-              <article key={g.id} className={`flex flex-col rounded-[16px] p-5 shadow-suave ${activo?.id === g.id ? 'bg-blue-100 ring-2 ring-blue-600' : 'bg-white'}`}>
+              <article key={g.id} className={`flex flex-col rounded-[16px] p-5 shadow-suave ${activo?.id === g.id ? 'bg-white outline-4 outline-sol' : 'bg-white'}`}>
                 <p className="m-0 flex items-center gap-2 text-[11px] font-extrabold tracking-[0.08em] text-blue-600 uppercase">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-[10px] bg-blue-100 text-blue-700"><Icono nombre="grupo" tamano={18} /></span>
+                  <span className="flex h-8 w-8 items-center justify-center rounded-[10px] bg-cielo text-tinta"><Icono nombre="grupo" tamano={18} /></span>
                   {g.grados.map((x) => `${x}.º`).join(' y ')}
                   {activo?.id === g.id && ' · en uso'}
                 </p>

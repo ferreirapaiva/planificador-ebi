@@ -25,7 +25,7 @@ export function PasoDatosAnual({ plan, cambiar }: PropsAnual) {
             max={2100}
             value={plan.anio}
             onChange={(e) => cambiar({ anio: Number(e.target.value) || plan.anio })}
-            className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2"
+            className="mt-1 w-full min-h-11 rounded-[12px] border-[1.5px] border-slate-900 bg-white px-3.5 text-[15px]"
           />
         </label>
         <Campo etiqueta="Docente" valor={plan.docente} onCambio={(v) => cambiar({ docente: v })} />
@@ -92,7 +92,7 @@ export function PasoDatosAnual({ plan, cambiar }: PropsAnual) {
             + Agregar período
           </Boton>
         </div>
-        <details className="rounded-lg border border-slate-200 bg-white p-3">
+        <details className="rounded-[12px] border-2 border-slate-900 bg-white p-3">
           <summary className="cursor-pointer text-sm font-medium text-slate-700">Efemérides y fechas de referencia ({cal.efemerides.length})</summary>
           <ul className="mt-2 grid gap-1 text-sm text-slate-600 sm:grid-cols-2">
             {cal.efemerides.map((e) => (

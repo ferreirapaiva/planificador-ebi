@@ -22,13 +22,13 @@ const SECCIONES: Seccion[] = [
     tile: 'bg-blue-600 text-white',
     titulo: 'Planificaciones',
     puntos: [
-      '«Nueva planificación» es el punto de partida: elegís qué armar (unidad didáctica, proyecto, secuencia, plan anual, plan semanal o plan diario).',
-      'Las unidades, proyectos y secuencias tienen un asistente paso a paso: qué querés lograr (criterios de logro), qué vas a enseñar, cómo sabrás que lo lograron y cómo lo vas a enseñar.',
+      'En «Planificar» empezás algo nuevo (unidad didáctica, proyecto o secuencia), seguís lo que dejaste a medias y ves tu plan anual mes por mes. Desde ahí también se abren el plan semanal, el plan diario, los programas y el avance.',
+      'Las unidades, proyectos y secuencias tienen un asistente paso a paso: qué querés lograr (criterios de logro), qué vas a enseñar, cómo sabrás que lo lograron y cómo lo vas a enseñar. Arriba ves qué pasos ya están listos, y al costado, un resumen de lo que elegiste.',
       'Descargá el resultado en Word o PDF, o imprimilo.',
       'En «Mis planificaciones» las encontrás todas, con buscador y filtros por tipo, área y fecha.',
       'Si eliminás algo sin querer, tocá «Deshacer» en el aviso que aparece.',
     ],
-    enlaces: [{ to: '/nueva', texto: 'Nueva planificación' }, { to: '/mis-planificaciones', texto: 'Mis planificaciones' }],
+    enlaces: [{ to: '/nueva', texto: 'Planificar' }, { to: '/mis-planificaciones', texto: 'Mis planificaciones' }],
   },
   {
     icono: 'copiar',
@@ -70,7 +70,7 @@ const SECCIONES: Seccion[] = [
     tile: 'bg-blue-600 text-white',
     titulo: 'Avance del programa',
     puntos: [
-      'Marcá cada contenido como «en curso» o «trabajado» para tu grupo.',
+      'Elegí una unidad curricular y tocá cada contenido: el primer toque lo pone «en curso» (amarillo) y el segundo, «trabajado» (verde).',
       'Ves el porcentaje de avance de cada unidad curricular y cuántos contenidos planificaste pero todavía no diste.',
     ],
     enlaces: [{ to: '/seguimiento', texto: 'Avance del programa' }],

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { cesDe, type CriterioLogro } from '../datos/esquema';
 import { buscarCriterio, competenciasMovilizadas, metaDe, metaSugerida } from '../datos/consultas';
 import { normalizar } from '../datos/programas';
-import { Aviso, Pildora, TarjetaCasilla } from '../componentes/ui';
+import { Pildora, TarjetaCasilla } from '../componentes/ui';
 import { PestanasUC, type Combinacion } from './PestanasUC';
 import { alternar, type PropsPaso } from './tipos';
 
@@ -17,7 +17,7 @@ function Metas({ combinacion, plan, cambiar }: PropsPaso & { combinacion: Combin
     cambiar({ metas });
   };
   return (
-    <section className="rounded-[16px] border-[1.5px] border-blue-200 bg-blue-50 p-4">
+    <section className="rounded-[14px] border-2 border-slate-900 bg-slate-50 p-4">
       <h4 className="m-0 text-[15px] font-extrabold text-slate-900">Metas de aprendizaje ({elegidos.length})</h4>
       <p className="mt-1 mb-3 text-sm text-slate-600">
         Cada meta une el criterio de logro con su competencia específica. Te proponemos una redacción: cambiala a tu gusto.
@@ -82,7 +82,7 @@ function ListaCriterios({ combinacion, plan, cambiar }: PropsPaso & { combinacio
           onChange={(e) => setTexto(e.target.value)}
           placeholder="Buscar criterio…"
           aria-label="Buscar criterio de logro"
-          className="ml-auto min-w-48 rounded-lg border border-slate-300 px-3 py-1.5 text-sm"
+          className="min-w-48 flex-1 min-h-11 rounded-[12px] border-[1.5px] border-slate-900 bg-white px-3.5 text-[15px]"
         />
       </div>
       {ce && <p className="text-sm text-slate-600"><strong>{ce}.</strong> {uc.competenciasEspecificas.find((c) => c.codigo === ce)?.texto}</p>}
@@ -100,7 +100,7 @@ function ListaCriterios({ combinacion, plan, cambiar }: PropsPaso & { combinacio
       )}
       {[...grupos.entries()].map(([k, items]) => (
         <div key={k}>
-          <p className="mb-2 text-xs font-bold text-blue-800">{k}</p>
+          <p className="mb-2 text-sm font-bold text-slate-700">{k}</p>
           <div className="grid grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-3">
             {items.map((c) => (
               <TarjetaCasilla key={c.id} marcada={plan.criterios.includes(c.id)} onCambio={(v) => cambiar({ criterios: alternar(plan.criterios, c.id, v) })}>
@@ -119,53 +119,38 @@ export function PasoLogros(props: PropsPaso) {
   const { plan } = props;
   const mov = competenciasMovilizadas(plan.criterios);
   return (
-    <div className="grid gap-6 xl:grid-cols-[1fr_20rem]">
-      <div>
-        <Aviso>
-          Empezamos por el final: elegí los <strong>criterios de logro</strong> que querés que tus estudiantes alcancen. En el paso siguiente
-          te sugerimos los contenidos que se vinculan con ellos. Por cada criterio elegido aparece su <strong>meta</strong>, que podés redactar a tu gusto.
-        </Aviso>
-        <div className="mt-4">
-          <PestanasUC ucIds={plan.ucIds} grados={plan.grados} contar={(c) => plan.criterios.filter((id) => {
-            const r = buscarCriterio(id);
-            return r?.uc.id === c.uc.id && r.grado === c.grado;
-          }).length}>
-            {(c) => <ListaCriterios key={c.clave} combinacion={c} {...props} />}
-          </PestanasUC>
-        </div>
-      </div>
-      <aside className="flex h-fit flex-col gap-4 rounded-[16px] bg-slate-900 p-6 text-white xl:sticky xl:top-6">
-        <p className="m-0 text-[19px] font-extrabold">Lo que vas a movilizar</p>
-        <p className="m-0 flex items-baseline gap-2.5">
-          <span className="text-[52px] leading-none font-black text-amarillo-400">{plan.criterios.length}</span>
-          <span className="text-[15px] font-bold text-slate-200">criterio{plan.criterios.length === 1 ? '' : 's'} de logro elegido{plan.criterios.length === 1 ? '' : 's'}</span>
-        </p>
-        {mov.especificas.length > 0 && (
-          <div className="flex flex-col gap-2.5">
-            <p className="m-0 text-[11px] font-extrabold tracking-[0.08em] text-blue-200 uppercase">Competencias específicas</p>
-            <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
-              {mov.especificas.map((e) => (
-                <li key={e.uc.id + e.codigo} title={e.texto} className="rounded-[10px] bg-white/10 px-2.5 py-1.5 text-[13px] font-bold">
-                  <span className="text-amarillo-400">{e.codigo}</span> {e.uc.nombre}
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-        {mov.generales.length > 0 && (
-          <div className="flex flex-col gap-2.5">
-            <p className="m-0 text-[11px] font-extrabold tracking-[0.08em] text-blue-200 uppercase">Competencias generales del MCN</p>
-            <div className="flex flex-wrap gap-2">
-              {mov.generales.map((g, i) => (
-                <span key={g} className={`rounded-full px-3 py-1.5 text-[13px] font-bold ${i < 3 ? 'bg-blue-600' : 'bg-white/10'}`}>
-                  {g}
-                </span>
-              ))}
-            </div>
-          </div>
-        )}
-        {plan.criterios.length === 0 && <p className="m-0 text-sm text-slate-300">Marcá criterios para ver qué competencias se movilizan.</p>}
-      </aside>
+    <div className="flex flex-col gap-5">
+      <p className="m-0 max-w-3xl text-[17px] text-slate-700">
+        Son los <strong>criterios de logro</strong> del programa. Tocá los que querés que alcancen: en el paso siguiente te sugerimos los contenidos que van con ellos. Cada criterio elegido
+        trae su <strong>meta</strong>, que podés redactar a tu gusto.
+      </p>
+      {plan.criterios.length > 0 && (
+        <details className="rounded-[14px] border-2 border-slate-900 bg-white px-5 py-4">
+          <summary className="cursor-pointer text-[16px] font-bold text-slate-900">Competencias que se movilizan ({mov.especificas.length + mov.generales.length})</summary>
+          {mov.especificas.length > 0 && (
+            <>
+              <p className="mt-3 mb-1.5 text-sm font-bold text-slate-700">Específicas</p>
+              <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
+                {mov.especificas.map((e) => <li key={e.uc.id + e.codigo} title={e.texto} className="rounded-[10px] bg-cielo px-2.5 py-1.5 text-[13px] font-bold text-tinta">{e.codigo} {e.uc.nombre}</li>)}
+              </ul>
+            </>
+          )}
+          {mov.generales.length > 0 && (
+            <>
+              <p className="mt-3 mb-1.5 text-sm font-bold text-slate-700">Generales del Marco Curricular Nacional</p>
+              <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
+                {mov.generales.map((g) => <li key={g} className="rounded-[10px] bg-lila px-2.5 py-1.5 text-[13px] font-bold text-tinta">{g}</li>)}
+              </ul>
+            </>
+          )}
+        </details>
+      )}
+      <PestanasUC ucIds={plan.ucIds} grados={plan.grados} contar={(c) => plan.criterios.filter((id) => {
+        const r = buscarCriterio(id);
+        return r?.uc.id === c.uc.id && r.grado === c.grado;
+      }).length}>
+        {(c) => <ListaCriterios key={c.clave} combinacion={c} {...props} />}
+      </PestanasUC>
     </div>
   );
 }
