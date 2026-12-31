@@ -35,7 +35,7 @@ const dib=k=> /^[pfs]_/.test(k) ? k : 'p_'+k;
 /* modo: undefined = según «Dibujos»; 0 = a color siempre; 1 = solo contorno */
 function img(els,k,x,y,s,modo){ const e={t:'img', dib:dib(k), x, y, w:s, h:s}; if (modo!==undefined) e.fijo=modo; els.push(e); }
 const cabe=(str,s,w,b)=> Math.min(s, s*w/Math.max(.1,measure(str,s,b)));
-function txt(els,str,x,y,s,o={}){ els.push({t:'text', x, y, s:o.w?cabe(str,s,o.w,o.b):s, str, a:o.a||'center', b:o.b, c:o.c}); }
+function txt(els,str,x,y,s,o={}){ els.push({t:'text', x, y, s:o.w?cabe(str,s,o.w,o.b):s, str, a:o.a||'center', b:o.b, c:o.c, ...(o.fijo?{fijo:true}:{})}); }
 const caja=(els,x,y,w,h,o={})=>els.push({t:'rect', x, y, w, h, r:o.r===undefined?2.5:o.r, stroke:o.stroke||'#555', lw:o.lw||.4, fill:o.fill});
 const linea=(els,x1,y1,x2,y2,w=.4,c='#444',dash)=>els.push({t:'line', x1, y1, x2, y2, w, c, dash:!!dash});
 function corte(els,x,y,w,h){ linea(els,x,y,x+w,y,.3,'#555',true); linea(els,x,y+h,x+w,y+h,.3,'#555',true); linea(els,x,y,x,y+h,.3,'#555',true); linea(els,x+w,y,x+w,y+h,.3,'#555',true); }
@@ -169,7 +169,7 @@ def('apColores',{ tema:1, name:'Palabras de colores', desc:'Decir el color de la
     let cy=y+consigna(els,x,y,w,['mirar','parar','hablar'],'Decí en voz alta el COLOR de la tinta. No leas la palabra.');
     const paso=w/d.cs.length; d.cs.forEach((c,i)=>{ const cx=x+paso*i+paso/2; img(els,`f_circulo_${c}`,cx-6,cy,12,0); txt(els,c,cx,cy+17,10,{w:paso-2}); }); cy+=26;
     const filas=Math.ceil(d.c.length/3), ch=(y+h-cy)/filas;
-    d.c.forEach(([p,t],i)=>{ const px=x+(i%3)*w/3, py=cy+Math.floor(i/3)*ch; caja(els,px+1,py+1,w/3-2,ch-2,{stroke:'#bbb'}); txt(els,p.toUpperCase(),px+w/6,py+ch/2+2.5,20,{c:HEX[t],b:true,w:w/3-8}); }); } });
+    d.c.forEach(([p,t],i)=>{ const px=x+(i%3)*w/3, py=cy+Math.floor(i/3)*ch; caja(els,px+1,py+1,w/3-2,ch-2,{stroke:'#bbb'}); txt(els,p.toUpperCase(),px+w/6,py+ch/2+2.5,20,{c:HEX[t],b:true,w:w/3-8,fijo:true}); }); } });
 
 def('apRegla',{ tema:1, name:'Cambiar la regla', desc:'Flexibilidad: ordenar primero por color y después por forma.', groups:[],
   gen(){ const f=tomar(FORMAS,2), c=tomar(COLORES,2), n=poco()?2:3, l=[]; f.forEach(a=>c.forEach(b=>{ for (let i=0;i<n;i++) l.push(`f_${a}_${b}`); })); return { f, c, l:mez(l) }; },
@@ -455,7 +455,7 @@ def('apSociales',{ tema:5, name:'Historias sociales', desc:'Situaciones cotidian
   draw(els,d,x,y,w,h){
     const fh=(y+h-y-14)/4; txt(els,d.h.t,x+w/2,y+7,20,{b:true,w});
     d.h.p.forEach(([k,t],i)=>{ const py=y+14+i*fh, s=Math.min(fh-8,w*.3); caja(els,x,py,w,fh-4,{lw:.7}); img(els,k,x+5,py+(fh-4-s)/2,s);
-      const ls=wrapText(t,17,w-s-18); ls.forEach((ln,j)=>els.push({t:'text', x:x+s+12, y:py+(fh-4)/2+2-(ls.length-1)*3.6+j*7.2, s:17, str:ln})); }); } });
+      let z=17, ls; while ((ls=wrapText(t,z,w-s-18)).length*z*.424>fh-7 && z>10) z--; const il=z*.424; ls.forEach((ln,j)=>els.push({t:'text', x:x+s+12, y:py+(fh-4)/2+2-(ls.length-1)*il/2+j*il, s:z, str:ln})); }); } });
 
 def('apAuto',{ minimo:[118,150], tema:5, name:'¿Cómo me fue?', desc:'Autoevaluación corta al terminar una tarea.', noKey:true, groups:[],
   gen(){ return {}; },
@@ -515,10 +515,10 @@ def('apCalma',{ tema:6, name:'Emociones y calma', desc:'Termómetro, semáforo, 
   draw(els,d,x,y,w,h){
     if (d.m==='termo'){ txt(els,'¿Cómo estoy?',x+w/2,y+8,22,{b:true});
       const n=[['enojado','Muy enojado','#e53935'],['nervioso','Nervioso','#fb8c00'],['triste','Triste','#fdd835'],['tranquilo','Tranquilo','#81c784'],['alegre','Contento','#43a047']], fh=(h-20)/5;
-      n.forEach(([k,t,c],i)=>{ const py=y+14+i*fh, s=Math.min(fh-6,42); els.push({t:'rect', x:x+w*.14, y:py, w:w*.14, h:fh, r:0, fill:c, stroke:'#111111', lw:.6}); img(els,k,x+w*.34,py+(fh-s)/2,s); txt(els,t,x+w*.34+s+6,py+fh/2+2,18,{a:'left',b:true,w:w*.6-s-8}); });
+      n.forEach(([k,t,c],i)=>{ const py=y+14+i*fh, s=Math.min(fh-6,42); els.push({t:'rect', x:x+w*.14, y:py, w:w*.14, h:fh, r:0, fill:colorDib(c), stroke:'#111111', lw:.6}); img(els,k,x+w*.34,py+(fh-s)/2,s); txt(els,t,x+w*.34+s+6,py+fh/2+2,18,{a:'left',b:true,w:w*.6-s-8}); });
       txt(els,'Se marca con un broche.',x+w/2,y+h-1,10,{c:'#555'}); return; }
     if (d.m==='semaforo'){ const n=[['#e53935','parar','Paro'],['#fdd835','pensar','Pienso'],['#43a047','hacer','Hago']], fh=h/3, D=Math.min(fh-8,w*.34);
-      caja(els,x,y,D+16,h,{lw:1.2,r:8,fill:'#3a3a3a'}); n.forEach(([c,k,t],i)=>{ const py=y+i*fh+(fh-D)/2; els.push({t:'rect', x:x+8, y:py, w:D, h:D, r:D/2, fill:c, stroke:'#111111', lw:.8});
+      caja(els,x,y,D+16,h,{lw:1.2,r:8,fill:colorDib('#3a3a3a')}); n.forEach(([c,k,t],i)=>{ const py=y+i*fh+(fh-D)/2; els.push({t:'rect', x:x+8, y:py, w:D, h:D, r:D/2, fill:colorDib(c), stroke:'#111111', lw:.8});
         const s=Math.min(fh-20,w-D-40); img(els,k,x+D+24,y+i*fh+4,s); txt(els,t,x+D+24+s/2,y+i*fh+s+13,22,{b:true}); }); return; }
     if (d.m==='ruleta'){ const op=[['respirar','Respiro'],['agua','Tomo agua'],['descansar','Descanso'],['dibujar','Dibujo'],['abrazar','Pido un abrazo'],['hablar','Lo cuento']];
       txt(els,'Ruleta para calmarme',x+w/2,y+8,20,{b:true,w}); const rad=Math.min(w/2-1,(h-30)/2), cx=x+w/2, cy=y+14+rad;
@@ -582,7 +582,7 @@ def('apMate',{ tema:6, name:'Material de matemática', desc:'Tira numérica, cua
       return; }
     if (d.m==='cien'){ const c=Math.min(w/10,h/10); for (let i=0;i<100;i++){ const px=x+(w-c*10)/2+(i%10)*c, py=y+Math.floor(i/10)*c; caja(els,px,py,c,c,{r:0,stroke:'#333'}); txt(els,String(i+1),px+c/2,py+c/2+2,14,{b:true,w:c-2}); } return; }
     if (d.m==='marco'){ const c=Math.min(w/5,h/9); [0,1,2].forEach(k=>{ const py=y+k*(2*c+6); for (let i=0;i<10;i++) caja(els,x+(w-5*c)/2+(i%5)*c,py+Math.floor(i/5)*c,c,c,{r:0,lw:.9}); });
-      const fy=y+3*(2*c+6); grilla(20,10,x,fy,w,y+h-fy,(i,px,py,s)=>{ corte(els,px,py,s,s); els.push({t:'rect', x:px+s*.15, y:py+s*.15, w:s*.7, h:s*.7, r:s*.35, fill:i<10?'#e53935':'#1e73e8', stroke:'#111111', lw:.4}); },0,18); return; }
+      const fy=y+3*(2*c+6); grilla(20,10,x,fy,w,y+h-fy,(i,px,py,s)=>{ corte(els,px,py,s,s); els.push({t:'rect', x:px+s*.15, y:py+s*.15, w:s*.7, h:s*.7, r:s*.35, fill:i<10?colorDib('#e53935'):dibPintar()?'#bdbdbd':'#1e73e8', stroke:'#111111', lw:.4}); },0,18); return; }
     if (d.m==='dinero'){ const mon=[1,2,5,10,1,2,5,10,1,1], bil=[20,50,100,200,20,50];
       txt(els,'Para jugar. No es dinero de verdad.',x+w/2,y+4,10,{c:'#555'});
       grilla(mon.length,5,x,y+8,w,h*.34,(i,px,py,s)=>{ els.push({t:'rect', x:px, y:py, w:s, h:s, r:s/2, stroke:'#111111', lw:1, fill:'#ffe9a8'}); txt(els,'$'+mon[i],px+s/2,py+s/2+3,22,{b:true,w:s-6}); },5,30);
