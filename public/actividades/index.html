@@ -16,6 +16,7 @@
 <script src="colorear.js"></script>
 <script src="letra-titulo.js"></script>
 <script src="diseno.js"></script>
+<script src="lectura.js"></script>
 <script src="mapa-fisico.js"></script>
 <script src="mapas-fisicos.js"></script>
 <script src="material.js"></script>
@@ -1957,6 +1958,7 @@ const ANCHOS=(()=>{
 })();
 const anchoLetra=(ch,b)=>{ const T=b?ANCHOS.B:ANCHOS.N; if (T[ch]) return T[ch]; const c=ch.normalize('NFD')[0]; return T[c==='ı'?'i':c] || 600; };
 function measure(str,size,bold,f){
+  if (f==='cursiva') return LECTOESCRITURA.ancho(str,size);
   const t = OPT.upper ? String(str).toUpperCase() : String(str);
   let w=0, n=0; for (const ch of t){ w+= f===DISENO.LETRA ? DISENO.ancho(ch) : anchoLetra(ch,bold); n++; }
   return w/1000*size*0.3528 + (OPT.adapt && OPT.adapt.disl ? n*size*0.3528*.09 : 0);
@@ -4469,7 +4471,7 @@ function renderSheet(snap, isKey, pw=PAGE_W, ph=PAGE_H){
     const o=adaptEl(DISENO.tinta(scaleEl(e,k)));
     if (OPT.ap && OPT.ap.contraste && o.t==='img' && o.fijo===undefined && o.dib.startsWith('p_') && OPT.dibujos!=='pintar') o.fijo=0;   // a color se ven mejor
     if (OPT.ap && OPT.ap.grueso){ if (o.t==='line') o.w=(o.w||.3)*1.8; else if (o.t==='rect' && o.stroke) o.lw=(o.lw||.3)*1.8; }
-    if (o.t==='text' && OPT.upper) o.str=String(o.str).toUpperCase();
+    if (o.t==='text' && OPT.upper && o.f!=='cursiva' && !o.fiel) o.str=String(o.str).toUpperCase();
     return o;
   }); });
 }
@@ -4507,7 +4509,7 @@ function toSVG(pg){
     else if (e.t==='rect') out.push(`<rect x="${e.x}" y="${e.y}" width="${e.w}" height="${e.h}" rx="${e.r||0}" fill="${e.fill||'none'}" stroke="${e.stroke||'none'}" stroke-width="${e.lw||.3}"/>`);
     else {
       const anchor=e.a==='center'?'middle':e.a==='right'?'end':'start';
-      const fam=e.f==='baloo'?"'Baloo Hojas',Helvetica,Arial,sans-serif":e.f==='courier'?"'Courier New',Courier,monospace":'Helvetica,Arial,sans-serif';
+      const fam=e.f==='cursiva'?`'${LECTOESCRITURA.FAMILIA}',cursive`:e.f==='baloo'?"'Baloo Hojas',Helvetica,Arial,sans-serif":e.f==='courier'?"'Courier New',Courier,monospace":'Helvetica,Arial,sans-serif';
       out.push(`<text x="${e.x}" y="${e.y}" font-size="${(e.s*0.3528).toFixed(3)}" font-family="${fam}" font-weight="${e.b?700:400}" text-anchor="${anchor}"${e.cs?` letter-spacing="${e.cs}"`:''} fill="${e.c||'#111'}">${esc(e.str)}</text>`);
     }
   });
@@ -4579,7 +4581,8 @@ function buildPDF(snaps, week){
         if (e.fill){ doc.setFillColor(...hex(e.fill)); style+='F'; }
         if (e.stroke){ doc.setDrawColor(...hex(e.stroke)); doc.setLineWidth(e.lw||.3); style = style ? 'FD' : 'S'; }
         if (e.r) doc.roundedRect(e.x,e.y,e.w,e.h,e.r,e.r,style); else doc.rect(e.x,e.y,e.w,e.h,style);
-      } else {
+      } else if (e.f==='cursiva') LECTOESCRITURA.alPDF(doc,e);
+      else {
         doc.setFont(e.f||'helvetica', e.b?'bold':'normal'); doc.setFontSize(e.s);
         doc.setTextColor(...hex(e.c||'#111111')); doc.text(pdfStr(e.str), e.x, e.y, {align:e.a||'left', charSpace:e.cs||0});
       }
@@ -4595,6 +4598,7 @@ async function initDownloads(){
 }
 async function doDownload(snaps, baseName, week){
   if (!window.jspdf){ flash('No se pudo cargar el generador de PDF. Recargá la página.','err'); return; }
+  await LECTOESCRITURA.espera;   // la cursiva tiene que estar cargada antes de dibujar el PDF
   const blob=buildPDF(snaps, week);
   const name=(baseName||'actividades').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'_')+'.pdf';
   if (downloads){
@@ -6030,7 +6034,7 @@ function adaptEl(o){
     else if (o.t==='line') o.c=bnLinea(o.c||'#000000');
     else { if (o.stroke) o.stroke=bnLinea(o.stroke); if (o.fill) o.fill=bnRelleno(o.fill); }
   }
-  if (A.disl && o.t==='text') o.cs=+(o.s*.3528*.09).toFixed(3);
+  if (A.disl && o.t==='text' && o.f!=='cursiva') o.cs=+(o.s*.3528*.09).toFixed(3);
   return o;
 }
 const pdfStr=s=>String(s).replace(/−/g,'–');
@@ -7008,7 +7012,7 @@ function bannerApoyo(){
   if (!OPT.apoyoAlumno) return;
   const box=$('vinc'); box.hidden=false;
   const partes=[OPT.adapt.letra&&'letra grande', OPT.adapt.disl&&'letras más separadas', OPT.adapt.bn&&'blanco y negro'].filter(Boolean);
-  box.insertAdjacentHTML('afterbegin', `<b>Hojas de apoyo para ${esc(OPT.apoyoAlumno)}</b><span class="hint">Las hojas salen con su nombre, en nivel ${OPT.nivel==='dificil'?'difícil':'fácil'}${partes.length?' y con la versión adaptada ('+partes.join(', ')+')':''}.</span><button type="button" class="mini" id="quitarApoyo">Quitar el modo apoyo</button>`);
+  box.insertAdjacentHTML('afterbegin', `<b>Hojas de apoyo para ${esc(OPT.apoyoAlumno)}</b><span class="hint">Las hojas salen con su nombre${OPT.nivel==='facil'?', en nivel fácil':OPT.nivel==='dificil'?', en nivel difícil':''}${partes.length?' y con la versión adaptada ('+partes.join(', ')+')':''}.</span><button type="button" class="mini" id="quitarApoyo">Quitar el modo apoyo</button>`);
   $('quitarApoyo').onclick=()=>{ const pv=OPT.previoApoyo||{ nivel:'propio', scale:1, adapt:{ letra:false, disl:false, bn:false, escPrev:1 } }; OPT.apoyoAlumno=''; OPT.adapt={...pv.adapt}; OPT.scale=pv.scale; $('scale').value=String(pv.scale); OPT.nivel=pv.nivel; $('nivel').value=pv.nivel; syncNivelUI(); syncAdaptUI(); $('quitarApoyo').closest('#vinc').querySelectorAll('b,.hint,#quitarApoyo').forEach((n,i)=>{ if (i<3) n.remove(); }); renderPreview(); save(); };
 }
 function vincular(){
@@ -7787,11 +7791,13 @@ VINC.unshift(['emDiccionario',/emocion|sentimiento/],['emAcuerdo',/convivencia|c
 VINC.push(['colTorres',/torres garcia|constructivismo|artes? (visual|plastica)/],['colTambores',/candombe|tambor|comparsa/],['colMezcla',/mezclas? de color|colores primarios|teoria del color/],['colEstaciones',/estaciones del ano|cuatro estaciones/],['colMitad',/simetr/],['colIlusion',/ilusion(es)? optica|percepcion visual/]);
 Object.assign(PICS_HOJA,{ kiosco:['leer','calcular'], recorrido:['mirar','pensar'], adivNum:['leer','pensar'] });
 
+LECTOESCRITURA.registrar();   // hojas para acompañar un cuaderno de lectura y escritura
+
 /* ---------- Materias → temas → hojas: el orden en que se muestran ----------
    Una hoja que se agregue arriba y no figure acá queda en «Otras», para que nunca se pierda. */
 const MATERIAS=[
   ['mate','Matemática',{ 'Números':'numCien numeracion escribir adivNum patrones multiplos enteros', 'Cuentas':'conteoDib cuentaDib sumas restas mult div tablas mental', 'Problemas y dinero':'kiosco dinero problemas uruguay', 'Fracciones, decimales y porcentajes':'partesUnidad fracciones decimales porcentajes', 'Geometría y medida':'geoIni circulo rectas cuerposArmar medidasIni medidas hora recorrido plano volumen', 'Datos y azar':'datosIni graficos probabilidad' }],
-  ['lengua','Lengua',{ 'Empezar a leer y escribir':'fonologica silabasPal letras caligrafia nombrarDib lecturaIni', 'Ortografía':'ortografia acentos diptongo puntuacion dictado', 'Palabras':'concordancia clases verbos vocabulario formacion', 'Oraciones y textos':'ordenarOr sujeto comprension produccion' }],
+  ['lengua','Lengua',{ 'Empezar a leer y escribir':'fonologica laQueNoVa silabasPal letras caligrafia cursiva nombrarDib palParecidas albumPal lecturaIni', 'Ortografía':'ortografia acentos diptongo puntuacion dictado', 'Palabras':'concordancia clases verbos vocabulario formacion', 'Oraciones y textos':'ordenarOr conectores loMismo sujeto comprension quienDijo tapaLibro produccion corregimos' }],
   ['ciencias','Ciencias',{ 'Naturaleza':'esquemas animales ciclos cadenas experimento', 'Historia y geografía':'orientacion lineas mapas mapasUY' }],
   ['juegos','Juegos y repaso',{ 'Con palabras':'sopaL crucigrama ahorcado ordenar', 'Con números':'sopaN logica', 'Repasar cualquier tema':'unir completar vf', 'Jugar en grupo':'bingo tarjetas juegos' }],
   ['evaluar','Evaluar',{ 'Hojas de evaluación':'diagnostica evaluacion tickets misPreguntas', 'Para corregir y valorar':'rubrica autoeval' }],
@@ -7944,9 +7950,15 @@ GEN.evaluacion = function(sel,count,ctx){
   return { kind:'blocks', cols:1, items, fit: sel.hojas==='una', warn:aviso };
 };
 
-Object.assign(RANGO,{ fonologica:[1,2], silabasPal:[1,2], letras:[1,2], caligrafia:[1,2], nombrarDib:[1,2], lecturaIni:[1,2], numCien:[1,2], conteoDib:[1,2], cuentaDib:[1,2], partesUnidad:[1,2], geoIni:[1,2], medidasIni:[1,2], datosIni:[1,2] });
+Object.assign(RANGO,{ laQueNoVa:[1,2], palParecidas:[1,2], albumPal:[1,2], loMismo:[1,3], conectores:[1,3], quienDijo:[1,3], corregimos:[1,4], tapaLibro:[1,4], cursiva:[1,3], fonologica:[1,2], silabasPal:[1,2], letras:[1,2], caligrafia:[1,2], nombrarDib:[1,2], lecturaIni:[1,2], numCien:[1,2], conteoDib:[1,2], cuentaDib:[1,2], partesUnidad:[1,2], geoIni:[1,2], medidasIni:[1,2], datosIni:[1,2] });
 Object.assign(PRESET,{
   fonologica:{ 1:{tipo:['vocal','silabas','inicial'],nivel:'facil'}, 2:{tipo:['inicial','rima','silabas'],nivel:'dificil'} },
+  laQueNoVa:{ 1:{tipo:['rimas'],nivel:'facil',nombres:'ver'}, 2:{tipo:['rimas','silabas'],nivel:'dificil',nombres:'escribir'} },
+  palParecidas:{ 1:{nivel:'facil'}, 2:{nivel:'dificil'} },
+  loMismo:{ 1:{nivel:'facil'}, 2:{nivel:'dificil'}, 3:{nivel:'dificil'} },
+  conectores:{ 1:{modo:'elegir',con:['porque','cuando','como','para']}, 2:{modo:'completar',con:['porque','cuando','como','para']}, 3:{modo:'seguir',con:['porque','cuando','como','para','pero']} },
+  corregimos:{ 1:{que:['repite']}, 2:{que:['repite','entonces']}, 3:{que:['entonces','mayus']}, 4:{que:['entonces','mayus']} },
+  cursiva:{ 1:{tipo:'letras',tam:'grande'}, 2:{tipo:'palabras',tam:'grande'}, 3:{tipo:'oraciones',tam:'mediano'} },
   silabasPal:{ 1:{tipo:['armar','completar'],nivel:'facil'}, 2:{tipo:['armar','completar','combinar'],nivel:'dificil'} },
   letras:{ 1:{nivel:'facil'}, 2:{nivel:'dificil'} },
   caligrafia:{ 1:{tipo:'trazos',tam:'grande',modelo:'gris'}, 2:{tipo:'letras',tam:'mediano',modelo:'gris'} },
@@ -8081,6 +8093,11 @@ mostrar('elegir');
 aplicarApoyo();
 vincular();
 bannerApoyo();
+/* Desde la guía del cuaderno de lectura se llega a una hoja puntual (?act=…&tipo=…) */
+{ const qs=new URLSearchParams(location.search), act=qs.get('act')||'', tipo=qs.get('tipo')||'', a=CATALOG.find(x=>x.items.some(i=>i.id===act && i.ready));
+  if (a){ const P=ensurePer(act), g=ACTIVITIES[act].groups.find(x=>x.id==='tipo' && x.options && x.options.some(o=>o.v===tipo));
+    state.area=a.id; if (g) P.sel.tipo= g.type==='multi' ? [tipo] : tipo; renderAreas(); selectActivity(act); irA('ajustar'); } }
+LECTOESCRITURA.espera.then(()=>{ if (state.activity==='cursiva' || combo.some(c=>c.activity==='cursiva')) renderPreview(); });   // ahora sí con la letra puesta
 initDownloads();
 initSample();
 </script>

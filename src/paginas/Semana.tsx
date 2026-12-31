@@ -12,6 +12,8 @@ import { cobertura, porcentaje } from '../datos/planAnual';
 import { bloqueFijo, fijosDe, sinCompletar } from '../datos/horarioFijo';
 import { fechasDel, hojaPara, hoyIso, lunesDe, nombreDia, ordenarBloques, planSemanalVacio, sumarDias, textosContenidos, tituloPlan } from '../datos/planSemanal';
 import { pendientesPTP, usePTPs } from '../datos/ptp';
+import { textoPaginas } from '../datos/cuaderno';
+import { PreguntaCuaderno } from '../cuaderno/PreguntaCuaderno';
 import { copiarPlanSemanal } from '../datos/reutilizar';
 import { claveGrupo } from '../datos/seguimiento';
 import { useCalendario } from '../datos/useCalendario';
@@ -74,6 +76,7 @@ function ClaseElegida({ clase, conGrupo, lugar }: { clase: Clase; conGrupo: bool
         {b.materiales.trim() && <p className="m-0 mt-1.5 text-[14px] text-slate-600"><b className="text-slate-900">Materiales:</b> {b.materiales.trim().replace(/\n+/g, ', ')}</p>}
       </div>
       {porCompletar && <Link to={enHorario} className={PRIMARIO}>Elegir qué vas a trabajar</Link>}
+      {!!b.cuaderno?.length && <Paso to={`/cuaderno?pag=${b.cuaderno[0]}`} icono="libro" titulo="Ver la guía del cuaderno" texto={`Qué se trabaja en la ${textoPaginas(b.cuaderno)}`} />}
       {b.origen && <Paso to={`/planificacion/${b.origen.planificacionId}`} icono="libro" titulo="Ver la planificación" texto={b.origen.titulo} />}
       {!esRutina(b) && <Paso to={hoja} icono="hoja" titulo="Preparar la hoja" texto={porCompletar ? `Las de ${b.area}` : 'Con el tema ya elegido'} />}
       <Paso to={`/clase?ver=asistencia&dia=${fecha}`} icono="check" titulo="Pasar la lista" texto="Todos presentes con un toque" />
@@ -429,6 +432,7 @@ export function Semana() {
       </div>
       <div className="flex flex-col gap-4">
         <AntesDeIrte grupo={activo} grupoKey={claveGrupo(activo)} sinClase={sinClaseHoy} destino={destino} />
+        <PreguntaCuaderno grupo={activo ?? (grupos.length === 1 ? grupos[0] : null)} />
         {!grupos.length && (
           <section className={`${CAJA} flex flex-wrap items-center gap-4 px-[18px] py-3.5`}>
             <p className="m-0 min-w-0 flex-[1_1_16rem] text-[15px] text-slate-700"><b className="text-slate-900">Cargá tu grupo.</b> Con la lista de alumnos podés pasar la lista, evaluar y escribir juicios.</p>

@@ -18,6 +18,8 @@ const ORGANIZAR: { to: string; titulo: string; texto: string; icono: NombreIcono
   { to: '/nuevo-plan-semanal?alcance=semana', titulo: 'Plan semanal', texto: 'El horario para pegar en el aula', icono: 'calendario' },
   { to: '/nuevo-plan-semanal?alcance=dia', titulo: 'Plan diario', texto: 'Un día con sus momentos', icono: 'reloj' },
   { to: '/programas', titulo: 'Programas', texto: 'Todos los contenidos y criterios', icono: 'libro' },
+  { to: '/cuaderno', titulo: 'Cuaderno de lectura', texto: 'El de 1.º, página por página', icono: 'juicio' },
+  { to: '/horarios-fijos', titulo: 'Horarios fijos', texto: 'Lo que se repite cada semana', icono: 'reloj' },
   { to: '/seguimiento', titulo: 'Avance del programa', texto: 'Qué ya trabajaste', icono: 'grafico' },
 ];
 

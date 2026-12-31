@@ -70,6 +70,19 @@ const SECCIONES: Seccion[] = [
     enlaces: [{ to: '/nueva', texto: 'Planificar' }, { to: '/horarios-fijos', texto: 'Horarios fijos' }, { to: '/plan-semanal', texto: 'Mis planes del día y la semana' }],
   },
   {
+    icono: 'juicio',
+    tile: 'bg-menta-500 text-white',
+    titulo: 'Cuaderno de lectura de 1.º',
+    puntos: [
+      'Es una guía del «Cuaderno para leer y escribir en primero» de ANEP (ProLEE): qué hacen los niños en cada página, qué contenidos se trabajan y qué hoja sirve para seguir practicando.',
+      'Con «Llevar a mi semana» ponés una página en una de tus clases de Lengua. También podés abrir la clase y tocar «Elegir del cuaderno».',
+      'Marcás cada página como hecha, para retomar o falta. Cuando pasa la clase, la app te pregunta si la hicieron.',
+      '«Usar la secuencia» crea una planificación con 10 clases para una lectura, y si querés las reparte en tus horarios de Lengua. Después cambiás lo que quieras.',
+      'Los textos y los dibujos del cuaderno no están en la app: se trabaja con el impreso.',
+    ],
+    enlaces: [{ to: '/cuaderno', texto: 'Cuaderno de lectura' }],
+  },
+  {
     icono: 'grafico',
     tile: 'bg-blue-600 text-white',
     titulo: 'Avance del programa',
@@ -86,6 +99,7 @@ const SECCIONES: Seccion[] = [
     puntos: [
       'Al entrar ves cómo está cada cosa (si falta la lista de hoy, cuántos juicios tenés listos) y a todos tus alumnos. Tocá un nombre y encontrás juntas su asistencia, sus evaluaciones, su juicio, su informe y lo que conviene reforzar. También podés escribir el nombre en el buscador.',
       'Pasar la lista: tocá «Vinieron todos», o solo el nombre de quien faltó (otro toque: falta justificada). Te avisa si es feriado. Mirá también el resumen del mes por alumno.',
+      'Lectura y escritura: en «Anotar» elegís qué miraste (rimas, sílabas, lee palabras…) y tocás «Sin ayuda», «Con ayuda» o «Todavía no» para cada alumno. En «Para reforzar» ves a quién le cuesta cada cosa, con una página del cuaderno de 1.º y una hoja con su nombre. En los juicios aparece como ayuda: la app propone y vos decidís.',
       'Evaluaciones: registrá el nivel de cada alumno en cada criterio (desde una rúbrica de tus planificaciones o en blanco). Con «Poner a todos» completás de una vez y cambiás solo las excepciones. Después mirá quién lo logró y a quién reforzar.',
       'Informe para las familias: con la asistencia y los resultados, listo para imprimir, guardar en PDF o copiar; uno por alumno o de todo el grupo.',
       'Proyecto de trabajo personalizado: para un alumno que necesita más apoyo, con objetivos por criterio, apoyos y adaptaciones, acciones y un seguimiento con gráficos. Se arma desde los registros de evaluación y se comparte con la docente de apoyo en un archivo.',

@@ -3,6 +3,7 @@ import { useGrupos } from '../datos/grupos';
 import { claveGrupo } from '../datos/seguimiento';
 import { Asistencia } from '../aula/Asistencia';
 import { Evaluaciones } from '../aula/Evaluaciones';
+import { Lectoescritura } from '../aula/Lectoescritura';
 import { Informe } from '../aula/Informe';
 import { Diario } from '../aula/Diario';
 import { ProyectoPersonalizado } from '../aula/PTP';
@@ -12,6 +13,7 @@ import { FaltaLista } from '../aula/comun';
 const PESTANAS = [
   { id: 'asistencia', nombre: 'Pasar la lista', necesitaLista: true },
   { id: 'evaluaciones', nombre: 'Evaluaciones', necesitaLista: true },
+  { id: 'lectura', nombre: 'Lectura y escritura', necesitaLista: true },
   { id: 'informe', nombre: 'Informe para familias', necesitaLista: true },
   { id: 'ptp', nombre: 'Proyecto personalizado', necesitaLista: false },
   { id: 'diario', nombre: 'Diario de clase', necesitaLista: false },
@@ -37,6 +39,8 @@ export function MiClase() {
           <Asistencia key={dia} {...ctx} />
         ) : pestana.id === 'evaluaciones' ? (
           <Evaluaciones {...ctx} />
+        ) : pestana.id === 'lectura' ? (
+          <Lectoescritura {...ctx} />
         ) : pestana.id === 'ptp' ? (
           <ProyectoPersonalizado grupo={activo} alumnos={alumnos} />
         ) : pestana.id === 'informe' && activo ? (

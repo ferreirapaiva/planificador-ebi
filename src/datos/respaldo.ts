@@ -1,4 +1,4 @@
-import { db, type Juicio, type PeriodoJuicios, type PTP, type Asistencia, type EntradaDiario, type Grupo, type RegistroEvaluacion, type PlanAnual, type PlanSemanal, type Planificacion, type Seguimiento } from './db';
+import { db, type AvanceCuaderno, type MarcaLectura, type Juicio, type PeriodoJuicios, type PTP, type Asistencia, type EntradaDiario, type Grupo, type RegistroEvaluacion, type PlanAnual, type PlanSemanal, type Planificacion, type Seguimiento } from './db';
 import { registrarCopia } from './copias';
 import { cuantasHojas, leerHojas, restaurarHojas, type HojasGuardadas } from './hojasGuardadas';
 
@@ -24,6 +24,10 @@ export type Respaldo = {
   /** Desde que existen los juicios. */
   periodosJuicios?: PeriodoJuicios[];
   juicios?: Juicio[];
+  /** Desde que existe la guía del cuaderno de lectura. */
+  cuaderno?: AvanceCuaderno[];
+  /** Desde que existe el registro de lectura y escritura. */
+  lectura?: MarcaLectura[];
   /** Lo guardado en Hojas de actividades: fichas favoritas, banco de preguntas, temas propios e historial. */
   hojas?: HojasGuardadas;
 };
@@ -43,14 +47,16 @@ async function sha256(texto: string) {
   const h = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(texto)));
   return [...h].map((b) => b.toString(16).padStart(2, '0')).join('');
 }
-type ParaHuella = Pick<Respaldo, 'planificaciones' | 'planesAnuales' | 'planesSemanales' | 'grupos' | 'seguimiento' | 'asistencia' | 'evaluaciones' | 'diario' | 'ptps' | 'periodosJuicios' | 'juicios' | 'hojas'>;
+type ParaHuella = Pick<Respaldo, 'planificaciones' | 'planesAnuales' | 'planesSemanales' | 'grupos' | 'seguimiento' | 'asistencia' | 'evaluaciones' | 'diario' | 'ptps' | 'periodosJuicios' | 'juicios' | 'cuaderno' | 'lectura' | 'hojas'>;
 /** Los respaldos anteriores no traen asistencia, evaluaciones ni diario: su huella se calculó sin ellos y se sigue verificando igual. */
 const textoDeHuella = (r: ParaHuella) => {
   const base = [r.planificaciones, r.planesAnuales, r.planesSemanales ?? [], r.grupos ?? [], r.seguimiento ?? []];
   const aula = r.asistencia || r.evaluaciones || r.diario ? [...base, r.asistencia ?? [], r.evaluaciones ?? [], r.diario ?? []] : base;
   const conPtps = r.ptps ? [...aula, r.ptps] : aula;
   const conJuicios = r.periodosJuicios || r.juicios ? [...conPtps, r.periodosJuicios ?? [], r.juicios ?? []] : conPtps;
-  return JSON.stringify(r.hojas ? [...conJuicios, r.hojas] : conJuicios);
+  const conCuaderno = r.cuaderno ? [...conJuicios, r.cuaderno] : conJuicios;
+  const conLectura = r.lectura ? [...conCuaderno, r.lectura] : conCuaderno;
+  return JSON.stringify(r.hojas ? [...conLectura, r.hojas] : conLectura);
 };
 
 async function claveDe(clave: string, sal: Uint8Array, iteraciones: number) {
@@ -77,7 +83,7 @@ async function descifrar(c: Cifrado, clave: string) {
 
 /** Junta todo lo que hay en este navegador, con su huella para poder verificarlo después. */
 export async function armarRespaldo(): Promise<Respaldo> {
-  const [planificaciones, planesAnuales, planesSemanales, grupos, seguimiento, asistencia, evaluaciones, diario, ptps, periodosJuicios, juicios] = await Promise.all([
+  const [planificaciones, planesAnuales, planesSemanales, grupos, seguimiento, asistencia, evaluaciones, diario, ptps, periodosJuicios, juicios, cuaderno, lectura] = await Promise.all([
     db.planificaciones.toArray(),
     db.planesAnuales.toArray(),
     db.planesSemanales.toArray(),
@@ -89,9 +95,11 @@ export async function armarRespaldo(): Promise<Respaldo> {
     db.ptps.toArray(),
     db.periodosJuicios.toArray(),
     db.juicios.toArray(),
+    db.cuaderno.toArray(),
+    db.lectura.toArray(),
   ]);
   const hojas = leerHojas();
-  const base = { planificaciones, planesAnuales, planesSemanales, grupos, seguimiento, asistencia, evaluaciones, diario, ptps, periodosJuicios, juicios, ...(hojas ? { hojas } : {}) };
+  const base = { planificaciones, planesAnuales, planesSemanales, grupos, seguimiento, asistencia, evaluaciones, diario, ptps, periodosJuicios, juicios, cuaderno, lectura, ...(hojas ? { hojas } : {}) };
   return { app: 'planificador-ebi', version: 2, fecha: new Date().toISOString(), huella: await sha256(textoDeHuella(base)), ...base };
 }
 
@@ -115,6 +123,8 @@ export const resumenDe = (r: Respaldo) => ({
   diario: r.diario?.length ?? 0,
   ptps: r.ptps?.length ?? 0,
   juicios: r.juicios?.length ?? 0,
+  cuaderno: r.cuaderno?.length ?? 0,
+  lectura: r.lectura?.length ?? 0,
   hojas: cuantasHojas(r.hojas),
 });
 export type Resumen = ReturnType<typeof resumenDe>;
@@ -132,6 +142,8 @@ export const textoDeResumen = (n: Resumen) =>
     ...(n.diario ? [cuenta(n.diario, 'día del diario de clase', 'días del diario de clase')] : []),
     ...(n.ptps ? [cuenta(n.ptps, 'proyecto de trabajo personalizado', 'proyectos de trabajo personalizados')] : []),
     ...(n.juicios ? [cuenta(n.juicios, 'juicio', 'juicios')] : []),
+    ...(n.cuaderno ? [cuenta(n.cuaderno, 'página del cuaderno de lectura', 'páginas del cuaderno de lectura')] : []),
+    ...(n.lectura ? [cuenta(n.lectura, 'marca de lectura y escritura', 'marcas de lectura y escritura')] : []),
     ...(n.hojas ? [`${n.hojas} ${n.hojas === 1 ? 'elemento guardado' : 'elementos guardados'} en Hojas de actividades`] : []),
   ].join(', ');
 
@@ -191,7 +203,7 @@ export async function leerRespaldo(archivo: File, clave?: string): Promise<Respa
 export async function restaurarDatos(datos: Respaldo) {
   let agregadas = 0;
   let actualizadas = 0;
-  await db.transaction('rw', [db.planificaciones, db.planesAnuales, db.planesSemanales, db.grupos, db.seguimiento, db.asistencia, db.evaluaciones, db.diario, db.ptps, db.periodosJuicios, db.juicios], async () => {
+  await db.transaction('rw', [db.planificaciones, db.planesAnuales, db.planesSemanales, db.grupos, db.seguimiento, db.asistencia, db.evaluaciones, db.diario, db.ptps, db.periodosJuicios, db.juicios, db.cuaderno, db.lectura], async () => {
     for (const [tabla, items] of [
       [db.planificaciones, datos.planificaciones],
       [db.planesAnuales, datos.planesAnuales],
@@ -204,6 +216,8 @@ export async function restaurarDatos(datos: Respaldo) {
       [db.ptps, Array.isArray(datos.ptps) ? datos.ptps : []],
       [db.periodosJuicios, Array.isArray(datos.periodosJuicios) ? datos.periodosJuicios : []],
       [db.juicios, Array.isArray(datos.juicios) ? datos.juicios : []],
+      [db.cuaderno, Array.isArray(datos.cuaderno) ? datos.cuaderno : []],
+      [db.lectura, Array.isArray(datos.lectura) ? datos.lectura : []],
     ] as const) {
       for (const item of items as { id: string; modificada: number }[]) {
         if (!item?.id) continue;

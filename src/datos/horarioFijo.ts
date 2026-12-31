@@ -85,12 +85,15 @@ export function fijosDesdeSemana(plan: PlanSemanal): HorarioFijo[] {
   return ordenarFijos([...juntos.values()].filter((f) => f.propio || f.dias.length > 1).map(({ propio: _p, ...f }) => f));
 }
 
+/** Pone lo traído de una planificación en un momento que ya estaba en el horario, con su hora, su espacio y sus materiales. */
+export const ocupar = (b: BloqueHorario, nuevo: BloqueHorario): BloqueHorario => ({ ...nuevo, id: b.id, inicio: b.inicio, fin: b.fin, area: b.area, materiales: [b.materiales.trim(), nuevo.materiales].filter(Boolean).join('\n'), ...(b.fijo ? { fijo: b.fijo } : {}) });
+
 /** Trae una clase al día: si hay un horario de ese espacio sin completar, va ahí; si no, después del último. */
 export function colocarClase(dia: DiaPlan, plan: Planificacion, clase: Clase): BloqueHorario[] {
   const nuevo = bloqueDesdeClase(dia, plan, clase);
   const espacios = nuevo.area.split(' / ').map(normalizar);
   const lugar = ordenarBloques(dia.bloques).find((b) => sinCompletar(b) && b.area.trim() && espacios.includes(normalizar(b.area.trim())));
   if (!lugar) return [...dia.bloques, nuevo];
-  return dia.bloques.map((b) => (b.id === lugar.id ? { ...nuevo, id: b.id, inicio: b.inicio, fin: b.fin, area: b.area, materiales: [b.materiales.trim(), nuevo.materiales].filter(Boolean).join('\n'), ...(b.fijo ? { fijo: b.fijo } : {}) } : b));
+  return dia.bloques.map((b) => (b.id === lugar.id ? ocupar(b, nuevo) : b));
 }
 

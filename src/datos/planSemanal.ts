@@ -1,5 +1,6 @@
 import { nuevoId, type BloqueHorario, type Clase, type DiaPlan, type PlanSemanal, type Planificacion } from './db';
 import { buscarContenido, buscarUC } from './consultas';
+import { contenidosDe, hojaDePagina } from './cuaderno';
 
 // ---------- Fechas (siempre en hora local, como "AAAA-MM-DD") ----------
 
@@ -95,6 +96,7 @@ export function bloqueDesdeClase(dia: DiaPlan, plan: Planificacion, clase: Clase
     actividad: clase.titulo,
     detalle: momentos.join('\n'),
     materiales: clase.recursos,
+    ...(clase.cuaderno?.length ? { cuaderno: clase.cuaderno, contenidos: contenidosDe(clase.cuaderno) } : {}),
     origen: { planificacionId: plan.id, claseId: clase.id, titulo: plan.titulo || 'Sin título' },
   };
 }
@@ -111,6 +113,9 @@ export const textosContenidos = (b: Pick<BloqueHorario, 'contenidos'>) => (b.con
 
 /** Dirección para armar una hoja de actividades con lo que dice un momento del horario. */
 export function hojaPara(b: BloqueHorario) {
+  // Con páginas del cuaderno, la hoja que sirve para practicar lo mismo.
+  const delCuaderno = b.cuaderno?.map(hojaDePagina).find((h) => h);
+  if (delCuaderno) return delCuaderno.to;
   const contenidos = textosContenidos(b);
   const nombre = b.actividad.trim() || contenidos[0] || '';
   return `/actividades?${new URLSearchParams({ q: [b.actividad, b.detalle, ...contenidos].join(' ').trim().slice(0, 400), c: nombre.slice(0, 80), uc: b.area })}`;

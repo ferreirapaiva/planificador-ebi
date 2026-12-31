@@ -1,6 +1,8 @@
 /** Pruebas de la copia de seguridad, lo que queda vacío, los grupos y los feriados: `npm run probar`. Datos inventados. */
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import type { BloqueHorario, MarcaLectura } from '../src/datos/db';
 
 const guardado = new Map<string, string>();
 Object.assign(globalThis, { localStorage: { getItem: (k: string) => guardado.get(k) ?? null, setItem: (k: string, v: string) => void guardado.set(k, v), removeItem: (k: string) => void guardado.delete(k) } });
@@ -15,6 +17,10 @@ const { planAnualVacio } = await import('../src/datos/planAnual');
 const { juntar } = await import('../src/datos/juntar');
 const { actualizarFijos, bloqueFijo, colocarClase, fijosDesdeSemana, ponerFijos, sinCompletar, textoDias } = await import('../src/datos/horarioFijo');
 const { fechasDel, planSemanalVacio } = await import('../src/datos/planSemanal');
+const { buscarContenido, buscarCriterio } = await import('../src/datos/consultas');
+const { ASPECTOS, hojaPara, marcaPosible, paginaPara, paraReforzar } = await import('../src/datos/lectoescritura');
+const { conPaginas, esDeLengua, hojaDePagina, LECTURAS, MOMENTOS, ordenarPaginas, textoPaginas, TIPOS_PAGINA } = await import('../src/datos/cuaderno');
+const { planDeLectura, porResponder } = await import('../src/datos/avanceCuaderno');
 const { leerRespaldo } = await import('../src/datos/respaldo');
 const { anualVacio, semanalVacio } = await import('../src/datos/vacios');
 
@@ -32,7 +38,34 @@ await prueba('las copias anteriores se siguen verificando y las nuevas traen las
   await leerRespaldo(archivo({ ...completa, huella: huella([[], [], [], [], [], [], [], [], [], [], []]) }));
   const r = await leerRespaldo(archivo({ ...completa, hojas, huella: huella([[], [], [], [], [], [], [], [], [], [], [], hojas]) }));
   assert.deepEqual(r.hojas, hojas);
+  await leerRespaldo(archivo({ ...completa, cuaderno: [{ id: 'g|16' }], hojas, huella: huella([[], [], [], [], [], [], [], [], [], [], [], [{ id: 'g|16' }], hojas]) }));
   await assert.rejects(leerRespaldo(archivo({ ...completa, hojas: { 'hojas-favs': [] }, huella: huella([[], [], [], [], [], [], [], [], [], [], [], hojas]) })), /dañado o fue modificado/);
+});
+await prueba('las copias traen el registro de lectura y escritura', async () => {
+  const lectura = [{ id: 'g|a|rimas|2027-05-05' }];
+  await leerRespaldo(archivo({ ...completa, cuaderno: [{ id: 'g|16' }], lectura, hojas, huella: huella([[], [], [], [], [], [], [], [], [], [], [], [{ id: 'g|16' }], lectura, hojas]) }));
+});
+await prueba('lectura y escritura: qué reforzar y qué proponer para el juicio', () => {
+  const m = (alumnoId: string, aspecto: string, nivel: MarcaLectura['nivel'], fecha: string): MarcaLectura => ({ id: `g|${alumnoId}|${aspecto}|${fecha}`, grupoKey: 'g', alumnoId, aspecto, nivel, fecha, nota: '', modificada: 1 });
+  const marcas = [m('a', 'rimas', 'no', '2027-04-01'), m('a', 'rimas', 'ayuda', '2027-05-01'), m('a', 'silabas', 'no', '2027-04-20'), m('a', 'letras', 'solo', '2027-05-01'), m('b', 'rimas', 'no', '2027-05-01')];
+  assert.deepEqual(paraReforzar(marcas, 'a').map((x) => [x.aspecto.id, x.marca.nivel]), [['silabas', 'no'], ['rimas', 'ayuda']]);
+  const rimas = ASPECTOS.find((a) => a.id === 'rimas')!, av = (l: [string, 'hecha' | 'retomar'][]) => new Map(l.map(([pagina, estado]) => [pagina, { id: pagina, grupoKey: 'g', pagina, estado, fecha: '', nota: '', modificada: 1 }]));
+  assert.equal(paginaPara(rimas, undefined)?.pagina.id, '20');
+  assert.equal(paginaPara(rimas, av([['20', 'hecha'], ['39', 'hecha'], ['58', 'retomar']]))?.pagina.id, '58');
+  assert.equal(paginaPara(rimas, av([['20', 'hecha'], ['39', 'hecha'], ['58', 'hecha'], ['78', 'hecha']]))?.motivo, 'para repetir');
+  assert.match(hojaPara(rimas, 'Ana', 'no', ['letra']), /act=laQueNoVa&tipo=rimas&alumno=Ana&nivel=facil&adapt=letra/);
+  assert.equal(marcaPosible(marcas, 'a', 'lectoescritura')?.marca, 'logra');
+  assert.equal(marcaPosible([...marcas, m('a', 'lee-palabras', 'no', '2027-05-02')], 'a', 'lectoescritura')?.marca, 'proceso');
+  assert.equal(marcaPosible(marcas, 'a', 'comprension'), null);
+});
+await prueba('cuaderno de lectura: cada página lleva a una hoja que existe', () => {
+  const hojasDeLaApp = readFileSync('public/actividades/index.html', 'utf8') + readFileSync('public/actividades/lectura.js', 'utf8');
+  const acts = [...LECTURAS.flatMap((l) => l.paginas.map((x) => hojaDePagina(x.id)?.to)), ...ASPECTOS.map((a) => hojaPara(a, 'Ana', 'solo'))].filter((x) => !!x).map((x) => new URLSearchParams(x!.split('?')[1]).get('act')!);
+  assert.ok(new Set(acts).size > 14);
+  for (const act of new Set(acts)) assert.match(hojasDeLaApp, new RegExp(`\\b${act}: *\\{ *title:`), act);
+  assert.match(hojaDePagina('15')!.to, /laQueNoVa&tipo=silabas/);
+  assert.match(hojaDePagina('28')!.to, /conectores/);
+  assert.match(hojaDePagina('80')!.to, /cursiva/);
 });
 await prueba('restaurar las hojas suma sin pisar', () => {
   assert.equal(leerHojas(), undefined);
@@ -109,6 +142,49 @@ await prueba('dos ventanas a la vez: no se pisan', () => {
   // La 1 se cambió acá y se quitó allá: no se pierde lo escrito.
   assert.deepEqual(r.clases, [{ id: '1', t: 'UNO' }, { id: '2', t: 'DOS' }, { id: '3', t: 'mía' }, { id: '4', t: 'de la otra' }]);
   assert.deepEqual(juntar({ m: { a: 1, b: 2 } }, { m: { b: 2 } }, { m: { a: 1, b: 3 } }), { m: { b: 3 } });
+});
+await prueba('cuaderno de lectura: las páginas y las secuencias están completas', () => {
+  for (const l of LECTURAS) {
+    // Sin huecos ni repetidas, de la primera a la última.
+    l.paginas.reduce((n, x) => (assert.equal(Number(x.id), n, l.nombre), n + x.cuantas), Number(l.paginas[0].id));
+    for (const x of l.paginas) {
+      assert.equal(MOMENTOS.filter((m) => m.tipos.includes(x.tipo)).length, 1);
+      for (const id of TIPOS_PAGINA[x.tipo].contenidos) assert.equal(buscarContenido(id)?.grado, 1, id);
+    }
+    if (l.clases.length) assert.deepEqual(ordenarPaginas(l.clases.flatMap((c) => c.paginas)), l.paginas.map((x) => x.id), l.nombre);
+  }
+  const p = planDeLectura(LECTURAS[1], null);
+  assert.ok(chequeosDe(p).filter((x) => x.texto !== 'Título').every((x) => x.ok) && p.clases.length === 10);
+  assert.ok(p.criterios.every((id) => buscarCriterio(id)?.grado === 1) && p.contenidos.every((id) => buscarContenido(id)?.uc.id === 'lengua-t2'));
+});
+await prueba('cuaderno de lectura: poner y sacar páginas no borra lo escrito', () => {
+  const b: BloqueHorario = { id: 'b', inicio: '08:00', fin: '09:00', area: 'Lengua Española', actividad: '', detalle: '', materiales: '' };
+  const una = conPaginas(b, ['16']);
+  assert.equal(una.actividad, 'Cuaderno de 1.º, pág. 16: ordenar sílabas');
+  assert.deepEqual(una.contenidos, ['le1-b4-1', 'le1-b3-3']);
+  assert.match(conPaginas(una, ['16', '17']).actividad, /pág\. 16 y 17: ordenar sílabas; la letra inicial/);
+  assert.deepEqual(conPaginas(una, []), { ...b, contenidos: [], cuaderno: [] });
+  const mia = { ...b, actividad: 'Cuento', detalle: 'En ronda\n\nCon títeres', materiales: 'títeres', contenidos: ['le1-b1-2'] };
+  const con = conPaginas(mia, ['16']);
+  assert.equal(con.actividad, 'Cuento');
+  assert.match(con.detalle, /^En ronda\n\nCon títeres\nPágina 16/);
+  const sin = conPaginas(con, []);
+  assert.deepEqual([sin.actividad, sin.detalle, sin.contenidos], ['Cuento', mia.detalle, ['le1-b1-2']]);
+  assert.equal(textoPaginas(['11', '12']), 'pág. 11, 12 y 13');
+  assert.equal(textoPaginas(['52']), 'pág. 52 a 54');
+  assert.ok(esDeLengua('Lengua Española') && !esDeLengua('Matemática') && !esDeLengua('Segunda lengua'));
+});
+await prueba('cuaderno de lectura: se pregunta solo por lo que ya pasó y no se contestó', () => {
+  const b = conPaginas({ id: 'b', inicio: '08:00', fin: '09:00', area: 'Lengua Española', actividad: '', detalle: '', materiales: '' }, ['16', '17']);
+  const plan = (fecha: string) => ({ ...planSemanalVacio(perfil, 'dia'), fecha, dias: [{ fecha, bloques: [b] }] });
+  const a = (pagina: string, estado: 'hecha' | 'retomar' | 'falta', fecha: string) => [pagina, { id: pagina, grupoKey: 'g', pagina, estado, fecha, nota: '', modificada: 1 }] as const;
+  const en = (planes: ReturnType<typeof plan>[], avances: ReturnType<typeof a>[], hora = '10:00') => porResponder(planes, new Map(avances), '2027-05-05', hora);
+  assert.deepEqual(en([plan('2027-05-05')], []), [{ fecha: '2027-05-05', paginas: ['16', '17'] }]);
+  assert.deepEqual(en([plan('2027-05-05')], [], '08:30'), []);
+  assert.deepEqual(en([plan('2027-05-06')], []), []);
+  assert.deepEqual(en([plan('2027-05-04')], [a('16', 'hecha', '2027-04-01'), a('17', 'falta', '2027-05-04')]), []);
+  // Se dijo que no y se volvió a poner otro día: se pregunta de nuevo.
+  assert.deepEqual(en([plan('2027-05-04')], [a('16', 'hecha', '2027-04-01'), a('17', 'falta', '2027-04-30')]), [{ fecha: '2027-05-04', paginas: ['17'] }]);
 });
 await prueba('horarios fijos', () => {
   const cal = calendarioPorDefecto(2027);
