@@ -19,6 +19,7 @@ import { borrarItem } from '../datos/borrar';
 import { CLASE_FECHA, CLASE_SELECT } from './comun';
 import { GraficoAsistencia, GraficoAvance, GraficoCriterio, LeyendaGrafico } from './GraficosPTP';
 import { DOC_COMPLETO, DOC_FAMILIA, PTPDocumento, type OpcionesDocPTP } from './PTPDocumento';
+import { AhorrarTinta, EstilosDocumento } from '../documentos/piezas';
 
 const SECCIONES = [
   { id: 'resumen', nombre: 'Resumen' },
@@ -560,6 +561,7 @@ function Compartir({ p, auto, asistencias, registros }: { p: PTP; auto: PuntoPTP
   const doc = <PTPDocumento ptp={p} auto={auto} asistencias={asistencias} o={o} />;
   return (
     <div className="space-y-5">
+      <EstilosDocumento pie="Proyecto de trabajo personalizado" />
       {createPortal(<div className="solo-impresion">{doc}</div>, document.body)}
       <section className={TARJETA}>
         <h3 className="m-0 text-[19px] font-extrabold text-slate-900">Documento para imprimir o guardar en PDF</h3>
@@ -574,6 +576,7 @@ function Compartir({ p, auto, asistencias, registros }: { p: PTP; auto: PuntoPTP
             </label>
           ))}
         </div>
+        <AhorrarTinta />
         <Boton onClick={imprimir}>Imprimir o guardar en PDF</Boton>
       </section>
 

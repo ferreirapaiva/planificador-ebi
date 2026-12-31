@@ -25,7 +25,7 @@ const SECCIONES: Seccion[] = [
       'En «Planificar» empezás algo nuevo (unidad didáctica, proyecto o secuencia), seguís lo que dejaste a medias y ves tu plan anual mes por mes. Desde ahí también se abren el plan semanal, el plan diario, los programas y el avance.',
       'Las unidades, proyectos y secuencias tienen un asistente paso a paso: qué querés lograr (criterios de logro), qué vas a enseñar, cómo sabrás que lo lograron y cómo lo vas a enseñar. Arriba ves qué pasos ya están listos, y al costado, un resumen de lo que elegiste.',
       'Con los tres primeros pasos (datos, logros y contenidos) ya tenés un borrador para usar. La evaluación y las clases pueden esperar.',
-      'Descargá el resultado en Word o PDF, o imprimilo.',
+      'Descargá el resultado en Word o PDF, o imprimilo. Si marcás «Ahorrar tinta», sale sin fondos de color.',
       'En «Mis planificaciones» las encontrás todas, con buscador y filtros por tipo, espacio y fecha.',
       'Si eliminás algo sin querer, tocá «Deshacer» en el aviso que aparece.',
     ],

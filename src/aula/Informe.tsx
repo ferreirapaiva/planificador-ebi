@@ -6,11 +6,15 @@ import { textoApoyo, usePTPs } from '../datos/ptp';
 import { fechaCorta, fechaLarga, resumenAsistencia, useAsistencias, useRegistros } from '../datos/aula';
 import { hoyIso } from '../datos/planSemanal';
 import { Guardado } from '../componentes/Guardado';
+import { colorDeEspacio, colorGeneral, useAhorro } from '../documentos/diseno';
+import { AhorrarTinta, Cabecera, Datos, EstilosDocumento, Firmas, Parrafos, Recuadros } from '../documentos/piezas';
 import { useDocumento } from '../componentes/useDocumento';
 import { Aviso, AreaTexto, Boton, Pildora } from '../componentes/ui';
 import { CLASE_FECHA, CLASE_SELECT, type ContextoClase } from './comun';
 
 type Opciones = { desde: string; hasta: string; asistencia: boolean; registros: RegistroEvaluacion[]; conPtp: boolean; ptps: PTP[] };
+
+const sinPunto = (t: string) => t.trim().replace(/\.$/, '');
 
 /** Lo que cuenta el informe de un alumno, ya ordenado. */
 function contenidoInforme(alumno: Alumno, asistencias: Asistencia[], o: Opciones) {
@@ -25,88 +29,97 @@ function contenidoInforme(alumno: Alumno, asistencias: Asistencia[], o: Opciones
       return { registro: r, filas };
     })
     .filter((e) => e.filas.length);
-  const logrados = evals.flatMap((e) => e.filas.filter((f) => f.logrado).map((f) => f.criterio));
-  const trabajando = evals.flatMap((e) => e.filas.filter((f) => !f.logrado).map((f) => f.criterio));
+  // Si un criterio se evaluó más de una vez, vale la última (vienen ordenadas por fecha).
+  const ultima = new Map(evals.flatMap((e) => e.filas.map((f) => [sinPunto(f.criterio), f.logrado] as const)));
+  const logrados = [...ultima].filter(([, si]) => si).map(([t]) => t);
+  const trabajando = [...ultima].filter(([, si]) => !si).map(([t]) => t);
   const ptp = o.conPtp ? o.ptps.find((x) => x.alumnoId === alumno.id && x.estado === 'activo') ?? null : null;
   const acompanamiento = ptp ? (ptp.familiaResumen.trim() ? ptp.familiaResumen.trim() : ptp.objetivos.map((x) => x.texto.trim() || x.criterio).filter(Boolean).join('; ')) : '';
-  const apoyos = ptp ? [...ptp.apoyos.map(textoApoyo), ...(ptp.apoyosOtros.trim() ? [ptp.apoyosOtros.trim()] : [])] : [];
+  const apoyos = ptp ? [...ptp.apoyos.map(textoApoyo), ...(ptp.apoyosOtros.trim() ? [sinPunto(ptp.apoyosOtros)] : [])] : [];
   return { asis, evals, logrados, trabajando, ptp, acompanamiento, apoyos };
 }
 
 function HojaInforme({ grupo, alumno, asistencias, opciones }: { grupo: Grupo; alumno: Alumno; asistencias: Asistencia[]; opciones: Opciones }) {
+  const ahorrar = useAhorro();
   const c = contenidoInforme(alumno, asistencias, opciones);
+  const verde = colorDeEspacio('ciencias', ahorrar).suave;
+  const durazno = ahorrar ? undefined : '#ffe9e2';
   return (
-    <article className="text-[14px] leading-relaxed text-slate-900">
-      <p className="m-0 text-[11px] font-bold tracking-[0.08em] text-slate-500 uppercase">Informe para la familia</p>
-      <h2 className="mt-1 text-[24px] font-extrabold text-blue-700">{alumno.nombre}</h2>
-      <p className="m-0 text-slate-700">
-        {[grupo.nombre, grupo.escuela, grupo.docente && `Docente: ${grupo.docente}`].filter(Boolean).join(' · ')}
-        <br />
-        Período: {fechaCorta(opciones.desde)} al {fechaCorta(opciones.hasta)}
-      </p>
+    <article className={`documento${ahorrar ? ' doc-ahorro' : ''}`}>
+      <Cabecera tipo="Informe para la familia" titulo={alumno.nombre} color={colorGeneral(ahorrar)} />
+      <Datos datos={[['Grupo', grupo.nombre], ['Escuela', grupo.escuela], ['Docente', grupo.docente], ['Período', `${fechaCorta(opciones.desde)} al ${fechaCorta(opciones.hasta)}`]]} />
 
-      {opciones.asistencia && c.asis.dias > 0 && (
-        <section className="mt-4">
-          <h3 className="m-0 border-b-2 border-blue-600 pb-1 text-[16px] font-extrabold text-blue-700">Asistencia</h3>
-          <p className="mt-2">
-            Vino {c.asis.presentes} de {c.asis.dias} {c.asis.dias === 1 ? 'día registrado' : 'días registrados'} ({c.asis.porcentaje} %). Faltas: {c.asis.faltas}
-            {c.asis.justificadas ? `; justificadas: ${c.asis.justificadas}` : ''}.
-          </p>
-        </section>
-      )}
+      <Recuadros
+        cajas={[
+          opciones.asistencia && c.asis.dias > 0 && {
+            id: 'asistencia',
+            contenido: (
+              <>
+                <h3>Asistencia</h3>
+                <p>
+                  Vino {c.asis.presentes} de {c.asis.dias} {c.asis.dias === 1 ? 'día registrado' : 'días registrados'} ({c.asis.porcentaje} %). Faltas: {c.asis.faltas}
+                  {c.asis.justificadas ? `; justificadas: ${c.asis.justificadas}` : ''}.
+                </p>
+              </>
+            ),
+          },
+        ]}
+      />
 
       {c.evals.length > 0 && (
-        <section className="mt-4">
-          <h3 className="m-0 border-b-2 border-blue-600 pb-1 text-[16px] font-extrabold text-blue-700">Cómo viene trabajando</h3>
+        <>
+          <h2>Cómo viene trabajando</h2>
           {c.evals.map(({ registro, filas }) => (
-            <div key={registro.id} className="mt-3 break-inside-avoid">
-              <p className="m-0 font-bold">{registro.titulo} <span className="font-normal text-slate-500">· {fechaCorta(registro.fecha)}</span></p>
-              <table className="mt-1 w-full border-collapse text-left">
-                <tbody>
-                  {filas.map((f, i) => (
-                    <tr key={i} className="border-b border-slate-200">
-                      <td className="py-1 pr-3">{f.criterio}</td>
-                      <td className={`w-36 py-1 text-right font-bold ${f.logrado ? 'text-menta-700' : 'text-coral-700'}`}>{f.logrado ? '✓ ' : ''}{f.nivel}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            <table key={registro.id} className="doc-tabla">
+              <thead>
+                <tr>
+                  <th>{registro.titulo}</th>
+                  <th style={{ width: '24%' }}>{fechaCorta(registro.fecha)}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {filas.map((f, i) => (
+                  <tr key={i}>
+                    <td>{f.criterio}</td>
+                    <td style={{ background: f.logrado ? verde : durazno }}><strong>{f.nivel}</strong></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           ))}
-          <div className="mt-4 grid gap-3 sm:grid-cols-2">
-            <div>
-              <p className="m-0 font-bold text-menta-700">Lo que ya logra</p>
-              <p className="m-0 text-slate-700">{c.logrados.length ? c.logrados.join('; ') + '.' : 'Seguimos construyendo sus logros.'}</p>
-            </div>
-            <div>
-              <p className="m-0 font-bold text-coral-700">Lo que seguimos trabajando</p>
-              <p className="m-0 text-slate-700">{c.trabajando.length ? c.trabajando.join('; ') + '.' : 'Por ahora, nada pendiente.'}</p>
-            </div>
-          </div>
-        </section>
+          <Recuadros
+            cajas={[
+              { id: 'logra', fondo: verde, contenido: <><h3>Lo que ya logra</h3><p>{c.logrados.length ? c.logrados.join('; ') + '.' : 'Seguimos construyendo sus logros.'}</p></> },
+              { id: 'sigue', fondo: durazno, contenido: <><h3>Lo que seguimos trabajando</h3><p>{c.trabajando.length ? c.trabajando.join('; ') + '.' : 'Por ahora, nada pendiente.'}</p></> },
+            ]}
+          />
+        </>
       )}
 
-      {c.ptp && (c.acompanamiento || c.apoyos.length > 0) && (
-        <section className="mt-4 break-inside-avoid">
-          <h3 className="m-0 border-b-2 border-blue-600 pb-1 text-[16px] font-extrabold text-blue-700">Cómo lo acompañamos</h3>
-          {c.acompanamiento && <p className="mt-2 mb-0 whitespace-pre-wrap">{c.acompanamiento}</p>}
-          {c.apoyos.length > 0 && <p className="mt-2 mb-0"><b>Apoyos:</b> {c.apoyos.join('; ')}.</p>}
-        </section>
-      )}
+      <Recuadros
+        cajas={[
+          c.ptp && (c.acompanamiento || c.apoyos.length > 0) && {
+            id: 'acompanamos',
+            contenido: (
+              <>
+                <h3>Cómo lo acompañamos</h3>
+                <Parrafos texto={c.acompanamiento} />
+                {c.apoyos.length > 0 && <p><strong>Apoyos:</strong> {c.apoyos.join('; ')}.</p>}
+              </>
+            ),
+          },
+        ]}
+      />
 
-      {c.evals.length === 0 && !(opciones.asistencia && c.asis.dias > 0) && !c.ptp && <p className="mt-4 text-slate-500">No hay datos registrados en este período.</p>}
+      {c.evals.length === 0 && !(opciones.asistencia && c.asis.dias > 0) && !c.ptp && <p className="doc-suave">No hay datos registrados en este período.</p>}
 
-      {alumno.observacion?.trim() && (
-        <section className="mt-4">
-          <h3 className="m-0 border-b-2 border-blue-600 pb-1 text-[16px] font-extrabold text-blue-700">Observaciones</h3>
-          <p className="mt-2 whitespace-pre-wrap">{alumno.observacion.trim()}</p>
-        </section>
-      )}
+      <Recuadros
+        cajas={[
+          alumno.observacion?.trim() && { id: 'observaciones', fondo: ahorrar ? undefined : '#fff3b8', contenido: <><h3>Observaciones</h3><Parrafos texto={alumno.observacion} /></> },
+        ]}
+      />
 
-      <div className="mt-10 grid grid-cols-2 gap-10 text-center text-[12px] text-slate-600">
-        <div className="border-t border-slate-400 pt-1">Firma de la docente</div>
-        <div className="border-t border-slate-400 pt-1">Firma de la familia</div>
-      </div>
+      <Firmas quienes={['Firma de la docente', 'Firma de la familia']} />
     </article>
   );
 }
@@ -175,6 +188,7 @@ export function Informe({ grupo, alumnos }: ContextoClase & { grupo: Grupo }) {
 
   return (
     <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,24rem)_minmax(0,1fr)]">
+      <EstilosDocumento pie={`Informe para la familia, ${grupo.nombre}`} />
       {createPortal(
         <div className="solo-impresion">
           {aImprimir.map((a) => (
@@ -246,6 +260,7 @@ export function Informe({ grupo, alumnos }: ContextoClase & { grupo: Grupo }) {
           <AreaTexto etiqueta={`Observaciones para la familia de ${alumno.nombre}`} valor={obs} onCambio={setObs} filas={3} ayuda="Se guardan con el alumno y salen al final del informe." />
           <Guardado estado={estado} />
         </div>
+        <AhorrarTinta />
         <div className="flex flex-wrap gap-2">
           <Boton onClick={() => imprimir('uno')}>Imprimir o guardar en PDF</Boton>
           <Boton variante="secundario" onClick={() => imprimir('todos')}>Imprimir los de todo el grupo</Boton>

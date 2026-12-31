@@ -21,7 +21,8 @@ import { colocarClase, faltantes, ponerFijos } from '../datos/horarioFijo';
 import { semanalVacio } from '../datos/vacios';
 import { motivoSinClase } from '../datos/calendario';
 import { borrarItem } from '../datos/borrar';
-import { fecha as fechaCorta, ESTILOS_DOCUMENTO } from '../componentes/Documento';
+import { fecha as fechaCorta } from '../componentes/Documento';
+import { AhorrarTinta, EstilosDocumento } from '../documentos/piezas';
 import { AreaTexto, Aviso, Boton, Campo, Pildora } from '../componentes/ui';
 import { BotonesExportar } from '../componentes/BotonesExportar';
 import { useConfirmar } from '../componentes/Confirmar';
@@ -375,6 +376,7 @@ export function EditorPlanSemanal() {
     cambiar({ dias });
   };
   const materiales = materialesParaPreparar(plan);
+  const pieDocumento = [tituloPlan(plan), plan.grupo].filter(Boolean).join(', ');
   /** Imprime solo el horario: la hoja A4 horizontal que está fuera de la app (ver index.css). */
   const imprimirHorario = () => {
     document.body.classList.add('imprimir-horario');
@@ -410,9 +412,9 @@ export function EditorPlanSemanal() {
 
       {vista === 'documento' ? (
         <div className="grid gap-6 lg:grid-cols-[16rem_1fr]">
-          <style>{ESTILOS_DOCUMENTO}</style>
+          <EstilosDocumento pie={pieDocumento} />
           <aside className="no-imprimir h-fit space-y-3 lg:sticky lg:top-4">
-            <BotonesExportar documento={documento} titulo={`${plan.alcance === 'dia' ? 'plan-diario' : 'plan-semanal'}-${plan.fecha}-${plan.grupo}`} />
+            <BotonesExportar documento={documento} titulo={`${plan.alcance === 'dia' ? 'plan-diario' : 'plan-semanal'}-${plan.fecha}-${plan.grupo}`} pie={pieDocumento} />
             <AreaTexto etiqueta="Observaciones" valor={plan.notas} onCambio={(v) => cambiar({ notas: v })} filas={4} />
           </aside>
           <div className="papel rounded-[16px] border-[1.5px] border-slate-900 bg-white p-6 shadow-sm sm:p-10 print:border-0 print:p-0 print:shadow-none">
@@ -429,6 +431,7 @@ export function EditorPlanSemanal() {
                 opciones de impresión.
               </p>
             </div>
+            <AhorrarTinta />
             <Boton onClick={imprimirHorario}>
               <Icono nombre="imprimir" tamano={18} grosor={2.2} />
               Imprimir el horario

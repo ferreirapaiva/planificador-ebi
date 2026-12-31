@@ -76,11 +76,6 @@ body {
     font-family: var(--font-titulo);
     letter-spacing: -0.01em;
   }
-  .documento :is(h1, h2, h3),
-  .papel :is(h1, h2, h3) {
-    font-family: inherit;
-    letter-spacing: normal;
-  }
 }
 
 @media print {
@@ -97,7 +92,7 @@ body {
   }
   @page {
     size: A4;
-    margin: 1.8cm;
+    margin: 14mm 14mm 16mm;
   }
 }
 
@@ -133,6 +128,8 @@ main :is(input, select, textarea).border-slate-900:not(:focus) {
 @page horario {
   size: A4 landscape;
   margin: 8mm;
+  @bottom-left { content: none; }
+  @bottom-right { content: none; }
 }
 @media print {
   body.imprimir-horario #root {
