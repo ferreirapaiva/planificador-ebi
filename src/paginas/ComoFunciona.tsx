@@ -124,6 +124,7 @@ const SECCIONES: Seccion[] = [
       'En la primera pregunta también podés elegir una habilidad (atención, memoria, planificar, lenguaje y más). Al preparar cualquier hoja, en «Cómo sale la hoja» la hacés más accesible: menos ejercicios, letra grande, recuadros, ejemplo resuelto. Los ajustes se aplican a todas las hojas hasta que los quites.',
       'Los pictogramas son de ARASAAC (autor: Sergio Palao, propiedad del Gobierno de Aragón, licencia CC BY-NC-SA). Son de uso gratuito: las hojas que los llevan no se pueden vender.',
       'En «Mi aula», «Etiquetas para obras de arte» saca 20 por hoja con el nombre de la obra, el número, la fecha y cada alumno, para recortar y pegar. Los nombres salen solos de la lista de «Mis grupos».',
+      'En «Mi aula», la sección «Colorear» tiene 17 hojas para pintar: escenas, vitrales, mandalas, un mosaico con una figura escondida, juegos con dado, máscaras, señaladores y el nombre de cada niño en letras gigantes, entre otras. Muchas cambian cada vez que tocás «Cambiar el dibujo».',
       '«Mi cuadernillo» junta varias hojas en un solo PDF, seguidas o una para cada día de la semana. En «Mis hojas» quedan las que guardaste y las que ya descargaste.',
     ],
     enlaces: [{ to: '/actividades', texto: 'Hojas de actividades' }],

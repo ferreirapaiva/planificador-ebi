@@ -657,16 +657,18 @@ window.APOYOS={
   /* piezas para que otras secciones (emociones.js) armen hojas con el mismo mecanismo */
   kit:{ def, img, txt, caja, linea, corte, consigna, tarjeta, uni, tomar, mez, uno, poco },
   EMOCIONES:[],
+  COLOREAR:[],
   TRABAJAR,
   pintarPaneles,
   /* se llama una vez, antes de dibujar la pantalla */
   registrar(){
-    const emo=this.EMOCIONES.flatMap(([tema,l])=>l.split(' ').map(id=>({ id, name:AP[id].name, tema, ready:true }))), enEmo=new Set(emo.map(i=>i.id));
+    const emo=this.EMOCIONES.flatMap(([tema,l])=>l.split(' ').map(id=>({ id, name:AP[id].name, tema, ready:true }))), enEmo=new Set([...emo.map(i=>i.id),...this.COLOREAR]);
     CATALOG.splice(3,0,{ id:'emociones', name:'Emociones', items:emo });   // después de Ciencias
+    CATALOG.find(a=>a.id==='aula').items.push(...this.COLOREAR.map(id=>({ id, name:AP[id]?AP[id].name:ACTIVITIES[id].title, tema:'Colorear', ready:true })));
     CATALOG.push({ id:'apoyos', name:'Apoyos', items:ORDEN.filter(id=>!enEmo.has(id)).sort((a,b)=>AP[a].tema-AP[b].tema).map(id=>({ id, name:AP[id].name, tema:TEMAS[AP[id].tema], ready:true })) });
     ORDEN.forEach(id=>{ const a=AP[id];
       const G=a.groups.map(g=>({ ...g })); if (!a.sinConsigna && !SIN_CONSIGNA.includes(id)) G.push({ id:'pictos', label:'Pictogramas en la consigna', type:'single', options:[{v:'si',t:'Mostrar'},{v:'no',t:'Ocultar'}], def:'si' });
-      ACTIVITIES[id]={ title:a.name, consigna:'', single:true, cols:1, count:{ label:'Cantidad de hojas', options:[1,2,3,4,5], def:1 }, groups:G };
+      ACTIVITIES[id]={ title:a.name, consigna:a.consigna||'', single:true, cols:1, count:{ label:'Cantidad de hojas', options:[1,2,3,4,5], def:1 }, groups:G };
       DESC[id]=a.desc;
       GEN[id]=(sel,count)=>{ const items=(a.hojas ? a.hojas(sel,count) : Array.from({length:count},()=>a.gen(sel))).map(d=>({ type:'ap', full:true, k:id, sinPic:sel.pictos==='no', d }));
         const r={ kind:'blocks', ap:true, cols:1, items }; if (a.limpia) r.limpia=true; if (a.noKey){ r.sinRespuestas=true; r.keyItems=SIN_RESP; } return r; };
