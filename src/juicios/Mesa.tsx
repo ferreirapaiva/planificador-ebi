@@ -5,6 +5,7 @@ import { fechaCorta, resumenAsistencia, useAsistencias, useRegistros } from '../
 import { estadoPorCriterio, usePTPs } from '../datos/ptp';
 import { APOYOS_JUICIO, INICIO_FORTALEZA, INICIOS, MARCAS, marcasDe, PARTES, PROXIMOS_PASOS } from '../datos/frasesJuicios';
 import { concordar, esLogro, finalAutomatico, marcasVigentes, nombreDe, redactar } from '../datos/redactar';
+import { ASPECTOS, historial, marcaPosible, nivelLectura, useMarcasLectura } from '../datos/lectoescritura';
 import { revisarJuicio } from '../datos/revisarJuicio';
 import { guardarAlumno, juicioVacio } from '../datos/juicios';
 import { Aviso, AreaTexto, Boton, Pildora } from '../componentes/ui';
@@ -62,6 +63,8 @@ export function Mesa({ grupo, periodo, fila, filas, onIr, onVolver }: { grupo: G
   const evaluado = estadoPorCriterio(enPeriodo, alumno.id);
   const nivelDe = (e: (typeof evaluado)[number]) => (e.logrado ? 'logrado' : 'en proceso');
   const asis = resumenAsistencia(asistencias, alumno.id, periodo.desde, periodo.hasta);
+  const lectura = (useMarcasLectura(grupo.id) ?? []).filter((m) => m.fecha <= periodo.hasta && m.fecha >= periodo.desde);
+  const leido = ASPECTOS.flatMap((a) => historial(lectura, alumno.id, a.id).slice(0, 1).map((m) => ({ a, m })));
   const ptp = ptps.find((x) => x.alumnoId === alumno.id && x.estado === 'activo');
   const delPtp = APOYOS_JUICIO.filter((a) => ptp?.apoyos.includes(a.ptp) && !j.apoyos.includes(a.texto));
 
@@ -113,7 +116,7 @@ export function Mesa({ grupo, periodo, fila, filas, onIr, onVolver }: { grupo: G
             {trato === 'neutro' && <p className="m-0 text-xs text-slate-500">Mientras no lo indiques, el texto usa formas neutras. Se guarda con el alumno para los próximos juicios.</p>}
           </section>
 
-          {(evaluado.length > 0 || asis.dias > 0 || ptp) && (
+          {(evaluado.length > 0 || leido.length > 0 || asis.dias > 0 || ptp) && (
             <details open className="rounded-[16px] bg-blue-100 px-5 py-4 text-sm text-blue-900">
               <summary className="cursor-pointer font-extrabold">Lo que ya registraste en este período</summary>
               {asis.dias > 0 && <p className="mt-2 mb-0"><b>Asistencia:</b> vino {asis.presentes} de {asis.dias} días registrados ({asis.porcentaje} %).</p>}
@@ -121,6 +124,14 @@ export function Mesa({ grupo, periodo, fila, filas, onIr, onVolver }: { grupo: G
                 <ul className="mt-2 mb-0 space-y-1 pl-5">
                   {evaluado.map((e) => <li key={e.clave}>{e.criterio}: <b>{nivelDe(e)}</b> <span className="opacity-75">({e.registro}, {fechaCorta(e.fecha)})</span></li>)}
                 </ul>
+              )}
+              {leido.length > 0 && (
+                <>
+                  <p className="mt-2 mb-0"><b>Lectura y escritura:</b></p>
+                  <ul className="mt-1 mb-0 space-y-1 pl-5">
+                    {leido.map(({ a, m }) => <li key={a.id}>{a.nombre}: <b>{nivelLectura(m.nivel).nombre.toLowerCase()}</b> <span className="opacity-75">({fechaCorta(m.fecha)}{m.nota ? `: ${m.nota}` : ''})</span></li>)}
+                  </ul>
+                </>
               )}
               {ptp && <p className="mt-2 mb-0">Tiene un proyecto de trabajo personalizado activo.</p>}
             </details>
@@ -169,7 +180,7 @@ export function Mesa({ grupo, periodo, fila, filas, onIr, onVolver }: { grupo: G
                 <h3 className={TITULO}>{parte.nombre}</h3>
                 <ul className="m-0 list-none space-y-3 p-0">
                   {aspectos.map((a) => {
-                    const m = j.marcas[a.id];
+                    const m = j.marcas[a.id], idea = m ? null : marcaPosible(lectura, alumno.id, a.id), suya = idea && ofrecidas.find((x) => x.id === idea.marca);
                     return (
                       <li key={a.id} className="border-t border-slate-200 pt-3 first:border-0 first:pt-0">
                         <span className="font-bold text-slate-900">{a.nombre}</span>
@@ -181,6 +192,7 @@ export function Mesa({ grupo, periodo, fila, filas, onIr, onVolver }: { grupo: G
                             </button>
                           ))}
                         </div>
+                        {idea && suya && <p className="mt-1.5 mb-0 text-sm text-slate-600">Según tu registro ({idea.segun}), podría ser <b>{suya.nombre.toLowerCase()}</b>. Vos decidís.</p>}
                         {m && (
                           <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5">
                             <input value={m.evidencia} onChange={(e) => cambiar({ marcas: { ...j.marcas, [a.id]: { ...m, evidencia: e.target.value } } })} aria-label={`Un ejemplo de ${a.nombre}`} placeholder="Un ejemplo (opcional)" className={`min-w-0 flex-1 basis-44 ${CLASE_FECHA}`} />

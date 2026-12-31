@@ -203,6 +203,19 @@ export type AvanceCuaderno = {
   modificada: number;
 };
 
+/** Cómo le sale algo de la lectura o la escritura a un alumno, un día. El id es «grupo|alumno|aspecto|fecha». */
+export type MarcaLectura = {
+  id: string;
+  grupoKey: string;
+  alumnoId: string;
+  /** De ASPECTOS (lectoescritura.ts). */
+  aspecto: string;
+  nivel: 'solo' | 'ayuda' | 'no';
+  fecha: string;
+  nota: string;
+  modificada: number;
+};
+
 export type EstadoAsistencia = 'P' | 'F' | 'J';
 
 /** Asistencia de un día: el id es «grupo|fecha». Quien no figura en `estados` no tiene nada marcado. */
@@ -355,6 +368,7 @@ export type Juicio = {
 
 export const db = new Dexie('planificador-ebi') as Dexie & {
   cuaderno: EntityTable<AvanceCuaderno, 'id'>;
+  lectura: EntityTable<MarcaLectura, 'id'>;
   ptps: EntityTable<PTP, 'id'>;
   periodosJuicios: EntityTable<PeriodoJuicios, 'id'>;
   juicios: EntityTable<Juicio, 'id'>;
@@ -407,6 +421,7 @@ db.version(7).stores({
   juicios: 'id, periodoId, grupoKey, alumnoId',
 });
 db.version(8).stores({ cuaderno: 'id, grupoKey' });
+db.version(9).stores({ lectura: 'id, grupoKey, alumnoId' });
 
 export const nuevoId = () => crypto.randomUUID();
 

@@ -4,34 +4,35 @@
  * La relación con los contenidos del programa y las secuencias son una propuesta de la app, no del cuaderno.
  */
 
-type Tipo = 'conocerse' | 'escuchar' | 'silabas' | 'armar' | 'letra' | 'reconocer' | 'rimas' | 'nombres' | 'clasificar' | 'comprender' | 'describir' | 'titulo' | 'oracion' | 'saber' | 'vocab' | 'crear' | 'corregir' | 'poesia' | 'album';
+export type Tipo = 'conocerse' | 'escuchar' | 'silabas' | 'armar' | 'letra' | 'reconocer' | 'rimas' | 'nombres' | 'clasificar' | 'comprender' | 'describir' | 'titulo' | 'oracion' | 'saber' | 'vocab' | 'crear' | 'corregir' | 'poesia' | 'album';
 
 /** `id`: la primera página, tal como está impresa. `cuantas`: páginas que ocupa. */
 export type PaginaCuaderno = { id: string; cuantas: number; titulo: string; hace: string; tipo: Tipo; cursiva?: boolean };
 export type ClaseSecuencia = { titulo: string; paginas: string[]; meta: string; inicio: string; desarrollo: string; cierre: string; materiales?: string; observar: string };
 export type Lectura = { id: string; nombre: string; tipo: string; color: string; letra?: string; tema?: string; paginas: PaginaCuaderno[]; clases: ClaseSecuencia[] };
 
-type DatosTipo = { trabaja: string; contenidos: string[]; hoja?: { act: string; nombre: string; tipo?: string } };
+export type HojaDeLaApp = { act: string; nombre: string; tipo?: string };
+type DatosTipo = { trabaja: string; contenidos: string[]; hoja?: HojaDeLaApp };
 export const TIPOS_PAGINA: Record<Tipo, DatosTipo> = {
   conocerse: { trabaja: 'Presentarse', contenidos: ['le1-b1-2', 'le1-b3-3'], hoja: { act: 'caligrafia', nombre: 'Caligrafía con trazos' } },
   escuchar: { trabaja: 'Escucha y lectura', contenidos: ['le1-b2-1', 'le1-b2-3'] },
   silabas: { trabaja: 'Contar sílabas', contenidos: ['le1-b4-1'], hoja: { act: 'fonologica', nombre: 'Conciencia fonológica', tipo: 'silabas' } },
   armar: { trabaja: 'Armar palabras', contenidos: ['le1-b4-1', 'le1-b3-3'], hoja: { act: 'silabasPal', nombre: 'Sílabas y palabras' } },
   letra: { trabaja: 'Letra inicial', contenidos: ['le1-b3-3', 'le1-b2-4'], hoja: { act: 'fonologica', nombre: 'Conciencia fonológica', tipo: 'inicial' } },
-  reconocer: { trabaja: 'Reconocer palabras', contenidos: ['le1-b2-2', 'le1-b3-3'], hoja: { act: 'lecturaIni', nombre: 'Lectura inicial con dibujos' } },
+  reconocer: { trabaja: 'Reconocer palabras', contenidos: ['le1-b2-2', 'le1-b3-3'], hoja: { act: 'palParecidas', nombre: 'Palabras que se confunden' } },
   rimas: { trabaja: 'Rimas', contenidos: ['le1-b4-1', 'le1-b5-3'], hoja: { act: 'fonologica', nombre: 'Conciencia fonológica', tipo: 'rima' } },
   nombres: { trabaja: 'Escribir nombres', contenidos: ['le1-b3-3'], hoja: { act: 'nombrarDib', nombre: 'Escribí lo que ves' } },
   clasificar: { trabaja: 'Clasificar palabras', contenidos: ['le1-b4-2', 'le1-b3-3'] },
   comprender: { trabaja: 'Comprensión', contenidos: ['le1-b2-3', 'le1-b2-2'], hoja: { act: 'comprension', nombre: 'Comprensión lectora' } },
   describir: { trabaja: 'Describir', contenidos: ['le1-b4-4', 'le1-b2-3'] },
-  titulo: { trabaja: 'Título y tapa', contenidos: ['le1-b5-2', 'le1-b2-3'] },
+  titulo: { trabaja: 'Título y tapa', contenidos: ['le1-b5-2', 'le1-b2-3'], hoja: { act: 'tapaLibro', nombre: 'Tapa del libro' } },
   oracion: { trabaja: 'Ordenar palabras', contenidos: ['le1-b4-2'], hoja: { act: 'ordenarOr', nombre: 'Ordenar oraciones y palabras' } },
   saber: { trabaja: 'Texto informativo', contenidos: ['le1-b2-1', 'le1-b2-3'] },
-  vocab: { trabaja: 'Vocabulario', contenidos: ['le1-b2-3', 'le1-b4-2'] },
+  vocab: { trabaja: 'Vocabulario', contenidos: ['le1-b2-3', 'le1-b4-2'], hoja: { act: 'loMismo', nombre: 'Es lo mismo que decir' } },
   crear: { trabaja: 'Inventar un texto', contenidos: ['le1-b1-2', 'le1-b2-3'] },
-  corregir: { trabaja: 'Mejorar un texto', contenidos: ['le1-b4-2', 'le1-b2-1'] },
+  corregir: { trabaja: 'Mejorar un texto', contenidos: ['le1-b4-2', 'le1-b2-1'], hoja: { act: 'corregimos', nombre: 'Corregimos entre todos' } },
   poesia: { trabaja: 'Poesía y humor', contenidos: ['le1-b1-6', 'le1-b1-3'] },
-  album: { trabaja: 'Abecedario', contenidos: ['le1-b2-4', 'le1-b3-3'], hoja: { act: 'letras', nombre: 'Letras y abecedario' } },
+  album: { trabaja: 'Abecedario', contenidos: ['le1-b2-4', 'le1-b3-3'], hoja: { act: 'albumPal', nombre: 'Álbum de palabras' } },
 };
 
 /** En qué momento del trabajo con la lectura entra cada página. */
@@ -229,10 +230,22 @@ export const textoPaginas = (ids: string[]) => {
 };
 
 export const contenidosDe = (ids: string[]) => [...new Set(ids.flatMap((id) => TIPOS_PAGINA[buscarPagina(id)?.tipo ?? 'escuchar'].contenidos))];
+const CONECTORES: HojaDeLaApp = { act: 'conectores', nombre: 'Conectores' };
+const CURSIVA: HojaDeLaApp = { act: 'cursiva', nombre: 'Letra cursiva' };
+/** Páginas con una hoja más parecida que la de su tipo. */
+const HOJA_PROPIA: Record<string, HojaDeLaApp> = {
+  'La que no va': { act: 'laQueNoVa', nombre: 'La que no va', tipo: 'silabas' },
+  'rimas: Rimas': { act: 'laQueNoVa', nombre: 'La que no va', tipo: 'rimas' },
+  '¿Quién lo dijo?': { act: 'quienDijo', nombre: '¿Quién lo dijo?' },
+};
+/** La dirección de una hoja, si hace falta con el nombre de un alumno y sus adaptaciones. */
+export const irAHoja = (h: HojaDeLaApp, mas: Record<string, string> = {}) => `/actividades?${new URLSearchParams({ act: h.act, ...(h.tipo ? { tipo: h.tipo } : {}), ...mas })}`;
 /** Dirección de la hoja de la app para seguir practicando lo de una página, si hay una. */
 export const hojaDePagina = (id: string) => {
-  const h = TIPOS_PAGINA[buscarPagina(id)?.tipo ?? 'escuchar'].hoja;
-  return h ? { nombre: h.nombre, to: `/actividades?${new URLSearchParams({ act: h.act, ...(h.tipo ? { tipo: h.tipo } : {}) })}` } : null;
+  const x = buscarPagina(id);
+  if (!x) return null;
+  const h = HOJA_PROPIA[x.titulo] ?? HOJA_PROPIA[`${x.tipo}: ${x.titulo}`] ?? (/^Más sobre /.test(x.titulo) ? CONECTORES : TIPOS_PAGINA[x.tipo].hoja) ?? (x.cursiva ? CURSIVA : undefined);
+  return h ? { nombre: h.nombre, to: irAHoja(h) } : null;
 };
 
 /* ---------- Una página en una clase del horario ---------- */

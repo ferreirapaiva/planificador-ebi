@@ -35,6 +35,7 @@ export const ZONAS: Zona[] = [
       { to: '/clase', etiqueta: 'Mi grupo', icono: 'grupo', activa: esMiGrupo, buscar: 'alumnos ficha todo junto' },
       deClase('asistencia', 'Pasar la lista', 'check', 'asistencia faltas presentes'),
       deClase('evaluaciones', 'Evaluaciones', 'estrella', 'notas niveles rúbrica resultados'),
+      deClase('lectura', 'Lectura y escritura', 'libro', 'registro lee escribe sílabas rimas letras refuerzo primero lectoescritura'),
       deClase('diario', 'Diario de clase', 'reloj', 'anotar pendiente cómo salió'),
       { to: '/juicios', etiqueta: 'Juicios', icono: 'juicio', activa: empieza('/juicios'), buscar: 'gurí carné logros dificultades' },
       deClase('informe', 'Informe para familias', 'imprimir', 'padres reunión boletín'),

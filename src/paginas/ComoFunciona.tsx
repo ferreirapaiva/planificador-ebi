@@ -99,6 +99,7 @@ const SECCIONES: Seccion[] = [
     puntos: [
       'Al entrar ves cómo está cada cosa (si falta la lista de hoy, cuántos juicios tenés listos) y a todos tus alumnos. Tocá un nombre y encontrás juntas su asistencia, sus evaluaciones, su juicio, su informe y lo que conviene reforzar. También podés escribir el nombre en el buscador.',
       'Pasar la lista: tocá «Vinieron todos», o solo el nombre de quien faltó (otro toque: falta justificada). Te avisa si es feriado. Mirá también el resumen del mes por alumno.',
+      'Lectura y escritura: en «Anotar» elegís qué miraste (rimas, sílabas, lee palabras…) y tocás «Sin ayuda», «Con ayuda» o «Todavía no» para cada alumno. En «Para reforzar» ves a quién le cuesta cada cosa, con una página del cuaderno de 1.º y una hoja con su nombre. En los juicios aparece como ayuda: la app propone y vos decidís.',
       'Evaluaciones: registrá el nivel de cada alumno en cada criterio (desde una rúbrica de tus planificaciones o en blanco). Con «Poner a todos» completás de una vez y cambiás solo las excepciones. Después mirá quién lo logró y a quién reforzar.',
       'Informe para las familias: con la asistencia y los resultados, listo para imprimir, guardar en PDF o copiar; uno por alumno o de todo el grupo.',
       'Proyecto de trabajo personalizado: para un alumno que necesita más apoyo, con objetivos por criterio, apoyos y adaptaciones, acciones y un seguimiento con gráficos. Se arma desde los registros de evaluación y se comparte con la docente de apoyo en un archivo.',

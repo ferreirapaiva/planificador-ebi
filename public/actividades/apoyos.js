@@ -622,7 +622,7 @@ const TRABAJAR=[
   ['motricidad','Motricidad','apCaminos apCopiar apPuntos apLaberinto apClasificar apSemana caligrafia pintarNum apMesa'],
   ['percepcion','Percepción visual','apSombra apDiferencias apDistinto apTachar apCopiar apEspacio apPuntos'],
   ['rutinas','Rutinas y comunicación','apAgenda apPrimero apRutina apPasos apNecesito apPedir apSociales'],
-  ['lectura','Lectura y escritura','fonologica silabasPal letras caligrafia nombrarDib lecturaIni comprension ordenarOr sopaL completar unir apMoviles apMesa apFrases apAcciones'],
+  ['lectura','Lectura y escritura','fonologica laQueNoVa silabasPal letras caligrafia cursiva nombrarDib palParecidas lecturaIni comprension ordenarOr loMismo sopaL completar unir apMoviles apMesa apFrases apAcciones'],
   ['matematica','Matemática','cuentaDib conteoDib sumas restas numCien hora dinero kiosco pintarNum apContar apTamano apSeries apMate'],
   ['recortar','Para recortar y plastificar',null],
 ];

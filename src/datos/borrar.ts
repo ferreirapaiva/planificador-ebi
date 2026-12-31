@@ -31,7 +31,7 @@ export async function borrarPeriodo(id: string) {
 
 /** Borra un grupo con todo lo que se anotó de él. Sus planificaciones y horarios quedan, sin grupo. */
 export async function borrarGrupo(id: string) {
-  const suyas = [db.seguimiento, db.asistencia, db.evaluaciones, db.diario, db.ptps, db.juicios, db.periodosJuicios, db.cuaderno] as unknown as Tabla[];
+  const suyas = [db.seguimiento, db.asistencia, db.evaluaciones, db.diario, db.ptps, db.juicios, db.periodosJuicios, db.cuaderno, db.lectura] as unknown as Tabla[];
   const planes = [db.planificaciones, db.planesAnuales, db.planesSemanales] as (typeof db.planificaciones)[];
   const todas = [db.grupos, ...suyas, ...planes] as Tabla[];
   return db.transaction('rw', todas, async () => {

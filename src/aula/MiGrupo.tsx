@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { fechaCorta, idAsistencia, idDiario, resumenAsistencia, resumenDeRegistro } from '../datos/aula';
 import { db, type Alumno } from '../datos/db';
+import { ASPECTOS, historial, paraReforzar } from '../datos/lectoescritura';
 import { hoyIso } from '../datos/planSemanal';
 import { criteriosPendientes } from '../datos/ptp';
 import { Icono, type NombreIcono } from '../componentes/Iconos';
@@ -15,17 +16,18 @@ const contar = (n: number, uno: string, varios: string) => `${n} ${n === 1 ? uno
 /** Todo lo del grupo, leído junto: así nada aparece «sin empezar» mientras carga. */
 function useDatosDelGrupo(grupoKey: string, grupoId: string | undefined) {
   const datos = useLiveQuery(async () => {
-    const [asistencias, registros, ptps, diario, periodos] = await Promise.all([
+    const [asistencias, registros, ptps, lectura, diario, periodos] = await Promise.all([
       db.asistencia.where('grupoKey').equals(grupoKey).toArray(),
       db.evaluaciones.where('grupoKey').equals(grupoKey).toArray(),
       grupoId ? db.ptps.where('grupoKey').equals(grupoId).toArray() : [],
+      db.lectura.where('grupoKey').equals(grupoKey).toArray(),
       db.diario.get(idDiario(grupoKey, hoyIso())),
       grupoId ? db.periodosJuicios.where('grupoKey').equals(grupoId).toArray() : [],
     ]);
     const periodo = periodos.sort((a, b) => b.desde.localeCompare(a.desde) || b.creada - a.creada)[0];
     const juicios = periodo ? await db.juicios.where('periodoId').equals(periodo.id).toArray() : [];
     registros.sort((a, b) => b.fecha.localeCompare(a.fecha) || b.modificada - a.modificada);
-    return { clave: grupoKey, asistencias, registros, ptps: ptps.filter((p) => p.estado === 'activo'), diario, periodo, juicios };
+    return { clave: grupoKey, asistencias, registros, ptps: ptps.filter((p) => p.estado === 'activo'), lectura, diario, periodo, juicios };
   }, [grupoKey, grupoId]);
   return datos?.clave === grupoKey ? datos : undefined;
 }
@@ -59,7 +61,7 @@ function Dato({ to, titulo, valor, detalle }: { to: string; titulo: string; valo
   );
 }
 
-function Ficha({ alumno, alumnos, datos, onElegir }: { alumno: Alumno; alumnos: Alumno[]; datos: Datos; onElegir: (id: string) => void }) {
+function Ficha({ alumno, alumnos, datos, conLectura, onElegir }: { alumno: Alumno; conLectura: boolean; alumnos: Alumno[]; datos: Datos; onElegir: (id: string) => void }) {
   const caja = useRef<HTMLElement>(null);
   // En el celular la ficha queda debajo de los nombres: al elegir uno, la pantalla baja hasta ella.
   useEffect(() => {
@@ -68,7 +70,8 @@ function Ficha({ alumno, alumnos, datos, onElegir }: { alumno: Alumno; alumnos: 
     caja.current?.scrollIntoView({ behavior: quieto ? 'auto' : 'smooth', block: 'start' });
   }, [alumno.id]);
 
-  const { asistencias, registros, periodo, juicios, ptps } = datos;
+  const { asistencias, registros, periodo, juicios, ptps, lectura } = datos;
+  const miradas = ASPECTOS.filter((x) => historial(lectura, alumno.id, x.id).length).length, cuestan = paraReforzar(lectura, alumno.id);
   const anio = hoyIso().slice(0, 4);
   const asis = resumenAsistencia(asistencias, alumno.id, `${anio}-01-01`, `${anio}-12-31`);
   const faltas = [asis.faltas && contar(asis.faltas, 'falta', 'faltas'), asis.justificadas && contar(asis.justificadas, 'justificada', 'justificadas')].filter(Boolean).join(', ');
@@ -91,6 +94,7 @@ function Ficha({ alumno, alumnos, datos, onElegir }: { alumno: Alumno; alumnos: 
         <Dato key={r.id} to={`/clase?ver=evaluaciones&registro=${r.id}&alumno=${alumno.id}`} titulo={r.titulo} valor={x.valor} detalle={`Evaluación, ${fechaCorta(r.fecha)}`} />
       ))}
       {suyos.length === 0 && <Dato to="/clase?ver=evaluaciones" titulo="Evaluaciones" valor="Sin resultados" />}
+      {(conLectura || miradas > 0) && <Dato to={`/clase?ver=lectura&alumno=${alumno.id}`} titulo="Lectura y escritura" valor={!miradas ? 'Sin anotar' : cuestan.length ? `${cuestan.length} para reforzar` : 'Sin dificultades'} detalle={cuestan.length ? cuestan.slice(0, 2).map((x) => x.aspecto.nombre).join(', ') : undefined} />}
       <Dato
         to={periodo ? `/juicios?periodo=${periodo.id}&alumno=${alumno.id}` : '/juicios'}
         titulo="Juicio"
@@ -125,7 +129,9 @@ export function MiGrupo({ grupo, grupoKey, alumnos }: ContextoClase) {
   const [params, setParams] = useSearchParams();
   const datos = useDatosDelGrupo(grupoKey, grupo?.id);
   if (!datos) return null;
-  const { asistencias, registros, periodo, juicios, ptps, diario } = datos;
+  const { asistencias, registros, periodo, juicios, ptps, diario, lectura } = datos;
+  // El registro de lectura y escritura es para los primeros grados: en los demás está en el menú.
+  const conLectura = !!grupo?.grados.some((g) => g <= 2) || lectura.length > 0, mirados = alumnos.filter((a) => lectura.some((m) => m.alumnoId === a.id)).length;
   const elegido = alumnos.find((a) => a.id === params.get('alumno'));
   const elegir = (alumno: string) => setParams({ alumno }, { replace: true });
   const deHoy = asistencias.find((a) => a.id === idAsistencia(grupoKey, hoyIso()))?.estados ?? {};
@@ -139,9 +145,10 @@ export function MiGrupo({ grupo, grupoKey, alumnos }: ContextoClase) {
       <h1 className="text-[32px] leading-[1.1] font-bold tracking-tight text-slate-900 sm:text-[40px]">
         {grupo ? `${grupo.nombre}${alumnos.length ? `, ${contar(alumnos.length, 'alumno', 'alumnos')}` : ''}` : 'Mi grupo'}
       </h1>
-      <ul aria-label="Secciones del grupo" className="m-0 grid list-none grid-cols-2 gap-3 p-0 sm:grid-cols-3 xl:grid-cols-6">
+      <ul aria-label="Secciones del grupo" className={`m-0 grid list-none grid-cols-2 gap-3 p-0 sm:grid-cols-3 ${conLectura ? 'lg:grid-cols-4' : 'xl:grid-cols-6'}`}>
         <Tarjeta to="/clase?ver=asistencia" icono="check" color="bg-sol" titulo="Pasar la lista" estado={!pasada ? 'Falta la de hoy' : faltaron ? `Hoy ${faltaron === 1 ? 'faltó 1' : `faltaron ${faltaron}`}` : 'Hoy vinieron todos'} />
         <Tarjeta to="/clase?ver=evaluaciones" icono="estrella" color="bg-cielo" titulo="Evaluaciones" estado={registros.length ? contar(registros.length, 'registro', 'registros') : 'Ninguna todavía'} />
+        {conLectura && <Tarjeta to="/clase?ver=lectura" icono="libro" color="bg-agua" titulo="Lectura y escritura" estado={mirados ? `${mirados} de ${alumnos.length} con algo anotado` : 'Sin empezar'} />}
         <Tarjeta to="/clase?ver=diario" icono="reloj" color="bg-pasto" titulo="Diario de clase" estado={anotado ? 'Hoy ya escribiste' : 'Hoy sin escribir'} />
         <Tarjeta to="/juicios" icono="juicio" color="bg-lila" titulo="Juicios" estado={periodo && alumnos.length ? `${listos} de ${alumnos.length} listos` : 'Sin empezar'} />
         <Tarjeta to="/clase?ver=informe" icono="imprimir" color="bg-durazno" titulo="Informe para familias" estado="Uno por alumno" />
@@ -175,7 +182,7 @@ export function MiGrupo({ grupo, grupoKey, alumnos }: ContextoClase) {
             </ul>
           </section>
           {elegido ? (
-            <Ficha alumno={elegido} alumnos={alumnos} datos={datos} onElegir={elegir} />
+            <Ficha conLectura={conLectura} alumno={elegido} alumnos={alumnos} datos={datos} onElegir={elegir} />
           ) : (
             <p className="m-0 hidden rounded-[14px] border-2 border-dashed border-slate-900 p-6 text-[17px] font-semibold text-slate-700 lg:block">Acá vas a ver juntos los datos del nombre que toques.</p>
           )}
