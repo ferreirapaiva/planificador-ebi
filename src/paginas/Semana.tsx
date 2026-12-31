@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { chequeosDe } from '../datos/avance';
+import { comoViene } from '../datos/avance';
 import { diaSiguiente, fechaCorta, idAsistencia, pasarPendiente } from '../datos/aula';
 import { borrarItem } from '../datos/borrar';
 import { calendarioPorDefecto, motivoSinClase } from '../datos/calendario';
@@ -9,7 +9,8 @@ import { posponerRecordatorio, useEstadoCopia } from '../datos/copias';
 import { db, TIPOS, type BloqueHorario, type Grupo, type PlanSemanal } from '../datos/db';
 import { perteneceAlGrupo, useGrupos } from '../datos/grupos';
 import { cobertura, porcentaje } from '../datos/planAnual';
-import { fechasDel, hojaPara, hoyIso, lunesDe, nombreDia, ordenarBloques, sumarDias, textosContenidos, tituloPlan } from '../datos/planSemanal';
+import { bloqueFijo, fijosDe, sinCompletar } from '../datos/horarioFijo';
+import { fechasDel, hojaPara, hoyIso, lunesDe, nombreDia, ordenarBloques, planSemanalVacio, sumarDias, textosContenidos, tituloPlan } from '../datos/planSemanal';
 import { pendientesPTP, usePTPs } from '../datos/ptp';
 import { copiarPlanSemanal } from '../datos/reutilizar';
 import { claveGrupo } from '../datos/seguimiento';
@@ -21,7 +22,8 @@ import { Icono, type NombreIcono } from '../componentes/Iconos';
 import { useDeshacer } from '../componentes/Deshacer';
 import { Boton } from '../componentes/ui';
 
-type Clase = { b: BloqueHorario; plan: PlanSemanal; fecha: string };
+/** `sinGuardar`: viene de los horarios fijos y esa semana todavía no se armó. */
+type Clase = { b: BloqueHorario; plan: PlanSemanal; fecha: string; sinGuardar?: boolean };
 
 const CAJA = 'rounded-[14px] border-2 border-slate-900 bg-white';
 const PRIMARIO = 'inline-flex min-h-11 items-center justify-center rounded-[12px] bg-blue-600 px-5 text-sm font-bold text-white hover:bg-blue-700';
@@ -30,6 +32,7 @@ const SUBRAYADO = 'font-semibold text-slate-900 underline underline-offset-3 hov
 
 const nombreClase = (b: BloqueHorario) => b.actividad.trim() || b.area.trim() || 'Sin nombre';
 const diaCorto = (f: string) => `${nombreDia(f).slice(0, 3)} ${Number(f.slice(8))}`;
+const perfilDe = (g: Grupo) => ({ docente: g.docente, escuela: g.escuela, grupo: g.nombre });
 const ahora = () => new Date().toTimeString().slice(0, 5);
 
 /** La clase que conviene mostrar al entrar: la que está pasando o la próxima de hoy; si no, la primera. */
@@ -56,7 +59,8 @@ function ClaseElegida({ clase, conGrupo, lugar }: { clase: Clase; conGrupo: bool
   const { b, plan, fecha } = clase;
   const hoja = hojaPara(b);
   const contenidos = textosContenidos(b);
-  const enHorario = `/plan-semanal/${plan.id}?momento=${b.id}`;
+  const porCompletar = sinCompletar(b);
+  const enHorario = clase.sinGuardar ? `/nuevo-plan-semanal?${new URLSearchParams({ alcance: 'semana', fecha, grupo: plan.grupoId!, dia: fecha, fijo: b.fijo! })}` : `/plan-semanal/${plan.id}?momento=${b.id}`;
   return (
     <aside aria-label="Clase elegida" className={`${lugar} ${CAJA} min-w-0 flex-[1_1_18rem] flex-col gap-3 p-5 shadow-[7px_7px_0_var(--color-sol)]`}>
       <p className="m-0 text-[13px] font-bold text-blue-700">
@@ -69,11 +73,12 @@ function ClaseElegida({ clase, conGrupo, lugar }: { clase: Clase; conGrupo: bool
         {contenidos.length > 0 && <p className="m-0 mt-1.5 line-clamp-3 text-[14px] text-slate-600"><b className="text-slate-900">Contenidos:</b> {contenidos.map((t) => t.replace(/\.$/, '')).join('; ')}</p>}
         {b.materiales.trim() && <p className="m-0 mt-1.5 text-[14px] text-slate-600"><b className="text-slate-900">Materiales:</b> {b.materiales.trim().replace(/\n+/g, ', ')}</p>}
       </div>
+      {porCompletar && <Link to={enHorario} className={PRIMARIO}>Elegir qué vas a trabajar</Link>}
       {b.origen && <Paso to={`/planificacion/${b.origen.planificacionId}`} icono="libro" titulo="Ver la planificación" texto={b.origen.titulo} />}
-      {!esRutina(b) && <Paso to={hoja} icono="hoja" titulo="Preparar la hoja" texto="Con el tema ya elegido" />}
+      {!esRutina(b) && <Paso to={hoja} icono="hoja" titulo="Preparar la hoja" texto={porCompletar ? `Las de ${b.area}` : 'Con el tema ya elegido'} />}
       <Paso to={`/clase?ver=asistencia&dia=${fecha}`} icono="check" titulo="Pasar la lista" texto="Todos presentes con un toque" />
       <Paso to={`/clase?ver=diario&dia=${fecha}`} icono="juicio" titulo="Anotar cómo salió" texto="Queda en el diario de ese día" />
-      <Link to={enHorario} className={`${SUBRAYADO} inline-flex min-h-11 items-center self-start text-[15px]`}>Cambiar esta clase</Link>
+      {!porCompletar && <Link to={enHorario} className={`${SUBRAYADO} inline-flex min-h-11 items-center self-start text-[15px]`}>Cambiar esta clase</Link>}
     </aside>
   );
 }
@@ -212,17 +217,14 @@ function ParaSeguir({ grupo }: { grupo: Grupo | null }) {
           </div>
         ) : (
           <ul className="m-0 mt-2.5 flex list-none flex-col gap-2.5 p-0">
-            {planes.slice(0, 3).map((p) => {
-              const partes = chequeosDe(p), listas = partes.filter((x) => x.ok).length;
-              return (
+            {planes.slice(0, 3).map((p) => (
                 <li key={p.id}>
                   <Link to={`/planificacion/${p.id}`} className={`${CAJA} flex min-h-14 flex-wrap items-center gap-x-4 gap-y-0.5 px-4 py-2.5 text-slate-900 hover:bg-slate-100`}>
                     <span className="min-w-0 flex-[1_1_14rem] text-[16px] font-bold break-words">{p.titulo || 'Sin título'}</span>
-                    <span className="text-[14px] text-slate-600">{TIPOS[p.tipo].nombre}, {listas === partes.length ? 'completa' : `${listas} de ${partes.length} partes listas`}</span>
+                    <span className="text-[14px] text-slate-600">{TIPOS[p.tipo].nombre}, {comoViene(p)}</span>
                   </Link>
                 </li>
-              );
-            })}
+            ))}
           </ul>
         )}
         {anual && contenidos.length > 0 && (
@@ -271,7 +273,14 @@ export function Semana() {
   const dias = fechasDel('semana', lunes);
   const delGrupo = planes.filter((p) => perteneceAlGrupo(p, activo));
   const clases: Clase[] = dias.flatMap((fecha) => {
-    const x = delGrupo.flatMap((plan) => plan.dias.filter((d) => d.fecha === fecha).flatMap((d) => d.bloques.map((b) => ({ b, plan, fecha }))));
+    const x: Clase[] = delGrupo.flatMap((plan) => plan.dias.filter((d) => d.fecha === fecha).flatMap((d) => d.bloques.map((b) => ({ b, plan, fecha }))));
+    // Los días que nadie armó todavía muestran los horarios fijos de cada grupo.
+    if (!motivoSinClase(fecha, cal)?.seguro)
+      for (const g of activo ? [activo] : grupos)
+        if (g.horario?.length && !delGrupo.some((p) => perteneceAlGrupo(p, g) && p.dias.some((d) => d.fecha === fecha))) {
+          const plan: PlanSemanal = { ...planSemanalVacio(perfilDe(g), 'semana'), grupoId: g.id };
+          x.push(...fijosDe(g.horario, fecha).map((f) => ({ b: bloqueFijo(f, `${f.id}|${fecha}`), plan, fecha, sinGuardar: true })));
+        }
     return ordenarBloques(x.map((c) => c.b)).map((b) => x.find((c) => c.b === b)!);
   });
   const planDeLaSemana = delGrupo.filter((p) => p.dias.some((d) => dias.includes(d.fecha))).sort((a, b) => Number(b.alcance === 'semana') - Number(a.alcance === 'semana') || b.modificada - a.modificada)[0];
@@ -305,6 +314,8 @@ export function Semana() {
         >
           <span className="text-[13px] font-semibold">{c.b.inicio}{c.b.area.trim() && c.b.actividad.trim() && ` · ${c.b.area}`}</span>
           <span className={`font-titulo w-full leading-tight font-bold break-words ${rutina ? 'text-[15px]' : 'line-clamp-3 text-[17px]'}`}>{nombreClase(c.b)}</span>
+          {sinCompletar(c.b) && <span className="mt-auto text-[13px] font-semibold underline underline-offset-3">Por completar</span>}
+          {!rutina && !c.b.actividad.trim() && !!c.b.contenidos?.length && <span className="line-clamp-2 text-[13px] leading-snug">{textosContenidos(c.b)[0]}</span>}
           {!activo && c.plan.grupo && <span className="mt-auto text-[12px] font-semibold">{c.plan.grupo}</span>}
         </button>
         {si && <ClaseElegida clase={c} conGrupo={!activo} lugar="mt-2.5 mr-2 mb-3 flex md:hidden" />}
@@ -321,13 +332,14 @@ export function Semana() {
               <h1 id="titulo-semana" className="m-0 text-[32px] leading-[1.1] font-bold tracking-tight text-slate-900 sm:text-[40px]">
                 {lunes === esta ? 'Tu semana, de un vistazo' : tituloPlan({ alcance: 'semana', fecha: lunes }).replace(/ de \d{4}$/, '')}
               </h1>
-              {clases.length > 0 && <p className="m-0 mt-1.5 text-[15px] font-semibold text-slate-600">Tocá una clase para prepararla.</p>}
+              {clases.length > 0 && <p className="m-0 mt-1.5 text-[15px] font-semibold text-slate-600">Tocá una clase para {clases.some((c) => sinCompletar(c.b)) ? 'elegir qué vas a trabajar' : 'prepararla'}. <Link to="/horarios-fijos" className={`${SUBRAYADO} whitespace-nowrap`}>Horarios fijos</Link></p>}
             </div>
             <div className="flex flex-wrap items-center gap-2">
               <button type="button" onClick={() => mover(-1)} aria-label="Semana anterior" className={`${SECUNDARIO} !px-3.5`}><Icono nombre="atras" /></button>
               {lunes !== esta && <button type="button" onClick={() => { setLunes(esta); setElegida(null); setDiaMovil(null); }} className={SECUNDARIO}>Esta semana</button>}
               <button type="button" onClick={() => mover(1)} aria-label="Semana siguiente" className={`${SECUNDARIO} !px-3.5`}><Icono nombre="flecha" /></button>
               {planDeLaSemana && <Link to={`/plan-semanal/${planDeLaSemana.id}`} className={SECUNDARIO}>Cambiar el horario</Link>}
+              {!planDeLaSemana && clases.length > 0 && anterior && <button type="button" onClick={repetir} className={SECUNDARIO}>Repetir la última semana</button>}
             </div>
           </div>
 
@@ -376,11 +388,12 @@ export function Semana() {
             <div className="flex flex-col items-start gap-4 rounded-[14px] border-2 border-slate-900 bg-white p-6 shadow-[7px_7px_0_var(--color-sol)]">
               <div>
                 <h2 className="m-0 text-[24px] font-bold text-slate-900">{lunes === esta ? 'Todavía no armaste esta semana' : 'Esta semana está vacía'}</h2>
-                <p className="m-0 mt-1.5 max-w-xl text-[16px] text-slate-700">Cargá tus clases de lunes a viernes. Después, desde cada una, preparás la hoja, pasás la lista y anotás cómo salió.</p>
+                <p className="m-0 mt-1.5 max-w-xl text-[16px] text-slate-700">Cargá tus clases de lunes a viernes. Después, desde cada una, preparás la hoja, pasás la lista y anotás cómo salió. Lo que se repite siempre, como el recreo o inglés, cargalo una sola vez en «Horarios fijos».</p>
                 {dias.every((f) => motivoSinClase(f, cal)) && <p className="m-0 mt-2 text-[15px] font-semibold text-slate-900">{motivoSinClase(dias[0], cal)!.texto}</p>}
               </div>
               <div className="flex flex-wrap gap-2.5">
                 <Link to={planDeLaSemana ? `/plan-semanal/${planDeLaSemana.id}` : armar} className={PRIMARIO}>Armar mi semana</Link>
+                <Link to="/horarios-fijos" className={SECUNDARIO}>Horarios fijos</Link>
                 {anterior && !planDeLaSemana && <button type="button" onClick={repetir} className={SECUNDARIO}>Repetir la última semana</button>}
               </div>
             </div>

@@ -71,13 +71,15 @@ export async function copiarPlanSemanal(p: PlanSemanal, o: OpcionesCopia) {
   const nueva = o.fecha || p.fecha;
   const fecha = p.alcance === 'semana' ? lunesDe(nueva) : nueva;
   const salto = Math.round((aMs(fecha) - aMs(p.fecha)) / 86_400_000);
+  // Los horarios fijos son de cada grupo: en otro, quedan como momentos sueltos.
+  const otroGrupo = !!o.grupo && o.grupo.id !== p.grupoId;
   const copia: PlanSemanal = {
     ...destino(structuredClone(p), o),
     id: nuevoId(),
     fecha,
-    dias: p.dias.map((d) => ({ fecha: sumarDias(d.fecha, salto), bloques: d.bloques.map((b) => ({ ...structuredClone(b), id: nuevoId() })) })),
+    dias: p.dias.map((d) => ({ fecha: sumarDias(d.fecha, salto), bloques: d.bloques.map((b) => ({ ...structuredClone(b), id: nuevoId(), ...(otroGrupo ? { fijo: undefined } : {}) })) })),
     creada: ahora,
-    modificada: ahora,
+    modificada: ahora + 1,
   };
   // El día elegido debe estar entre las fechas del plan.
   if (p.alcance === 'dia') copia.dias = [{ fecha, bloques: copia.dias[0]?.bloques ?? [] }];

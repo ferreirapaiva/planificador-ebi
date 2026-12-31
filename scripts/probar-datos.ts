@@ -12,7 +12,9 @@ const { nivelesActuales, planificacionVacia } = await import('../src/datos/db');
 const { mismoGrupo } = await import('../src/datos/grupos');
 const { cuantasHojas, leerHojas, restaurarHojas } = await import('../src/datos/hojasGuardadas');
 const { planAnualVacio } = await import('../src/datos/planAnual');
-const { planSemanalVacio } = await import('../src/datos/planSemanal');
+const { juntar } = await import('../src/datos/juntar');
+const { actualizarFijos, bloqueFijo, colocarClase, fijosDesdeSemana, ponerFijos, sinCompletar, textoDias } = await import('../src/datos/horarioFijo');
+const { fechasDel, planSemanalVacio } = await import('../src/datos/planSemanal');
 const { leerRespaldo } = await import('../src/datos/respaldo');
 const { anualVacio, semanalVacio } = await import('../src/datos/vacios');
 
@@ -95,5 +97,43 @@ await prueba('resumen de una evaluación en la ficha', () => {
   assert.equal(resumenDeRegistro(r, 'z')?.valor, 'Logra 1 de 2');
   assert.equal(resumenDeRegistro(r, 'y')?.valor, 'Incipiente');
   assert.equal(resumenDeRegistro(r, 'nadie'), null);
+});
+await prueba('dos ventanas a la vez: no se pisan', () => {
+  const antes = { id: 'p', titulo: 'A', notas: '', grados: [3], clases: [{ id: '1', t: 'uno' }, { id: '2', t: 'dos' }], modificada: 1 };
+  const mio = { ...antes, titulo: 'B', grados: [3, 4], clases: [{ id: '1', t: 'UNO' }, { id: '2', t: 'dos' }, { id: '3', t: 'mía' }], modificada: 2 };
+  const otro = { ...antes, notas: 'de la otra', grados: [3, 5], clases: [{ id: '2', t: 'DOS' }, { id: '4', t: 'de la otra' }], modificada: 3 };
+  const r = juntar(antes, mio, otro);
+  assert.equal(r.titulo, 'B');
+  assert.equal(r.notas, 'de la otra');
+  assert.deepEqual(r.grados, [3, 4, 5]);
+  // La 1 se cambió acá y se quitó allá: no se pierde lo escrito.
+  assert.deepEqual(r.clases, [{ id: '1', t: 'UNO' }, { id: '2', t: 'DOS' }, { id: '3', t: 'mía' }, { id: '4', t: 'de la otra' }]);
+  assert.deepEqual(juntar({ m: { a: 1, b: 2 } }, { m: { b: 2 } }, { m: { a: 1, b: 3 } }), { m: { b: 3 } });
+});
+await prueba('horarios fijos', () => {
+  const cal = calendarioPorDefecto(2027);
+  const recreo = { id: 'r', nombre: 'Recreo', dias: [1, 2, 3, 4, 5], inicio: '10:00', fin: '10:15' }, ingles = { id: 'i', nombre: 'Inglés', dias: [2], inicio: '08:00', fin: '08:45' }, mate = { id: 'm', nombre: 'Matemática', dias: [2, 4], inicio: '09:00', fin: '10:00' };
+  const dias = fechasDel('semana', '2027-04-19').map((fecha) => ({ fecha, bloques: [] }));
+  const s = { ...planSemanalVacio(perfil, 'semana'), fecha: '2027-04-19', dias: ponerFijos(dias, [mate, recreo, ingles], cal) };
+  assert.deepEqual(s.dias.map((d) => d.bloques.map((b) => b.area || b.actividad)), [[], ['Inglés', 'Matemática', 'Recreo'], ['Recreo'], ['Matemática', 'Recreo'], ['Recreo']]); // el lunes es feriado
+  assert.ok(semanalVacio(s) && !semanalVacio({ ...s, modificada: s.creada + 1 }));
+  assert.deepEqual(ponerFijos(s.dias, [mate, recreo, ingles], cal), s.dias);
+  assert.equal(actualizarFijos(s, [mate, recreo, ingles], cal, '2027-04-19'), null);
+  assert.ok(sinCompletar(s.dias[1].bloques[0]) && !sinCompletar(s.dias[1].bloques[2]));
+  const escrita = { ...s, dias: s.dias.map((d, i) => (i === 1 ? { ...d, bloques: d.bloques.map((b) => (b.fijo === 'm' ? { ...b, actividad: 'Fracciones' } : b)) } : d)) };
+  const nueva = actualizarFijos(escrita, [{ ...recreo, inicio: '10:30', fin: '10:45' }], cal, '2027-04-19')!;
+  assert.deepEqual(nueva.dias[1].bloques.map((b) => [b.inicio, b.actividad]), [['09:00', 'Fracciones'], ['10:30', 'Recreo']]);
+  assert.deepEqual(actualizarFijos(escrita, [], cal, '2027-04-22')!.dias[1], escrita.dias[1]);
+  const sacados = fijosDesdeSemana(s);
+  assert.deepEqual(sacados.map((f) => [f.nombre, f.dias]), [['Inglés', [2]], ['Matemática', [2, 4]], ['Recreo', [2, 3, 4, 5]]]);
+  assert.equal(textoDias([4, 2]), 'Martes y jueves');
+});
+await prueba('una clase traída ocupa el horario fijo de su espacio', () => {
+  const dia = { fecha: '2027-04-20', bloques: [bloqueFijo({ id: 'm', nombre: 'Matemática', dias: [2], inicio: '09:00', fin: '10:00' })] };
+  const plan = { ...planificacionVacia(), ucIds: ['matematica'], titulo: 'Fracciones' }, clase = { id: 'c', titulo: 'Medios', duracion: '45 min', fecha: '', proposito: '', inicio: '', desarrollo: 'Plegar', cierre: '', recursos: 'Papel' } as never;
+  const [b, ...resto] = colocarClase(dia, plan, clase);
+  assert.equal(resto.length, 0);
+  assert.deepEqual([b.inicio, b.fin, b.actividad, b.fijo], ['09:00', '10:00', 'Medios', 'm']);
+  assert.equal(colocarClase({ ...dia, bloques: [b] }, plan, clase).length, 2);
 });
 console.log(`✓ ${n} pruebas de los datos`);

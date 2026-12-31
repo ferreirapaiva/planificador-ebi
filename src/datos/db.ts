@@ -120,6 +120,8 @@ export type BloqueHorario = {
   contenidos?: string[];
   /** Si se trajo de una planificación: de dónde viene (el texto se copia y se puede cambiar). */
   origen?: { planificacionId: string; claseId: string; titulo: string };
+  /** Si lo puso un horario fijo del grupo: cuál. */
+  fijo?: string;
 };
 
 export type DiaPlan = { fecha: string; bloques: BloqueHorario[] };
@@ -153,12 +155,17 @@ export type Alumno = {
 };
 export type Trato = 'el' | 'ella' | 'neutro';
 
+/** Lo que se repite todas las semanas: `dias` de 1 (lunes) a 5 (viernes). */
+export type HorarioFijo = { id: string; nombre: string; dias: number[]; inicio: string; fin: string };
+
 /** Un grupo de la docente (4.º A, 5.º B…): reúne sus planificaciones, planes y avance del programa. */
 export type Grupo = {
   id: string;
   nombre: string;
   /** Lista de alumnos: se carga una vez y se usa en planillas, listas de cotejo, carnés, bingo, asistencia y evaluaciones. */
   alumnos?: Alumno[];
+  /** Horarios fijos: cada semana nueva ya los trae. */
+  horario?: HorarioFijo[];
   grados: number[];
   escuela: string;
   docente: string;

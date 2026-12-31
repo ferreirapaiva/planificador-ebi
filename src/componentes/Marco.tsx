@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, Outlet, useLocation } from 'react-router-dom';
 import { useGrupos } from '../datos/grupos';
 import { bienvenidaVista } from '../datos/bienvenida';
@@ -17,29 +17,60 @@ export function Logo() {
   );
 }
 
-/** Las secciones de la zona en la que se está («Grupo», «Planificar», «Mi app»), a la vista arriba del contenido. */
+/**
+ * Las secciones de la zona en la que se está («Grupo», «Planificar», «Mi app»), arriba del contenido.
+ * En la computadora se ven todas; en el celular no entran, así que se despliegan en una lista.
+ */
 function Secciones({ zona, ruta, ver }: { zona: Zona; ruta: string; ver: string | null }) {
-  const caja = useRef<HTMLElement>(null);
+  const [abierto, setAbierto] = useState(false);
+  const caja = useRef<HTMLElement>(null), boton = useRef<HTMLButtonElement>(null);
+  const actual = zona.secciones.find((s) => s.activa(ruta, ver)) ?? zona.secciones[0];
+  useEffect(() => setAbierto(false), [ruta, ver]);
   useEffect(() => {
-    const nav = caja.current, a = nav?.querySelector<HTMLElement>('[aria-current]');
-    if (nav && a) nav.scrollLeft = a.offsetLeft - nav.offsetLeft - 16;
-  }, [ruta, ver]);
+    if (!abierto) return;
+    const afuera = (e: PointerEvent) => !caja.current?.contains(e.target as Node) && setAbierto(false);
+    const tecla = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      setAbierto(false);
+      boton.current?.focus();
+    };
+    document.addEventListener('pointerdown', afuera);
+    window.addEventListener('keydown', tecla);
+    return () => {
+      document.removeEventListener('pointerdown', afuera);
+      window.removeEventListener('keydown', tecla);
+    };
+  }, [abierto]);
   return (
-    <nav ref={caja} aria-label={`Secciones de ${zona.titulo}`} className="no-imprimir -mx-4 mb-6 flex gap-2 overflow-x-auto px-4 py-1 whitespace-nowrap sm:-mx-8 sm:px-8 lg:mx-0 lg:flex-wrap lg:px-0">
-      {zona.secciones.map((s) => {
-        const si = s.activa(ruta, ver);
-        return (
-          <Link
-            key={s.to}
-            to={s.to}
-            aria-current={si ? 'page' : undefined}
-            className={`inline-flex min-h-11 shrink-0 items-center gap-2 rounded-[12px] border-2 border-slate-900 px-3.5 text-[15px] font-bold ${si ? 'bg-sol text-tinta' : 'bg-white text-slate-900 hover:bg-slate-100'}`}
-          >
-            <Icono nombre={s.icono} tamano={18} />
-            {s.etiqueta}
-          </Link>
-        );
-      })}
+    <nav ref={caja} aria-label={`Secciones de ${zona.titulo}`} className="no-imprimir relative mb-6">
+      <button
+        ref={boton}
+        type="button"
+        aria-expanded={abierto}
+        onClick={() => setAbierto(!abierto)}
+        className="flex min-h-12 w-full items-center gap-2.5 rounded-[12px] border-2 border-slate-900 bg-sol px-3.5 text-left text-[16px] font-bold text-tinta lg:hidden"
+      >
+        <Icono nombre={actual.icono} tamano={20} className="shrink-0" />
+        <span className="min-w-0 flex-1 truncate">{actual.etiqueta}</span>
+        <span className="shrink-0 text-[14px] font-semibold">{abierto ? 'Cerrar' : 'Ver más'} <span aria-hidden>{abierto ? '▴' : '▾'}</span></span>
+      </button>
+      <div className={`${abierto ? 'flex' : 'hidden'} absolute inset-x-0 top-full z-40 mt-1.5 max-h-[70dvh] flex-col gap-1 overflow-y-auto rounded-[14px] border-2 border-slate-900 bg-white p-2 lg:static lg:mt-0 lg:flex lg:max-h-none lg:flex-row lg:flex-wrap lg:gap-2 lg:overflow-visible lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0`}>
+        {zona.secciones.map((s) => {
+          const si = s.activa(ruta, ver);
+          return (
+            <Link
+              key={s.to}
+              to={s.to}
+              onClick={() => setAbierto(false)}
+              aria-current={si ? 'page' : undefined}
+              className={`inline-flex min-h-12 shrink-0 items-center gap-2.5 rounded-[10px] px-3 text-[16px] font-bold lg:min-h-11 lg:gap-2 lg:rounded-[12px] lg:border-2 lg:border-slate-900 lg:px-3.5 lg:text-[15px] ${si ? 'bg-sol text-tinta' : 'bg-white text-slate-900 hover:bg-slate-100'}`}
+            >
+              <Icono nombre={s.icono} tamano={18} />
+              {s.etiqueta}
+            </Link>
+          );
+        })}
+      </div>
     </nav>
   );
 }

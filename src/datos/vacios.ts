@@ -13,8 +13,11 @@ export function anualVacio(p: PlanAnual) {
   return p.creada === p.modificada || !p.ucIds.length || (sugeridas.length === p.ucIds.length && sugeridas.every((id) => p.ucIds.includes(id)));
 }
 
-/** Un plan del día o de la semana está vacío si no tiene ningún momento ni nada escrito. */
-export const semanalVacio = (p: PlanSemanal) => !p.materiales.trim() && !p.notas.trim() && p.dias.every((d) => !d.bloques.length);
+/**
+ * Un plan del día o de la semana está vacío si no tiene ningún momento ni nada escrito, o si solo tiene los horarios
+ * fijos con los que se creó y no se tocó (se ven igual en «Semana», sin guardar nada).
+ */
+export const semanalVacio = (p: PlanSemanal) => !p.materiales.trim() && !p.notas.trim() && p.dias.every((d) => (p.creada === p.modificada ? d.bloques.every((b) => b.fijo) : !d.bloques.length));
 
 /**
  * Borra lo que quedó vacío de tocar «Nueva planificación», «Plan anual» o «Plan semanal» y salir sin escribir nada.

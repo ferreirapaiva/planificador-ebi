@@ -19,11 +19,16 @@ import { EditorPlanSemanal, NuevoPlanSemanal, PlanesSemanales } from './paginas/
 import { HojasActividades } from './paginas/HojasActividades';
 import { MiClase } from './paginas/MiClase';
 import { Juicios } from './paginas/Juicios';
+import { HorariosFijos } from './paginas/HorariosFijos';
 import { Grupos } from './paginas/Grupos';
 import { Seguimiento } from './paginas/Seguimiento';
 import { ComoFunciona } from './paginas/ComoFunciona';
 import { RespaldoYSeguridad } from './paginas/RespaldoYSeguridad';
 import { GruposProvider } from './datos/grupos';
+import { recuperarSinGuardar, vigilarCierre } from './datos/sesion';
+
+void recuperarSinGuardar();
+vigilarCierre();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
@@ -47,6 +52,7 @@ createRoot(document.getElementById('root')!).render(
           <Route path="plan-semanal" element={<PlanesSemanales />} />
           <Route path="plan-semanal/:id" element={<EditorPlanSemanal />} />
           <Route path="nuevo-plan-semanal" element={<NuevoPlanSemanal />} />
+          <Route path="horarios-fijos" element={<HorariosFijos />} />
           <Route path="actividades" element={<HojasActividades />} />
           <Route path="grupos" element={<Grupos />} />
           <Route path="clase" element={<MiClase />} />

@@ -15,7 +15,7 @@ export function PasoRevision({ plan, cambiar, irAPaso }: PropsPaso & { irAPaso: 
       <aside className="no-imprimir h-fit space-y-4 lg:sticky lg:top-4">
         <div className="rounded-[16px] border-2 border-slate-900 bg-white p-4">
           <p className="font-semibold text-slate-900">
-            Completitud: {completos} de {chequeos.length}
+            {completos === chequeos.length ? 'Completa' : chequeos.every((c) => c.ok || !c.borrador) ? 'Borrador listo para usar' : 'Todavía faltan cosas para el borrador'}: {completos} de {chequeos.length}
           </p>
           <div className="mt-2 h-2 rounded-full bg-slate-100">
             <div className="h-2 rounded-full bg-blue-600" style={{ width: `${(completos / chequeos.length) * 100}%` }} />
@@ -27,7 +27,7 @@ export function PasoRevision({ plan, cambiar, irAPaso }: PropsPaso & { irAPaso: 
                   <span className="text-menta-700">✓ {c.texto}</span>
                 ) : (
                   <button type="button" className="min-h-9 text-left font-semibold text-amarillo-800 underline" onClick={() => irAPaso(c.paso)}>
-                    Falta: {c.texto.toLowerCase()}
+                    {c.borrador ? 'Falta' : 'Puede esperar'}: {c.texto.toLowerCase()}
                   </button>
                 )}
               </li>

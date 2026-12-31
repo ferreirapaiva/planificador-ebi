@@ -1,10 +1,12 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useSearchParams } from 'react-router-dom';
 import { db, nivelesActuales, type Alumno, type Asistencia, type Grupo, type PTP, type RegistroEvaluacion } from '../datos/db';
 import { textoApoyo, usePTPs } from '../datos/ptp';
 import { fechaCorta, fechaLarga, resumenAsistencia, useAsistencias, useRegistros } from '../datos/aula';
 import { hoyIso } from '../datos/planSemanal';
+import { Guardado } from '../componentes/Guardado';
+import { useDocumento } from '../componentes/useDocumento';
 import { Aviso, AreaTexto, Boton, Pildora } from '../componentes/ui';
 import { CLASE_FECHA, CLASE_SELECT, type ContextoClase } from './comun';
 
@@ -141,24 +143,19 @@ export function Informe({ grupo, alumnos }: ContextoClase & { grupo: Grupo }) {
   const [excluidos, setExcluidos] = useState<string[]>([]);
   const [aviso, setAviso] = useState('');
   const alumno = alumnos.find((a) => a.id === alumnoId) ?? alumnos[0];
-  const [obs, setObs] = useState(alumno?.observacion ?? '');
-  useEffect(() => setObs(alumno?.observacion ?? ''), [alumno?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Las observaciones se guardan en la lista del grupo, con cada alumno.
+  const { doc, estado, cambiar } = useDocumento(db.grupos, grupo.id, { inicial: grupo });
+  const obs = (doc ?? grupo).alumnos?.find((a) => a.id === alumno?.id)?.observacion ?? '';
+  const setObs = (observacion: string) => cambiar((g) => ({ alumnos: (g.alumnos ?? []).map((a) => (a.id === alumno.id ? { ...a, observacion } : a)) }));
 
   const registros = useMemo(() => todos.filter((r) => !excluidos.includes(r.id)).sort((a, b) => a.fecha.localeCompare(b.fecha)), [todos, excluidos]);
   const opciones: Opciones = { desde, hasta, asistencia: conAsistencia, registros, conPtp, ptps };
   const [imprimiendo, setImprimiendo] = useState<'uno' | 'todos' | null>(null);
 
-  const guardarObs = async () => {
-    if (!alumno || (alumno.observacion ?? '') === obs) return;
-    const g = await db.grupos.get(grupo.id);
-    if (!g) return;
-    await db.grupos.put({ ...g, alumnos: (g.alumnos ?? []).map((a) => (a.id === alumno.id ? { ...a, observacion: obs } : a)), modificada: Date.now() });
-  };
   const conObs = (a: Alumno) => (a.id === alumno?.id ? { ...a, observacion: obs } : a);
 
   /** Imprime solo los informes: están en una hoja fuera de la app (ver index.css). */
   const imprimir = (que: 'uno' | 'todos') => {
-    void guardarObs();
     setImprimiendo(que);
     document.body.classList.add('imprimir-informe');
     const fin = () => {
@@ -173,7 +170,6 @@ export function Informe({ grupo, alumnos }: ContextoClase & { grupo: Grupo }) {
   const aImprimir = imprimiendo === 'todos' ? alumnos.map(conObs) : [conObs(alumno)];
 
   const elegir = (id: string) => {
-    void guardarObs();
     setAlumnoId(id);
   };
 
@@ -246,8 +242,9 @@ export function Informe({ grupo, alumnos }: ContextoClase & { grupo: Grupo }) {
           </fieldset>
         )}
         {todos.length === 0 && <Aviso>Todavía no hay registros de evaluación: el informe va a mostrar solo la asistencia. Cargalos en «Evaluaciones».</Aviso>}
-        <div onBlur={guardarObs}>
+        <div className="flex flex-col items-start gap-2 [&>label]:w-full">
           <AreaTexto etiqueta={`Observaciones para la familia de ${alumno.nombre}`} valor={obs} onCambio={setObs} filas={3} ayuda="Se guardan con el alumno y salen al final del informe." />
+          <Guardado estado={estado} />
         </div>
         <div className="flex flex-wrap gap-2">
           <Boton onClick={() => imprimir('uno')}>Imprimir o guardar en PDF</Boton>

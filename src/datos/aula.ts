@@ -195,23 +195,11 @@ export function anotarComoSalio(e: Pick<EntradaDiario, 'hecho' | 'pendiente'>, c
 
 export const idDiario = (grupoKey: string, fecha: string) => `${grupoKey}|${fecha}`;
 
-export function useEntradaDiario(grupoKey: string, fecha: string) {
-  return useLiveQuery(() => db.diario.get(idDiario(grupoKey, fecha)), [grupoKey, fecha]);
-}
 export function useDiario(grupoKey: string) {
   return useLiveQuery(() => db.diario.where('grupoKey').equals(grupoKey).toArray(), [grupoKey]) ?? [];
 }
 
 export const entradaVacia = (grupoKey: string, fecha: string): EntradaDiario => ({ id: idDiario(grupoKey, fecha), grupoKey, fecha, planeado: '', hecho: '', pendiente: '', modificada: 0 });
-
-/** Guarda el día (si quedó vacío, lo borra). Devuelve la marca de tiempo con la que quedó guardado. */
-export async function guardarEntradaDiario(e: EntradaDiario) {
-  const modificada = Date.now();
-  const vacia = !e.planeado.trim() && !e.hecho.trim() && !e.pendiente.trim();
-  if (vacia) await db.diario.delete(e.id);
-  else await db.diario.put({ ...e, modificada });
-  return modificada;
-}
 
 /** El día de clase que sigue (o el anterior): salta fines de semana y feriados (las vacaciones no se tienen en cuenta). */
 const otroDia = (fecha: string, paso: 1 | -1) => {

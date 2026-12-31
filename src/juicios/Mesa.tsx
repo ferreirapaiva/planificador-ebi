@@ -1,16 +1,18 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import type { AvanceJuicio, Grupo, Juicio, MarcaJuicio, PeriodoJuicios, Trato } from '../datos/db';
+import { db, type AvanceJuicio, type Grupo, type Juicio, type MarcaJuicio, type PeriodoJuicios, type Trato } from '../datos/db';
 import { fechaCorta, resumenAsistencia, useAsistencias, useRegistros } from '../datos/aula';
 import { estadoPorCriterio, usePTPs } from '../datos/ptp';
 import { APOYOS_JUICIO, INICIO_FORTALEZA, INICIOS, MARCAS, marcasDe, PARTES, PROXIMOS_PASOS } from '../datos/frasesJuicios';
 import { concordar, esLogro, finalAutomatico, marcasVigentes, nombreDe, redactar } from '../datos/redactar';
 import { revisarJuicio } from '../datos/revisarJuicio';
-import { guardarAlumno, guardarJuicio, juicioVacio } from '../datos/juicios';
+import { guardarAlumno, juicioVacio } from '../datos/juicios';
 import { Aviso, AreaTexto, Boton, Pildora } from '../componentes/ui';
 import { useConfirmar } from '../componentes/Confirmar';
+import { Guardado } from '../componentes/Guardado';
+import { useDocumento } from '../componentes/useDocumento';
 import { CLASE_FECHA, CLASE_SELECT } from '../aula/comun';
-import { copiarJuicio, ESTADOS, type Fila } from './comun';
+import { copiarTexto, ESTADOS, type Fila } from './comun';
 
 const TARJETA = 'flex flex-col gap-3 rounded-[16px] bg-white p-5 shadow-suave';
 const TITULO = 'm-0 text-[18px] font-extrabold text-slate-900';
@@ -29,7 +31,9 @@ const COLOR: Record<MarcaJuicio, string> = {
 export function Mesa({ grupo, periodo, fila, filas, onIr, onVolver }: { grupo: Grupo; periodo: PeriodoJuicios; fila: Fila; filas: Fila[]; onIr: (alumnoId: string) => void; onVolver: () => void }) {
   const { alumno, orden } = fila;
   const confirmar = useConfirmar();
-  const [j, setJ] = useState<Juicio>(() => fila.juicio ?? juicioVacio(periodo, alumno.id));
+  const [partida] = useState<Juicio>(() => fila.juicio ?? juicioVacio(periodo, alumno.id));
+  const { doc, estado, cambiar: guardarCambios } = useDocumento(db.juicios, partida.id, { inicial: partida });
+  const j = doc ?? partida;
   const [llamado, setLlamado] = useState(() => nombreDe(alumno));
   const [verNuevo, setVerNuevo] = useState(false);
   const [aviso, setAviso] = useState('');
@@ -42,9 +46,9 @@ export function Mesa({ grupo, periodo, fila, filas, onIr, onVolver }: { grupo: G
   const nombre = nombreDe(alumno), trato = alumno.trato ?? 'neutro';
   const anterior = filas[orden - 1], siguiente = filas[orden + 1];
 
-  const guardar = (n: Juicio) => { setJ(n); setAviso(''); void guardarJuicio(n); };
+  const guardar = (n: Partial<Juicio>) => { setAviso(''); guardarCambios(n); };
   /** Cualquier cambio vuelve el juicio a borrador: hay que mirarlo otra vez antes de copiarlo. */
-  const cambiar = (c: Partial<Juicio>) => guardar({ ...j, ...c, estado: 'borrador' });
+  const cambiar = (c: Partial<Juicio>) => guardar({ ...c, estado: 'borrador' });
   const marcar = (id: string, marca: MarcaJuicio) => {
     const { [id]: previa, ...resto } = j.marcas;
     cambiar({ marcas: previa?.marca === marca ? resto : { ...j.marcas, [id]: { marca, evidencia: previa?.evidencia ?? '' } } });
@@ -62,7 +66,7 @@ export function Mesa({ grupo, periodo, fila, filas, onIr, onVolver }: { grupo: G
   const delPtp = APOYOS_JUICIO.filter((a) => ptp?.apoyos.includes(a.ptp) && !j.apoyos.includes(a.texto));
 
   const revisar = (seguir: boolean) => {
-    guardar({ ...j, texto, estado: 'revisado' });
+    guardar({ texto, estado: 'revisado' });
     if (seguir && siguiente) onIr(siguiente.alumno.id);
   };
 
@@ -73,6 +77,7 @@ export function Mesa({ grupo, periodo, fila, filas, onIr, onVolver }: { grupo: G
         <h2 className="m-0 mx-1 text-[22px] font-extrabold text-slate-900">{alumno.nombre}</h2>
         <Link to={`/clase?alumno=${alumno.id}`} className="inline-flex min-h-11 items-center text-sm font-semibold text-slate-900 underline underline-offset-3 hover:text-blue-700">Ver su ficha</Link>
         <span className={`rounded-full px-3 py-1 text-xs font-extrabold ${ESTADOS[j.estado].clase}`}>{ESTADOS[j.estado].nombre}</span>
+        <Guardado estado={estado} />
         <span className="ml-auto flex gap-2">
           <Boton variante="secundario" disabled={!anterior} onClick={() => anterior && onIr(anterior.alumno.id)}>Anterior</Boton>
           <Boton variante="secundario" disabled={!siguiente} onClick={() => siguiente && onIr(siguiente.alumno.id)}>Siguiente</Boton>
@@ -85,7 +90,7 @@ export function Mesa({ grupo, periodo, fila, filas, onIr, onVolver }: { grupo: G
             <div className="flex flex-wrap items-end gap-3">
               <label className="block min-w-0 flex-1 basis-36">
                 <span className="text-sm font-bold text-slate-700">En el texto se nombra</span>
-                <input value={llamado} onChange={(e) => setLlamado(e.target.value)} onBlur={() => llamado.trim() ? llamado.trim() !== nombre && void guardarAlumno(grupo.id, alumno.id, { llamado: llamado.trim() }) : setLlamado(nombre)} className={`mt-1 block w-full ${CLASE_FECHA}`} />
+                <input value={llamado} onChange={(e) => { setLlamado(e.target.value); if (e.target.value.trim()) void guardarAlumno(grupo.id, alumno.id, { llamado: e.target.value.trim() }); }} onBlur={() => !llamado.trim() && setLlamado(nombre)} className={`mt-1 block w-full ${CLASE_FECHA}`} />
               </label>
               <label className="block">
                 <span className="text-sm font-bold text-slate-700">Se habla de</span>
@@ -98,7 +103,7 @@ export function Mesa({ grupo, periodo, fila, filas, onIr, onVolver }: { grupo: G
               {periodo.escala.length > 0 && (
                 <label className="block">
                   <span className="text-sm font-bold text-slate-700">Nota</span>
-                  <select value={j.calificacion} onChange={(e) => guardar({ ...j, calificacion: e.target.value })} className={`mt-1 block ${CLASE_SELECT}`}>
+                  <select value={j.calificacion} onChange={(e) => guardar({ calificacion: e.target.value })} className={`mt-1 block ${CLASE_SELECT}`}>
                     <option value="">—</option>
                     {periodo.escala.map((x) => <option key={x}>{x}</option>)}
                   </select>
@@ -274,12 +279,12 @@ export function Mesa({ grupo, periodo, fila, filas, onIr, onVolver }: { grupo: G
             ) : (
               <>
                 <Boton onClick={async () => {
-                  const ok = await copiarJuicio(j, texto);
-                  if (ok) setJ((x) => ({ ...x, texto, textoCopiado: texto }));
+                  const ok = await copiarTexto(texto);
+                  if (ok) guardar({ texto, textoCopiado: texto });
                   setAviso(ok ? 'Copiado: ya podés pegarlo en GURÍ.' : 'No se pudo copiar: seleccioná el texto y copialo a mano.');
                 }}>Copiar para GURÍ</Boton>
                 <label className="flex min-h-11 items-center gap-2 text-sm font-bold text-slate-900">
-                  <input type="checkbox" checked={j.estado === 'en-guri'} onChange={(e) => guardar({ ...j, estado: e.target.checked ? 'en-guri' : 'revisado' })} className="h-5 w-5 accent-blue-600" /> Ya está en GURÍ
+                  <input type="checkbox" checked={j.estado === 'en-guri'} onChange={(e) => guardar({ estado: e.target.checked ? 'en-guri' : 'revisado' })} className="h-5 w-5 accent-blue-600" /> Ya está en GURÍ
                 </label>
               </>
             )}

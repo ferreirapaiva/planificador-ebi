@@ -6,6 +6,8 @@ import { guardarRegistro, instrumentosDe, logrosDeCriterio, registroDesdeInstrum
 import { perteneceAlGrupo, useGrupos } from '../datos/grupos';
 import { hoyIso } from '../datos/planSemanal';
 import { Aviso, AreaTexto, Boton, Campo } from '../componentes/ui';
+import { Guardado } from '../componentes/Guardado';
+import { useDocumento } from '../componentes/useDocumento';
 import { useConfirmar } from '../componentes/Confirmar';
 import { useDeshacer } from '../componentes/Deshacer';
 import { borrarItem } from '../datos/borrar';
@@ -16,7 +18,8 @@ const colorCelda = (r: RegistroEvaluacion, nivel: number | undefined) =>
   nivel === undefined ? 'bg-white text-slate-500' : nivel < r.logro ? (nivel === 0 ? 'bg-durazno text-tinta' : 'bg-sol text-tinta') : nivel > r.logro ? 'bg-cielo text-tinta' : 'bg-pasto text-tinta';
 
 function Editor({ registro, alumnos, alumnoId, onCerrar }: { registro: RegistroEvaluacion; /** Quien se estaba mirando en «Mi grupo»: su fila queda señalada. */ alumnoId: string | null; alumnos: ContextoClase['alumnos']; onCerrar: () => void }) {
-  const r = { ...registro, niveles: nivelesActuales(registro.niveles) };
+  const { doc, estado, cambiar } = useDocumento(db.evaluaciones, registro.id, { inicial: registro });
+  const r = { ...(doc ?? registro), niveles: nivelesActuales((doc ?? registro).niveles) };
   const deshacer = useDeshacer();
   const [nivelTodos, setNivelTodos] = useState(r.logro);
   const [dondeTodos, setDondeTodos] = useState('todos');
@@ -25,24 +28,23 @@ function Editor({ registro, alumnos, alumnoId, onCerrar }: { registro: RegistroE
   useEffect(() => {
     suFila.current?.scrollIntoView({ block: 'center' });
   }, []);
-  const cambiar = (p: Partial<RegistroEvaluacion>) => guardarRegistro({ ...r, ...p });
   const poner = (alumnoId: string, i: number, v: string) => {
     const fila = { ...(r.resultados[alumnoId] ?? {}) };
     if (v === '') delete fila[i];
     else fila[i] = Number(v);
     const resultados = { ...r.resultados, [alumnoId]: fila };
     if (!Object.keys(fila).length) delete resultados[alumnoId];
-    return cambiar({ resultados });
+    cambiar({ resultados });
   };
 
   const columnas = dondeTodos === 'todos' || !r.criterios[Number(dondeTodos)] ? r.criterios.map((_, i) => i) : [Number(dondeTodos)];
   const sinMarcar = (l: number[]) => alumnos.reduce((n, a) => n + l.filter((i) => r.resultados[a.id]?.[i] === undefined).length, 0);
   const faltan = sinMarcar(columnas);
   /** Pone el mismo nivel en todo lo que está sin marcar: después se cambian solo las excepciones. */
-  const ponerATodos = async () => {
+  const ponerATodos = () => {
     const resultados = { ...r.resultados };
     for (const a of alumnos) resultados[a.id] = { ...Object.fromEntries(columnas.map((i) => [i, nivelTodos])), ...resultados[a.id] };
-    await cambiar({ resultados });
+    cambiar({ resultados });
     deshacer(`Se puso «${r.niveles[nivelTodos]}» en ${faltan} ${faltan === 1 ? 'lugar' : 'lugares'}.`, async () => {
       // Solo se sacan las marcas que se pusieron de una vez; lo que se cambió después queda.
       const ahora = await db.evaluaciones.get(r.id);
@@ -71,6 +73,7 @@ function Editor({ registro, alumnos, alumnoId, onCerrar }: { registro: RegistroE
           </select>
         </label>
         <Boton variante="secundario" onClick={onCerrar}>← Volver a los registros</Boton>
+        <Guardado estado={estado} />
       </div>
 
       <section aria-label="Marcar a todos de una vez" className="flex flex-wrap items-end gap-3 rounded-[14px] border-2 border-slate-900 bg-slate-50 p-4">

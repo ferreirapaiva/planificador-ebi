@@ -1,7 +1,6 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { useLiveQuery } from 'dexie-react-hooks';
 import { db, nuevoId, type Alumno, type Grupo, type PTP, type PuntoPTP } from '../datos/db';
 import { fechaCorta, useAsistencias, useRegistros } from '../datos/aula';
 import { useGrupos } from '../datos/grupos';
@@ -13,6 +12,8 @@ import {
 } from '../datos/ptp';
 import { Aviso, AreaTexto, Boton, Campo, Pildora } from '../componentes/ui';
 import { useConfirmar } from '../componentes/Confirmar';
+import { Guardado } from '../componentes/Guardado';
+import { useDocumento } from '../componentes/useDocumento';
 import { reponer, useDeshacer, useDeshacerAca } from '../componentes/Deshacer';
 import { borrarItem } from '../datos/borrar';
 import { CLASE_FECHA, CLASE_SELECT } from './comun';
@@ -228,42 +229,10 @@ function TarjetaPTP({ p, onAbrir, onEliminar }: { p: PTP; onAbrir: () => void; o
 
 function Editor({ id, onVolver }: { id: string; onVolver: () => void }) {
   const navegar = useNavigate();
-  const guardada = useLiveQuery(() => db.ptps.get(id), [id]);
-  const [p, setP] = useState<PTP | null>(null);
-  const pRef = useRef<PTP | null>(null);
-  const ultima = useRef(0);
-  const temporizador = useRef(0);
-  const sucio = useRef(false);
+  const { doc: p, estado, cambiar, guardarYa } = useDocumento(db.ptps, id);
   const [seccion, setSeccion] = useState<Seccion>('resumen');
-  const registros = useRegistros(guardada?.grupoKey ?? '');
-  const asistencias = useAsistencias(guardada?.grupoKey ?? '');
-
-  useEffect(() => {
-    if (!guardada || guardada.modificada === ultima.current) return;
-    pRef.current = guardada;
-    setP(guardada);
-  }, [guardada]);
-
-  const guardarYa = async () => {
-    window.clearTimeout(temporizador.current);
-    if (!sucio.current || !pRef.current) return;
-    sucio.current = false;
-    const m = Date.now();
-    ultima.current = m;
-    await db.ptps.put({ ...pRef.current, modificada: m });
-  };
-  useEffect(() => () => { void guardarYa(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
-
-  const cambiar: CambiarPTP = (patch) => {
-    const actual = pRef.current;
-    if (!actual) return;
-    const n = { ...actual, ...(typeof patch === 'function' ? patch(actual) : patch) };
-    pRef.current = n;
-    sucio.current = true;
-    setP(n);
-    window.clearTimeout(temporizador.current);
-    temporizador.current = window.setTimeout(() => void guardarYa(), 600);
-  };
+  const registros = useRegistros(p?.grupoKey ?? '');
+  const asistencias = useAsistencias(p?.grupoKey ?? '');
   const quitar = useQuitar(cambiar);
 
   const auto = useMemo(() => (p?.alumnoId ? puntosDeRegistros(registros, p.alumnoId) : []), [registros, p?.alumnoId]);
@@ -285,6 +254,7 @@ function Editor({ id, onVolver }: { id: string; onVolver: () => void }) {
           <p className="m-0 text-[11px] font-extrabold tracking-[0.08em] text-blue-600 uppercase">Proyecto de trabajo personalizado · {p.grupoNombre}</p>
           <h2 className="m-0 text-[26px] font-extrabold tracking-tight text-slate-900">{p.alumnoNombre}</h2>
         </div>
+        <Guardado estado={estado} />
         <label className="block">
           <span className="sr-only">Estado del proyecto</span>
           <select value={p.estado} onChange={(e) => cambiar({ estado: e.target.value as PTP['estado'] })} className={CLASE_SELECT} aria-label="Estado del proyecto">
