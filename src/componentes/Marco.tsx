@@ -54,7 +54,7 @@ function Secciones({ zona, ruta, ver }: { zona: Zona; ruta: string; ver: string 
         <span className="min-w-0 flex-1 truncate">{actual.etiqueta}</span>
         <span className="shrink-0 text-[14px] font-semibold">{abierto ? 'Cerrar' : 'Ver más'} <span aria-hidden>{abierto ? '▴' : '▾'}</span></span>
       </button>
-      <div className={`${abierto ? 'flex' : 'hidden'} absolute inset-x-0 top-full z-40 mt-1.5 max-h-[70dvh] flex-col gap-1 overflow-y-auto rounded-[14px] border-2 border-slate-900 bg-white p-2 lg:static lg:mt-0 lg:flex lg:max-h-none lg:flex-row lg:flex-wrap lg:gap-2 lg:overflow-visible lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0`}>
+      <div className={`${abierto ? 'flex' : 'hidden'} absolute inset-x-0 top-full z-40 mt-1.5 max-h-[70dvh] flex-col gap-1 overflow-y-auto rounded-[14px] border-2 border-slate-900 bg-white p-2 lg:static lg:bg-transparent! lg:mt-0 lg:flex lg:max-h-none lg:flex-row lg:flex-wrap lg:gap-2 lg:overflow-visible lg:rounded-none lg:border-0 lg:p-0`}>
         {zona.secciones.map((s) => {
           const si = s.activa(ruta, ver);
           return (

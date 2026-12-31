@@ -255,6 +255,17 @@ function ParaSeguir({ grupo }: { grupo: Grupo | null }) {
 
 /** La pantalla de entrada: las clases de lunes a viernes, y desde cada una lo que hace falta para darla. */
 export function Semana() {
+  // La marca «Ahora» acompaña la hora aunque la pantalla quede abierta toda la mañana.
+  const [hora, setHora] = useState(ahora);
+  useEffect(() => {
+    const mirar = () => setHora(ahora());
+    const reloj = setInterval(mirar, 20_000);
+    document.addEventListener('visibilitychange', mirar);
+    return () => {
+      clearInterval(reloj);
+      document.removeEventListener('visibilitychange', mirar);
+    };
+  }, []);
   useEffect(() => {
     void borrarVacios();
   }, []);
@@ -300,22 +311,37 @@ export function Semana() {
     deshacer(`Se repitió la «${tituloPlan(anterior)}».`, async () => void (await borrarItem(db.planesSemanales, id)));
   };
   const tarjeta = (c: Clase) => {
-    const si = c.b.id === sel?.b.id, rutina = esRutina(c.b);
+    const si = c.b.id === sel?.b.id;
+    const enCurso = c.fecha === hoy && c.b.inicio <= hora && hora < c.b.fin;
+    const elegir = () => {
+      setElegida(c.b.id);
+      setDiaMovil(c.fecha);
+    };
+    const marcaAhora = enCurso && <span className="rounded-full bg-tinta px-2.5 py-0.5 text-[12px] font-bold text-white">Ahora</span>;
+    if (esRutina(c.b))
+      return (
+        <li key={c.b.id}>
+          <button type="button" aria-pressed={si} onClick={elegir} className={`flex min-h-9 w-full items-center gap-2 rounded-[10px] border-2 px-2.5 text-left text-[13px] font-semibold ${si ? 'border-slate-900 text-slate-900' : 'border-transparent text-slate-600 hover:border-slate-400'}`}>
+            <span>{c.b.inicio} {nombreClase(c.b)}</span>
+            {marcaAhora}
+            <span aria-hidden className="h-[1.5px] min-w-2 flex-1 bg-slate-200" />
+          </button>
+          {si && <ClaseElegida clase={c} conGrupo={!activo} lugar="mt-2.5 mr-2 mb-3 flex md:hidden" />}
+        </li>
+      );
     return (
       <li key={c.b.id}>
         <button
           type="button"
           aria-pressed={si}
-          onClick={() => {
-            setElegida(c.b.id);
-            setDiaMovil(c.fecha);
-          }}
-          className={`flex w-full flex-col items-start gap-1 rounded-[14px] border-[3px] px-3 py-2.5 text-left transition-colors ${rutina ? '' : 'min-h-[104px]'} ${colorDeClase(c.b)} ${si ? 'border-slate-900' : 'border-transparent hover:border-slate-400'}`}
+          onClick={elegir}
+          className={`${enCurso ? '' : 'clase-suave'} flex min-h-[104px] w-full flex-col items-start gap-1 rounded-[14px] border-[3px] px-3 py-2.5 text-left transition-colors ${colorDeClase(c.b)} ${si ? 'border-slate-900' : 'border-transparent hover:border-slate-400'}`}
         >
+          {marcaAhora}
           <span className="text-[13px] font-semibold">{c.b.inicio}{c.b.area.trim() && c.b.actividad.trim() && ` · ${c.b.area}`}</span>
-          <span className={`font-titulo w-full leading-tight font-bold break-words ${rutina ? 'text-[15px]' : 'line-clamp-3 text-[17px]'}`}>{nombreClase(c.b)}</span>
+          <span className="font-titulo line-clamp-3 w-full text-[17px] leading-tight font-bold break-words">{nombreClase(c.b)}</span>
           {sinCompletar(c.b) && <span className="mt-auto text-[13px] font-semibold underline underline-offset-3">Por completar</span>}
-          {!rutina && !c.b.actividad.trim() && !!c.b.contenidos?.length && <span className="line-clamp-2 text-[13px] leading-snug">{textosContenidos(c.b)[0]}</span>}
+          {!c.b.actividad.trim() && !!c.b.contenidos?.length && <span className="line-clamp-2 text-[13px] leading-snug">{textosContenidos(c.b)[0]}</span>}
           {!activo && c.plan.grupo && <span className="mt-auto text-[12px] font-semibold">{c.plan.grupo}</span>}
         </button>
         {si && <ClaseElegida clase={c} conGrupo={!activo} lugar="mt-2.5 mr-2 mb-3 flex md:hidden" />}

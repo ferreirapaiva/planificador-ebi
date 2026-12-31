@@ -110,7 +110,7 @@ function Vista({ fijos }: { fijos: HorarioFijo[] }) {
         <div key={d} className="flex min-w-0 flex-col gap-1.5">
           <h3 className="m-0 px-1 text-[15px] font-bold text-slate-900 first-letter:uppercase">{d}</h3>
           {ordenarFijos(fijos.filter((f) => f.dias.includes(i + 1))).map((f) => (
-            <div key={f.id} className={`rounded-[10px] px-2.5 py-1.5 ${colorDeClase({ area: '', actividad: f.nombre })}`}>
+            <div key={f.id} className={`clase-suave rounded-[10px] px-2.5 py-1.5 ${colorDeClase({ area: '', actividad: f.nombre })}`}>
               <span className="block text-[12px] font-semibold">{f.inicio} a {f.fin}</span>
               <span className="block text-[14px] leading-tight font-bold break-words">{f.nombre}</span>
             </div>
