@@ -10,6 +10,7 @@ import { DeshacerProvider } from './componentes/Deshacer';
 import { Semana } from './paginas/Semana';
 import { Bienvenida } from './paginas/Bienvenida';
 import { Programas } from './paginas/Programas';
+import { Cuaderno } from './paginas/Cuaderno';
 import { ExploradorUC } from './paginas/ExploradorUC';
 import { Asistente } from './paginas/Asistente';
 import { AbrirPlanAnual, EditorPlanAnual, NuevoPlanAnual } from './paginas/EditorPlanAnual';
@@ -40,6 +41,7 @@ createRoot(document.getElementById('root')!).render(
         <Route path="bienvenida" element={<Bienvenida />} />
         <Route element={<Marco />}>
           <Route index element={<Semana />} />
+          <Route path="cuaderno" element={<Cuaderno />} />
           <Route path="programas" element={<Programas />} />
           <Route path="programas/:ucId" element={<ExploradorUC />} />
           <Route path="nueva" element={<NuevaPlanificacion />} />

@@ -66,7 +66,7 @@ export function useEstadoCopia() {
     };
   }, []);
   const cuantos = useLiveQuery(async () => {
-    const tablas = [db.planificaciones, db.planesAnuales, db.planesSemanales, db.grupos, db.seguimiento, db.asistencia, db.evaluaciones, db.diario, db.ptps, db.juicios] as (typeof db.planificaciones)[];
+    const tablas = [db.planificaciones, db.planesAnuales, db.planesSemanales, db.grupos, db.seguimiento, db.asistencia, db.evaluaciones, db.diario, db.ptps, db.juicios, db.cuaderno] as (typeof db.planificaciones)[];
     return (await Promise.all(tablas.map((t) => t.count()))).reduce((a, b) => a + b, 0) + cuantasHojas(leerHojas());
   }, []);
   const ultima = leerUltimaCopia();

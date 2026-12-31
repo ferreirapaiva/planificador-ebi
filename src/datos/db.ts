@@ -35,6 +35,8 @@ export type Clase = {
   cierre: string;
   recursos: string;
   evaluacion: string;
+  /** Páginas del cuaderno de lectura que se trabajan (ids de cuaderno.ts). */
+  cuaderno?: string[];
 };
 
 export type Planificacion = {
@@ -122,6 +124,8 @@ export type BloqueHorario = {
   origen?: { planificacionId: string; claseId: string; titulo: string };
   /** Si lo puso un horario fijo del grupo: cuál. */
   fijo?: string;
+  /** Páginas del cuaderno de lectura que se trabajan (ids de cuaderno.ts). */
+  cuaderno?: string[];
 };
 
 export type DiaPlan = { fecha: string; bloques: BloqueHorario[] };
@@ -184,6 +188,18 @@ export type Seguimiento = {
   ucId: string;
   estado: 'en-curso' | 'dado';
   fecha: string;
+  modificada: number;
+};
+
+/** Cómo va el grupo con una página del cuaderno de lectura: el id es «grupo|página». Sin registro, falta. */
+export type AvanceCuaderno = {
+  id: string;
+  grupoKey: string;
+  pagina: string;
+  estado: 'hecha' | 'retomar' | 'falta';
+  /** El día en que la trabajaron (o, si falta, el día en que se contestó que no). */
+  fecha: string;
+  nota: string;
   modificada: number;
 };
 
@@ -338,6 +354,7 @@ export type Juicio = {
 };
 
 export const db = new Dexie('planificador-ebi') as Dexie & {
+  cuaderno: EntityTable<AvanceCuaderno, 'id'>;
   ptps: EntityTable<PTP, 'id'>;
   periodosJuicios: EntityTable<PeriodoJuicios, 'id'>;
   juicios: EntityTable<Juicio, 'id'>;
@@ -389,6 +406,7 @@ db.version(7).stores({
   periodosJuicios: 'id, grupoKey, desde',
   juicios: 'id, periodoId, grupoKey, alumnoId',
 });
+db.version(8).stores({ cuaderno: 'id, grupoKey' });
 
 export const nuevoId = () => crypto.randomUUID();
 

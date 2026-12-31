@@ -51,6 +51,7 @@ export const ZONAS: Zona[] = [
       { to: '/mis-planificaciones', etiqueta: 'Mis planificaciones', icono: 'carpeta', activa: empieza('/mis-planificaciones', '/plan-semanal'), buscar: 'guardadas horario plan semanal diario' },
       { to: '/plan-anual', etiqueta: 'Plan anual', icono: 'calendario', activa: empieza('/plan-anual', '/nuevo-plan-anual'), buscar: 'año meses calendario' },
       { to: '/programas', etiqueta: 'Programas', icono: 'libro', activa: empieza('/programas'), buscar: 'contenidos criterios de logro' },
+      { to: '/cuaderno', etiqueta: 'Cuaderno de lectura', icono: 'juicio', activa: empieza('/cuaderno'), buscar: 'cuaderno para leer y escribir prolee cle primero sapito violín venancio castillo zorrito páginas' },
       { to: '/seguimiento', etiqueta: 'Avance del programa', icono: 'grafico', activa: empieza('/seguimiento'), buscar: 'seguimiento contenidos trabajados' },
     ],
   },

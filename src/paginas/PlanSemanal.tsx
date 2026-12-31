@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { db, leerPerfil, type BloqueHorario, type DiaPlan, type PlanSemanal, type Planificacion } from '../datos/db';
+import { db, type BloqueHorario, type DiaPlan, type PlanSemanal, type Planificacion } from '../datos/db';
 import {
   bloqueVacio,
   clasesConFecha,
@@ -11,12 +11,12 @@ import {
   materialesParaPreparar,
   nombreDia,
   ordenarBloques,
-  planSemanalVacio,
   rearmarDias,
   sumarDias,
   tituloPlan,
 } from '../datos/planSemanal';
-import { calendarioDe, useCalendario } from '../datos/useCalendario';
+import { armarPlan } from '../datos/armarPlan';
+import { useCalendario } from '../datos/useCalendario';
 import { colocarClase, faltantes, ponerFijos } from '../datos/horarioFijo';
 import { semanalVacio } from '../datos/vacios';
 import { motivoSinClase } from '../datos/calendario';
@@ -33,9 +33,12 @@ import { Icono } from '../componentes/Iconos';
 import { DocumentoSemanal } from '../planSemanal/DocumentoSemanal';
 import { CampoArea, ContenidosDelMomento } from '../planSemanal/AreaYContenidos';
 import { HorarioImpreso } from '../planSemanal/HorarioImpreso';
+import { ElegirDelCuaderno } from '../cuaderno/ElegirDelCuaderno';
+import { esDeLengua } from '../datos/cuaderno';
+import { claveGrupo } from '../datos/seguimiento';
 import { DialogoReutilizar } from '../componentes/Reutilizar';
 import { CampoGrupo } from '../componentes/CampoGrupo';
-import { datosGrupoActivo, mismoGrupo, perteneceAlGrupo, useGrupos } from '../datos/grupos';
+import { mismoGrupo, perteneceAlGrupo, useGrupos } from '../datos/grupos';
 
 const cuando = (ms: number) => new Date(ms).toLocaleDateString('es-UY', { day: 'numeric', month: 'short', year: 'numeric' });
 const diaCorto = (iso: string) => nombreDia(iso).split(' ').slice(0, 2).join(' ').replace(',', '');
@@ -56,22 +59,7 @@ export function NuevoPlanSemanal() {
   useEffect(() => {
     if (creado.current) return;
     creado.current = true;
-    datosGrupoActivo().then(async (g) => {
-      const vacio = planSemanalVacio(leerPerfil(), parametros.get('alcance') === 'dia' ? 'dia' : 'semana');
-      const pedida = parametros.get('fecha') ?? '';
-      const dias = /^\d{4}-\d{2}-\d{2}$/.test(pedida) ? fechasDel(vacio.alcance, pedida) : null;
-      const base = dias ? { ...vacio, fecha: dias[0], dias: dias.map((fecha) => ({ fecha, bloques: [] })) } : vacio;
-      const p = g ? { ...base, grupoId: g.grupoId, grupo: g.grupo, escuela: g.escuela ?? base.escuela, docente: g.docente ?? base.docente } : base;
-      // Los horarios fijos del grupo ya vienen puestos (menos en los días que tienen su propio plan).
-      const todos = await db.grupos.toArray();
-      const grupo = todos.find((x) => x.id === (parametros.get('grupo') ?? p.grupoId)) ?? (!p.grupoId ? (todos.find((x) => perteneceAlGrupo(p, x)) ?? (todos.length === 1 && !p.grupo.trim() ? todos[0] : undefined)) : undefined);
-      const suyo: PlanSemanal = grupo ? { ...p, grupoId: grupo.id, grupo: grupo.nombre, escuela: grupo.escuela.trim() || p.escuela, docente: grupo.docente.trim() || p.docente } : p;
-      if (grupo?.horario?.length) {
-        const otros = (await db.planesSemanales.toArray()).filter((x) => perteneceAlGrupo(x, grupo)).flatMap((x) => x.dias.map((d) => d.fecha));
-        const cal = await calendarioDe(Number(suyo.fecha.slice(0, 4)), suyo);
-        suyo.dias = suyo.dias.map((d) => (otros.includes(d.fecha) ? d : ponerFijos([d], grupo.horario!, cal)[0]));
-      }
-      await db.planesSemanales.add(suyo);
+    void armarPlan(parametros.get('alcance') === 'dia' ? 'dia' : 'semana', parametros.get('fecha') ?? '', parametros.get('grupo')).then((suyo) => {
       const pedido = suyo.dias.find((d) => d.fecha === parametros.get('dia'))?.bloques.find((b) => b.fijo && b.fijo === parametros.get('fijo'));
       navegar(`/plan-semanal/${suyo.id}${pedido ? `?momento=${pedido.id}` : ''}`, { replace: true });
     });
@@ -167,7 +155,7 @@ export function PlanesSemanales() {
 
 const HORA = 'mt-1 block min-h-11 w-full min-w-0 rounded-[14px] border-[1.5px] border-slate-900 bg-white px-2 text-[15px] focus:border-blue-500 focus:outline-none';
 
-function EditorBloque({ bloque, grados, onCambio, onBorrar }: { bloque: BloqueHorario; grados: number[]; onCambio: (b: BloqueHorario) => void; onBorrar: () => void }) {
+function EditorBloque({ bloque, grados, grupoKey, onCambio, onBorrar }: { bloque: BloqueHorario; grados: number[]; grupoKey: string; onCambio: (b: BloqueHorario) => void; onBorrar: () => void }) {
   const set = (k: keyof BloqueHorario) => (v: string) => onCambio({ ...bloque, [k]: v });
   return (
     <div id={`momento-${bloque.id}`} className="scroll-mt-28 rounded-[16px] border-[1.5px] border-slate-900 bg-white p-3 focus-within:border-blue-300 sm:p-4">
@@ -192,6 +180,7 @@ function EditorBloque({ bloque, grados, onCambio, onBorrar }: { bloque: BloqueHo
         </div>
       </div>
       <ContenidosDelMomento bloque={bloque} grados={grados} onCambio={onCambio} />
+      {(esDeLengua(bloque.area) || !!bloque.cuaderno?.length) && (!grados.length || grados.includes(1) || !!bloque.cuaderno?.length) && <ElegirDelCuaderno bloque={bloque} grupoKey={grupoKey} onCambio={onCambio} />}
       <div className="mt-3">
         <Campo etiqueta="Actividad" valor={bloque.actividad} onCambio={set('actividad')} placeholder="Ej.: ¿Cuánto mide el patio?" />
       </div>
@@ -564,6 +553,7 @@ export function EditorPlanSemanal() {
                   key={b.id}
                   bloque={b}
                   grados={grados}
+                  grupoKey={claveGrupo(suGrupo)}
                   onCambio={(nuevo) => cambiarDia(iDia, dia.bloques.map((x) => (x.id === b.id ? nuevo : x)))}
                   onBorrar={() => quitarMomento(dia.fecha, b)}
                 />

@@ -70,6 +70,19 @@ const SECCIONES: Seccion[] = [
     enlaces: [{ to: '/nueva', texto: 'Planificar' }, { to: '/horarios-fijos', texto: 'Horarios fijos' }, { to: '/plan-semanal', texto: 'Mis planes del día y la semana' }],
   },
   {
+    icono: 'juicio',
+    tile: 'bg-menta-500 text-white',
+    titulo: 'Cuaderno de lectura de 1.º',
+    puntos: [
+      'Es una guía del «Cuaderno para leer y escribir en primero» de ANEP (ProLEE): qué hacen los niños en cada página, qué contenidos se trabajan y qué hoja sirve para seguir practicando.',
+      'Con «Llevar a mi semana» ponés una página en una de tus clases de Lengua. También podés abrir la clase y tocar «Elegir del cuaderno».',
+      'Marcás cada página como hecha, para retomar o falta. Cuando pasa la clase, la app te pregunta si la hicieron.',
+      '«Usar la secuencia» crea una planificación con 10 clases para una lectura, y si querés las reparte en tus horarios de Lengua. Después cambiás lo que quieras.',
+      'Los textos y los dibujos del cuaderno no están en la app: se trabaja con el impreso.',
+    ],
+    enlaces: [{ to: '/cuaderno', texto: 'Cuaderno de lectura' }],
+  },
+  {
     icono: 'grafico',
     tile: 'bg-blue-600 text-white',
     titulo: 'Avance del programa',

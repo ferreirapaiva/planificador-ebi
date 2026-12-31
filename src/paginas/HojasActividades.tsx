@@ -18,7 +18,7 @@ export function HojasActividades() {
   // Si se llega desde una clase del plan semanal, se pasa el tema al generador (?q=…&c=…&uc=…).
   const [params] = useSearchParams();
   const { listo, activo } = useGrupos();
-  const partes = ['q', 'c', 'uc', 'alumno', 'nivel', 'adapt'].filter((k) => params.get(k)).map((k) => `${k}=${encodeURIComponent(params.get(k) ?? '')}`);
+  const partes = ['q', 'c', 'uc', 'alumno', 'nivel', 'adapt', 'act', 'tipo'].filter((k) => params.get(k)).map((k) => `${k}=${encodeURIComponent(params.get(k) ?? '')}`);
   // El grado del grupo elegido: el generador lo toma cuando el grupo cambia (después se puede elegir otro).
   if (activo?.grados.length) partes.push(`g=${activo.grados[0]}`, `de=${encodeURIComponent(activo.id)}`);
   const vinculo = partes.join('&');

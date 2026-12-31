@@ -8081,6 +8081,10 @@ mostrar('elegir');
 aplicarApoyo();
 vincular();
 bannerApoyo();
+/* Desde la guía del cuaderno de lectura se llega a una hoja puntual (?act=…&tipo=…) */
+{ const qs=new URLSearchParams(location.search), act=qs.get('act')||'', tipo=qs.get('tipo')||'', a=CATALOG.find(x=>x.items.some(i=>i.id===act && i.ready));
+  if (a){ const P=ensurePer(act), g=ACTIVITIES[act].groups.find(x=>x.id==='tipo' && x.type==='multi' && x.options.some(o=>o.v===tipo));
+    state.area=a.id; if (g) P.sel.tipo=[tipo]; renderAreas(); selectActivity(act); irA('ajustar'); } }
 initDownloads();
 initSample();
 </script>
