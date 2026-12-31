@@ -16,6 +16,7 @@
 <script src="letra-titulo.js"></script>
 <script src="diseno.js"></script>
 <script src="mapa-fisico.js"></script>
+<script src="mapas-fisicos.js"></script>
 <script src="material.js"></script>
 <script>if (window.self !== window.top) document.documentElement.classList.add("embebido");</script>
 <script>
@@ -5654,59 +5655,68 @@ ACTIVITIES.mapas.groups[2].showIf=s=>s.modo==='nombres' && s.mapa!=='mundo';
 ACTIVITIES.mapas.count.options=[4,6,8,10,12,19,25];
 DESC.mapas='Mapas mudos de Uruguay (departamentos), América del Sur, América y el mundo (continentes y océanos), para rotular o pintar.';
 const UY_PRINCIPALES=['Río Uruguay','Río Negro','Río de la Plata','Laguna Merín','Cuchilla Grande'], UY_CONOCIDOS=[...UY_PRINCIPALES,'Río Yí','Río Santa Lucía','Río Cuareim','Río Yaguarón','Cuchilla de Haedo','Océano Atlántico'];
-GEN.mapasUY=function(sel,count){
-  const todos=[...UYF.f.map(f=>({ n:f.n, k:f.k, p:f.p, lp:f.lp })), ...UYF.agua.map(a=>({ n:a.n, k:'agua', lp:a.lp }))];
-  const pool = sel.solo==='principales' ? todos.filter(f=>UY_PRINCIPALES.includes(f.n)) : sel.solo==='conocidos' ? todos.filter(f=>UY_CONOCIDOS.includes(f.n)) : todos;
-  const elegidos=shuffle([...pool]).slice(0,Math.min(count,pool.length));
-  return { kind:'blocks', cols:1, items:[{ type:'mapaUY', feats:elegidos, banco:sel.banco==='si', words:shuffle(elegidos.map(f=>f.n)) }] };
+MAPAS_FISICOS.uy={ m:[2,40,1096,1222], tierra:[UYF.uy], ...UYF, lag:[...UYF.lag,UYF.merin],
+  f:[...UYF.f.map(f=>({ ...f, p:[f.p] })), ...UYF.agua.map(a=>({ ...a, k:'agua' }))].map(f=>({ ...f, v:UY_PRINCIPALES.includes(f.n) ? 1 : UY_CONOCIDOS.includes(f.n) ? 2 : 3 })) };
+GEN.mapasUY=function(sel,count){ const mapa=sel.mapa||'uy', max={ principales:1, conocidos:2 }[sel.solo]||3, pool=MAPAS_FISICOS[mapa].f.filter(f=>f.v<=max);
+  const elegidos=shuffle([...pool]).slice(0,Math.min(count,pool.length)).map(f=>({ ...f }));
+  return { kind:'blocks', cols:1, items:[{ type:'mapaUY', mapa, feats:elegidos, banco:sel.banco==='si', words:shuffle(elegidos.map(f=>f.n)) }] };
 };
-function uyGeom(w,it){ const g=uyChico(w); return it ? mapaGrande(g,w,bancoAlto(it,w),it.feats.length,60,0) : g; }
-const UYM=[2,40,1096,1222];   // recuadro del mapa, en las unidades del dibujo
-function uyChico(w){ const sc=Math.min(Math.min(w*.6,112)/UYM[2],125/UYM[3]); return { sc, mw:UYM[2]*sc, mh:UYM[3]*sc }; }
+function uyGeom(w,it){ return mapaGrande(uyChico(w,it),w,bancoAlto(it,w),it.feats.length,60,0); }
+function uyChico(w,it){ const F=MAPAS_FISICOS[it.mapa||'uy'], an=F.m[2], al=F.m[3]+(F.tira||0), sc=Math.min(Math.min(w*.6,112)/an,125/al); return { sc, mw:an*sc, mh:al*sc }; }
 BLOCKS.mapaUY={ full:true,
   h:(it,w)=>{ const g=uyGeom(w,it), bank=bancoAlto(it,w); return 10 + bank + (g.abajo ? g.abajo.alto : 0) + (g.abajo ? 0 : 1)*Math.max(g.mh+5, it.feats.length*8.6+8) + 4; },
   draw(els,it,idx,x,y,w,isKey){
     const g=uyGeom(w,it), ab=g.abajo; numLabel(els,idx,x,y+4);
-    els.push({t:'text', x:x+8, y:y+4, s:FSB, b:true, str:'Escribí el nombre de cada río, laguna o cuchilla numerado.'});
+    els.push({t:'text', x:x+8, y:y+4, s:FSB, b:true, str:(it.mapa||'uy')==='uy' ? 'Escribí el nombre de cada río, laguna o cuchilla numerado.' : 'Escribí el nombre de cada lugar numerado.'});
     let cy=y+8;
     if (it.banco){ const lines=wrapText(it.words.join('   ·   '),12,w-32), bh=8+lines.length*5.5;
       els.push({t:'rect', x:x+8, y:cy, w:w-8, h:bh, r:2.5, stroke:'#999', lw:.4});
       lines.forEach((ln,j)=>els.push({t:'text', x:x+8+(w-8)/2, y:cy+6.5+j*5.5, s:12, str:ln, a:'center', b:true})); cy+=bh+4; }
-    const x0=x+8+(ab?ab.x0:0), BN=DISENO.BN(), P=(a,b)=>[x0+(a-UYM[0])*g.sc, cy+(b-UYM[1])*g.sc], pts=a=>{ const l=[]; for (let i=0;i<a.length;i+=2) l.push(P(a[i],a[i+1])); return l; };
+    const F=MAPAS_FISICOS[it.mapa||'uy'], UYM=F.m, uy=!!F.duda, x0=x+8+(ab?ab.x0:0), BN=DISENO.BN(), P=(a,b)=>[x0+(a-UYM[0])*g.sc, cy+(b-UYM[1])*g.sc], pts=a=>{ const l=[]; for (let i=0;i<a.length;i+=2) l.push(P(a[i],a[i+1])); return l; };
     const pol=(a,c)=>rellenoPol(els,pts(a),c), trazo=(a,wd,c,cerrar)=>{ const l=pts(a); if (cerrar) l.push(l[0]); for (let i=1;i<l.length;i++) els.push({t:'line', x1:l[i-1][0], y1:l[i-1][1], x2:l[i][0], y2:l[i][1], w:wd, c, red:true, fijo:c===MA}); };
     const MA=DISENO.BN()?'#8a8a8a':'#8d5a3c', T=BN ? ['#ffffff','#ffffff','#ececec','#d2d2d2'] : ['#CBE8AE','#FBF4B8','#F2DDA0','#E9B983'], AZ='#1976d2', LAG=BN?'#ffffff':'#9CCBF2';
-    els.push({t:'rect', x:x0, y:cy, w:g.mw, h:g.mh, fill:BN?'#ffffff':'#D3EAFB', fijo:true});
-    UYF.vec.forEach(a=>{ pol(a,BN?'#ffffff':'#F3ECDA'); if (BN) trazo(a,.2,'#999',true); });
-    pol(UYF.uy,T[0]);
-    UYF.rel.forEach((niv,k)=>niv.forEach(h=>{ if (BN && !k) return; pol(h[0],T[k+1]); h.slice(1).forEach(q=>pol(q,T[k])); }));
+    const MAR=BN?'#ffffff':'#D3EAFB'; if (F.mar) pol(F.mar,MAR); else els.push({t:'rect', x:x0, y:cy, w:g.mw, h:g.mh, fill:MAR, fijo:true});
+    (F.vec||[]).forEach(a=>{ pol(a,BN?'#ffffff':'#F3ECDA'); if (BN) trazo(a,.2,'#999',true); });
+    F.tierra.forEach(a=>pol(a,T[0]));
+    F.rel.forEach((niv,k)=>niv.forEach(h=>{ if (BN && !k) return; pol(h[0],T[k+1]); h.slice(1).forEach(q=>pol(q,T[k])); }));
     const raya=(a,b,c,d)=>els.push({t:'line', x1:a, y1:b, x2:c, y2:d, w:.25, c:'#555'});
-    { const d=pts(UYF.duda), y1=d[4][1]; for (let k=0;k<6;k++){ const px=d[0][0]+(d[2][0]-d[0][0])*(k+.3)/6, t=(px-d[0][0])/(d[2][0]-d[0][0]); raya(px,d[0][1]+(d[2][1]-d[0][1])*t,px,y1); } }
-    trazo(UYF.uy,.4,'#444',true);
-    [...UYF.lag,UYF.merin].forEach(a=>{ pol(a,LAG); trazo(a,.2,AZ,true); });
+    (F.hielo||[]).forEach(a=>pol(a,'#ffffff'));
+    if (uy){ const d=pts(F.duda), y1=d[4][1]; for (let k=0;k<6;k++){ const px=d[0][0]+(d[2][0]-d[0][0])*(k+.3)/6, t=(px-d[0][0])/(d[2][0]-d[0][0]); raya(px,d[0][1]+(d[2][1]-d[0][1])*t,px,y1); } }
+    F.tierra.forEach(a=>trazo(a,uy?.4:F.mar?.18:.28,'#444',true)); (F.lim||[]).forEach(a=>trazo(a,.18,'#777'));
+    [...F.lag,...(F.mares||[])].forEach(a=>{ pol(a,LAG); trazo(a,.2,AZ,true); });
     const pedidos=new Set(it.feats.map(f=>f.n));
-    UYF.otros.forEach(a=>trazo(a,.22,'#5a9fd8')); UYF.f.forEach(f=>{ if (f.k==='rio' && !pedidos.has(f.n)) trazo(f.p,.22,'#5a9fd8'); });
-    it.feats.forEach(f=>{ if (f.p) trazo(f.p, f.k==='cuchilla'?1.5:.8, f.k==='cuchilla'?MA:AZ); });
-    els.push({t:'rect', x:x0, y:cy, w:g.mw, h:g.mh, stroke:'#666', lw:.3});
-    const e=g.sc/.12, fs=Math.max(5.5,Math.min(9,7.4*e)), pais=(s,a,b,z)=>{ const q=P(a,b); els.push({t:'text', x:q[0], y:q[1], s:fs*z, b:true, str:s, a:'center', c:'#555'}); };
-    pais('ARGENTINA',72,72,.82); pais('BRASIL',960,440,1);
-    const col=P(700,0)[0], alto=fs*.44; let ry=cy+alto*1.1;   // referencias, en el lugar libre de arriba a la derecha
-    const refe=(dib,s)=>{ dib(ry); els.push({t:'text', x:col+alto*2.6, y:ry+fs*.12, s:fs, str:s, c:'#333'}); ry+=alto*1.18; };
-    refe(v=>els.push({t:'line', x1:col, y1:v, x2:col+alto*2, y2:v, w:.8, c:AZ}),'ríos');
-    if (it.feats.some(f=>f.k==='cuchilla')) refe(v=>els.push({t:'line', x1:col, y1:v, x2:col+alto*2, y2:v, w:1.3, c:MA, fijo:true}),'cuchillas');
-    (BN ? [['menos de 200 m',1],['200 a 300 m',2],['más de 300 m',3]] : [['0 a 100 m de altura',0],['100 a 200 m',1],['200 a 300 m',2],['más de 300 m',3]]).forEach(([s,k])=>refe(v=>els.push({t:'rect', x:col, y:v-alto*.42, w:alto*2, h:alto*.84, fill:T[k], stroke:'#777', lw:.2, fijo:true}),s));
-    refe(v=>{ for (let k=0;k<5;k++) raya(col+alto*(.2+k*.4),v-alto*.42,col+alto*(.2+k*.4),v+alto*.42); },'límite contestado');
-    const bw=Math.max(4.2,Math.min(6,5.4*e)), sit=it.feats.map(f=>{ if (f.lp) return P(f.lp[0],f.lp[1]); const l=pts(f.p), d=[0]; for (let i=1;i<l.length;i++) d.push(d[i-1]+Math.hypot(l[i][0]-l[i-1][0],l[i][1]-l[i-1][1])); return l[d.findIndex(v=>v>=d[d.length-1]*.5)]; });
-    sit.forEach((p,k)=>{ els.push({t:'rect', x:p[0]-bw/2, y:p[1]-bw/2, w:bw, h:bw, r:bw/2, stroke:'#333', lw:.35, fill:'#ffffff'});
+    F.otros.forEach(a=>trazo(a,.22,'#5a9fd8')); F.f.forEach(f=>{ if (f.k==='rio' && !pedidos.has(f.n)) f.p.forEach(a=>trazo(a,.22,'#5a9fd8')); });
+    it.feats.forEach(f=>{ if (f.p) f.p.forEach(a=>trazo(a, (f.k==='cuchilla'?1.5:.8)*(F.mar?.75:1), f.k==='cuchilla'?MA:AZ)); });
+    if (F.mar) trazo(F.mar,.3,'#666',true); else els.push({t:'rect', x:x0, y:cy, w:g.mw, h:g.mh, stroke:'#666', lw:.3});
+    const e=g.sc/.12, fs=Math.max(5.5,Math.min(9,7.4*e)), alto=fs*.44, pais=(s,a,b,z)=>{ const q=P(a,b); els.push({t:'text', x:q[0], y:q[1], s:fs*z, b:true, str:s, a:'center', c:'#555'}); };
+    if (uy){ pais('ARGENTINA',72,72,.82); pais('BRASIL',960,440,1); }
+    const refs=[], refe=(dib,s)=>refs.push([dib,s]), zonas=it.feats.some(f=>f.k==='zona');   // referencias
+    if (it.feats.some(f=>f.k==='rio')) refe((c,v)=>els.push({t:'line', x1:c, y1:v, x2:c+alto*2, y2:v, w:.8, c:AZ}),'ríos');
+    if (it.feats.some(f=>f.k==='cuchilla')) refe((c,v)=>els.push({t:'line', x1:c, y1:v, x2:c+alto*2, y2:v, w:1.3, c:MA, fijo:true}),uy?'cuchillas':'cordilleras');
+    const M=uy ? ['100 m','200 m','300 m'] : ['200 m','1.000 m','3.000 m'], n0=M.map(v=>v.replace(' m',''));
+    (BN ? [['menos de '+M[1],1],[n0[1]+' a '+M[2],2],['más de '+M[2],3]] : [['0 a '+M[0]+(F.mar?'':' de altura'),0],[n0[0]+' a '+M[1],1],[n0[1]+' a '+M[2],2],['más de '+M[2],3]]).forEach(([s,k])=>refe((c,v)=>els.push({t:'rect', x:c, y:v-alto*.42, w:alto*2, h:alto*.84, fill:T[k], stroke:'#777', lw:.2, fijo:true}),s));
+    if (F.hielo && !BN) refe((c,v)=>els.push({t:'rect', x:c, y:v-alto*.42, w:alto*2, h:alto*.84, fill:'#ffffff', stroke:'#777', lw:.2}),'hielo');
+    if (uy) refe((c,v)=>{ for (let k=0;k<5;k++) raya(c+alto*(.2+k*.4),v-alto*.42,c+alto*(.2+k*.4),v+alto*.42); },'límite contestado');
+    if (zonas) refe((c,v)=>els.push({t:'rect', x:c+alto*.5, y:v-alto*.45, w:alto*.9, h:alto*.9, r:.3, stroke:'#333', lw:.3, fill:'#ffffff'}),F.mar?'llanura o desierto':'llanura, meseta…');
+    { const lado=F.tira ? Math.ceil(refs.length/2) : 1, c0=F.tira ? x0+g.mw*.04 : P(uy?700:772,0)[0], r0=F.tira ? cy+g.mh-alto*2 : (uy ? cy : P(0,1010)[1])+alto*1.1;
+      refs.forEach(([dib,s],i)=>{ const c=c0+(F.tira ? i%lado*g.mw*.96/lado : 0), v=r0+(F.tira ? Math.floor(i/lado) : i)*alto*1.18; dib(c,v); els.push({t:'text', x:c+alto*2.6, y:v+fs*.12, s:fs, str:s, c:'#333'}); }); }
+    const bw=F.mar ? Math.max(3.2,Math.min(4.2,3.9*e)) : Math.max(4.2,Math.min(6,5.4*e)), sit=it.feats.map(f=>{ if (f.et) return P(f.et[0],f.et[1]); if (f.lp) return P(f.lp[0],f.lp[1]); const l=pts(f.p.reduce((a,b)=>b.length>a.length?b:a)), d=[0]; for (let i=1;i<l.length;i++) d.push(d[i-1]+Math.hypot(l[i][0]-l[i-1][0],l[i][1]-l[i-1][1])); return l[d.findIndex(v=>v>=d[d.length-1]*.5)]; });
+    const lug=sit.map((p,k)=>{ const f=it.feats[k]; return f.et ? P(f.lp[0],f.lp[1]) : [...p]; });
+    for (let v=0;v<60;v++) for (let a=0;a<sit.length;a++) for (let b=a+1;b<sit.length;b++){ const dx=sit[b][0]-sit[a][0]||.01, dy=sit[b][1]-sit[a][1], d=Math.hypot(dx,dy), f=(bw*1.06-d)/d*.25; if (f>0){ sit[a]=[sit[a][0]-dx*f,sit[a][1]-dy*f]; sit[b]=[sit[b][0]+dx*f,sit[b][1]+dy*f]; } }
+    sit.forEach((p,k)=>{ p[0]=Math.max(x0+bw*.6,Math.min(x0+g.mw-bw*.6,p[0])); p[1]=Math.max(cy+bw*.65,Math.min(cy+UYM[3]*g.sc-bw*.6,p[1])); });
+    sit.forEach((p,k)=>{ const l=lug[k]; if (Math.hypot(p[0]-l[0],p[1]-l[1])>bw*.45){ els.push({t:'line', x1:l[0], y1:l[1], x2:p[0], y2:p[1], w:.35, c:'#222'}); els.push({t:'rect', x:l[0]-.55, y:l[1]-.55, w:1.1, h:1.1, r:.55, fill:'#222222', fijo:true}); } });
+    sit.forEach((p,k)=>{ els.push({t:'rect', x:p[0]-bw/2, y:p[1]-bw/2, w:bw, h:bw, r:it.feats[k].k==='zona' ? .5 : bw/2, stroke:'#333', lw:.35, fill:'#ffffff'});
       els.push({t:'text', x:p[0], y:p[1]+bw*.26, s:bw*(k>=9?1.5:1.75), str:String(k+1), a:'center', b:true}); });
     const lx0=ab ? x+8 : x+8+g.mw+6, lw=ab ? ab.cw : w-(g.mw+14);
     it.feats.forEach((f,k)=>{ const ly=ab ? cy+g.mh+12+(k%ab.filas)*9.6 : cy+6+k*8.6, lx=ab ? lx0+Math.floor(k/ab.filas)*(lw+6) : lx0, nl=measure((k+1)+'.',FSB)+2;
       els.push({t:'text', x:lx, y:ly, s:FSB, b:true, str:(k+1)+'.'}); lineaEsc(els,lx+nl,lx+lw,ly+.8);
       if (isKey) els.push({t:'text', x:lx+nl+1, y:ly, s:Math.min(FSB, FSB*(lw-nl-2)/Math.max(1,measure(f.n,FSB))), str:f.n, c:RED, b:true}); });
   } };
-CATALOG.find(a=>a.id==='ciencias').items.push({ id:'mapasUY', name:'Uruguay: ríos y cuchillas', ready:true }, { id:'animales', name:'Clasificación de animales', ready:true }, { id:'experimento', name:'Registro de experimentos', ready:true });
+CATALOG.find(a=>a.id==='ciencias').items.push({ id:'mapasUY', name:'Mapas físicos', ready:true }, { id:'animales', name:'Clasificación de animales', ready:true }, { id:'experimento', name:'Registro de experimentos', ready:true });
 Object.assign(ACTIVITIES, {
-  mapasUY:{ title:'Uruguay: ríos, lagunas y cuchillas', consigna:'Mirá el mapa y escribí el nombre de cada elemento numerado.', single:true, cols:1, count:CNT('Cantidad de elementos',[4,5,6,8,11,15],8), groups:[
-    { id:'solo', label:'Cuáles aparecen', type:'single', options:[ {v:'principales',t:'Solo los 5 principales'},{v:'conocidos',t:'Los más conocidos'},{v:'todos',t:'Todos, también los menos conocidos'} ], def:'conocidos' },
+  mapasUY:{ title:'Mapa físico', consigna:'Mirá el mapa y escribí el nombre de cada elemento numerado.', single:true, cols:1, count:CNT('Cantidad de elementos',[4,5,6,8,11,15],8), groups:[
+    { id:'mapa', label:'Mapa', type:'single', options:[ {v:'uy',t:'Uruguay: ríos, lagunas y cuchillas'},{v:'sa',t:'América del Sur'},{v:'mundo',t:'El mundo'} ], def:'uy' },
+    { id:'solo', label:'Cuáles aparecen', type:'single', options:[ {v:'principales',t:'Solo los principales'},{v:'conocidos',t:'Los más conocidos'},{v:'todos',t:'Todos, también los menos conocidos'} ], def:'conocidos' },
     { id:'banco', label:'Lista de nombres para elegir', type:'single', options:SINO, def:'no' } ] },
   animales:{ title:'Clasificación de animales', consigna:'Clasificá los animales.', single:true, cols:1, count:CNT('Cantidad de animales',[6,8,9,10,12],9), groups:[
     { id:'modo', label:'Cómo se trabaja', type:'single', options:[ {v:'clasificar',t:'Escribir cada animal en su columna'},{v:'tabla',t:'Completar una tabla'} ], def:'clasificar' },
@@ -5718,12 +5728,12 @@ Object.assign(ACTIVITIES, {
     { id:'tabla', label:'Tabla para anotar lo observado', type:'single', options:SINO, def:'no' } ] },
 });
 Object.assign(DESC, {
-  mapasUY:'Mapa físico de Uruguay, con el relieve, y los ríos, lagunas y cuchillas numerados para nombrar.',
+  mapasUY:'Mapas físicos de Uruguay, América del Sur y el mundo, con el relieve, y los ríos, mares, cordilleras o cuchillas numerados para nombrar.',
   animales:'Clasificar animales de Uruguay y del mundo por grupo, alimentación o nacimiento, en columnas o en una tabla.',
   experimento:'Una hoja para registrar un experimento: pregunta, hipótesis, materiales, pasos, observaciones y conclusión.',
 });
 Object.assign(NOTAS, {
-  mapasUY:'Trabajamos con el mapa de Uruguay: ríos, lagunas y cuchillas. Pueden ayudarse con el mapa del cuaderno o del libro.',
+  mapasUY:'Trabajamos con un mapa físico: ríos, mares y relieve. Pueden ayudarse con el mapa del cuaderno o del libro.',
   animales:'Clasificamos animales. Pueden buscar información en el libro o preguntar en casa.',
   experimento:'Registramos un experimento. Si pueden, repítanlo en casa con un adulto y comparen lo que pasa.',
 });
@@ -7785,7 +7795,7 @@ const MATERIAS=[
   ['evaluar','Evaluar',{ 'Hojas de evaluación':'diagnostica evaluacion tickets misPreguntas', 'Para corregir y valorar':'rubrica autoeval' }],
   ['aula','Mi aula',{ 'Organizar':'planilla registro hojaEscuela', 'Familias y cartelera':'notas diploma carteles etiquetasArte' }],
 ];
-const NOMBRE_CORTO={ multiplos:'Múltiplos y divisores', enteros:'Enteros y recta numérica', plano:'Plano y simetría', volumen:'Áreas y volumen', probabilidad:'Probabilidad y promedio', uruguay:'Problemas de Uruguay', vocabulario:'Sinónimos y antónimos', puntuacion:'Signos y mayúsculas', misPreguntas:'Mis preguntas', rubrica:'Rúbrica o lista de cotejo', planilla:'Planilla de tareas', juegos:'Memoria, dominó y más', hojaEscuela:'Hoja con encabezado', autoeval:'Autoevaluación', notas:'Notas para familias', lecturaIni:'Leer con dibujos', experimento:'Experimentos', animales:'Clasificar animales', mapasUY:'Ríos y cuchillas', porcentajes:'Porcentajes', logica:'Cuadrados mágicos', nombrarDib:'Escribí lo que ves' };
+const NOMBRE_CORTO={ multiplos:'Múltiplos y divisores', enteros:'Enteros y recta numérica', plano:'Plano y simetría', volumen:'Áreas y volumen', probabilidad:'Probabilidad y promedio', uruguay:'Problemas de Uruguay', vocabulario:'Sinónimos y antónimos', puntuacion:'Signos y mayúsculas', misPreguntas:'Mis preguntas', rubrica:'Rúbrica o lista de cotejo', planilla:'Planilla de tareas', juegos:'Memoria, dominó y más', hojaEscuela:'Hoja con encabezado', autoeval:'Autoevaluación', notas:'Notas para familias', lecturaIni:'Leer con dibujos', experimento:'Experimentos', animales:'Clasificar animales', mapasUY:'Mapas físicos', porcentajes:'Porcentajes', logica:'Cuadrados mágicos', nombrarDib:'Escribí lo que ves' };
 { const todas=new Map(CATALOG.flatMap(a=>a.items).map(i=>[i.id,i]));
   const nuevo=MATERIAS.map(([id,name,temas])=>({ id, name, items:Object.entries(temas).flatMap(([tema,l])=>l.split(' ').map(x=>{
     const it=todas.get(x); todas.delete(x); return it && { ...it, name:NOMBRE_CORTO[x]||it.name, tema }; })).filter(Boolean) }));
