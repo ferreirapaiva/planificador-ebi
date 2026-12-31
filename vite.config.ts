@@ -31,7 +31,7 @@ export default defineConfig({
       },
       workbox: {
         // Todo queda guardado en el equipo para funcionar sin conexión (incluida la generación de PDF).
-        globPatterns: ['**/*.{js,css,html,svg,png,webp,ico,woff2}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,webp,ico,woff2,ttf}'],
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
         // El generador de hojas de actividades es una página aparte: no se reemplaza por la app.
         navigateFallbackDenylist: [/\/actividades\//],

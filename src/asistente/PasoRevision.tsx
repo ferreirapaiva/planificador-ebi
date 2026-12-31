@@ -1,5 +1,6 @@
 import { useRef } from 'react';
-import { Documento, ESTILOS_DOCUMENTO } from '../componentes/Documento';
+import { Documento } from '../componentes/Documento';
+import { EstilosDocumento } from '../documentos/piezas';
 import { AreaTexto } from '../componentes/ui';
 import { BotonesExportar } from '../componentes/BotonesExportar';
 import { chequeosDe } from '../datos/avance';
@@ -7,11 +8,12 @@ import type { PropsPaso } from './tipos';
 
 export function PasoRevision({ plan, cambiar, irAPaso }: PropsPaso & { irAPaso: (n: number) => void }) {
   const ref = useRef<HTMLDivElement>(null);
+  const pie = [plan.titulo || 'Sin título', plan.grupo].filter(Boolean).join(', ');
   const chequeos = chequeosDe(plan);
   const completos = chequeos.filter((c) => c.ok).length;
   return (
     <div className="grid gap-6 lg:grid-cols-[16rem_1fr]">
-      <style>{ESTILOS_DOCUMENTO}</style>
+      <EstilosDocumento pie={pie} />
       <aside className="no-imprimir h-fit space-y-4 lg:sticky lg:top-4">
         <div className="rounded-[16px] border-2 border-slate-900 bg-white p-4">
           <p className="font-semibold text-slate-900">
@@ -34,7 +36,7 @@ export function PasoRevision({ plan, cambiar, irAPaso }: PropsPaso & { irAPaso: 
             ))}
           </ul>
         </div>
-        <BotonesExportar documento={ref} titulo={plan.titulo} />
+        <BotonesExportar documento={ref} titulo={plan.titulo} pie={pie} />
         <AreaTexto etiqueta="Observaciones" valor={plan.notas} onCambio={(v) => cambiar({ notas: v })} filas={4} />
       </aside>
       <div className="papel rounded-[16px] border-[1.5px] border-slate-900 bg-white p-6 shadow-sm sm:p-10 print:border-0 print:p-0 print:shadow-none">

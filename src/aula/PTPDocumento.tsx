@@ -1,6 +1,8 @@
 import { leerPerfil, type Asistencia, type PTP, type PuntoPTP } from '../datos/db';
 import { asistenciaMensual, nombreNivel, resumenObjetivos, textoApoyo } from '../datos/ptp';
 import { fechaCorta, fechaLarga } from '../datos/aula';
+import { colorDeEspacio, colorGeneral, useAhorro } from '../documentos/diseno';
+import { Cabecera, Cuadro, Datos, Firmas, Parrafos, Recuadros } from '../documentos/piezas';
 import { GraficoAsistencia, GraficoAvance, GraficoCriterio, LeyendaGrafico } from './GraficosPTP';
 
 export type OpcionesDocPTP = { situacion: boolean; estrategias: boolean; contexto: boolean; objetivos: boolean; graficos: boolean; apoyos: boolean; acciones: boolean; familia: boolean; equipo: boolean; revisiones: boolean };
@@ -8,7 +10,6 @@ export const DOC_COMPLETO: OpcionesDocPTP = { situacion: true, estrategias: true
 /** Para la familia: lo que se hace y cómo viene, sin el contexto ni las notas internas. */
 export const DOC_FAMILIA: OpcionesDocPTP = { situacion: true, estrategias: false, contexto: false, objetivos: true, graficos: true, apoyos: true, acciones: true, familia: true, equipo: false, revisiones: false };
 
-const T = 'm-0 border-b-2 border-blue-600 pb-1 text-[15px] font-extrabold text-blue-700';
 const ESTADO_OBJ = { 'en-curso': 'En curso', logrado: 'Logrado', ajustar: 'A ajustar' } as const;
 
 export function PTPDocumento({ ptp, auto, asistencias, o }: { ptp: PTP; auto: PuntoPTP[]; asistencias: Asistencia[]; o: OpcionesDocPTP }) {
@@ -17,128 +18,164 @@ export function PTPDocumento({ ptp, auto, asistencias, o }: { ptp: PTP; auto: Pu
   const asis = meses.length ? meses : ptp.asistenciaMensual ?? [];
   const escuela = leerPerfil().escuela;
   const apoyos = ptp.apoyos.map(textoApoyo);
+  const ahorrar = useAhorro();
+  const verde = colorDeEspacio('ciencias', ahorrar).suave;
   return (
-    <article className="text-[13px] leading-relaxed text-slate-900">
-      <p className="m-0 text-[11px] font-bold tracking-[0.08em] text-slate-500 uppercase">Proyecto de trabajo personalizado</p>
-      <h2 className="mt-1 text-[24px] font-extrabold text-blue-700">{ptp.alumnoNombre}</h2>
-      <p className="m-0 text-slate-700">
-        {[ptp.grupoNombre, escuela].filter(Boolean).join(' · ')}
-        <br />
-        {[ptp.docente && `Docente: ${ptp.docente}`, ptp.apoyo && `Docente de apoyo: ${ptp.apoyo}`].filter(Boolean).join(' · ')}
-        <br />
-        Desde el {fechaLarga(ptp.inicio)}
-        {ptp.revisarEl && ptp.estado === 'activo' ? ` · Próxima revisión: ${fechaCorta(ptp.revisarEl)}` : ''}
-        {ptp.estado === 'cerrado' ? ' · Proyecto cerrado' : ''}
-      </p>
+    <article className={`documento${ahorrar ? ' doc-ahorro' : ''}`}>
+      <Cabecera tipo="Proyecto de trabajo personalizado" titulo={ptp.alumnoNombre} color={colorGeneral(ahorrar)} />
+      <Datos
+        datos={[
+          ['Grupo', ptp.grupoNombre],
+          ['Escuela', escuela],
+          ['Docente', ptp.docente],
+          ['Docente de apoyo', ptp.apoyo],
+          ['Desde', fechaLarga(ptp.inicio)],
+          ['Próxima revisión', ptp.revisarEl && ptp.estado === 'activo' && fechaCorta(ptp.revisarEl)],
+          ['Estado', ptp.estado === 'cerrado' && 'Proyecto cerrado'],
+        ]}
+      />
 
-      {o.situacion && (ptp.situacion.trim() || (o.estrategias && ptp.estrategias.trim()) || (o.contexto && ptp.contexto.trim())) && (
-        <section className="mt-4 break-inside-avoid">
-          <h3 className={T}>Punto de partida</h3>
-          {ptp.situacion.trim() && <p className="mt-2 mb-0 whitespace-pre-wrap">{ptp.situacion.trim()}</p>}
-          {o.estrategias && ptp.estrategias.trim() && <p className="mt-2 mb-0 whitespace-pre-wrap"><b>Lo que ya se probó:</b> {ptp.estrategias.trim()}</p>}
-          {o.contexto && ptp.contexto.trim() && <p className="mt-2 mb-0 whitespace-pre-wrap"><b>Contexto:</b> {ptp.contexto.trim()}</p>}
-        </section>
-      )}
+      <Recuadros
+        cajas={[
+          o.situacion && (ptp.situacion.trim() || (o.estrategias && ptp.estrategias.trim()) || (o.contexto && ptp.contexto.trim())) && {
+            id: 'partida',
+            fondo: ahorrar ? undefined : '#fff3b8',
+            contenido: (
+              <>
+                <h3>Punto de partida</h3>
+                <Parrafos texto={ptp.situacion} />
+                {o.estrategias && ptp.estrategias.trim() && <div className="doc-otro"><h4>Lo que ya se probó</h4><Parrafos texto={ptp.estrategias} /></div>}
+                {o.contexto && ptp.contexto.trim() && <div className="doc-otro"><h4>Contexto</h4><Parrafos texto={ptp.contexto} /></div>}
+              </>
+            ),
+          },
+        ]}
+      />
 
       {o.objetivos && filas.length > 0 && (
-        <section className="mt-4">
-          <h3 className={T}>Objetivos</h3>
-          <table className="mt-2 w-full border-collapse text-left text-[12px]">
+        <>
+          <h2>Objetivos</h2>
+          <table className="doc-tabla">
             <thead>
-              <tr className="border-b-2 border-slate-300 text-slate-700">
-                <th className="py-1 pr-2">Criterio y objetivo</th>
-                <th className="px-2">Partió de</th>
-                <th className="px-2">Hoy</th>
-                <th className="px-2">Meta</th>
-                <th className="px-2">Estado</th>
+              <tr>
+                <th>Criterio y objetivo</th>
+                <th style={{ width: '14%' }}>Partió de</th>
+                <th style={{ width: '14%' }}>Hoy</th>
+                <th style={{ width: '14%' }}>Meta</th>
+                <th style={{ width: '17%' }}>Estado</th>
               </tr>
             </thead>
             <tbody>
               {filas.map(({ o: ob, actual }) => (
-                <tr key={ob.id} className="break-inside-avoid border-b border-slate-200 align-top">
-                  <td className="py-1.5 pr-2"><b>{ob.criterio}</b>{ob.texto.trim() && <><br />{ob.texto.trim()}</>}</td>
-                  <td className="px-2">{ob.partida === null ? '—' : nombreNivel(ob.partida)}</td>
-                  <td className="px-2 font-bold">{actual === null ? '—' : nombreNivel(actual)}</td>
-                  <td className="px-2">{nombreNivel(ob.meta)}</td>
-                  <td className="px-2">{ESTADO_OBJ[ob.estado]}{ob.revision && ob.estado === 'en-curso' ? ` (revisión ${fechaCorta(ob.revision)})` : ''}</td>
+                <tr key={ob.id}>
+                  <td><p><strong>{ob.criterio}</strong></p><Parrafos texto={ob.texto} /></td>
+                  <td>{ob.partida === null ? 'Sin dato' : nombreNivel(ob.partida)}</td>
+                  <td><strong>{actual === null ? 'Sin dato' : nombreNivel(actual)}</strong></td>
+                  <td>{nombreNivel(ob.meta)}</td>
+                  <td style={{ background: ob.estado === 'logrado' ? verde : undefined }}>{ESTADO_OBJ[ob.estado]}{ob.revision && ob.estado === 'en-curso' ? ` (revisión ${fechaCorta(ob.revision)})` : ''}</td>
                 </tr>
               ))}
             </tbody>
           </table>
-        </section>
+        </>
       )}
 
       {o.graficos && (filas.length > 0 || asis.length > 0) && (
-        <section className="mt-4 break-inside-avoid">
-          <h3 className={T}>Cómo viene avanzando</h3>
-          {filas.length > 0 && <div className="mt-2"><GraficoAvance ptp={ptp} auto={auto} /></div>}
-          <div className="mt-3 grid gap-3 sm:grid-cols-2">
+        <>
+          <h2>Cómo viene avanzando</h2>
+          {filas.length > 0 && <div className="doc-junta"><GraficoAvance ptp={ptp} auto={auto} /></div>}
+          <div className="mt-3 grid grid-cols-2 gap-3">
             {filas.slice(0, 4).map(({ o: ob, serie }) => (
-              <div key={ob.id} className="break-inside-avoid">
-                <p className="m-0 text-[12px] font-bold">{ob.criterio}</p>
+              <div key={ob.id} className="doc-junta">
+                <h4>{ob.criterio}</h4>
                 <GraficoCriterio ptp={ptp} serie={serie} meta={ob.meta} titulo={ob.criterio} />
               </div>
             ))}
           </div>
-          <div className="mt-2"><LeyendaGrafico /></div>
+          {filas.length > 0 && <div className="mt-2 mb-3"><LeyendaGrafico /></div>}
           {asis.length > 0 && (
-            <div className="mt-3 break-inside-avoid">
-              <p className="m-0 text-[12px] font-bold">Asistencia por mes (%)</p>
+            <div className="doc-junta mt-3 mb-3">
+              <h4>Asistencia por mes (%)</h4>
               <GraficoAsistencia meses={asis} />
             </div>
           )}
-        </section>
+        </>
       )}
 
-      {o.apoyos && (apoyos.length > 0 || ptp.apoyosOtros.trim()) && (
-        <section className="mt-4 break-inside-avoid">
-          <h3 className={T}>Apoyos y adaptaciones</h3>
-          <ul className="mt-2 mb-0 list-disc pl-5">
-            {apoyos.map((a) => <li key={a}>{a}</li>)}
-            {ptp.apoyosOtros.trim() && <li>{ptp.apoyosOtros.trim()}</li>}
-          </ul>
-        </section>
-      )}
+      <Recuadros
+        cajas={[
+          o.apoyos && (apoyos.length > 0 || ptp.apoyosOtros.trim()) && {
+            id: 'apoyos',
+            fondo: verde,
+            contenido: (
+              <>
+                <h3>Apoyos y adaptaciones</h3>
+                <ul>
+                  {apoyos.map((a) => <li key={a}>{a}</li>)}
+                  {ptp.apoyosOtros.trim() && <li>{ptp.apoyosOtros.trim()}</li>}
+                </ul>
+              </>
+            ),
+          },
+        ]}
+      />
 
       {o.acciones && ptp.acciones.length > 0 && (
-        <section className="mt-4 break-inside-avoid">
-          <h3 className={T}>Acciones</h3>
-          <table className="mt-2 w-full border-collapse text-left text-[12px]">
+        <>
+          <h2>Acciones</h2>
+          <table className="doc-tabla">
+            <thead>
+              <tr>
+                <th className="doc-centro">Hecha</th>
+                <th>Qué se hace</th>
+                <th style={{ width: '22%' }}>Quién</th>
+                <th style={{ width: '14%' }}>Fecha</th>
+              </tr>
+            </thead>
             <tbody>
               {[...ptp.acciones].sort((a, b) => a.fecha.localeCompare(b.fecha)).map((a) => (
-                <tr key={a.id} className="border-b border-slate-200 align-top">
-                  <td className="w-6 py-1.5">{a.hecha ? '☑' : '☐'}</td>
-                  <td className="py-1.5 pr-2">{a.texto}{a.responsable && <span className="text-slate-500"> · {a.responsable}</span>}</td>
-                  <td className="w-24 py-1.5 text-right text-slate-600">{a.fecha ? fechaCorta(a.fecha) : ''}</td>
+                <tr key={a.id}>
+                  <td className="doc-centro"><Cuadro hecho={a.hecha} /></td>
+                  <td>{a.texto}</td>
+                  <td>{a.responsable}</td>
+                  <td>{a.fecha ? fechaCorta(a.fecha) : ''}</td>
                 </tr>
               ))}
             </tbody>
           </table>
-        </section>
+        </>
       )}
 
-      {o.familia && (ptp.familiaAcuerdos.trim() || (o.equipo && ptp.equipo.trim())) && (
-        <section className="mt-4 break-inside-avoid">
-          <h3 className={T}>Familia{o.equipo ? ' y equipo' : ''}</h3>
-          {ptp.familiaAcuerdos.trim() && <p className="mt-2 mb-0 whitespace-pre-wrap"><b>Acordado con la familia{ptp.familiaFecha ? ` (${fechaCorta(ptp.familiaFecha)})` : ''}:</b> {ptp.familiaAcuerdos.trim()}</p>}
-          {o.equipo && ptp.equipo.trim() && <p className="mt-2 mb-0 whitespace-pre-wrap"><b>Equipo:</b> {ptp.equipo.trim()}</p>}
-        </section>
-      )}
+      <Recuadros
+        cajas={[
+          o.familia && ptp.familiaAcuerdos.trim() && { id: 'familia', contenido: <><h3>Acordado con la familia</h3>{ptp.familiaFecha && <p className="doc-suave">{fechaCorta(ptp.familiaFecha)}</p>}<Parrafos texto={ptp.familiaAcuerdos} /></> },
+          o.familia && o.equipo && ptp.equipo.trim() && { id: 'equipo', contenido: <><h3>Equipo</h3><Parrafos texto={ptp.equipo} /></> },
+        ]}
+      />
 
       {o.revisiones && ptp.revisiones.length > 0 && (
-        <section className="mt-4 break-inside-avoid">
-          <h3 className={T}>Revisiones</h3>
-          {[...ptp.revisiones].sort((a, b) => a.fecha.localeCompare(b.fecha)).map((r) => (
-            <p key={r.id} className="mt-2 mb-0 whitespace-pre-wrap"><b>{fechaCorta(r.fecha)}{r.autor ? ` · ${r.autor}` : ''}:</b> {r.nota}</p>
-          ))}
-        </section>
+        <>
+          <h2>Revisiones</h2>
+          <table className="doc-tabla">
+            <thead>
+              <tr>
+                <th style={{ width: '24%' }}>Fecha</th>
+                <th>Qué se conversó</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[...ptp.revisiones].sort((a, b) => a.fecha.localeCompare(b.fecha)).map((r) => (
+                <tr key={r.id}>
+                  <td><p><strong>{fechaCorta(r.fecha)}</strong></p>{r.autor && <p>{r.autor}</p>}</td>
+                  <td><Parrafos texto={r.nota} /></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </>
       )}
 
-      <div className="mt-10 grid grid-cols-3 gap-6 text-center text-[11px] text-slate-600">
-        <div className="border-t border-slate-400 pt-1">Docente</div>
-        <div className="border-t border-slate-400 pt-1">Docente de apoyo</div>
-        <div className="border-t border-slate-400 pt-1">Familia</div>
-      </div>
+      <Firmas quienes={['Docente', 'Docente de apoyo', 'Familia']} />
     </article>
   );
 }

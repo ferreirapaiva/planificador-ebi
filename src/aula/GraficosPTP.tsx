@@ -11,7 +11,7 @@ export const mesCorto = (m: string) => `${MESES[Number(m.slice(5, 7))]} ${m.slic
 
 /** Color según quién anotó: los registros de evaluación, la docente de aula o la de apoyo. */
 const colorPunto = (p: PuntoPTP, ptp: PTP) =>
-  p.origen === 'registro' ? '#5B4BF5' : ptp.apoyo.trim() && claveCriterio(p.autor) === claveCriterio(ptp.apoyo) ? '#0b9d7f' : '#e0561f';
+  p.origen === 'registro' ? '#1b43c4' : ptp.apoyo.trim() && claveCriterio(p.autor) === claveCriterio(ptp.apoyo) ? '#0b9d7f' : '#e0561f';
 
 /** Evolución de un criterio en el tiempo, con el nivel que se quiere alcanzar. */
 export function GraficoCriterio({ ptp, serie, meta, titulo }: { ptp: PTP; serie: PuntoPTP[]; meta: number; titulo?: string }) {
@@ -32,7 +32,7 @@ export function GraficoCriterio({ ptp, serie, meta, titulo }: { ptp: PTP; serie:
       ))}
       <line x1={L} x2={W - R} y1={y(meta)} y2={y(meta)} stroke="#1fbf9a" strokeWidth={1.4} strokeDasharray="5 3" />
       <text x={W - R} y={y(meta) - 3} textAnchor="end" fontSize={8.5} fill="#0b9d7f">meta</text>
-      {serie.length > 1 && <polyline fill="none" stroke="#a9a3e8" strokeWidth={1.6} points={serie.map((p) => `${x(p.fecha)},${y(p.nivel)}`).join(' ')} />}
+      {serie.length > 1 && <polyline fill="none" stroke="#a3bcff" strokeWidth={1.6} points={serie.map((p) => `${x(p.fecha)},${y(p.nivel)}`).join(' ')} />}
       {serie.map((p) =>
         p.origen === 'registro' ? (
           <circle key={p.id} cx={x(p.fecha)} cy={y(p.nivel)} r={4.2} fill={colorPunto(p, ptp)}><title>{`${fechaCorta(p.fecha)}: ${nombreNivel(p.nivel)}${p.nota ? ' · ' + p.nota : ''}`}</title></circle>
@@ -54,7 +54,7 @@ export function GraficoCriterio({ ptp, serie, meta, titulo }: { ptp: PTP; serie:
 export function LeyendaGrafico() {
   return (
     <p className="m-0 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-600">
-      <span className="inline-flex items-center gap-1.5"><svg width="12" height="12" aria-hidden><circle cx="6" cy="6" r="4.5" fill="#5B4BF5" /></svg>Registro de evaluación</span>
+      <span className="inline-flex items-center gap-1.5"><svg width="12" height="12" aria-hidden><circle cx="6" cy="6" r="4.5" fill="#1b43c4" /></svg>Registro de evaluación</span>
       <span className="inline-flex items-center gap-1.5"><svg width="12" height="12" aria-hidden><rect x="2.5" y="2.5" width="7" height="7" fill="#e0561f" transform="rotate(45 6 6)" /></svg>Anotado por la docente</span>
       <span className="inline-flex items-center gap-1.5"><svg width="12" height="12" aria-hidden><rect x="2.5" y="2.5" width="7" height="7" fill="#0b9d7f" transform="rotate(45 6 6)" /></svg>Anotado por la docente de apoyo</span>
       <span className="inline-flex items-center gap-1.5"><svg width="16" height="8" aria-hidden><line x1="0" x2="16" y1="4" y2="4" stroke="#1fbf9a" strokeWidth="1.6" strokeDasharray="4 2" /></svg>Meta</span>
@@ -73,12 +73,12 @@ export function GraficoAvance({ ptp, auto }: { ptp: PTP; auto: PuntoPTP[] }) {
       {NIVELES_PTP.map((n, i) => <text key={n} x={px(i / 3)} y={H - 4} textAnchor="middle" fontSize={8} className="fill-slate-400">{n}</text>)}
       {filas.map(({ o, actual }, i) => {
         const y0 = i * rh + 6, partida = o.partida ?? 0;
-        const texto = o.criterio.length > 30 ? o.criterio.slice(0, 29) + '…' : o.criterio;
+        const texto = o.criterio.length > 27 ? o.criterio.slice(0, 26) + '…' : o.criterio;
         return (
           <g key={o.id}>
             <text x={L - 6} y={y0 + 11} textAnchor="end" fontSize={9.5} className="fill-slate-700"><title>{o.criterio}</title>{texto}</text>
             <rect x={L} y={y0 + 3} width={iw} height={10} rx={5} className="fill-slate-100" />
-            {actual !== null && <rect x={L} y={y0 + 3} width={Math.max(4, actual * iw)} height={10} rx={5} fill="#8f82fa" />}
+            {actual !== null && <rect x={L} y={y0 + 3} width={Math.max(4, actual * iw)} height={10} rx={5} fill="#6f90f0" />}
             {o.partida !== null && <circle cx={px(partida)} cy={y0 + 8} r={3.2} fill="#fff" stroke="#e0561f" strokeWidth={1.6}><title>Punto de partida</title></circle>}
             <line x1={px(o.meta)} x2={px(o.meta)} y1={y0} y2={y0 + 16} stroke="#1fbf9a" strokeWidth={2} />
             <text x={W - R + 6} y={y0 + 11} fontSize={9} className="fill-slate-500">{actual === null ? '—' : nombreNivel(actual)}</text>
