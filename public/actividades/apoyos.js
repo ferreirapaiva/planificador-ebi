@@ -616,15 +616,15 @@ const TRABAJAR=[
   ['memoria','Memoria','apMemoria apCompras apInstrucciones apSeries apJuegos apContrario'],
   ['autocontrol','Autocontrol','apMenos apContrario apColores apSituaciones apSiento apSociales apCalma'],
   ['flexibilidad','Flexibilidad','apRegla apSeries apSituaciones apContrario apSociales'],
-  ['planificar','Planificar y organizar','apPasos apTamano apMochila apSemana apNecesito apLaberinto apAgenda apPrimero apRutina ordenarOr'],
-  ['razonar','Razonamiento','apSeries apClasificar apFalta apSudoku apAdivinanzas apSituaciones apTamano apRegla'],
+  ['planificar','Planificar y organizar','apPasos apTamano apMochila apSemana apNecesito apLaberinto apAgenda apPrimero apRutina ordenarOr recorrido'],
+  ['razonar','Razonamiento','apSeries apClasificar apFalta apSudoku apAdivinanzas apSituaciones apTamano apRegla recorrido adivNum'],
   ['lenguaje','Lenguaje','apAcciones apContrarios apFrases apEspacio apAdivinanzas apInstrucciones fonologica silabasPal letras nombrarDib lecturaIni comprension ordenarOr unir completar'],
   ['motricidad','Motricidad','apCaminos apCopiar apPuntos apLaberinto apClasificar apSemana caligrafia pintarNum apMesa'],
   ['percepcion','Percepción visual','apSombra apDiferencias apDistinto apTachar apCopiar apEspacio apPuntos'],
   ['emociones','Emociones y convivencia','apEmociones apSiento apSociales apAuto apSituaciones apCalma'],
   ['rutinas','Rutinas y comunicación','apAgenda apPrimero apRutina apPasos apNecesito apPedir apSociales'],
   ['lectura','Lectura y escritura','fonologica silabasPal letras caligrafia nombrarDib lecturaIni comprension ordenarOr sopaL completar unir apMoviles apMesa apFrases apAcciones'],
-  ['matematica','Matemática','cuentaDib conteoDib sumas restas numCien hora dinero pintarNum apContar apTamano apSeries apMate'],
+  ['matematica','Matemática','cuentaDib conteoDib sumas restas numCien hora dinero kiosco pintarNum apContar apTamano apSeries apMate'],
   ['recortar','Para recortar y plastificar',null],
 ];
 const AJUSTES=[['pocos','Menos ejercicios'],['grande','Letra grande'],['mayus','Mayúscula de imprenta'],['separada','Letras más separadas'],['bn','Alto contraste (texto y líneas en negro)'],['grueso','Líneas gruesas'],['pictos','Pictogramas en la consigna'],['recuadros','Cada ejercicio en un recuadro'],['casilla','Casilla para marcar lo hecho'],['ejemplo','Primer ejercicio resuelto como ejemplo'],['facil','Nivel fácil']];
