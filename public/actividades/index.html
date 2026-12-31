@@ -4426,7 +4426,7 @@ function renderSheet(snap, isKey, pw=PAGE_W, ph=PAGE_H){
     }
   } finally { W=PAGE_W; H=PAGE_H; M=15; }
   return pages.map(els=>{ const creditos=[];
-   if (els.some(e=>e.t==='img' && !/^(esq|p|f|s)_/.test(e.dib))) creditos.push(CREDITO_DIB);
+   if (els.some(e=>e.t==='img' && !/^(esq|p|f|s|k)_/.test(e.dib))) creditos.push(CREDITO_DIB);
    if (els.some(e=>e.t==='img' && /^[ps]_/.test(e.dib))) creditos.push(CREDITO_PIC);
    const cred=creditos.map((str,i)=>({t:'text', x:pw/2/k, y:(ph-4-6.5*k-i*2.6)/k, s:Math.min(6.05,6.05*(pw-16)/measure(str,6.05))/k, str, a:'center', c:'#777777'}));
    return [...els,...cred].flatMap(trazarFlecha).map(e=>{
@@ -7518,10 +7518,204 @@ Object.assign(DIF,{ circulo:{ facil:{tipo:['partes','cual','elegir'],nivel:'faci
 'circulo rectas cuerposArmar decimales concordancia formacion'.split(' ').forEach(i=>SIN_REPETIR.add(i));
 VINC.unshift(['circulo',/circulo|circunferencia|diametro/],['rectas',/rectas|paralel|perpendicular|transportador|amplitud angular/],['cuerposArmar',/poliedro|prisma|cilindro|cuerpos geometricos/],['decimales',/decimales|expresion decimal|decimos|centesimos/],['concordancia',/concordancia|articulo/],['formacion',/prefij|sufij|palabras compuestas|formacion de palabras/],['ciclos',/ciclo de vida|metamorfosis|desarrollo embrionario/],['orientacion',/orientacion|puntos cardinales|plano|localizacion/]);
 
+/* ---------- El kiosco: una cartelera con precios y pedidos para resolver ---------- */
+/* p: precio relativo · gen: género y número para los artículos */
+const KIOSCO=[
+  {d:'k_caramelo',n:'caramelo',pl:'caramelos',g:'m',p:.06,t:'comida'},{d:'k_alfajor',n:'alfajor',pl:'alfajores',g:'m',p:.42,t:'comida'},{d:'k_jugo',n:'jugo',pl:'jugos',g:'m',p:.5,t:'comida'},
+  {d:'k_agua',n:'agua',pl:'botellas de agua',g:'m',p:.36,t:'comida',uno:'una botella de agua',varios:'botellas de agua'},{d:'k_galletitas',n:'galletitas',pl:'paquetes de galletitas',g:'m',p:.6,t:'comida',uno:'un paquete de galletitas',varios:'paquetes de galletitas'},
+  {d:'manzana',n:'manzana',pl:'manzanas',g:'f',p:.18,t:'comida'},{d:'banana',n:'banana',pl:'bananas',g:'f',p:.14,t:'comida'},{d:'helado',n:'helado',pl:'helados',g:'m',p:.8,t:'comida'},
+  {d:'lapiz',n:'lápiz',pl:'lápices',g:'m',p:.12,t:'utiles'},{d:'k_goma',n:'goma',pl:'gomas',g:'f',p:.16,t:'utiles'},{d:'k_regla',n:'regla',pl:'reglas',g:'f',p:.28,t:'utiles'},
+  {d:'k_figuritas',n:'figuritas',pl:'sobres de figuritas',g:'m',p:.34,t:'utiles',uno:'un sobre de figuritas',varios:'sobres de figuritas'},{d:'k_tijera',n:'tijera',pl:'tijeras',g:'f',p:.55,t:'utiles'},
+  {d:'k_cuaderno',n:'cuaderno',pl:'cuadernos',g:'m',p:.7,t:'utiles'},{d:'k_cartuchera',n:'cartuchera',pl:'cartucheras',g:'f',p:1,t:'utiles'} ];
+const kNom=(o,k=1)=> k>1 ? `${k} ${o.varios||o.pl}` : o.uno||(o.g==='f'?'una ':'un ')+o.n;
+const kLista=l=> l.length<2 ? l.join('') : l.slice(0,-1).join(', ')+' y '+l[l.length-1];
+const K_NOMBRES='Alma Bautista Catalina Dante Emilia Fermín Guadalupe Ignacio Julieta Lautaro Malena Nahuel Olivia Pilar Ramiro Santino Violeta Zoe'.split(' ');
+const K_BILLETES=[5,10,20,50,100,200,500,1000,2000];
+/* tope: el producto más caro · paso: los precios van de a… · max: cantidad del mismo producto */
+const K_NIVEL={ 20:{tope:10,min:2,paso:1,max:1,prod:2}, 100:{tope:45,paso:5,max:1,prod:2}, 500:{tope:190,paso:5,max:2,prod:3}, 2000:{tope:480,paso:1,max:4,prod:3} };
+/* No todos los precios dan para lo que se pide: se prueban varias carteleras y queda la mejor */
+GEN.kiosco=function(sel,count){ let m=null; for (let i=0;i<30;i++){ const d=armarKiosco(sel,count); if (!m || d.items.length>m.items.length) m=d; if (m.items.length>=count) break; } return m; };
+function armarKiosco(sel,count){
+  const N=K_NIVEL[sel.hasta]||K_NIVEL[500], tope=Number(sel.hasta), pool=KIOSCO.filter(o=>sel.productos==='mixto'||o.t===sel.productos);
+  let P;
+  do { P=shuffle([...pool]).slice(0,6).map(o=>({ ...o, precio:Math.max(N.paso,Math.round(((N.min||0)+o.p*(N.tope-(N.min||0)))*(.85+Math.random()*.3)/N.paso)*N.paso) })); }
+  while (new Set(P.map(o=>o.precio)).size<(tope===20?5:6));
+  const suma=l=>l.reduce((a,[o,k])=>a+o.precio*k,0), texto=l=>kLista(l.map(([o,k])=>kNom(o,k)));
+  const pedido=()=>{ const l=shuffle([...P]).slice(0,rnd(2,N.prod)); return l.map(o=>[o,N.max>1&&Math.random()<.5?rnd(2,N.max):1]); };
+  // todas las formas de gastar justo sin repetir productos
+  const justo=T=>{ const r=[]; for (let m=1;m<64;m++){ const l=P.filter((_,i)=>m>>i&1); if (l.reduce((a,o)=>a+o.precio,0)===T) r.push(l); } return r; };
+  const nombres=shuffle([...K_NOMBRES]); let k=0; const usadas=new Set(), cant={};
+  const items=porTurno(sel.tipo,count,t=>{
+    const q=nombres[k%nombres.length]; let it;
+    if (t==='pedido'){ const l=pedido(), T=suma(l), b=K_BILLETES.filter(x=>x>T && x<=tope).slice(0,2); if (!b.length) return null; const paga=pick(b);
+      it={ clave:T, texto:`Quiero ${texto(l)}. Pago con ${pesos(paga)}.`, campos:[['Total',pesos(T)],['Vuelto',pesos(paga-T)]] }; }
+    else if (t==='justo'){ const c=rnd(2,N.prod), T=suma(shuffle([...P]).slice(0,c).map(o=>[o,1])), s=justo(T); if (T>tope || !s.length || s.length>3 || s.some(l=>l.length<2)) return null;
+      it={ clave:T, texto:`Tengo ${pesos(T)} y quiero gastar todo, sin que sobre nada. No repito productos. ¿Qué puedo llevar?`, campos:[['Llevo',s.map(l=>kLista(l.map(o=>o.n))).join(' / '),1]] }; }
+    else if (t==='alcanza'){ const l=pedido(), T=suma(l), m=Math.max(N.paso,Math.round(T*(.06+Math.random()*.25)/N.paso)*N.paso), si=Math.random()<.5, tengo=si?T+m:T-m; if (tengo<=0 || tengo>tope) return null;
+      it={ clave:T, texto:`Tengo ${pesos(tengo)}. ¿Me alcanza para comprar ${texto(l)}? ¿Cuánto me sobra o me falta?`, campos:[['¿Alcanza?',si?'Sí':'No'],['Diferencia',(si?'Sobran ':'Faltan ')+pesos(m)]] }; }
+    else { const o=pick(P), n=rnd(2,tope<=100?5:9), r=rnd(0,Math.max(0,o.precio-1)), tengo=tope===20||N.paso===1 ? o.precio*n+r : o.precio*n+Math.floor(r/N.paso)*N.paso; if (tengo>tope || (o.precio<3 && tope===20)) return null;
+      it={ clave:o.n+n, texto:`Tengo ${pesos(tengo)}. Quiero comprar ${o.g==='f'||o.n==='agua'?'todas las':'todos los'} ${o.varios||o.pl} que pueda.`, campos:[['Compro',String(n)],['Me sobra',pesos(tengo-o.precio*n)]] }; }
+    const c=t+it.clave; if (usadas.has(c)) return null; usadas.add(c); k++;
+    return { type:'pedidoKiosco', quien:q, texto:it.texto, campos:it.campos, diff:0 };
+  });
+  return { kind:'blocks', cols:2, items, top:{ type:'cartelKiosco', P }, warn: items.length<count ? `Con estos precios salieron ${items.length} pedidos distintos (pediste ${count}). Marcá más tipos o tocá «Cambiar los ejercicios».` : '' };
+}
+const colorDib=c=> dibPintar() ? '#ffffff' : c;
+BLOCKS.cartelKiosco={ full:true, h:()=>78,
+  draw(els,it,idx,x,y,w){
+    const n=11, tw=w/n, yb=y+21, h=54, cw=(w-10)/3, ch=26;
+    els.push({t:'rect', x:x+3, y:yb-4, w:w-6, h:h+4, r:2, stroke:'#111', lw:.6, fill:colorDib('#fff8e7')});
+    for (let i=0;i<n;i++) els.push({t:'rect', x:x+i*tw, y:y+10, w:tw, h:12, r:tw*.3, stroke:'#111', lw:.5, fill:colorDib(i%2?'#ffffff':'#2f9e8f')});
+    els.push({t:'rect', x:x+w*.2, y, w:w*.6, h:12.5, r:2.5, stroke:'#111', lw:.6, fill:colorDib('#ffd54f')});
+    els.push({t:'text', x:x+w/2, y:y+8.6, s:17, b:true, a:'center', str:'El kiosco del barrio'});
+    it.P.forEach((o,i)=>{ const cx=x+5+(i%3)*cw, cy=yb+3+Math.floor(i/3)*ch, d=Math.min(19,cw*.36);
+      pintarDib(els,o.d,cx+2,cy+2,d);
+      const tx=cx+d+4, max=cw-d-5; els.push({t:'text', x:tx, y:cy+9, s:Math.min(11,11*max/measure(capFirst(o.n),11,true)), b:true, str:capFirst(o.n)});
+      const pr=pesos(o.precio), pw=Math.min(max,measure(pr,13,true)+5); els.push({t:'rect', x:tx, y:cy+11.5, w:pw, h:7.5, r:1.8, stroke:'#111', lw:.45, fill:colorDib('#ffe08a')});
+      els.push({t:'text', x:tx+pw/2, y:cy+17, s:Math.min(13,13*(pw-3)/measure(pr,13,true)), b:true, a:'center', str:pr}); });
+    els.push({t:'line', x1:x+6, y1:yb+ch+1.5, x2:x+w-6, y2:yb+ch+1.5, w:.7, c:'#111'}); } };
+BLOCKS.pedidoKiosco={ h:(it,w)=> 13+wrapText(it.texto,FSB,w-10).length*LHB+(it.campos[0][2]?16:9),
+  draw(els,it,idx,x,y,w,isKey){
+    const L=wrapText(it.texto,FSB,w-10), h=BLOCKS.pedidoKiosco.h(it,w)-2;
+    els.push({t:'rect', x, y, w, h, r:3, stroke:'#111', lw:.45});
+    els.push({t:'text', x:x+5, y:y+6.5, s:FSB, b:true, str:`${idx+1}. ${it.quien}`});
+    L.forEach((l,j)=>els.push({t:'text', x:x+5, y:y+12.3+j*LHB, s:FSB, str:l}));
+    let by=y+12.3+L.length*LHB+3, px=x+5;
+    it.campos.forEach(([r,a,larga],i)=>{ const cw=(w-10)*(larga?1:it.campos[0][0]==='¿Alcanza?'?(i?.6:.4):.5), rw=measure(r+' ',10.5,true), ex=px+cw-(larga?0:3); els.push({t:'text', x:px, y:by, s:10.5, b:true, str:r}); els.push({t:'line', x1:px+rw, y1:by+.8, x2:ex, y2:by+.8, w:.3, c:'#444'});
+      if (larga) els.push({t:'line', x1:px, y1:by+7.8, x2:ex, y2:by+7.8, w:.3, c:'#444'});
+      if (isKey){ if (larga){ const s=Math.min(10.5,10.5*(cw*1.75-rw)/measure(a,10.5,true)), K=[]; let l=''; a.split(' ').forEach(p=>{ const t=l?l+' '+p:p; if (measure(t,s,true)>cw-(K.length?1:rw+1) && l && K.length<1){ K.push(l); l=p; } else l=t; }); K.push(l);
+          K.forEach((t,j)=>els.push({t:'text', x:j?px:px+rw+.5, y:by+j*7, s:Math.min(s,s*(cw-(j?1:rw+1))/measure(t,s,true)), b:true, c:RED, str:t})); }
+        else els.push({t:'text', x:(px+rw+ex)/2, y:by, s:Math.min(11,11*(ex-px-rw-.5)/measure(a,11,true)), b:true, a:'center', c:RED, str:a}); }
+      px+=cw; }); } };
+
+/* ---------- El camino con flechas: escribir, seguir o corregir un programa ---------- */
+const REC_PAREJAS=[['nandu','nido','Llevá al ñandú hasta su nido'],['perro','casa','Llevá al perro hasta su casa'],['abeja','flor','Llevá a la abeja hasta la flor'],['conejo','zanahoria','Llevá al conejo hasta la zanahoria'],['raton','queso','Llevá al ratón hasta el queso'],['mono','banana','Llevá al mono hasta la banana'],['mariposa','girasol','Llevá a la mariposa hasta el girasol'],['tren','playa','Llevá el tren hasta la playa']];
+const REC_DIR=[[0,-1],[1,0],[0,1],[-1,0]];   // arriba, derecha, abajo, izquierda
+const REC_NIVEL={ facil:{n:4,obs:4,min:4,max:6}, medio:{n:5,obs:7,min:5,max:8}, dificil:{n:6,obs:13,min:8,max:14} };
+/* El camino más corto entre dos casillas (como lista de direcciones), o null si no hay */
+function recCorto(n,obs,a,b){ const v={[a]:null}, q=[a];
+  while (q.length){ const c=q.shift(); if (c===b){ const r=[]; let z=c; while (v[z]){ r.unshift(v[z][1]); z=v[z][0]; } return r; }
+    shuffle([0,1,2,3]).forEach(d=>{ const x=c%n+REC_DIR[d][0], y=Math.floor(c/n)+REC_DIR[d][1], z=y*n+x; if (x<0||y<0||x>=n||y>=n||obs.has(z)||z in v) return; v[z]=[c,d]; q.push(z); }); }
+  return null; }
+/* Recorre un programa: las casillas por las que pasa, o null si choca o se sale */
+function recSeguir(n,obs,a,prog){ const r=[a]; let c=a; for (const d of prog){ const x=c%n+REC_DIR[d][0], y=Math.floor(c/n)+REC_DIR[d][1]; if (x<0||y<0||x>=n||y>=n||obs.has(y*n+x)) return null; c=y*n+x; r.push(c); } return r; }
+GEN.recorrido=function(sel,count){
+  const V=REC_NIVEL[sel.nivel]||REC_NIVEL.medio, n=V.n, par=shuffle([...REC_PAREJAS]); let k=0;
+  const armar=()=>porTurno(sel.tipo,count,t=>{
+    const cel=shuffle(Array.from({length:n*n},(_,i)=>i)), obs=new Set(cel.slice(0,V.obs)), a=cel[V.obs], b=cel[V.obs+1], prog=recCorto(n,obs,a,b);
+    if (!prog || prog.length<V.min || prog.length>V.max || prog.filter((d,i)=>i && d!==prog[i-1]).length<(n===4?1:2)) return null;
+    const [quien,meta,frase]=par[k%par.length], it={ type:'recorrido', modo:t, lado:count<=4?64:48, n, obs:[...obs], a, quien, prog, camino:recSeguir(n,obs,a,prog), diff:0 };
+    if (t==='programar') Object.assign(it,{ metas:[[b,meta]], texto:frase+'.' });
+    else if (t==='seguir'){ const libres=cel.slice(V.obs+2).filter(c=>!it.camino.includes(c)), o=shuffle(par.map(p=>p[1]).filter(m=>m!==meta)); if (libres.length<2) return null;
+      Object.assign(it,{ metas:shuffle([[b,meta],[libres[0],o[0]],[libres[1],o[1]]]), fin:b, texto:'Seguí las flechas. ¿Adónde llega? Rodealo.' }); }
+    else { const i=rnd(1,prog.length-1), mal=[...prog]; const ops=[0,1,2,3].filter(d=>d!==prog[i]);
+      // una sola flecha está mal y se arregla de una única manera
+      mal[i]=pick(ops); const arreglos=[]; mal.forEach((m,j)=>[0,1,2,3].forEach(d=>{ if (d===m) return; const z=[...mal]; z[j]=d; const c=recSeguir(n,obs,a,z); if (c && c[c.length-1]===b) arreglos.push(j); }));
+      if (arreglos.length!==1) return null; const c=recSeguir(n,obs,a,mal); if (c && c[c.length-1]===b) return null;
+      Object.assign(it,{ metas:[[b,meta]], mal, i, texto:'Una flecha está mal. Tachala y corregila.' }); }
+    k++; return it;
+  });
+  let items=[]; for (let i=0;i<20 && items.length<count;i++){ k=0; const l=armar(); if (l.length>items.length) items=l; }
+  return { kind:'blocks', cols:2, items, warn: items.length<count ? `Salieron ${items.length} recorridos distintos (pediste ${count}). Tocá «Cambiar los ejercicios».` : '' };
+};
+function flechaDir(els,cx,cy,r,d,c,w){ const [dx,dy]=REC_DIR[d], ax=cx+dx*r, ay=cy+dy*r, p=r*.75; w=w||.8;
+  trazo(els,cx-dx*r,cy-dy*r,ax,ay,w,c); trazo(els,ax,ay,ax-dx*p-dy*p,ay-dy*p-dx*p,w,c); trazo(els,ax,ay,ax-dx*p+dy*p,ay-dy*p+dx*p,w,c); }
+const recCajas=(it,w)=>{ const porFila=Math.max(4,Math.min(8,Math.floor(w/9.5))), t=Math.min(9,(w-2)/porFila-1); return { porFila, t, filas:Math.ceil(it.prog.length/porFila) }; };
+BLOCKS.recorrido={ h:(it,w)=>{ const c=recCajas(it,w); return 8+it.lado+4+(it.modo==='corregir'?c.filas*(c.t+5):c.filas*(c.t+1.5))+2; },
+  draw(els,it,idx,x,y,w,isKey){
+    const n=it.n, lado=it.lado, c=lado/n, gx=x+(w-lado)/2, gy=y+8, pos=k=>[gx+(k%n+.5)*c, gy+(Math.floor(k/n)+.5)*c];
+    numLabel(els,idx,x,y+4.5); els.push({t:'text', x:x+7, y:y+4.5, s:Math.min(FSB,FSB*(w-8)/measure(it.texto,FSB)), str:it.texto});
+    for (let k=0;k<n*n;k++) els.push({t:'rect', x:gx+(k%n)*c, y:gy+Math.floor(k/n)*c, w:c, h:c, r:0, stroke:'#555', lw:.35, fill:it.obs.includes(k)?'#4a5568':k===it.a?colorDib('#fff3c4'):'#ffffff'});
+    els.push({t:'rect', x:gx, y:gy, w:lado, h:lado, r:0, stroke:'#111', lw:.8});
+    if (isKey) curva(els,it.camino.map(pos),1,RED);
+    [[it.a,it.quien],...it.metas].forEach(([k,d])=>{ const [px,py]=pos(k); pintarDib(els,d,px-c*.42,py-c*.42,c*.84); });
+    if (isKey && it.modo==='seguir'){ const [px,py]=pos(it.fin); els.push({t:'rect', x:px-c*.47, y:py-c*.47, w:c*.94, h:c*.94, r:c*.3, stroke:RED, lw:1}); }
+    const { porFila, t }=recCajas(it,w), alto=it.modo==='corregir'?t+5:t+1.5, enFila=Math.min(porFila,it.prog.length), x0=x+(w-enFila*(t+1)+1)/2, y0=gy+lado+4, P=it.mal||it.prog;
+    P.forEach((d,i)=>{ const bx=x0+(i%porFila)*(t+1), by=y0+Math.floor(i/porFila)*alto;
+      els.push({t:'rect', x:bx, y:by, w:t, h:t, r:1.2, stroke:'#111', lw:.4});
+      if (it.modo!=='programar') flechaDir(els,bx+t/2,by+t/2,t*.28,d);
+      else if (isKey) flechaDir(els,bx+t/2,by+t/2,t*.28,d,RED);
+      if (isKey && it.modo==='corregir' && i===it.i){ trazo(els,bx+.8,by+t-.8,bx+t-.8,by+.8,.8,RED); flechaDir(els,bx+t/2,by+t+2.4,1.5,it.prog[i],RED,.6); } }); } };
+
+/* ---------- Adivinanzas de números: tarjetas con pistas que llevan a un solo número ---------- */
+const ADV_COLOR=['#ffd54f','#90caf9','#a5d6a7','#ffab91','#ce93d8','#80deea','#f48fb1','#c5e1a5'];
+const ADV_POS=['unidades','decenas','centenas','unidades de mil'];
+const cifrasDe=n=>[...String(n)].map(Number), cifraEn=(n,p)=>Math.floor(n/10**p)%10;
+function pistasDe(n,tope,sel){
+  const T=new Set(sel.pistas), l=cifrasDe(n), k=l.length, r=[], paso=tope<=20?5:tope<=100?10:tope<=1000?100:1000, pon=(g,txt,ok)=>r.push({ g, txt, ok });
+  if (T.has('orden')){ const an=tope<=20?rnd(3,5):paso, a=Math.max(0,n-rnd(1,Math.max(1,an-1))), b=n+rnd(1,Math.max(1,an-1));
+    pon('orden',`Estoy entre ${miles(a)} y ${miles(b)}.`,m=>m>a&&m<b);
+    if (n>paso) { const c=Math.floor((n-1)/paso)*paso; if (c) pon('orden',`Soy mayor que ${miles(c)}.`,m=>m>c); }
+    const d=(Math.floor(n/paso)+1)*paso; if (d<=tope) pon('orden',`Soy menor que ${miles(d)}.`,m=>m<d); }
+  if (T.has('par')) pon('par',n%2?'Soy un número impar.':'Soy un número par.',m=>m%2===n%2);
+  if (T.has('cifras')){ if (k>1) pon('largo',`Tengo ${NUM_CARTEL[k]} cifras.`,m=>String(m).length===k);
+    for (let p=0;p<k;p++) if (tope>20||p===0) pon('cifra',tope<=20?`Termino en ${cifraEn(n,p)}.`:`Mi cifra de las ${ADV_POS[p]} es ${cifraEn(n,p)}.`,m=>String(m).length>p&&cifraEn(m,p)===cifraEn(n,p));
+    if (k>1 && new Set(l).size===1) pon('rel','Todas mis cifras son iguales.',m=>String(m).length>1&&new Set(String(m)).size===1);
+    else if (k===2 && tope>20) pon('rel',l[0]>l[1]?'Mi cifra de las decenas es mayor que la de las unidades.':'Mi cifra de las decenas es menor que la de las unidades.',m=>m>9&&m<100&&(l[0]>l[1])===(cifraEn(m,1)>cifraEn(m,0))&&cifraEn(m,1)!==cifraEn(m,0)); }
+  if (T.has('suma') && k>1){ const s=l.reduce((a,b)=>a+b,0); pon('suma',`Mis cifras suman ${s}.`,m=>cifrasDe(m).reduce((a,b)=>a+b,0)===s); }
+  if (T.has('multiplos')) [3,4,5,6,7,8,9,10].filter(d=>n%d===0&&n!==d).forEach(d=>pon('mult',d===10?'Soy múltiplo de 10.':`Soy múltiplo de ${d}.`,m=>m%d===0));
+  if (T.has('cuentas')){ if (n%2===0&&n>2) pon('cuenta',`Soy el doble de ${miles(n/2)}.`,m=>m===n); const q=rnd(1,Math.min(9,Math.max(1,n-1))); pon('cuenta',`Si me sumás ${q}, llegás a ${miles(n+q)}.`,m=>m===n); }
+  return r;
+}
+GEN.adivNum=function(sel,count){
+  const d=armarAdivNum(sel,count); if (d.items.length>=count) return d;
+  // con una sola clase de pista casi nunca se llega a un único número: se suman las básicas y se avisa
+  const e=armarAdivNum({ ...sel, pistas:[...new Set([...sel.pistas,'orden','par','cifras'])] },count);
+  return e.items.length>d.items.length ? { ...e, warn:'Con las pistas marcadas no alcanzaba para descubrir los números: sumamos otras.' } : d;
+};
+function armarAdivNum(sel,count){
+  const tope=Number(sel.hasta), min=tope<=20?3:tope<=100?11:tope<=1000?101:1001, ya=new Set(), universo=Array.from({length:tope+1},(_,i)=>i), items=[];
+  const directa=p=>p.g==='cuenta', quedan=ps=>{ let q=universo; ps.forEach(p=>{ q=q.filter(p.ok); }); return q; };
+  const tiposPista=sel.pistas.length, minimo=Math.min(3,Math.max(2,tiposPista));
+  for (let v=0; v<900 && items.length<count; v++){
+    const n=rnd(min,tope-1); if (ya.has(n)) continue;
+    const todas=shuffle(pistasDe(n,tope,sel)), u=[]; let q=universo;
+    // se suman pistas mientras achiquen la lista, sin dar el número de entrada
+    for (const p of todas){ if (u.length>=5 || q.length===1) break; if (p.g!=='cifra' && u.some(z=>z.g===p.g) && p.g!=='mult') continue;
+      if (u.filter(z=>z.g==='cifra').length>=(tope<=100?1:2) && p.g==='cifra') continue; if (directa(p) && u.length<minimo-1) continue;
+      const r=q.filter(p.ok); if (r.length===q.length) continue; u.push(p); q=r; }
+    if (q.length!==1) continue;
+    // se quita lo que sobra, pero se dejan al menos tres pistas cuando se puede
+    for (let i=0;i<u.length && u.length>minimo;i++){ const z=u.filter((_,j)=>j!==i); if (quedan(z).length===1){ u.splice(i,1); i--; } }
+    if (u.length<2 || (v<600 && (u.length<minimo || u.length>4))) continue;
+    ya.add(n); u.sort((a,b)=>directa(a)-directa(b)); items.push({ type:'advTarjeta', tope, pistas:u.map(p=>p.txt), n, diff:0 });
+  }
+  return { kind:'blocks', cols:2, items, warn: items.length<count ? `Con esas pistas salieron ${items.length} tarjetas (pediste ${count}). Marcá más tipos de pista para tener más.` : '' };
+}
+BLOCKS.advTarjeta={ h:()=>52,
+  draw(els,it,idx,x,y,w,isKey){
+    const h=51, L=it.pistas.flatMap(p=>wrapText(p,12,w-16).map((t,j)=>[t,!j])), al=Math.min(6.2,(h-26)/L.length);
+    [[x,y,x+w,y],[x,y+h,x+w,y+h],[x,y,x,y+h],[x+w,y,x+w,y+h]].forEach(p=>trazo(els,...p,.35,'#777',true));
+    els.push({t:'rect', x:x+3, y:y+3, w:w-6, h:9, r:2, stroke:'#111', lw:.45, fill:colorDib(ADV_COLOR[idx%8])});
+    els.push({t:'text', x:x+6, y:y+9.1, s:11.5, b:true, str:`${idx+1}. ¿Qué número soy?`}); els.push({t:'text', x:x+w-6, y:y+9, s:9.5, a:'right', str:'Hasta '+miles(it.tope)});
+    L.forEach(([t,ini],j)=>{ const py=y+19+j*al; if (ini) els.push({t:'rect', x:x+5, y:py-2.4, w:1.8, h:1.8, r:.9, fill:'#111'}); els.push({t:'text', x:x+9.5, y:py, s:Math.min(12,al*2.3), str:t}); });
+    els.push({t:'text', x:x+5, y:y+h-5, s:11.5, b:true, str:'Soy el'}); els.push({t:'line', x1:x+19, y1:y+h-4.2, x2:x+w-6, y2:y+h-4.2, w:.35, c:'#444'});
+    if (isKey) els.push({t:'text', x:x+(w+13)/2, y:y+h-5.2, s:14, b:true, a:'center', c:RED, str:miles(it.n)}); } };
+
+CATALOG[0].items.push({ id:'kiosco', name:'El kiosco', ready:true },{ id:'recorrido', name:'El camino con flechas', ready:true },{ id:'adivNum', name:'Adivinanzas de números', ready:true });
+Object.assign(ACTIVITIES,{
+  kiosco:{ title:'El kiosco', consigna:'Mirá los precios y resolvé cada pedido.', cols:2, count:CNT('Cantidad de pedidos',[2,4,6,8],6), groups:[
+    { id:'tipo', label:'Tipo de pedido', type:'multi', options:[ {v:'pedido',t:'Total y vuelto'},{v:'justo',t:'Gastar justo, sin que sobre'},{v:'alcanza',t:'¿Alcanza la plata?'},{v:'cuantos',t:'¿Cuántos puede comprar?'} ], def:['pedido','justo','alcanza'] },
+    { id:'hasta', label:'Montos', type:'single', options:[ {v:20,t:'Hasta $ 20'},{v:100,t:'Hasta $ 100'},{v:500,t:'Hasta $ 500'},{v:2000,t:'Hasta $ 2.000'} ], def:500 },
+    { id:'productos', label:'Productos', type:'single', options:[ {v:'mixto',t:'De todo un poco'},{v:'comida',t:'Para comer y tomar'},{v:'utiles',t:'Útiles y figuritas'} ], def:'mixto' } ] },
+  recorrido:{ title:'El camino con flechas', consigna:'Avanzá una casilla por cada flecha. Las casillas oscuras no se pueden pisar.', cols:2, count:CNT('Cantidad de recorridos',[2,4,6,8],4), groups:[
+    { id:'tipo', label:'Tipo de actividad', type:'multi', options:[ {v:'programar',t:'Escribir las flechas'},{v:'seguir',t:'Seguir las flechas'},{v:'corregir',t:'Encontrar la flecha equivocada'} ], def:['programar','seguir'] },
+    { id:'nivel', label:'Dificultad', type:'single', options:[ {v:'facil',t:'Fácil (4 por 4)'},{v:'medio',t:'Media (5 por 5)'},{v:'dificil',t:'Difícil (6 por 6)'} ], def:'medio' } ] },
+  adivNum:{ title:'Adivinanzas de números', consigna:'Leé las pistas y descubrí el número. Podés recortar las tarjetas para jugar.', cols:2, count:CNT('Cantidad de tarjetas',[4,6,8,16],8), groups:[
+    { id:'hasta', label:'Números', type:'single', options:[ {v:20,t:'Hasta 20'},{v:100,t:'Hasta 100'},{v:1000,t:'Hasta 1.000'},{v:10000,t:'Hasta 10.000'} ], def:100 },
+    { id:'pistas', label:'Pistas', type:'multi', options:[ {v:'orden',t:'Mayor, menor o entre'},{v:'par',t:'Par o impar'},{v:'cifras',t:'Sus cifras'},{v:'suma',t:'Cuánto suman sus cifras'},{v:'multiplos',t:'Múltiplos'},{v:'cuentas',t:'Dobles y sumas'} ], def:['orden','par','cifras','suma'] } ] },
+});
+Object.assign(DESC,{ kiosco:'Una cartelera con precios y pedidos: total, vuelto, gastar justo y saber si alcanza la plata.', recorrido:'Escribir, seguir o corregir un camino de flechas en una cuadrícula. Un primer paso para programar.', adivNum:'Tarjetas con pistas para descubrir un número. Sirven para recortar y jugar.' });
+Object.assign(NOTAS,{ kiosco:'Practicamos cuentas con dinero. Pueden jugar al kiosco en casa, con precios inventados.', recorrido:'Trabajamos el orden de los pasos y la ubicación en el espacio. Pueden seguir el camino con el dedo.', adivNum:'Descubrimos números con pistas. En casa pueden inventar una adivinanza para que otro la resuelva.' });
+Object.assign(CORTA,{ kiosco:2, recorrido:2, adivNum:4 });
+Object.assign(DIF,{ kiosco:{ facil:{hasta:100}, dificil:{hasta:2000} }, recorrido:{ facil:{nivel:'facil'}, dificil:{nivel:'dificil'} }, adivNum:{ facil:{hasta:100}, dificil:{hasta:1000} } });
+VINC.unshift(['kiosco',/kiosco|compras|vuelto/],['recorrido',/program|algoritmo|secuencia de pasos|desplazamiento/],['adivNum',/adivinanzas? de numeros|valor posicional/]);
+Object.assign(PICS_HOJA,{ kiosco:['leer','calcular'], recorrido:['mirar','pensar'], adivNum:['leer','pensar'] });
+
 /* ---------- Materias → temas → hojas: el orden en que se muestran ----------
    Una hoja que se agregue arriba y no figure acá queda en «Otras», para que nunca se pierda. */
 const MATERIAS=[
-  ['mate','Matemática',{ 'Números':'numCien numeracion escribir patrones multiplos enteros', 'Cuentas':'conteoDib cuentaDib sumas restas mult div tablas mental', 'Problemas y dinero':'problemas uruguay dinero', 'Fracciones, decimales y porcentajes':'partesUnidad fracciones decimales porcentajes', 'Geometría y medida':'geoIni circulo rectas cuerposArmar medidasIni medidas hora plano volumen', 'Datos y azar':'datosIni graficos probabilidad' }],
+  ['mate','Matemática',{ 'Números':'numCien numeracion escribir adivNum patrones multiplos enteros', 'Cuentas':'conteoDib cuentaDib sumas restas mult div tablas mental', 'Problemas y dinero':'kiosco dinero problemas uruguay', 'Fracciones, decimales y porcentajes':'partesUnidad fracciones decimales porcentajes', 'Geometría y medida':'geoIni circulo rectas cuerposArmar medidasIni medidas hora recorrido plano volumen', 'Datos y azar':'datosIni graficos probabilidad' }],
   ['lengua','Lengua',{ 'Empezar a leer y escribir':'fonologica silabasPal letras caligrafia nombrarDib lecturaIni', 'Ortografía':'ortografia acentos diptongo puntuacion dictado', 'Palabras':'concordancia clases verbos vocabulario formacion', 'Oraciones y textos':'ordenarOr sujeto comprension produccion' }],
   ['ciencias','Ciencias',{ 'Naturaleza':'esquemas animales ciclos cadenas experimento', 'Historia y geografía':'orientacion lineas mapas mapasUY' }],
   ['juegos','Juegos y repaso',{ 'Con palabras':'sopaL crucigrama ahorcado ordenar', 'Con números':'pintarNum sopaN logica', 'Repasar cualquier tema':'unir completar vf', 'Jugar en grupo':'bingo tarjetas juegos' }],
@@ -7704,6 +7898,11 @@ Object.assign(PRESET,{
   orientacion:{ 2:{tipo:['casillas','direccion'],nivel:'facil'}, 3:{tipo:['casillas','direccion','recorrido'],nivel:'facil'}, 4:{tipo:['rosa','direccion','recorrido','sol'],nivel:'medio'} },
   pintarNum:{ 1:{cuenta:'suma',hasta:10}, 2:{cuenta:'suma',hasta:20}, 3:{cuenta:'tablas',tablas:[2,3,4,5]}, 4:{cuenta:'tablas',tablas:[6,7,8,9]} },
   diagnostica:Object.fromEntries([1,2,3,4,5,6].map(g=>[g,{grado:g}])),
+});
+Object.assign(PRESET,{
+  kiosco:{ 1:{tipo:['pedido','alcanza'],hasta:20}, 2:{tipo:['pedido','justo','alcanza'],hasta:100}, 3:{tipo:['pedido','justo','alcanza'],hasta:500}, 4:{tipo:['pedido','justo','cuantos'],hasta:500}, 5:{tipo:['pedido','justo','cuantos'],hasta:2000}, 6:{tipo:['pedido','justo','alcanza','cuantos'],hasta:2000} },
+  recorrido:{ 1:{tipo:['programar','seguir'],nivel:'facil'}, 2:{tipo:['programar','seguir'],nivel:'facil'}, 3:{tipo:['programar','seguir'],nivel:'medio'}, 4:{tipo:['programar','corregir'],nivel:'medio'}, 5:{tipo:['programar','corregir'],nivel:'dificil'}, 6:{tipo:['programar','corregir'],nivel:'dificil'} },
+  adivNum:{ 1:{hasta:20,pistas:['orden','par','cifras']}, 2:{hasta:100,pistas:['orden','par','cifras']}, 3:{hasta:1000,pistas:['orden','par','cifras']}, 4:{hasta:1000,pistas:['orden','par','cifras','suma']}, 5:{hasta:10000,pistas:['par','cifras','suma','multiplos']}, 6:{hasta:10000,pistas:['cifras','suma','multiplos','orden']} },
 });
 /* ---------- Aplicar el grado ---------- */
 OPT.grado=0;
