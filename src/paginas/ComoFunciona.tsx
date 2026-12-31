@@ -115,7 +115,7 @@ const SECCIONES: Seccion[] = [
       'Al tocar una hoja pasás a ajustarla: dificultad, cantidad, tamaño de letra y tipos de ejercicio. Después la descargás en PDF o, en la computadora, la imprimís directo. El título, el papel, las versiones y la versión adaptada están en «Más ajustes».',
       'También podés buscar una hoja por su nombre o su tema.',
       'En Lengua hay 30 lecturas con sus preguntas y respuestas, y también podés pegar un texto tuyo. Leé siempre la hoja de respuestas antes de repartirla.',
-      'Las hojas con dibujos, como los esquemas de Ciencias, se pueden imprimir a color o para pintar.',
+      'Todas las hojas se pueden imprimir a color o en blanco y negro. En blanco y negro no llevan fondos y los dibujos salen en contorno, para pintar: se elige arriba de la hoja, debajo del botón de descargar.',
       'En «Esquemas para rotular», si marcás uno solo y pedís 2, sale dos veces en la misma hoja, para cortarla o practicar de nuevo.',
       'En «Evaluar» están la evaluación diagnóstica de cada grado, las evaluaciones con rúbrica, los tickets de salida y tu banco de preguntas. En «Mi aula», las planillas, notas para las familias, diplomas y carteles.',
       'Con la lista de alumnos de tu grupo, las hojas salen con los nombres, y podés imprimir una hoja por alumno.',

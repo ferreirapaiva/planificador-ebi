@@ -91,3 +91,6 @@ html[data-theme="dark"] .area.sel{ box-shadow:0 0 0 3px #141413, 0 0 0 6px #fff 
   .grado-bar .item, .embebido .grado-bar .item{ min-width:0; padding:7px 4px }
 }
 #optsPanel #opts{ margin-top:18px } #opts:empty{ display:none }
+
+.tinta{ display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; margin:0 0 14px } .tinta-t{ font-weight:700 } .tinta .help{ margin:0; flex-basis:100% }
+html[data-theme="dark"] .preview{ background:#1f1f1d }
