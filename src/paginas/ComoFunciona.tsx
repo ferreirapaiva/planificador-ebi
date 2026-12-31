@@ -119,6 +119,7 @@ const SECCIONES: Seccion[] = [
       'En «Esquemas para rotular», si marcás uno solo y pedís 2, sale dos veces en la misma hoja, para cortarla o practicar de nuevo.',
       'En «Evaluar» están la evaluación diagnóstica de cada grado, las evaluaciones con rúbrica, los tickets de salida y tu banco de preguntas. En «Mi aula», las planillas, notas para las familias, diplomas y carteles.',
       'Con la lista de alumnos de tu grupo, las hojas salen con los nombres, y podés imprimir una hoja por alumno.',
+      'En «Emociones» hay medallas y pulseras de logros (con el nombre de cada alumno, si querés), hojas para reconocer lo que se siente, para calmarse y para convivir, y juegos para el grupo.',
       'En «Apoyos» hay materiales para estudiantes con dificultades en el aprendizaje: hojas de atención, funciones ejecutivas, memoria, motricidad, lenguaje y emociones, y materiales para recortar y plastificar, con pictogramas.',
       'En la primera pregunta también podés elegir una habilidad (atención, memoria, planificar, lenguaje y más). Al preparar cualquier hoja, en «Cómo sale la hoja» la hacés más accesible: menos ejercicios, letra grande, recuadros, ejemplo resuelto. Los ajustes se aplican a todas las hojas hasta que los quites.',
       'Los pictogramas son de ARASAAC (autor: Sergio Palao, propiedad del Gobierno de Aragón, licencia CC BY-NC-SA). Son de uso gratuito: las hojas que los llevan no se pueden vender.',
