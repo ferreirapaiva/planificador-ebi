@@ -5710,7 +5710,7 @@ BLOCKS.mapaUY={ full:true,
     const lx0=ab ? x+8 : x+8+g.mw+6, lw=ab ? ab.cw : w-(g.mw+14);
     it.feats.forEach((f,k)=>{ const ly=ab ? cy+g.mh+12+(k%ab.filas)*9.6 : cy+6+k*8.6, lx=ab ? lx0+Math.floor(k/ab.filas)*(lw+6) : lx0, nl=measure((k+1)+'.',FSB)+2;
       els.push({t:'text', x:lx, y:ly, s:FSB, b:true, str:(k+1)+'.'}); lineaEsc(els,lx+nl,lx+lw,ly+.8);
-      if (isKey) els.push({t:'text', x:lx+nl+1, y:ly, s:Math.min(FSB, FSB*(lw-nl-2)/Math.max(1,measure(f.n,FSB))), str:f.n, c:RED, b:true}); });
+      if (isKey) els.push({t:'text', x:lx+nl+1, y:ly, s:Math.min(FSB, FSB*(lw-nl-2)*.9/Math.max(1,measure(f.n,FSB))), str:f.n, c:RED, b:true}); });
   } };
 CATALOG.find(a=>a.id==='ciencias').items.push({ id:'mapasUY', name:'Mapas físicos', ready:true }, { id:'animales', name:'Clasificación de animales', ready:true }, { id:'experimento', name:'Registro de experimentos', ready:true });
 Object.assign(ACTIVITIES, {
