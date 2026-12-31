@@ -8,7 +8,7 @@ export function Pasos({
   puedeIr = () => true,
   hecho = (i) => i < actual,
 }: {
-  pasos: { titulo: string; pregunta: string }[];
+  pasos: { titulo: string; pregunta: string; /** Una ayuda corta debajo del nombre. */ nota?: string }[];
   actual: number;
   onIr: (i: number) => void;
   puedeIr?: (i: number) => boolean;
@@ -31,7 +31,10 @@ export function Pasos({
                   esActual ? 'bg-sol text-tinta' : listo ? 'bg-pasto text-tinta' : 'bg-white text-slate-900 enabled:hover:bg-slate-100'
                 }`}
               >
-                <span className="min-w-0 flex-1">{i + 1}. {p.titulo}</span>
+                <span className="min-w-0 flex-1">
+                  {i + 1}. {p.titulo}
+                  {p.nota && <span className="mt-0.5 block text-[12px] font-semibold">{p.nota}</span>}
+                </span>
                 {listo && <Icono nombre="check" tamano={16} grosor={2.8} className="shrink-0" />}
                 {listo && <span className="sr-only">(listo)</span>}
               </button>

@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { chequeosDe } from '../datos/avance';
+import { chequeosDe, comoViene } from '../datos/avance';
 import { buscarContenido, buscarUC } from '../datos/consultas';
 import { db, estaVacia, leerPerfil, MESES_LECTIVOS, NOMBRE_MES, planificacionVacia, TIPOS, type PlanAnual, type Planificacion, type TipoPlanificacion } from '../datos/db';
 import { datosGrupoActivo, perteneceAlGrupo, useGrupos } from '../datos/grupos';
@@ -22,13 +22,12 @@ const ORGANIZAR: { to: string; titulo: string; texto: string; icono: NombreIcono
 ];
 
 function Seguir({ p }: { p: Planificacion }) {
-  const partes = chequeosDe(p), falta = partes.find((x) => !x.ok);
   return (
     <li>
       <Link to={`/planificacion/${p.id}`} className={`flex min-h-[60px] flex-wrap items-center gap-x-5 gap-y-1 rounded-[14px] border-2 border-slate-900 bg-white px-[18px] py-3 text-slate-900 hover:bg-slate-100 ${FOCO}`}>
         <span className="font-titulo min-w-0 flex-[1_1_14rem] text-[19px] leading-tight font-bold break-words">{p.titulo.trim() || 'Sin título'}</span>
         <span className="text-[15px] text-slate-700">
-          {TIPOS[p.tipo].nombre}, {falta ? `${partes.filter((x) => x.ok).length} de ${partes.length} partes listas` : 'completa'}
+          {TIPOS[p.tipo].nombre}, {comoViene(p)}
         </span>
       </Link>
     </li>

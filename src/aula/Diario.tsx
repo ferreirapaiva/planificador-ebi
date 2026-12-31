@@ -1,11 +1,13 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db, type EntradaDiario } from '../datos/db';
-import { anotarComoSalio, COMO_SALIO, comoSalio, diaSiguiente, entradaVacia, fechaCorta, fechaLarga, guardarEntradaDiario, pasarPendiente, useDiario, useEntradaDiario } from '../datos/aula';
+import { anotarComoSalio, COMO_SALIO, comoSalio, diaSiguiente, entradaVacia, fechaCorta, fechaLarga, pasarPendiente, useDiario } from '../datos/aula';
 import { perteneceAlGrupo, useGrupos } from '../datos/grupos';
 import { hoyIso, sumarDias } from '../datos/planSemanal';
 import { Aviso, AreaTexto, Boton, Pildora } from '../componentes/ui';
+import { Guardado } from '../componentes/Guardado';
+import { useDocumento } from '../componentes/useDocumento';
 import { CLASE_FECHA } from './comun';
 
 export function Diario({ grupoKey }: { grupoKey: string }) {
@@ -13,49 +15,20 @@ export function Diario({ grupoKey }: { grupoKey: string }) {
   const [params] = useSearchParams();
   const pedida = params.get('dia') ?? '';
   const [fecha, setFecha] = useState(() => (/^\d{4}-\d{2}-\d{2}$/.test(pedida) ? pedida : hoyIso()));
-  const guardada = useEntradaDiario(grupoKey, fecha);
+  const { doc, estado, cambiar: guardar, guardarYa } = useDocumento(db.diario, entradaVacia(grupoKey, fecha).id, {
+    nuevo: () => entradaVacia(grupoKey, fecha),
+    vacio: (x) => !x.planeado.trim() && !x.hecho.trim() && !x.pendiente.trim(),
+    borrarVacio: 'guardar',
+  });
+  const e = doc ?? entradaVacia(grupoKey, fecha);
   const todas = useDiario(grupoKey);
   const planes = useLiveQuery(() => db.planesSemanales.toArray(), []) ?? [];
-  const [e, setE] = useState<EntradaDiario>(() => entradaVacia(grupoKey, fecha));
   const [mensaje, setMensaje] = useState<{ texto: string; destino?: string } | null>(null);
-  const ultima = useRef<number>(0);
-  const temporizador = useRef<number>(0);
 
-  // Al cambiar de día (o si algo de afuera cambia el día abierto, como «pasar al día siguiente») se vuelve a leer.
-  useEffect(() => {
-    if (guardada && guardada.modificada === ultima.current) return;
-    setE(guardada ?? entradaVacia(grupoKey, fecha));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [guardada?.modificada, fecha, grupoKey]);
-  // Si se sale enseguida de escribir, lo último también se guarda.
-  const sinGuardar = useRef<EntradaDiario | null>(null);
-  useEffect(
-    () => () => {
-      window.clearTimeout(temporizador.current);
-      if (sinGuardar.current) void guardarEntradaDiario(sinGuardar.current);
-    },
-    [],
-  );
-
-  const cambiar = (p: Partial<EntradaDiario>) => {
-    const nueva = { ...e, ...p, pasado: p.pendiente !== undefined && p.pendiente !== e.pendiente ? false : e.pasado };
-    setE(nueva);
-    sinGuardar.current = nueva;
-    window.clearTimeout(temporizador.current);
-    temporizador.current = window.setTimeout(async () => {
-      sinGuardar.current = null;
-      ultima.current = await guardarEntradaDiario(nueva);
-    }, 500);
-  };
-  const guardarYa = async (x: EntradaDiario) => {
-    window.clearTimeout(temporizador.current);
-    sinGuardar.current = null;
-    ultima.current = await guardarEntradaDiario(x);
-    return x;
-  };
+  const cambiar = (p: Partial<EntradaDiario>) => guardar((x) => ({ ...p, ...(p.pendiente !== undefined && p.pendiente !== x.pendiente ? { pasado: false } : {}) }));
   const irA = async (f: string) => {
     if (f === fecha) return;
-    await guardarYa(e);
+    await guardarYa();
     setMensaje(null);
     setFecha(f);
   };
@@ -88,7 +61,10 @@ export function Diario({ grupoKey }: { grupoKey: string }) {
           <Boton variante="secundario" onClick={() => irA(sumarDias(fecha, 1))}>Siguiente →</Boton>
           <Boton variante="secundario" onClick={() => irA(hoyIso())}>Hoy</Boton>
         </div>
-        <p className="m-0 text-[17px] font-bold text-slate-900 first-letter:uppercase">{fechaLarga(fecha)}</p>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="m-0 text-[17px] font-bold text-slate-900 first-letter:uppercase">{fechaLarga(fecha)}</p>
+          <Guardado estado={estado} />
+        </div>
 
         {anterior && (
           <Aviso tono="alerta">
@@ -99,7 +75,7 @@ export function Diario({ grupoKey }: { grupoKey: string }) {
               <Boton
                 variante="secundario"
                 onClick={async () => {
-                  await guardarYa(e);
+                  await guardarYa();
                   await pasarPendiente(anterior, fecha);
                   setMensaje({ texto: `Lo pendiente del ${fechaCorta(anterior.fecha)} se agregó a lo planeado de hoy.` });
                 }}
@@ -143,17 +119,15 @@ export function Diario({ grupoKey }: { grupoKey: string }) {
           <Boton
             disabled={!e.pendiente.trim()}
             onClick={async () => {
-              const x = await guardarYa(e);
+              const x = (await guardarYa()) ?? e;
               const sig = diaSiguiente(fecha);
               await pasarPendiente(x, sig);
-              setE((y) => ({ ...y, pasado: true }));
               setMensaje({ texto: `Lo pendiente quedó en «Lo planeado» del ${fechaLarga(sig)}.`, destino: sig });
             }}
           >
             Pasar lo pendiente al día siguiente
           </Boton>
           {e.pasado && !mensaje && <span className="text-sm font-semibold text-menta-700">Ya se pasó al día siguiente.</span>}
-          <span className="text-xs text-slate-500">Se guarda solo mientras escribís.</span>
         </div>
         {mensaje && (
           <p className="m-0 flex flex-wrap items-center gap-3 text-sm font-semibold text-menta-700" role="status">

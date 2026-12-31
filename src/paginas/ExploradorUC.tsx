@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { cesDe, type Contenido, type CriterioLogro, type GradoUC, type UnidadCurricular } from '../datos/esquema';
+import { useGrupos } from '../datos/grupos';
 import { PROGRAMAS, colorEspacio, normalizar } from '../datos/programas';
 
 type Vista = number | 'comparar';
@@ -157,7 +158,11 @@ export function ExploradorUC() {
 
 function Explorador({ ucId }: { ucId?: string }) {
   const uc = PROGRAMAS.find((p) => p.id === ucId);
-  const [vista, setVista] = useState<Vista>(uc?.grados[0]?.grado ?? 3);
+  // Se abre en el grado del grupo con el que se trabaja; después manda lo que se toque.
+  const { grupos, activo } = useGrupos();
+  const delGrupo = (activo ?? (grupos.length === 1 ? grupos[0] : null))?.grados;
+  const [elegida, setVista] = useState<Vista | null>(null);
+  const vista: Vista = elegida ?? uc?.grados.find((g) => delGrupo?.includes(g.grado))?.grado ?? uc?.grados[0]?.grado ?? 3;
   const [f, setF] = useState<Filtros>({ eje: null, ce: null, texto: '' });
   const [verCE, setVerCE] = useState(false);
   const grados = useMemo(() => uc?.grados ?? [], [uc]);

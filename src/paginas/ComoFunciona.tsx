@@ -24,6 +24,7 @@ const SECCIONES: Seccion[] = [
     puntos: [
       'En «Planificar» empezás algo nuevo (unidad didáctica, proyecto o secuencia), seguís lo que dejaste a medias y ves tu plan anual mes por mes. Desde ahí también se abren el plan semanal, el plan diario, los programas y el avance.',
       'Las unidades, proyectos y secuencias tienen un asistente paso a paso: qué querés lograr (criterios de logro), qué vas a enseñar, cómo sabrás que lo lograron y cómo lo vas a enseñar. Arriba ves qué pasos ya están listos, y al costado, un resumen de lo que elegiste.',
+      'Con los tres primeros pasos (datos, logros y contenidos) ya tenés un borrador para usar. La evaluación y las clases pueden esperar.',
       'Descargá el resultado en Word o PDF, o imprimilo.',
       'En «Mis planificaciones» las encontrás todas, con buscador y filtros por tipo, espacio y fecha.',
       'Si eliminás algo sin querer, tocá «Deshacer» en el aviso que aparece.',
@@ -58,13 +59,15 @@ const SECCIONES: Seccion[] = [
     puntos: [
       'Se crean desde «Planificar» y se encuentran después en «Mis planificaciones».',
       'En «Semana» los ves de lunes a viernes: tocás una clase y abrís su planificación, preparás la hoja, pasás la lista o anotás cómo salió.',
+      'En «Horarios fijos» cargás una sola vez lo que se repite (el recreo de todos los días, inglés los martes). Cada semana ya viene con eso puesto: solo elegís qué vas a trabajar en cada clase.',
+      'Si una semana cambia algo, lo cambiás ahí mismo y las demás siguen igual. Los feriados y las vacaciones quedan libres.',
       'Armá el horario del día o de la semana trayendo las clases de tus planificaciones, o agregando actividades y rutinas. En la computadora ves los cinco días juntos.',
       'En cada momento elegís el espacio de una lista y, con «Contenidos de…», desplegás los del programa para el grado de tu grupo y tocás los que vas a trabajar. Salen también en el documento.',
       'La app junta los materiales que tenés que preparar.',
       '«Horario para pegar en el aula» lo muestra en una sola hoja A4 horizontal, con colores por espacio, listo para imprimir.',
       'Desde cada momento podés abrir una hoja de actividades del tema.',
     ],
-    enlaces: [{ to: '/nueva', texto: 'Planificar' }, { to: '/plan-semanal', texto: 'Mis planes del día y la semana' }],
+    enlaces: [{ to: '/nueva', texto: 'Planificar' }, { to: '/horarios-fijos', texto: 'Horarios fijos' }, { to: '/plan-semanal', texto: 'Mis planes del día y la semana' }],
   },
   {
     icono: 'grafico',
@@ -141,6 +144,7 @@ const SECCIONES: Seccion[] = [
     tile: 'bg-coral-500 text-white',
     titulo: 'Tus datos y la copia de seguridad',
     puntos: [
+      'Lo que escribís se guarda solo, y arriba dice «Guardado en este equipo». Podés tener la app abierta en dos ventanas: los cambios de una aparecen en la otra.',
       'Todo se guarda en este navegador y funciona sin conexión; se puede instalar como aplicación.',
       'En «Copia de seguridad» descargás una copia con todo: planificaciones, planes, grupos con sus registros, juicios, avance y lo que guardaste en Hojas de actividades. Podés protegerla con contraseña.',
       'La app te recuerda hacer la copia cada cierto tiempo, y en Chrome o Edge puede guardar sola una copia por día en una carpeta que elijas (por ejemplo, la de Drive o OneDrive).',

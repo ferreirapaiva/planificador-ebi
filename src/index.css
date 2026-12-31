@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /*
- * Identidad visual del Planificador EBI: fondo blanco, bordes negros, amarillo para lo elegido,
+ * Identidad visual del Planificador EBI: fondo blanco, bordes negros en lo que se toca, amarillo para lo elegido,
  * azul para la acción principal y un color por materia. Títulos en Space Grotesk y textos en Inter.
  * Los azules y grises de Tailwind se redefinen para que toda la app tome la paleta.
  */
@@ -54,7 +54,7 @@
   --color-teja: #ffb5a0;
   --color-papel: #f3f5fb;
 
-  --shadow-suave: 0 0 0 1.5px var(--color-slate-900);
+  --shadow-suave: 0 0 0 1.5px var(--color-slate-200);
   --shadow-elevada: 6px 6px 0 rgb(20 20 19 / 0.9);
 }
 
@@ -105,6 +105,26 @@ body {
   outline: 3px solid var(--color-blue-600);
   outline-offset: 2px;
 }
+
+/*
+ * Bordes: negro en lo que se toca o está elegido; gris en lo que solo agrupa (cuadros, tablas, listas) y gris medio en
+ * los campos para escribir. Los paneles con sombra de color y los menús que se despliegan siguen en negro.
+ */
+main :is(section, div, article, form, li, details, ul, p).border-slate-900:not(.absolute, .fixed, [class*="shadow-["], .focus-within\:border-blue-300:focus-within),
+main aside a.border-slate-900 {
+  border-color: var(--color-slate-200);
+}
+main :is(input, select, textarea).border-slate-900:not(:focus) {
+  border-color: var(--color-slate-400);
+}
+
+/* La semana: colores suaves, y el color entero solo en la clase de este momento. */
+.clase-suave.bg-sol { background-color: #fff3b8; }
+.clase-suave.bg-cielo { background-color: #e6efff; }
+.clase-suave.bg-pasto { background-color: #e0f6ea; }
+.clase-suave.bg-lila { background-color: #f1eaff; }
+.clase-suave.bg-durazno { background-color: #ffe9e2; }
+.clase-suave.bg-agua { background-color: #def4f7; }
 
 /* Horario semanal para pegar en el aula: se imprime solo, en una hoja A4 horizontal. */
 .solo-impresion {

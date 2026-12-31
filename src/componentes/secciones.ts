@@ -6,7 +6,7 @@ export type Zona = { id: 'semana' | 'material' | 'grupo' | 'planificar' | 'app';
 const empieza = (...inicios: string[]) => (ruta: string) => inicios.some((i) => ruta === i || ruta.startsWith(`${i}/`));
 const esMiGrupo = (ruta: string, ver: string | null) => ruta === '/clase' && !ver;
 /** En la entrada de cada zona las secciones ya están como tarjetas: no hace falta repetirlas arriba. */
-export const esEntrada = (ruta: string, ver: string | null) => esMiGrupo(ruta, ver) || ruta === '/nueva';
+export const esEntrada = (ruta: string, ver: string | null) => esMiGrupo(ruta, ver) || ruta === '/nueva' || ruta === '/';
 /** Las secciones de «Mi grupo» (ruta /clase), cada una con su lugar en el menú. */
 const deClase = (id: string, etiqueta: string, icono: NombreIcono, buscar: string): Seccion => ({
   to: `/clase?ver=${id}`,
@@ -18,7 +18,7 @@ const deClase = (id: string, etiqueta: string, icono: NombreIcono, buscar: strin
 
 /** Todo lo que tiene la app, en cuatro zonas (la barra de abajo) y «Mi app» (el botón del grupo). */
 export const ZONAS: Zona[] = [
-  { id: 'semana', titulo: 'Semana', icono: 'calendario', to: '/', secciones: [{ to: '/', etiqueta: 'Mi semana', icono: 'calendario', activa: (r) => r === '/', buscar: 'inicio hoy día horario clases' }] },
+  { id: 'semana', titulo: 'Semana', icono: 'calendario', to: '/', secciones: [{ to: '/', etiqueta: 'Mi semana', icono: 'calendario', activa: (r) => r === '/', buscar: 'inicio hoy día horario clases' }, { to: '/horarios-fijos', etiqueta: 'Horarios fijos', icono: 'reloj', activa: empieza('/horarios-fijos'), buscar: 'recreo comedor inglés rutina repetir todas las semanas' }] },
   {
     id: 'material',
     titulo: 'Material',

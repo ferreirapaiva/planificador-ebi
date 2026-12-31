@@ -17,12 +17,12 @@ import { PasoEnsenanza } from '../asistente/PasoEnsenanza';
 import { PasoRevision } from '../asistente/PasoRevision';
 
 const PASOS = [
-  { titulo: 'Datos generales', pregunta: '¿Qué, para quién y cuándo?' },
-  { titulo: 'Logros', pregunta: '¿Qué quiero que logren?' },
-  { titulo: 'Contenidos', pregunta: '¿Qué voy a enseñar?' },
-  { titulo: 'Evaluación', pregunta: '¿Cómo sabré que lo lograron?' },
-  { titulo: 'Enseñanza', pregunta: '¿Cómo lo voy a enseñar?' },
-  { titulo: 'Revisión', pregunta: 'Revisá, descargá o imprimí' },
+  { titulo: 'Datos generales', pregunta: '¿Qué, para quién y cuándo?', nota: 'Para el borrador' },
+  { titulo: 'Logros', pregunta: '¿Qué quiero que logren?', nota: 'Para el borrador' },
+  { titulo: 'Contenidos', pregunta: '¿Qué voy a enseñar?', nota: 'Para el borrador' },
+  { titulo: 'Evaluación', pregunta: '¿Cómo sabré que lo lograron?', nota: 'Puede esperar' },
+  { titulo: 'Enseñanza', pregunta: '¿Cómo lo voy a enseñar?', nota: 'Puede esperar' },
+  { titulo: 'Revisión', pregunta: 'Revisá, descargá o imprimí', nota: 'Ver y descargar' },
 ];
 
 const contar = (n: number, uno: string, varios: string) => `${n} ${n === 1 ? uno : varios}`;
@@ -61,7 +61,7 @@ export function Asistente() {
   const paso = plan.paso;
   const puedeAvanzar = paso !== 0 || plan.ucIds.length > 0;
   const props = { plan, cambiar };
-  const ultimo = PASOS.length - 1, chequeos = chequeosDe(plan);
+  const ultimo = PASOS.length - 1, chequeos = chequeosDe(plan), faltaBorrador = chequeos.filter((c) => c.borrador && !c.ok);
   const deQue = [TIPOS[plan.tipo].nombre, plan.grupo.trim() || plan.grados.map((g) => `${g}.º`).join(' y ')].join(', ');
 
   return (
@@ -72,6 +72,15 @@ export function Asistente() {
           <Guardado estado={estado} />
         </div>
         <Pasos pasos={PASOS} actual={paso} onIr={irAPaso} puedeIr={(i) => i === 0 || plan.ucIds.length > 0} hecho={(i) => { const l = chequeos.filter((c) => c.paso === i); return l.length > 0 && l.every((c) => c.ok); }} />
+        <p className="m-0 text-[15px] text-slate-700" aria-live="polite">
+          {chequeos.every((c) => c.ok) ? (
+            <b className="text-slate-900">La planificación está completa.</b>
+          ) : faltaBorrador.length ? (
+            <>Con los pasos 1, 2 y 3 ya tenés un borrador para usar. {faltaBorrador.length < 4 && <>Te falta: {faltaBorrador.map((c) => c.texto.toLowerCase()).join(', ')}.</>}</>
+          ) : (
+            <><b className="text-slate-900">Ya tenés un borrador para usar.</b> La evaluación y las clases las podés completar más adelante.</>
+          )}
+        </p>
       </header>
 
       <div className={paso < ultimo ? 'grid items-start gap-7 lg:grid-cols-[minmax(0,1fr)_minmax(280px,320px)]' : ''}>
@@ -98,6 +107,7 @@ export function Asistente() {
               <li>{contar(plan.clases.length, 'clase', 'clases')}</li>
             </ul>
             <Boton disabled={!puedeAvanzar} onClick={() => irAPaso(paso + 1)}>Seguir a {PASOS[paso + 1].titulo.toLowerCase()}</Boton>
+            {!faltaBorrador.length && paso + 1 < ultimo && <Boton variante="secundario" onClick={() => irAPaso(ultimo)}>Ver el borrador</Boton>}
             <Boton variante="secundario" onClick={() => navegar('/nueva')}>Guardar y salir</Boton>
           </aside>
         )}

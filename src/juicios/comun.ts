@@ -21,13 +21,10 @@ export const ESTADOS: Record<EstadoFila, { nombre: string; clase: string }> = {
 };
 export const cambiado = (f: Fila) => !!f.juicio && cambioDespuesDeCopiar(f.juicio, f.texto);
 
+export const copiarTexto = (texto: string) => navigator.clipboard.writeText(texto).then(() => true, () => false);
 /** Copia el texto sin formato y recuerda qué se copió, para avisar si después cambia. */
 export async function copiarJuicio(j: Juicio, texto: string) {
-  try {
-    await navigator.clipboard.writeText(texto);
-  } catch {
-    return false;
-  }
+  if (!(await copiarTexto(texto))) return false;
   await guardarJuicio({ ...j, texto, textoCopiado: texto });
   return true;
 }

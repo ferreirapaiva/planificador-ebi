@@ -7,6 +7,8 @@ import { db, type Alumno, type EstadoAsistencia } from '../datos/db';
 import { hoyIso } from '../datos/planSemanal';
 import { useCalendario } from '../datos/useCalendario';
 import { Aviso, Boton } from '../componentes/ui';
+import { Guardado } from '../componentes/Guardado';
+import { useGuardando } from '../componentes/useDocumento';
 import { useConfirmar } from '../componentes/Confirmar';
 import { useDeshacer } from '../componentes/Deshacer';
 import { CLASE_FECHA, type ContextoClase } from './comun';
@@ -27,6 +29,7 @@ export function Asistencia({ grupo, grupoKey, alumnos }: ContextoClase) {
   const [mes, setMes] = useState(() => fecha.slice(0, 7));
   const confirmar = useConfirmar();
   const deshacer = useDeshacer();
+  const [estado, seguir] = useGuardando();
   const dia = useAsistenciaDelDia(grupoKey, fecha);
   const todas = useAsistencias(grupoKey);
   const calendario = useCalendario(Number(fecha.slice(0, 4)), grupo ? { grupoId: grupo.id, grupo: grupo.nombre } : null);
@@ -42,9 +45,9 @@ export function Asistencia({ grupo, grupoKey, alumnos }: ContextoClase) {
     if (sinClase && !(await confirmar({ titulo: `${sinClase.texto}. ¿Pasar la asistencia igual?`, mensaje: `Estás en el ${fechaLarga(fecha)}. Fijate que sea el día que querés.`, aceptar: 'Sí, pasarla igual' }))) return;
     // Si ese día ya tenía marcas (y todavía no se habían terminado de leer), no se pisan.
     const previo = await db.asistencia.get(idAsistencia(grupoKey, fecha));
-    if (!alumnos.some((a) => previo?.estados[a.id])) await pasarLista(grupoKey, fecha, alumnos, otros);
+    if (!alumnos.some((a) => previo?.estados[a.id])) await seguir(pasarLista(grupoKey, fecha, alumnos, otros));
   };
-  const tocar = (a: Alumno) => (pasada ? marcarAsistencia(grupoKey, fecha, { [a.id]: estados[a.id] ? SIGUIENTE[estados[a.id]] : 'P' }) : empezar({ [a.id]: 'F' }));
+  const tocar = (a: Alumno) => (pasada ? seguir(marcarAsistencia(grupoKey, fecha, { [a.id]: estados[a.id] ? SIGUIENTE[estados[a.id]] : 'P' })) : empezar({ [a.id]: 'F' }));
 
   return (
     <div className="space-y-6">
@@ -74,7 +77,7 @@ export function Asistencia({ grupo, grupoKey, alumnos }: ContextoClase) {
           {(!pasada || sinMarcar.length > 0) && (
             <button
               type="button"
-              onClick={() => (pasada ? pasarLista(grupoKey, fecha, sinMarcar) : empezar())}
+              onClick={() => (pasada ? seguir(pasarLista(grupoKey, fecha, sinMarcar)) : empezar())}
               className="min-h-[52px] w-full rounded-[12px] bg-blue-600 px-6 text-[17px] font-bold text-white hover:bg-blue-700 sm:w-auto"
             >
               {pasada ? 'Los demás vinieron' : 'Vinieron todos'}
@@ -91,6 +94,7 @@ export function Asistencia({ grupo, grupoKey, alumnos }: ContextoClase) {
               'Si faltó alguien, tocá solo su nombre: los demás quedan presentes.'
             )}
           </p>
+          {pasada && <Guardado estado={estado} />}
           {pasada && <Boton variante="texto" onClick={async () => deshacer('Se borró la lista de este día.', await borrarItem(db.asistencia, idAsistencia(grupoKey, fecha)))}>Borrar este día</Boton>}
         </div>
 
@@ -113,7 +117,7 @@ export function Asistencia({ grupo, grupoKey, alumnos }: ContextoClase) {
             );
           })}
         </ul>
-        {pasada && <p className="m-0 text-[15px] text-slate-600">Tocá un nombre para cambiarlo: presente, falta, falta justificada. Se guarda solo.</p>}
+        {pasada && <p className="m-0 text-[15px] text-slate-600">Tocá un nombre para cambiarlo: presente, falta, falta justificada.</p>}
       </section>
 
       <details className="rounded-[16px] bg-white p-5 shadow-suave">

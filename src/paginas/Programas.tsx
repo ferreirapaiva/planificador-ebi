@@ -1,25 +1,33 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ESPACIOS, PROGRAMAS, TRAMOS, UC_BASE, idUC } from '../datos/programas';
+import { useGrupos } from '../datos/grupos';
+import { ESPACIOS, PROGRAMAS, TRAMOS, UC_BASE, idUC, tramoDeGrado } from '../datos/programas';
 import { Pildora } from '../componentes/ui';
 import { colorDeClase } from '../semana/colores';
 
 const CLAVE_TRAMO = 'programas-tramo';
-const tramoGuardado = () => {
+/** El último tramo que se miró, si fue con este mismo grupo. */
+const tramoGuardado = (grupo: string) => {
   try {
-    const t = Number(localStorage.getItem(CLAVE_TRAMO));
-    return TRAMOS.some((x) => x.tramo === t) ? t : 3;
+    const [t, g] = (localStorage.getItem(CLAVE_TRAMO) ?? '').split('|');
+    return (g ?? '') === grupo && TRAMOS.some((x) => x.tramo === Number(t)) ? Number(t) : null;
   } catch {
-    return 3;
+    return null;
   }
 };
 
 export function Programas() {
-  const [tramo, setTramo] = useState(tramoGuardado);
+  const { listo, grupos, activo } = useGrupos();
+  const grupo = activo ?? (grupos.length === 1 ? grupos[0] : null);
+  const [elegido, setElegido] = useState<{ tramo: number; grupo: string } | null>(null);
+  if (!listo) return null;
+  const suyo = grupo?.id ?? '';
+  // Se empieza por el tramo del grupo con el que se trabaja.
+  const tramo = (elegido?.grupo === suyo ? elegido.tramo : tramoGuardado(suyo)) ?? (grupo?.grados.length ? tramoDeGrado(grupo.grados[0]) : 3);
   const elegir = (t: number) => {
-    setTramo(t);
+    setElegido({ tramo: t, grupo: suyo });
     try {
-      localStorage.setItem(CLAVE_TRAMO, String(t));
+      localStorage.setItem(CLAVE_TRAMO, `${t}|${suyo}`);
     } catch {
       /* sin almacenamiento: no se recuerda */
     }
