@@ -193,7 +193,7 @@ def('emMemoria',{ name:'Memotest de emociones', desc:'Cartas para recortar: enco
 APOYOS.EMOCIONES=[
   ['Medallas y logros','emMedallas emPulseras emLogros emSuper emFlor apAuto'],
   ['Reconocer lo que siento','apEmociones emDiccionario emCaras emCuerpo emGlobo emDiario emCasos'],
-  ['Calmarme','apSiento apCalma emRespiro emMandala emPlan emFrasco'],
+  ['Calmarme','apSiento apCalma emRespiro emPlan emFrasco'],
   ['Convivir','emAcuerdo emMensajes emGracias apSociales'],
   ['Jugar en grupo','emJuego emRueda emDado emMemoria'],
 ];

@@ -13,6 +13,7 @@
 <script src="apoyos.js"></script>
 <script src="emociones-dib.js"></script>
 <script src="emociones.js"></script>
+<script src="colorear.js"></script>
 <script src="letra-titulo.js"></script>
 <script src="diseno.js"></script>
 <script src="mapa-fisico.js"></script>
@@ -1814,7 +1815,7 @@ function selectActivity(id){
   state.activity=id; ensurePer(id);
   renderItems(); renderOptions(); renderSheetFields(); regenerate();
   $('actNombre').textContent=nombreActividad(id); $('actDesc').textContent=DESC[id]||'';
-  $('regenTxt').textContent = ['sopaN','sopaL','crucigrama','unir','completar','vf','ordenar'].includes(id) ? 'Mezclar de nuevo' : 'Cambiar los ejercicios';
+  $('regenTxt').textContent = ['sopaN','sopaL','crucigrama','unir','completar','vf','ordenar'].includes(id) ? 'Mezclar de nuevo' : APOYOS.COLOREAR.includes(id) ? 'Cambiar el dibujo' : 'Cambiar los ejercicios';
   if (typeof syncNivelUI==='function') syncNivelUI();
   syncAlumnosUI();
 }
@@ -7783,6 +7784,7 @@ Object.assign(NOTAS,{ kiosco:'Practicamos cuentas con dinero. Pueden jugar al ki
 Object.assign(CORTA,{ kiosco:2, recorrido:2, adivNum:4 });
 Object.assign(DIF,{ kiosco:{ facil:{hasta:100}, dificil:{hasta:2000} }, recorrido:{ facil:{nivel:'facil'}, dificil:{nivel:'dificil'} }, adivNum:{ facil:{hasta:100}, dificil:{hasta:1000} } });
 VINC.unshift(['emDiccionario',/emocion|sentimiento/],['emAcuerdo',/convivencia|conflicto|acuerdos de aula/],['emMensajes',/empatia|companerismo|amistad/],['emFlor',/autoestima|identidad/],['kiosco',/kiosco|compras|vuelto/],['recorrido',/program|algoritmo|secuencia de pasos|desplazamiento/],['adivNum',/adivinanzas? de numeros|valor posicional/]);
+VINC.push(['colTorres',/torres garcia|constructivismo|artes? (visual|plastica)/],['colTambores',/candombe|tambor|comparsa/],['colMezcla',/mezclas? de color|colores primarios|teoria del color/],['colEstaciones',/estaciones del ano|cuatro estaciones/],['colMitad',/simetr/],['colIlusion',/ilusion(es)? optica|percepcion visual/]);
 Object.assign(PICS_HOJA,{ kiosco:['leer','calcular'], recorrido:['mirar','pensar'], adivNum:['leer','pensar'] });
 
 /* ---------- Materias → temas → hojas: el orden en que se muestran ----------
@@ -7791,7 +7793,7 @@ const MATERIAS=[
   ['mate','Matemática',{ 'Números':'numCien numeracion escribir adivNum patrones multiplos enteros', 'Cuentas':'conteoDib cuentaDib sumas restas mult div tablas mental', 'Problemas y dinero':'kiosco dinero problemas uruguay', 'Fracciones, decimales y porcentajes':'partesUnidad fracciones decimales porcentajes', 'Geometría y medida':'geoIni circulo rectas cuerposArmar medidasIni medidas hora recorrido plano volumen', 'Datos y azar':'datosIni graficos probabilidad' }],
   ['lengua','Lengua',{ 'Empezar a leer y escribir':'fonologica silabasPal letras caligrafia nombrarDib lecturaIni', 'Ortografía':'ortografia acentos diptongo puntuacion dictado', 'Palabras':'concordancia clases verbos vocabulario formacion', 'Oraciones y textos':'ordenarOr sujeto comprension produccion' }],
   ['ciencias','Ciencias',{ 'Naturaleza':'esquemas animales ciclos cadenas experimento', 'Historia y geografía':'orientacion lineas mapas mapasUY' }],
-  ['juegos','Juegos y repaso',{ 'Con palabras':'sopaL crucigrama ahorcado ordenar', 'Con números':'pintarNum sopaN logica', 'Repasar cualquier tema':'unir completar vf', 'Jugar en grupo':'bingo tarjetas juegos' }],
+  ['juegos','Juegos y repaso',{ 'Con palabras':'sopaL crucigrama ahorcado ordenar', 'Con números':'sopaN logica', 'Repasar cualquier tema':'unir completar vf', 'Jugar en grupo':'bingo tarjetas juegos' }],
   ['evaluar','Evaluar',{ 'Hojas de evaluación':'diagnostica evaluacion tickets misPreguntas', 'Para corregir y valorar':'rubrica autoeval' }],
   ['aula','Mi aula',{ 'Organizar':'planilla registro hojaEscuela', 'Familias y cartelera':'notas diploma carteles etiquetasArte' }],
 ];
@@ -7799,6 +7801,7 @@ const NOMBRE_CORTO={ multiplos:'Múltiplos y divisores', enteros:'Enteros y rect
 { const todas=new Map(CATALOG.flatMap(a=>a.items).map(i=>[i.id,i]));
   const nuevo=MATERIAS.map(([id,name,temas])=>({ id, name, items:Object.entries(temas).flatMap(([tema,l])=>l.split(' ').map(x=>{
     const it=todas.get(x); todas.delete(x); return it && { ...it, name:NOMBRE_CORTO[x]||it.name, tema }; })).filter(Boolean) }));
+  todas.delete('pintarNum');   // va en «Colorear» (colorear.js)
   todas.forEach(it=>nuevo[nuevo.length-1].items.push({ ...it, tema:'Otras' }));
   CATALOG.splice(0,CATALOG.length,...nuevo); }
 /* ---------- Etiquetas para obras de arte: 20 por hoja, una por alumno ---------- */
@@ -7842,11 +7845,12 @@ APOYOS.registrar();   // el menú «Apoyos» va al final, con sus propias hojas
 const RANGO={ mult:[2,6], div:[2,6], tablas:[2,6], medidas:[2,6], logica:[2,6], ortografia:[2,6], acentos:[3,6], verbos:[3,6],
   cadenas:[2,6], lineas:[2,6], mapas:[3,6], crucigrama:[2,6],
   porcentajes:[4,6], multiplos:[3,6], enteros:[5,6], plano:[3,6], volumen:[5,6], probabilidad:[3,6], diptongo:[3,6], sujeto:[3,6], vocabulario:[2,6], puntuacion:[1,6], mapasUY:[3,6],
-  emCasos:[2,6], emAcuerdo:[2,6], circulo:[3,6], rectas:[3,6], cuerposArmar:[2,6], decimales:[4,6], concordancia:[1,3], formacion:[4,6], ciclos:[1,4], orientacion:[2,4], pintarNum:[1,4] };
+  emCasos:[2,6], emAcuerdo:[2,6], circulo:[3,6], rectas:[3,6], cuerposArmar:[2,6], decimales:[4,6], concordancia:[1,3], formacion:[4,6], ciclos:[1,4], orientacion:[2,4], pintarNum:[1,4], colIlusion:[3,6], colTramas:[1,6] };
 const paraGrado = id => { const r=RANGO[id]; return !OPT.grado || !r || (OPT.grado>=r[0] && OPT.grado<=r[1]); };
 
 /* Ajustes de cada actividad para cada grado (se aplican al elegir el grado; después se pueden cambiar). */
 const PRESET={
+  colSecreto:{ 1:{regla:'cien'}, 2:{regla:'pares'}, 3:{regla:'tabla',tabla:3}, 4:{regla:'tabla',tabla:4}, 5:{regla:'tabla',tabla:7}, 6:{regla:'tabla',tabla:8} },
   sumas:{ 1:{dif:['sin'],cifras:[1,2],sumandos:[2]}, 2:{dif:['sin','con'],cifras:[2,3],sumandos:[2]}, 3:{dif:['con'],cifras:[3,4],sumandos:[2]},
     4:{dif:['con'],cifras:[4],sumandos:[2,3]}, 5:{dif:['con'],cifras:[4,5],sumandos:[2,3]}, 6:{dif:['con'],cifras:[5],sumandos:[3]} },
   restas:{ 1:{dif:['sin'],cifras:[1,2]}, 2:{dif:['sin','con'],cifras:[2,3]}, 3:{dif:['con'],cifras:[3,4]}, 4:{dif:['con'],cifras:[4]}, 5:{dif:['con'],cifras:[4,5]}, 6:{dif:['con'],cifras:[5]} },
