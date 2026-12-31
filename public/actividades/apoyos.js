@@ -44,7 +44,7 @@ const marca=(els,cx,cy,r)=>els.push({t:'rect', x:cx-r, y:cy-r, w:2*r, h:2*r, r, 
 function consigna(els,x,y,w,pics,str){
   const s=sinPic ? [] : pics, T=Math.min(15, w*.11), off=s.length*(T+1.5);
   s.forEach((p,i)=>img(els,p,x+i*(T+1.5),y,T));
-  const lines=wrapText(str,13,w-off-3), alto=Math.max(s.length?T:0, lines.length*5.6);
+  const lines=wrapText(str,13,(w-off-3)*.92), alto=Math.max(s.length?T:0, lines.length*5.6);
   lines.forEach((ln,j)=>els.push({t:'text', x:x+off+(off?2:0), y:y+(alto-lines.length*5.6)/2+4.4+j*5.6, s:13, b:true, str:ln}));
   return alto+5;
 }
@@ -422,7 +422,7 @@ def('apEspacio',{ tema:4, name:'Arriba, abajo, adentro, afuera', desc:'Nociones 
 /* =============== EMOCIONES Y CONVIVENCIA =============== */
 const EMOC=L('alegre triste enojado asustado sorprendido tranquilo cansado nervioso aburrido vergüenza');
 const SENTIR=[['Me regalan algo que me gusta.','premio','alegre'],['Se me rompe un juguete.','llorar','triste'],['Me sacan mi lápiz sin pedir.','lápiz','enojado'],['Escucho un ruido muy fuerte.','gritar','asustado'],['Jugué y corrí mucho.','correr','cansado'],['Tengo que hablar delante de todos.','hablar','nervioso'],['Me abraza alguien que quiero.','abrazar','alegre'],['Mi amiga no vino hoy.','amigos','triste']];
-def('apEmociones',{ tema:5, name:'Reconocer emociones', desc:'Nombrar caras y pensar cómo se siente alguien.',
+def('apEmociones',{ minimo:[118,150], tema:5, name:'Reconocer emociones', desc:'Nombrar caras y pensar cómo se siente alguien.',
   groups:[uni('modo','Actividad',[['unir','Unir cara y palabra'],['situacion','¿Cómo se siente?']])],
   gen(sel){ if (sel.modo==='situacion') return { m:'s', l:tomar(SENTIR,poco()?3:4).map(([t,k,r])=>({ t,k,r, op:mez([r,...tomar(EMOC.filter(z=>z!==r && !(r==='alegre'&&z==='tranquilo')),2)]) })) };
     const l=tomar(EMOC,poco()?3:5); return { m:'u', a:l.map(k=>[k,'','',k]), o:desorden(l.length) }; },
@@ -457,7 +457,7 @@ def('apSociales',{ tema:5, name:'Historias sociales', desc:'Situaciones cotidian
     d.h.p.forEach(([k,t],i)=>{ const py=y+14+i*fh, s=Math.min(fh-8,w*.3); caja(els,x,py,w,fh-4,{lw:.7}); img(els,k,x+5,py+(fh-4-s)/2,s);
       const ls=wrapText(t,17,w-s-18); ls.forEach((ln,j)=>els.push({t:'text', x:x+s+12, y:py+(fh-4)/2+2-(ls.length-1)*3.6+j*7.2, s:17, str:ln})); }); } });
 
-def('apAuto',{ tema:5, name:'¿Cómo me fue?', desc:'Autoevaluación corta al terminar una tarea.', noKey:true, groups:[],
+def('apAuto',{ minimo:[118,150], tema:5, name:'¿Cómo me fue?', desc:'Autoevaluación corta al terminar una tarea.', noKey:true, groups:[],
   gen(){ return {}; },
   draw(els,d,x,y,w,h){
     let cy=y; const fila=(pics,cons,op)=>{ cy+=consigna(els,x,cy,w,pics,cons); const cw=w/op.length, s=Math.min(cw-6,h*.2); op.forEach(([k,t],i)=>tarjeta(els,x+i*cw+2,cy,cw-4,s,k,t,{marco:1})); cy+=s+7; };
@@ -614,14 +614,13 @@ const SIN_CONSIGNA=['apAgenda','apPrimero','apRutina','apPedir','apCalma','apJue
 const TRABAJAR=[
   ['atencion','Atención','apTachar apDistinto apContar apDiferencias apLaberinto apInstrucciones apMenos apColores apSombra apCompras sopaL'],
   ['memoria','Memoria','apMemoria apCompras apInstrucciones apSeries apJuegos apContrario'],
-  ['autocontrol','Autocontrol','apMenos apContrario apColores apSituaciones apSiento apSociales apCalma'],
+  ['autocontrol','Autocontrol','apMenos apContrario apColores apSituaciones apSiento apSociales apCalma emRespiro emPlan emGlobo'],
   ['flexibilidad','Flexibilidad','apRegla apSeries apSituaciones apContrario apSociales'],
   ['planificar','Planificar y organizar','apPasos apTamano apMochila apSemana apNecesito apLaberinto apAgenda apPrimero apRutina ordenarOr recorrido'],
   ['razonar','Razonamiento','apSeries apClasificar apFalta apSudoku apAdivinanzas apSituaciones apTamano apRegla recorrido adivNum'],
   ['lenguaje','Lenguaje','apAcciones apContrarios apFrases apEspacio apAdivinanzas apInstrucciones fonologica silabasPal letras nombrarDib lecturaIni comprension ordenarOr unir completar'],
   ['motricidad','Motricidad','apCaminos apCopiar apPuntos apLaberinto apClasificar apSemana caligrafia pintarNum apMesa'],
   ['percepcion','Percepción visual','apSombra apDiferencias apDistinto apTachar apCopiar apEspacio apPuntos'],
-  ['emociones','Emociones y convivencia','apEmociones apSiento apSociales apAuto apSituaciones apCalma'],
   ['rutinas','Rutinas y comunicación','apAgenda apPrimero apRutina apPasos apNecesito apPedir apSociales'],
   ['lectura','Lectura y escritura','fonologica silabasPal letras caligrafia nombrarDib lecturaIni comprension ordenarOr sopaL completar unir apMoviles apMesa apFrases apAcciones'],
   ['matematica','Matemática','cuentaDib conteoDib sumas restas numCien hora dinero kiosco pintarNum apContar apTamano apSeries apMate'],
@@ -655,20 +654,28 @@ function pintarPaneles(){
 }
 
 window.APOYOS={
+  /* piezas para que otras secciones (emociones.js) armen hojas con el mismo mecanismo */
+  kit:{ def, img, txt, caja, linea, corte, consigna, tarjeta, uni, tomar, mez, uno, poco },
+  EMOCIONES:[],
   TRABAJAR,
   pintarPaneles,
   /* se llama una vez, antes de dibujar la pantalla */
   registrar(){
-    CATALOG.push({ id:'apoyos', name:'Apoyos', items:ORDEN.slice().sort((a,b)=>AP[a].tema-AP[b].tema).map(id=>({ id, name:AP[id].name, tema:TEMAS[AP[id].tema], ready:true })) });
+    const emo=this.EMOCIONES.flatMap(([tema,l])=>l.split(' ').map(id=>({ id, name:AP[id].name, tema, ready:true }))), enEmo=new Set(emo.map(i=>i.id));
+    CATALOG.splice(3,0,{ id:'emociones', name:'Emociones', items:emo });   // después de Ciencias
+    CATALOG.push({ id:'apoyos', name:'Apoyos', items:ORDEN.filter(id=>!enEmo.has(id)).sort((a,b)=>AP[a].tema-AP[b].tema).map(id=>({ id, name:AP[id].name, tema:TEMAS[AP[id].tema], ready:true })) });
     ORDEN.forEach(id=>{ const a=AP[id];
-      const G=a.groups.map(g=>({ ...g })); if (!SIN_CONSIGNA.includes(id)) G.push({ id:'pictos', label:'Pictogramas en la consigna', type:'single', options:[{v:'si',t:'Mostrar'},{v:'no',t:'Ocultar'}], def:'si' });
+      const G=a.groups.map(g=>({ ...g })); if (!a.sinConsigna && !SIN_CONSIGNA.includes(id)) G.push({ id:'pictos', label:'Pictogramas en la consigna', type:'single', options:[{v:'si',t:'Mostrar'},{v:'no',t:'Ocultar'}], def:'si' });
       ACTIVITIES[id]={ title:a.name, consigna:'', single:true, cols:1, count:{ label:'Cantidad de hojas', options:[1,2,3,4,5], def:1 }, groups:G };
       DESC[id]=a.desc;
-      GEN[id]=(sel,count)=>{ const items=Array.from({length:count},()=>({ type:'ap', full:true, k:id, sinPic:sel.pictos==='no', d:a.gen(sel) }));
+      GEN[id]=(sel,count)=>{ const items=(a.hojas ? a.hojas(sel,count) : Array.from({length:count},()=>a.gen(sel))).map(d=>({ type:'ap', full:true, k:id, sinPic:sel.pictos==='no', d }));
         const r={ kind:'blocks', ap:true, cols:1, items }; if (a.limpia) r.limpia=true; if (a.noKey){ r.sinRespuestas=true; r.keyItems=SIN_RESP; } return r; };
     });
     BLOCKS.ap={ full:true, h:()=>areaAvail(false),
-      draw(els,it,idx,x,y,w,isKey){ sinPic=it.sinPic; AP[it.k].draw(els,it.d,x,y,w,contentEnd()-y-(OPT.ap && OPT.ap.grueso ? 3 : 2),isKey); sinPic=false; } };
+      draw(els,it,idx,x,y,w,isKey){ sinPic=it.sinPic; const h=contentEnd()-y-(OPT.ap && OPT.ap.grueso ? 3 : 2), m=AP[it.k].minimo, f=m ? Math.min(1,w/m[0],h/m[1]) : 1;
+        if (f===1) AP[it.k].draw(els,it.d,x,y,w,h,isKey);
+        else { const t=[]; AP[it.k].draw(t,it.d,x/f,y/f,w/f,h/f,isKey); t.forEach(e=>els.push(scaleEl(e,f))); }   // hoja chica o letra grande: se achica lo justo para que entre
+        sinPic=false; } };
   },
   iniciar(){
     try{ const g=JSON.parse(localStorage.getItem('hojas-apoyo')||'null'); if (g && Array.isArray(g.s)) EST={ s:g.s, previo:g.previo||null }; }catch(e){}

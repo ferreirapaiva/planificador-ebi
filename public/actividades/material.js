@@ -3,13 +3,13 @@
    Usa CATALOG, DESC, LISTA y paraGrado (index.html) y APOYOS.TRABAJAR (apoyos.js). */
 (()=>{
 const CLAVE='hojas-material';
-const NOMBRE_AREA={ mate:'Matemática', lengua:'Lengua', ciencias:'Ciencias', juegos:'Juegos y repaso', evaluar:'Evaluar', aula:'Mi aula' };
-const RECORTAR=new Set('apClasificar cuerposArmar bingo tarjetas juegos etiquetasArte carteles tickets'.split(' '));
-const JUGAR=new Set('apSudoku apAdivinanzas apLaberinto apMemoria apJuegos apPuntos sopaL sopaN crucigrama ahorcado ordenar pintarNum logica bingo tarjetas juegos'.split(' '));
+const NOMBRE_AREA={ mate:'Matemática', lengua:'Lengua', ciencias:'Ciencias', emociones:'Emociones', juegos:'Juegos y repaso', evaluar:'Evaluar', aula:'Mi aula' };
+const RECORTAR=new Set('apClasificar cuerposArmar bingo tarjetas juegos etiquetasArte carteles tickets emMedallas emPulseras emMensajes emGracias emRueda emDado emMemoria'.split(' '));
+const JUGAR=new Set('apSudoku apAdivinanzas apLaberinto apMemoria apJuegos apPuntos sopaL sopaN crucigrama ahorcado ordenar pintarNum logica bingo tarjetas juegos emJuego emRueda emDado emMemoria'.split(' '));
 const USOS=[['x','Cualquiera'],['escribir','Para escribir'],['recortar','Para recortar'],['jugar','Para jugar']];
 const PARA=[['grupo','Todo el grupo'],['equipo','Un equipo'],['uno','Un alumno']];
 const M={ modo:'preg', q:'mate', uso:'x', para:'grupo', nombres:[], mas:window.innerWidth>900 };
-try{ const g=JSON.parse(localStorage.getItem(CLAVE)||'null')||{}; if (g.modo==='todas') M.modo='todas'; if (typeof g.q==='string') M.q=g.q; if (USOS.some(u=>u[0]===g.uso)) M.uso=g.uso; }catch(e){}
+try{ const g=JSON.parse(localStorage.getItem(CLAVE)||'null')||{}; if (g.modo==='todas') M.modo='todas'; if (typeof g.q==='string') M.q=g.q==='h-emociones'?'emociones':g.q; if (USOS.some(u=>u[0]===g.uso)) M.uso=g.uso; }catch(e){}
 /* Para quién es la hoja no se guarda: la próxima vez se empieza otra vez con todo el grupo. */
 const guardar=()=>{ try{ localStorage.setItem(CLAVE, JSON.stringify({ modo:M.modo, q:M.q, uso:M.uso })); }catch(e){} };
 const habilidades=()=>APOYOS.TRABAJAR.filter(x=>x[0]!=='recortar').map(([k,t])=>['h-'+k, k==='matematica'?'Matemática con dibujos':t]);
