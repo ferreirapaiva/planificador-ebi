@@ -144,7 +144,7 @@ const SECCIONES: Seccion[] = [
       'En «Juegos y repaso» hay seis rompecabezas para recortar: figuras con formas, tangram, mosaicos, piezas que encajan, tiras con números y «La otra mitad». Casi todos traen una hoja de soluciones para vos.',
       'En «Salas de Escape» hay 16 juegos para imprimir: fechas patrias, Ciencias, Matemática, Lengua, Uruguay y convivencia. El equipo resuelve de tres a cinco desafíos; cada respuesta dice qué sobre abrir y da una letra del candado. Traen la guía con las respuestas, las etiquetas de los sobres, las pistas y el diploma. Los números se sortean cada vez: descargá el juego completo y no mezcles hojas de dos descargas.',
       'En «Mi aula», «Etiquetas para obras de arte» saca 20 por hoja con el nombre de la obra, el número, la fecha y cada alumno, para recortar y pegar. Los nombres salen solos de la lista de «Mis grupos».',
-      'En «Mi aula», la sección «Colorear» tiene 17 hojas para pintar: escenas, vitrales, mandalas, un mosaico con una figura escondida, juegos con dado, máscaras, señaladores y el nombre de cada niño en letras gigantes, entre otras. Muchas cambian cada vez que tocás «Cambiar el dibujo».',
+      'En «Juegos y repaso», la sección «Colorear» tiene 17 hojas para pintar: escenas, vitrales, mandalas, un mosaico con una figura escondida, juegos con dado, máscaras, señaladores y el nombre de cada niño en letras gigantes, entre otras. Muchas cambian cada vez que tocás «Cambiar el dibujo».',
       '«Mi cuadernillo» junta varias hojas en un solo PDF, seguidas o una para cada día de la semana. En «Mis hojas» quedan las que guardaste y las que ya descargaste.',
     ],
     enlaces: [{ to: '/actividades', texto: 'Hojas de actividades' }],

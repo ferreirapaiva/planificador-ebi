@@ -1,4 +1,4 @@
-/* «Colorear»: hojas para pintar, dentro de «Mi aula».
+/* «Colorear»: hojas para pintar, dentro de «Juegos y repaso».
    Todo se dibuja con figuras cerradas (sin imágenes), así cada parte se puede pintar.
    Usa el mecanismo de apoyos.js. Cada hoja guarda un número (d.s) del que salen sus variaciones:
    por eso la vista previa, el PDF y la hoja de respuestas muestran siempre el mismo dibujo. */
@@ -363,7 +363,7 @@ hoja('colCamiseta',{ name:'Diseñá tu camiseta', desc:'Una camiseta para invent
  P([[cx+13,t+34],[cx+37,t+34],[cx+37,t+50],[cx+25,t+62],[cx+13,t+50]],'#fff',1);C(cx,t+96,23,'#fff',1);if(PINT){P(estre(cx+25,t+46,8),'#FFD54F');Tx('10',cx,t+104,62,{f:'baloo'})}else{Tx('escudo',cx+25,t+46,9,{b:false,c:'#777'});Tx('número',cx,t+97.5,11,{b:false,c:'#777'})}
  const b=y+h-50;I('pelota',x+w-42,b-2,40);['Mi equipo se llama','Nuestros colores son','Nuestro grito es'].forEach((s,i)=>{Tx(s+':',x,b+6+i*16,12,{a:'left'});L([[x+47,b+7+i*16],[x+w-48,b+7+i*16]],.35)})} });
 
-/* Orden en «Mi aula → Colorear», con las dos que ya existían */
+/* Orden en «Juegos y repaso → Colorear», con las dos que ya existían */
 const pon=(id,...l)=>{ const i=HOJAS.indexOf(id); HOJAS.splice(i,0,...l); };
 pon('colTramas','emMandala'); pon('colSecreto','pintarNum');
 APOYOS.COLOREAR=HOJAS;
