@@ -367,4 +367,5 @@ hoja('colCamiseta',{ name:'Diseñá tu camiseta', desc:'Una camiseta para invent
 const pon=(id,...l)=>{ const i=HOJAS.indexOf(id); HOJAS.splice(i,0,...l); };
 pon('colTramas','emMandala'); pon('colSecreto','pintarNum');
 APOYOS.COLOREAR=HOJAS;
+APOYOS.LETRAS=LETRAS;   // también las usa caratulas.js
 })();

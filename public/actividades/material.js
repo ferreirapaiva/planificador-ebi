@@ -9,11 +9,11 @@ const JUGAR=new Set('apSudoku apAdivinanzas apLaberinto apMemoria apJuegos apPun
 const USOS=[['x','Cualquiera'],['escribir','Para escribir'],['recortar','Para recortar'],['jugar','Para jugar'],['colorear','Para colorear']];
 const PARA=[['grupo','Todo el grupo'],['equipo','Un equipo'],['uno','Un alumno']];
 const M={ modo:'preg', q:'mate', uso:'x', para:'grupo', nombres:[], mas:window.innerWidth>900 };
-try{ const g=JSON.parse(localStorage.getItem(CLAVE)||'null')||{}; if (g.modo==='todas') M.modo='todas'; if (typeof g.q==='string') M.q=g.q==='h-emociones'?'emociones':g.q; if (USOS.some(u=>u[0]===g.uso)) M.uso=g.uso; if (M.uso==='colorear' && M.q==='aula') M.q='juegos'; }catch(e){}
+try{ const g=JSON.parse(localStorage.getItem(CLAVE)||'null')||{}; if (g.modo==='todas') M.modo='todas'; if (typeof g.q==='string') M.q=g.q==='h-emociones'?'emociones':g.q; if (USOS.some(u=>u[0]===g.uso)) M.uso=g.uso; }catch(e){}
 /* Para quién es la hoja no se guarda: la próxima vez se empieza otra vez con todo el grupo. */
 const guardar=()=>{ try{ localStorage.setItem(CLAVE, JSON.stringify({ modo:M.modo, q:M.q, uso:M.uso })); }catch(e){} };
 const habilidades=()=>APOYOS.TRABAJAR.filter(x=>x[0]!=='recortar').map(([k,t])=>['h-'+k, k==='matematica'?'Matemática con dibujos':t]);
-const usosDe=it=>{ const u=[]; if (RECORTAR.has(it.id) || it.tema==='Para recortar y plastificar') u.push('recortar'); if (JUGAR.has(it.id) || it.id in APOYOS.escape.historias) u.push('jugar'); if (it.tema==='Colorear') u.push('colorear'); if (!u.length || it.id==='apClasificar' || it.id==='tickets') u.push('escribir'); return u; };
+const usosDe=it=>{ const u=[]; if (RECORTAR.has(it.id) || it.tema==='Para recortar y plastificar') u.push('recortar'); if (JUGAR.has(it.id) || it.id in APOYOS.escape.historias) u.push('jugar'); if (it.tema==='Colorear' || it.tema==='Carátulas') u.push('colorear'); if (!u.length || it.id==='apClasificar' || it.id==='tickets') u.push('escribir'); return u; };
 
 function boton(clase, texto, puesto, alTocar){
   const b=document.createElement('button'); b.type='button'; b.className=clase+(puesto?' sel':''); b.setAttribute('aria-pressed', !!puesto); b.textContent=texto; b.onclick=alTocar; return b;
@@ -52,7 +52,7 @@ function preguntas(){
   const box=$('preguntas'); box.innerHTML='';
   const bloque=(n,t)=>{ const d=document.createElement('div'); d.className='pregunta'; d.innerHTML=`<h3 id="pq${n}">${n}. ${t}</h3>`; box.appendChild(d); return d; };
   const fila=(d,n)=>{ const f=document.createElement('div'); f.className='items'; f.setAttribute('role','group'); f.setAttribute('aria-labelledby','pq'+n); d.appendChild(f); return f; };
-  const elegir=k=>{ M.q=k; if (NOMBRE_AREA[k]) state.area=k; if (M.uso==='colorear' && k!=='todo' && k!=='juegos') M.uso='x'; guardar(); pintar(); };
+  const elegir=k=>{ M.q=k; if (NOMBRE_AREA[k]) state.area=k; if (M.uso==='colorear' && !['todo','juegos','aula'].includes(k)) M.uso='x'; guardar(); pintar(); };
 
   const a=bloque(1,'¿Qué querés trabajar?');
   chips(fila(a,1), [['todo','Todo'],...Object.entries(NOMBRE_AREA)], M.q, elegir);
@@ -80,11 +80,11 @@ function preguntas(){
       : n===1 ? `La hoja sale con el nombre de ${M.nombres[0]}. Al prepararla podés agrandar la letra o poner menos ejercicios.` : `Salen ${n} hojas, cada una con su nombre.`;
     p.appendChild(h);
   }
-  const u=bloque(3,'¿Cómo se usa?'); chips(fila(u,3), USOS, M.uso, k=>{ M.uso=k; if (k==='colorear' && M.q!=='todo') M.q='juegos'; guardar(); pintar(); });
+  const u=bloque(3,'¿Cómo se usa?'); chips(fila(u,3), USOS, M.uso, k=>{ M.uso=k; if (k==='colorear' && !['todo','aula'].includes(M.q)) M.q='juegos'; guardar(); pintar(); });
 }
 function aplicarPara(){
   OPT.para=M.para==='grupo' ? [] : M.nombres.slice();
-  syncAlumnosUI(); banner(); if (state.data) renderPreview();
+  syncAlumnosUI(); banner(); if (state.data){ if (APOYOS.CARATULAS.includes(state.activity)) regenerate(); else renderPreview(); }
 }
 /* En la hoja: para quién sale, y cómo cambiarlo */
 function banner(){
