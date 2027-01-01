@@ -1,6 +1,6 @@
 import { forwardRef } from 'react';
 import { TIPOS, type Planificacion } from '../datos/db';
-import { buscarContenido, buscarCriterio, buscarUC, competenciasMovilizadas, metaDe } from '../datos/consultas';
+import { buscarContenido, buscarCriterio, buscarUC, competenciasMovilizadas, metaDe, textoDeFila } from '../datos/consultas';
 import { textoTramo } from '../datos/programas';
 import { colorDeEspacio, colorDeNivel, colorDeNumero, useAhorro } from '../documentos/diseno';
 import { Cabecera, Cuadro, Datos, Lista, Parrafos, Partes, Recuadros, Tarjeta, type Recuadro } from '../documentos/piezas';
@@ -242,7 +242,7 @@ export const Documento = forwardRef<HTMLDivElement, { plan: Planificacion }>(fun
                   </thead>
                   {ins.filas.map((f, k) => (
                     <tbody key={f.criterioId}>
-                      <tr className="doc-criterio"><td colSpan={ins.niveles.length}><strong>{k + 1}. {buscarCriterio(f.criterioId)?.criterio.texto}</strong></td></tr>
+                      <tr className="doc-criterio"><td colSpan={ins.niveles.length}><strong>{k + 1}. {textoDeFila(f)}</strong></td></tr>
                       <tr>{ins.niveles.map((_, i) => (<td key={i}>{f.descriptores[i]}</td>))}</tr>
                     </tbody>
                   ))}
@@ -255,7 +255,7 @@ export const Documento = forwardRef<HTMLDivElement, { plan: Planificacion }>(fun
                   <tbody>
                     {ins.filas.map((f) => (
                       <tr key={f.criterioId}>
-                        <td>{buscarCriterio(f.criterioId)?.criterio.texto}</td>
+                        <td>{textoDeFila(f)}</td>
                         {ins.niveles.map((_, i) => (<td key={i} className="doc-centro"><Cuadro /></td>))}
                       </tr>
                     ))}

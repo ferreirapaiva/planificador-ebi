@@ -11,6 +11,8 @@ import { useDocumento } from '../componentes/useDocumento';
 import { useConfirmar } from '../componentes/Confirmar';
 import { useDeshacer } from '../componentes/Deshacer';
 import { borrarItem } from '../datos/borrar';
+import { BancoIndicadores } from '../componentes/BancoIndicadores';
+import { descriptoresDe, NIVELES_INDICADORES, tramoDe } from '../datos/indicadores';
 import { CLASE_FECHA, CLASE_SELECT, type ContextoClase } from './comun';
 
 /** Celeste: el nivel más alto. Verde: logrado. Amarillo: en camino. Durazno: el más bajo. */
@@ -134,6 +136,22 @@ function Editor({ registro, alumnos, alumnoId, onCerrar }: { registro: RegistroE
         </table>
       </div>
 
+      {r.descriptores?.some((d) => d.some(Boolean)) && (
+        <details className="rounded-[14px] border-2 border-slate-900 bg-white p-4">
+          <summary className="min-h-11 cursor-pointer content-center text-[16px] font-bold text-slate-900">Qué se observa en cada nivel</summary>
+          <ul className="m-0 mt-3 grid list-none gap-4 p-0 md:grid-cols-2">
+            {r.criterios.map((c, i) => (
+              <li key={i} className="min-w-0">
+                <p className="m-0 font-bold text-slate-900">{c}</p>
+                <ul className="m-0 mt-1 list-none space-y-1 p-0 text-[14px] text-slate-700">
+                  {r.niveles.map((n, k) => r.descriptores?.[i]?.[k] && <li key={n + k}><b>{n}:</b> {r.descriptores[i][k]}</li>)}
+                </ul>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
+
       <section className="flex flex-col gap-3 rounded-[16px] bg-white p-5 shadow-suave">
         <h2 className="m-0 text-[20px] font-bold text-slate-900">Quién logró cada criterio</h2>
         <ul className="m-0 grid list-none gap-3 p-0 md:grid-cols-2">
@@ -206,6 +224,17 @@ function Nuevo({ grupoKey, onCrear, onCancelar }: { grupoKey: string; onCrear: (
         )}
       </section>
       <section className="space-y-3 rounded-[16px] bg-white p-5 shadow-suave">
+        <h2 className="m-0 text-[19px] font-extrabold text-slate-900">Con el banco de indicadores</h2>
+        <p className="m-0 text-sm text-slate-600">Indicadores de Matemática y Lengua con lo que se observa en cada nivel. Marcá los que vas a evaluar.</p>
+        <BancoIndicadores
+          tramoInicial={tramoDe(activo?.grados ?? [])}
+          accion="Crear el registro"
+          onElegir={(l) =>
+            onCrear(registroNuevo(grupoKey, { titulo: `Evaluación de ${[...new Set(l.map((i) => i.espacio))].join(' y ')}`, criterios: l.map((i) => i.nombre), niveles: [...NIVELES_INDICADORES], descriptores: l.map(descriptoresDe), fecha: hoyIso() }))
+          }
+        />
+      </section>
+      <section className="space-y-3 rounded-[16px] bg-white p-5 shadow-suave">
         <h2 className="m-0 text-[19px] font-extrabold text-slate-900">O armarlo en blanco</h2>
         <Campo etiqueta="Título" valor={titulo} onCambio={setTitulo} placeholder="Ej.: Evaluación de matemática de octubre" />
         <AreaTexto etiqueta="Criterios" valor={criterios} onCambio={setCriterios} filas={5} placeholder={'Ej.: Resuelve sumas con llevada\nExplica cómo lo pensó'} ayuda="Lo que vas a mirar, uno por renglón. Pueden ser los temas de la hoja de evaluación." />
@@ -252,7 +281,7 @@ export function Evaluaciones({ grupoKey, alumnos }: ContextoClase) {
         <Boton onClick={() => setAbierto('nuevo')}>+ Nuevo registro</Boton>
       </div>
       {ordenados.length === 0 ? (
-        <Aviso>Todavía no hay registros de evaluación. Creá uno desde una rúbrica de tus planificaciones o armalo en blanco con los criterios que quieras.</Aviso>
+        <Aviso>Todavía no hay registros de evaluación. Creá uno desde una rúbrica de tus planificaciones, con el banco de indicadores o armalo en blanco con los criterios que quieras.</Aviso>
       ) : (
         <ul className="m-0 grid list-none gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3">
           {ordenados.map((r) => {

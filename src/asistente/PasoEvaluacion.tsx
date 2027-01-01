@@ -1,7 +1,10 @@
+import { useState } from 'react';
 import { NIVELES_POR_DEFECTO, nuevoId, type Instrumento } from '../datos/db';
-import { buscarCriterio, descriptoresSugeridos } from '../datos/consultas';
+import { buscarCriterio, descriptoresSugeridos, textoDeFila } from '../datos/consultas';
 import { AreaTexto, Aviso, Boton } from '../componentes/ui';
 import { reponer, useDeshacerAca } from '../componentes/Deshacer';
+import { BancoIndicadores } from '../componentes/BancoIndicadores';
+import { rubricaDelBanco, tramoDe } from '../datos/indicadores';
 import type { PropsPaso } from './tipos';
 
 const SUGERENCIAS_EVIDENCIAS = [
@@ -69,7 +72,7 @@ function EditorInstrumento({ ins, onCambio, onBorrar }: { ins: Instrumento; onCa
           <tbody>
             {ins.filas.map((f, fi) => (
               <tr key={f.criterioId}>
-                <td className="w-1/4 border border-slate-200 p-2 align-top text-slate-700">{buscarCriterio(f.criterioId)?.criterio.texto}</td>
+                <td className="w-1/4 border border-slate-200 p-2 align-top text-slate-700">{textoDeFila(f)}</td>
                 {ins.niveles.map((_, ni) => (
                   <td key={ni} className="border border-slate-200 p-1 align-top">
                     {esRubrica ? (
@@ -115,6 +118,7 @@ function EditorInstrumento({ ins, onCambio, onBorrar }: { ins: Instrumento; onCa
 
 export function PasoEvaluacion({ plan, cambiar }: PropsPaso) {
   const deshacer = useDeshacerAca();
+  const [banco, setBanco] = useState(false);
   const agregarEvidencia = (e: string) => cambiar({ evidencias: plan.evidencias ? `${plan.evidencias.trim()}\n${e}` : e });
   return (
     <div className="space-y-6">
@@ -147,6 +151,20 @@ export function PasoEvaluacion({ plan, cambiar }: PropsPaso) {
             <Boton variante="secundario" onClick={() => cambiar({ instrumentos: [...plan.instrumentos, crearInstrumento('lista_cotejo', plan.criterios)] })}>
               + Lista de cotejo
             </Boton>
+          </div>
+        )}
+        <Boton variante="secundario" onClick={() => setBanco(!banco)}>{banco ? 'Cerrar el banco de indicadores' : '+ Rúbrica del banco de indicadores'}</Boton>
+        {banco && (
+          <div className="rounded-[16px] border-2 border-slate-900 bg-slate-50 p-4">
+            <p className="mt-0 mb-3 text-[15px] text-slate-700">Indicadores de Matemática y Lengua con sus cuatro niveles ya escritos. Después los podés cambiar.</p>
+            <BancoIndicadores
+              tramoInicial={tramoDe(plan.grados)}
+              accion="Armar la rúbrica"
+              onElegir={(l) => {
+                cambiar({ instrumentos: [...plan.instrumentos, rubricaDelBanco(l)] });
+                setBanco(false);
+              }}
+            />
           </div>
         )}
         {plan.instrumentos.map((ins, i) => (

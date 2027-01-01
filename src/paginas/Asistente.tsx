@@ -36,7 +36,7 @@ function depurar(p: Planificacion): Planificacion {
     criterios,
     metas: p.metas && Object.fromEntries(Object.entries(p.metas).filter(([id]) => criterios.includes(id))),
     contenidos: p.contenidos.filter((id) => vale(buscarContenido(id))),
-    instrumentos: p.instrumentos.map((i) => ({ ...i, filas: i.filas.filter((f) => criterios.includes(f.criterioId)) })),
+    instrumentos: p.instrumentos.map((i) => ({ ...i, filas: i.filas.filter((f) => f.texto || criterios.includes(f.criterioId)) })),
   };
 }
 

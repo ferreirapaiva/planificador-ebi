@@ -22,6 +22,8 @@
 <script src="caratulas.js"></script>
 <script src="stickers.js"></script>
 <script src="indice-arte.js"></script>
+<script src="indicadores-datos.js"></script>
+<script src="indicadores.js"></script>
 <script src="tickets.js"></script>
 <script src="diagnostica.js"></script>
 <script src="letra-titulo.js"></script>
@@ -4483,6 +4485,7 @@ function describeData(act, d){
   if (act==='tickets') return d.items.reduce((n,i)=>n+(i.d?i.d.tk.length:5),0)+' tickets';
   if (d.portada && d.items[0].d.sti) return 'Stickers para recortar';
   if (act===INDICE_ARTE.ID){ const n=INDICE_ARTE.obras().length; return n===1?'1 obra anotada':n+' obras anotadas'; }
+  if (act===BANCO_INDICADORES.ID) return d.items.length===1 ? '1 hoja' : d.items.length+' hojas';
   if (d.portada) return d.items.length+(d.items.length===1?' carátula':' carátulas');
   if (d.ap) return d.items.length===1 ? 'Material listo' : d.items.length+' materiales distintos';
   if (d.kind==='ops') return d.list.length+' ejercicios';
@@ -4653,7 +4656,7 @@ function regenerate(){
     state.versionLabels=null;
   }
   state.data = state.variants[0];
-  $('regen').hidden = state.activity==='etiquetasArte' || state.activity===INDICE_ARTE.ID || (state.activity==='comprension' && P.sel.fuente==='propio');
+  $('regen').hidden = state.activity==='etiquetasArte' || state.activity===BANCO_INDICADORES.ID || state.activity===INDICE_ARTE.ID || (state.activity==='comprension' && P.sel.fuente==='propio');
   fitOver=false; renderPreview(); save();
   if (state.data.warn) flash(state.data.warn,'err');
   else if (fitOver) flash('Son muchas secciones: no entran en una hoja ni achicando. Se imprime en más hojas; probá con menos secciones o ejercicios.','err');
@@ -6102,7 +6105,7 @@ function renderHist(){
 $('histClear').onclick=()=>{ historial=[]; saveHist(); renderHist(); renderSumar(); };
 // cada descarga queda en el historial
 /* Lo que se descarga o se imprime: una hoja, o una por alumno si se eligió un equipo */
-const sinAlumnos=()=>state.activity==='etiquetasArte' || state.activity===INDICE_ARTE.ID || APOYOS.CARATULAS.includes(state.activity) || APOYOS.STICKERS.includes(state.activity) || state.activity==='tickets';   // ya salen con los nombres
+const sinAlumnos=()=>state.activity==='etiquetasArte' || state.activity===BANCO_INDICADORES.ID || state.activity===INDICE_ARTE.ID || APOYOS.CARATULAS.includes(state.activity) || APOYOS.STICKERS.includes(state.activity) || state.activity==='tickets';   // ya salen con los nombres
 const esEquipo=()=>!OPT.apoyoAlumno && (OPT.para||[]).length>1 && !sinAlumnos();
 $('download').onclick=()=>{ if (esEquipo()){ $('dlAlumnos').onclick(); return; } registrarHistorial(); doDownload([snapshot()], cur().title.trim()); };
 $('imprimir').onclick=()=>{
@@ -7778,7 +7781,7 @@ const MATERIAS=[
   ['lengua','Lengua',{ 'Empezar a leer y escribir':'fonologica laQueNoVa silabasPal letras caligrafia cursiva nombrarDib palParecidas albumPal lecturaIni', 'Ortografía':'ortografia acentos diptongo puntuacion dictado', 'Palabras':'concordancia clases verbos vocabulario formacion', 'Oraciones y textos':'ordenarOr conectores loMismo sujeto comprension quienDijo tapaLibro produccion corregimos' }],
   ['ciencias','Ciencias',{ 'Naturaleza':'esquemas animales ciclos cadenas experimento', 'Historia y geografía':'orientacion lineas mapas mapasUY' }],
   ['juegos','Juegos y repaso',{ 'Con palabras':'sopaL crucigrama ahorcado ordenar', 'Con números':'sopaN logica', 'Repasar cualquier tema':'unir completar vf', 'Jugar en grupo':'bingo tarjetas juegos' }],
-  ['evaluar','Evaluar',{ 'Hojas de evaluación':'diagnostica evaluacion tickets misPreguntas', 'Para corregir y valorar':'rubrica autoeval' }],
+  ['evaluar','Evaluar',{ 'Hojas de evaluación':'diagnostica evaluacion tickets misPreguntas', 'Para corregir y valorar':'rubricaBanco rubrica autoeval' }],
   ['aula','Mi aula',{ 'Organizar':'planilla registro hojaEscuela', 'Familias y cartelera':'notas diploma carteles', 'Obras de arte':'etiquetasArte' }],
 ];
 const NOMBRE_CORTO={ multiplos:'Múltiplos y divisores', enteros:'Enteros y recta numérica', plano:'Plano y simetría', volumen:'Áreas y volumen', probabilidad:'Probabilidad y promedio', uruguay:'Problemas de Uruguay', vocabulario:'Sinónimos y antónimos', puntuacion:'Signos y mayúsculas', misPreguntas:'Mis preguntas', rubrica:'Rúbrica o lista de cotejo', planilla:'Planilla de tareas', juegos:'Memoria, dominó y más', hojaEscuela:'Hoja con encabezado', autoeval:'Autoevaluación', notas:'Notas para familias', lecturaIni:'Leer con dibujos', experimento:'Experimentos', animales:'Clasificar animales', mapasUY:'Mapas físicos', porcentajes:'Porcentajes', logica:'Cuadrados mágicos', nombrarDib:'Escribí lo que ves' };

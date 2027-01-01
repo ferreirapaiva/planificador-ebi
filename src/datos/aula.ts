@@ -1,6 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db, nuevoId, nivelesActuales, NIVELES_POR_DEFECTO, type Alumno, type Asistencia, type EntradaDiario, type EstadoAsistencia, type Grupo, type Instrumento, type Planificacion, type RegistroEvaluacion } from './db';
-import { buscarCriterio } from './consultas';
+import { textoDeFila } from './consultas';
 import { normalizar } from './programas';
 import { hoyIso, sumarDias } from './planSemanal';
 import { motivoSinClase } from './calendario';
@@ -116,7 +116,7 @@ export function useRegistros(grupoKey: string) {
   return useLiveQuery(() => db.evaluaciones.where('grupoKey').equals(grupoKey).toArray(), [grupoKey]) ?? [];
 }
 
-export const logroPorDefecto = (niveles: string[]) => (niveles.length >= 3 ? niveles.length - 2 : Math.max(0, niveles.length - 1));
+export const logroPorDefecto = (niveles: string[]) => (niveles.includes('Logrado') ? niveles.indexOf('Logrado') : niveles.length >= 3 ? niveles.length - 2 : Math.max(0, niveles.length - 1));
 
 export function registroNuevo(grupoKey: string, p: Partial<RegistroEvaluacion> & { titulo: string; criterios: string[] }): RegistroEvaluacion {
   const niveles = p.niveles ?? NIVELES_POR_DEFECTO;
@@ -131,13 +131,14 @@ export function instrumentosDe(planificaciones: Planificacion[]) {
 }
 
 export function registroDesdeInstrumento(grupoKey: string, planificacion: Planificacion, instrumento: Instrumento): RegistroEvaluacion {
-  const criterios = instrumento.filas.map((f) => buscarCriterio(f.criterioId)?.criterio.texto ?? f.criterioId);
+  const criterios = instrumento.filas.map((f) => textoDeFila(f) || f.criterioId);
   // En la lista de cotejo "Sí" va primero; en el registro los niveles siempre suben de menor a mayor logro.
   const niveles = instrumento.tipo === 'lista_cotejo' ? ['No', 'Sí'] : instrumento.niveles.length ? instrumento.niveles : NIVELES_POR_DEFECTO;
   return registroNuevo(grupoKey, {
     titulo: instrumento.titulo || planificacion.titulo || 'Evaluación',
     criterios,
     niveles,
+    ...(instrumento.tipo === 'rubrica' && { descriptores: instrumento.filas.map((f) => f.descriptores) }),
     planificacionId: planificacion.id,
   });
 }
