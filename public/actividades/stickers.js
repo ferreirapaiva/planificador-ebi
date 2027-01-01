@@ -94,8 +94,10 @@ const OSC=k=>({'#FFB938':'#D98600','#57B894':'#2F8F6B','#F48A4E':'#DB6420','#35B
 /* ---------- Las hojas ---------- */
 const renglones=(t,max)=>String(t||'').split('\n').map(limpio).filter(Boolean).map(q=>q.slice(0,max)).slice(0,48);
 /* Dos con el mismo nombre: se agrega la inicial del apellido */
-function nombresDe(sel){const q=OPT.apoyoAlumno?[OPT.apoyoAlumno]:(OPT.para||[]),l=(q.length?q:String(sel.nombres||'').split('\n')).map(alDerecho).map(n=>n.slice(0,50)).filter(Boolean).slice(0,60),cor=l.map(n=>primero(n).slice(0,20));
+function nombresDe(sel){const q=OPT.apoyoAlumno?[OPT.apoyoAlumno]:(OPT.para||[]);return soloNombres(q.length?q:String(sel.nombres||'').split('\n'))}
+function soloNombres(lista){const l=lista.map(alDerecho).map(n=>n.slice(0,50)).filter(Boolean).slice(0,60),cor=l.map(n=>primero(n).slice(0,20));
  return cor.map((n,i)=>{const ap=l[i].slice(primero(l[i]).length).trim();return cor.filter(o=>o.toLowerCase()===n.toLowerCase()).length>1&&ap?n+' '+ap[0]:n})}
+D.soloNombres=soloNombres;
 const TINTA=uni('tinta','¿Cómo los querés?',[['color','Ya coloreados'],['pintar','Para pintar']]);
 const cuales=(options,label='¿Qué dibujos?')=>({ id:'cuales', label, type:'multi', libre:true, options:options.map(([v,t])=>({v,t})), def:[], help:'Si no marcás ninguno, salen todos. Si marcás uno solo, se llena la hoja con ese.' });
 const propias=(ej,help)=>({ id:'frases', label:'Tus frases', type:'texto', rows:3, def:'', placeholder:ej, help });
