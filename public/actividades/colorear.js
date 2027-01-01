@@ -1,4 +1,4 @@
-/* «Colorear»: hojas para pintar, dentro de «Mi aula».
+/* «Colorear»: hojas para pintar, dentro de «Juegos y repaso».
    Todo se dibuja con figuras cerradas (sin imágenes), así cada parte se puede pintar.
    Usa el mecanismo de apoyos.js. Cada hoja guarda un número (d.s) del que salen sus variaciones:
    por eso la vista previa, el PDF y la hoja de respuestas muestran siempre el mismo dibujo. */
@@ -297,7 +297,7 @@ hoja('colTramas',{ name:'Animales con dibujitos', desc:'Una tortuga, un pez o un
 hoja('colSecreto',{ name:'Mosaico secreto', desc:'Se pinta según los números y aparece una figura escondida. Trae la hoja de respuestas.', consigna:'Pintá según la clave y descubrí qué figura aparece.', conRespuesta:true,
   groups:[uni('regla','Se pinta según',[['pares','Pares e impares'],['cien','Mayores y menores que 50'],['diez','Sumas que dan 10'],['tabla','Una tabla de multiplicar']]),{ ...uni('tabla','Tabla del',[2,3,4,5,6,7,8,9].map(n=>[n,String(n)]),3), showIf:s=>s.regla==='tabla' },uni('fig','Figura escondida',conAzar(Object.entries(FIG).map(([k,v])=>[k,v[0].replace(/^una? /,'').replace(/^./,c=>c.toUpperCase())])))],
   gen:sel=>({ fig:azar(sel.fig,Object.keys(FIG)), regla:REGLAS[sel.regla]?sel.regla:'pares', tabla:+sel.tabla||3 }), dib:secreto });
-hoja('colMitad',{ name:'La otra mitad', desc:'Completar en la cuadrícula la mitad que falta, como en un espejo, y pintar. Trae la hoja de respuestas.', consigna:'Completá la mitad que falta, igual que en un espejo, y pintá.', conRespuesta:true,
+hoja('colMitad',{ name:'La otra mitad para pintar', desc:'Completar en la cuadrícula la mitad que falta, como en un espejo, y pintar. Trae la hoja de respuestas.', consigna:'Completá la mitad que falta, igual que en un espejo, y pintá.', conRespuesta:true,
   groups:[uni('fig','Dibujo',[['robot','Robot'],['cohete','Cohete'],['castillo','Castillo'],['mariposa','Mariposa'],['gato','Gato'],['azar','Sorpresa: cambia cada vez']]),uni('lado','Mitad que ya está dibujada',[['izq','La izquierda'],['der','La derecha']])], gen:sel=>({ fig:azar(sel.fig,Object.keys(MITAD)), lado:sel.lado }), dib:mitad });
 hoja('colDado',{ name:'Tirá el dado y pintá', desc:'Un juego de a dos: el dado dice qué parte del monstruo se pinta. Cada hoja trae un monstruo distinto.', consigna:'De a dos: tirá el dado, elegí un color y pintá esa parte del monstruo.',
   gen:()=>({ cab:uno(['cuernos','orejas','antenas']), estr:uno([0,1]), piel:uno([0,1,2]), panza:uno(['ondas','puntos','estrellas','corazones','rayas']), ojos:uno([1,2,3]), dientes:uno([0,1]) }), dib(d,x,y,w,h){ const cx=x+110,cy=y+92,cab=d.cab,NC={cuernos:'Cuernos',orejas:'Orejas',antenas:'Antenas'}[cab];
@@ -363,7 +363,7 @@ hoja('colCamiseta',{ name:'Diseñá tu camiseta', desc:'Una camiseta para invent
  P([[cx+13,t+34],[cx+37,t+34],[cx+37,t+50],[cx+25,t+62],[cx+13,t+50]],'#fff',1);C(cx,t+96,23,'#fff',1);if(PINT){P(estre(cx+25,t+46,8),'#FFD54F');Tx('10',cx,t+104,62,{f:'baloo'})}else{Tx('escudo',cx+25,t+46,9,{b:false,c:'#777'});Tx('número',cx,t+97.5,11,{b:false,c:'#777'})}
  const b=y+h-50;I('pelota',x+w-42,b-2,40);['Mi equipo se llama','Nuestros colores son','Nuestro grito es'].forEach((s,i)=>{Tx(s+':',x,b+6+i*16,12,{a:'left'});L([[x+47,b+7+i*16],[x+w-48,b+7+i*16]],.35)})} });
 
-/* Orden en «Mi aula → Colorear», con las dos que ya existían */
+/* Orden en «Juegos y repaso → Colorear», con las dos que ya existían */
 const pon=(id,...l)=>{ const i=HOJAS.indexOf(id); HOJAS.splice(i,0,...l); };
 pon('colTramas','emMandala'); pon('colSecreto','pintarNum');
 APOYOS.COLOREAR=HOJAS;
