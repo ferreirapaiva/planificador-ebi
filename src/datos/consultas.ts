@@ -104,6 +104,9 @@ export function competenciasMovilizadas(criterioIds: string[]) {
 }
 
 /** Descriptores iniciales de una rúbrica de 4 niveles a partir del criterio (el docente los edita). */
+/** El texto de una fila de rúbrica: el criterio del programa o el indicador del banco. */
+export const textoDeFila = (f: { criterioId: string; texto?: string }) => f.texto ?? buscarCriterio(f.criterioId)?.criterio.texto ?? '';
+
 export function descriptoresSugeridos(texto: string, niveles: number): string[] {
   const base = texto.replace(/\.$/, '');
   const minuscula = base.charAt(0).toLowerCase() + base.slice(1);

@@ -8,7 +8,8 @@ const guardado = new Map<string, string>();
 Object.assign(globalThis, { localStorage: { getItem: (k: string) => guardado.get(k) ?? null, setItem: (k: string, v: string) => void guardado.set(k, v), removeItem: (k: string) => void guardado.delete(k) } });
 
 const { chequeosDe } = await import('../src/datos/avance');
-const { anotarComoSalio, comoSalio, diaAnterior, diaSiguiente, registroNuevo, resumenDeRegistro } = await import('../src/datos/aula');
+const { anotarComoSalio, comoSalio, diaAnterior, diaSiguiente, logroPorDefecto, registroDesdeInstrumento, registroNuevo, resumenDeRegistro } = await import('../src/datos/aula');
+const { descriptoresDe, INDICADORES, NIVELES_INDICADORES, rubricaDelBanco, tramoDe } = await import('../src/datos/indicadores');
 const { calendarioPorDefecto, motivoSinClase } = await import('../src/datos/calendario');
 const { nivelesActuales, planificacionVacia } = await import('../src/datos/db');
 const { mismoGrupo } = await import('../src/datos/grupos');
@@ -211,5 +212,17 @@ await prueba('una clase traída ocupa el horario fijo de su espacio', () => {
   assert.equal(resto.length, 0);
   assert.deepEqual([b.inicio, b.fin, b.actividad, b.fijo], ['09:00', '10:00', 'Medios', 'm']);
   assert.equal(colocarClase({ ...dia, bloques: [b] }, plan, clase).length, 2);
+});
+await prueba('banco de indicadores: completo y con la misma copia en las hojas', () => {
+  const copia = readFileSync('public/actividades/indicadores-datos.js', 'utf8');
+  const datos = JSON.parse(readFileSync('src/datos/indicadores.json', 'utf8'));
+  assert.deepEqual(JSON.parse(copia.slice(copia.indexOf('{'), copia.lastIndexOf('}') + 1)), datos);
+  assert.equal(new Set(INDICADORES.map((i) => i.id)).size, INDICADORES.length);
+  for (const i of INDICADORES) assert.ok(i.nombre && i.tarea && descriptoresDe(i).length === NIVELES_INDICADORES.length && descriptoresDe(i).every(Boolean), i.id);
+  const r = rubricaDelBanco(INDICADORES.slice(0, 2)), reg = registroDesdeInstrumento('g', planificacionVacia(), r);
+  assert.deepEqual(reg.criterios, INDICADORES.slice(0, 2).map((i) => i.nombre));
+  assert.equal(reg.niveles[reg.logro], 'Logrado');
+  assert.deepEqual(reg.descriptores?.[0], descriptoresDe(INDICADORES[0]));
+  assert.deepEqual([logroPorDefecto(['Incipiente', 'En proceso', 'Logrado', 'Destacado']), logroPorDefecto(['No', 'Sí']), tramoDe([5, 6]), tramoDe([4, 5])], [2, 1, '5y6', '1a4']);
 });
 console.log(`✓ ${n} pruebas de los datos`);

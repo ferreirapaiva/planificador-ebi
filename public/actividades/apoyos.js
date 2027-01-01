@@ -670,11 +670,12 @@ window.APOYOS={
   pintarPaneles,
   /* se llama una vez, antes de dibujar la pantalla */
   registrar(){
-    const emo=this.EMOCIONES.flatMap(([tema,l])=>l.split(' ').map(id=>({ id, name:AP[id].name, tema, ready:true }))), enEmo=new Set([...emo.map(i=>i.id),...this.COLOREAR,...this.CARATULAS,...this.STICKERS,'indiceArte',...this.RECORTABLES,...this.ESCAPE.map(e=>e[1])]);
+    const emo=this.EMOCIONES.flatMap(([tema,l])=>l.split(' ').map(id=>({ id, name:AP[id].name, tema, ready:true }))), enEmo=new Set([...emo.map(i=>i.id),...this.COLOREAR,...this.CARATULAS,...this.STICKERS,'indiceArte','rubricaBanco',...this.RECORTABLES,...this.ESCAPE.map(e=>e[1])]);
     CATALOG.splice(3,0,{ id:'emociones', name:'Emociones', items:emo });   // después de Ciencias
     CATALOG.find(a=>a.id==='juegos').items.push(...this.RECORTABLES.map(id=>({ id, name:AP[id].name, tema:'Rompecabezas para recortar', ready:true })), ...this.COLOREAR.map(id=>({ id, name:AP[id]?AP[id].name:ACTIVITIES[id].title, tema:'Colorear', ready:true })));
     CATALOG.find(a=>a.id==='aula').items.unshift(...this.CARATULAS.map(id=>({ id, name:AP[id].name, tema:'Carátulas', ready:true })), ...this.STICKERS.map(id=>({ id, name:AP[id].name, tema:'Stickers', ready:true })));
     { const I=CATALOG.find(a=>a.id==='aula').items; I.splice(I.findIndex(i=>i.id==='etiquetasArte'),0,{ id:'indiceArte', name:AP.indiceArte.name, tema:'Obras de arte', ready:true }); }   // indice-arte.js
+    { const I=CATALOG.find(a=>a.items.some(i=>i.id==='rubrica')).items; I.splice(I.findIndex(i=>i.id==='rubrica'),0,{ id:'rubricaBanco', name:AP.rubricaBanco.name, tema:'Para corregir y valorar', ready:true }); }   // indicadores.js
     CATALOG.splice(CATALOG.findIndex(a=>a.id==='juegos')+1,0,{ id:'escape', name:'Salas de Escape', items:this.ESCAPE.map(([tema,id])=>({ id, name:AP[id].name, tema, ready:true })) });   // escape.js
     CATALOG.push({ id:'apoyos', name:'Apoyos', items:ORDEN.filter(id=>!enEmo.has(id)).sort((a,b)=>AP[a].tema-AP[b].tema).map(id=>({ id, name:AP[id].name, tema:TEMAS[AP[id].tema], ready:true })) });
     ORDEN.forEach(id=>{ const a=AP[id];

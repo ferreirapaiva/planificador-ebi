@@ -14,7 +14,7 @@ export const NIVELES_POR_DEFECTO = ['Incipiente', 'En proceso', 'Logrado', 'Dest
 /** Las palabras de antes: «En inicio» y «Incipiente» eran lo mismo con dos nombres. Lo ya guardado se muestra con la palabra de ahora. */
 export const nivelesActuales = (niveles: string[]) => (niveles.join() === 'En inicio,En proceso,Logrado,Destacado' ? NIVELES_POR_DEFECTO : niveles);
 
-export type FilaInstrumento = { criterioId: string; descriptores: string[] };
+export type FilaInstrumento = { criterioId: string; /** Solo los del banco de indicadores: no son un criterio del programa. */ texto?: string; descriptores: string[] };
 export type Instrumento = {
   id: string;
   tipo: 'rubrica' | 'lista_cotejo';
@@ -235,6 +235,8 @@ export type RegistroEvaluacion = {
   fecha: string;
   criterios: string[];
   niveles: string[];
+  /** Qué se observa en cada nivel de cada criterio, si viene de una rúbrica. */
+  descriptores?: string[][];
   /** Primer nivel (posición en `niveles`) que cuenta como logrado. */
   logro: number;
   /** alumnoId → posición del criterio → posición del nivel. */
