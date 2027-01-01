@@ -664,14 +664,16 @@ window.APOYOS={
   kit:{ def, img, txt, caja, linea, corte, consigna, tarjeta, uni, tomar, mez, uno, poco },
   EMOCIONES:[],
   COLOREAR:[],
+  CARATULAS:[],   // caratulas.js: van en «Mi aula»
   RECORTABLES:[],   // recortables.js: van en «Juegos y repaso»
   TRABAJAR,
   pintarPaneles,
   /* se llama una vez, antes de dibujar la pantalla */
   registrar(){
-    const emo=this.EMOCIONES.flatMap(([tema,l])=>l.split(' ').map(id=>({ id, name:AP[id].name, tema, ready:true }))), enEmo=new Set([...emo.map(i=>i.id),...this.COLOREAR,...this.RECORTABLES,...this.ESCAPE.map(e=>e[1])]);
+    const emo=this.EMOCIONES.flatMap(([tema,l])=>l.split(' ').map(id=>({ id, name:AP[id].name, tema, ready:true }))), enEmo=new Set([...emo.map(i=>i.id),...this.COLOREAR,...this.CARATULAS,...this.RECORTABLES,...this.ESCAPE.map(e=>e[1])]);
     CATALOG.splice(3,0,{ id:'emociones', name:'Emociones', items:emo });   // después de Ciencias
     CATALOG.find(a=>a.id==='juegos').items.push(...this.RECORTABLES.map(id=>({ id, name:AP[id].name, tema:'Rompecabezas para recortar', ready:true })), ...this.COLOREAR.map(id=>({ id, name:AP[id]?AP[id].name:ACTIVITIES[id].title, tema:'Colorear', ready:true })));
+    CATALOG.find(a=>a.id==='aula').items.unshift(...this.CARATULAS.map(id=>({ id, name:AP[id].name, tema:'Carátulas', ready:true })));
     CATALOG.splice(CATALOG.findIndex(a=>a.id==='juegos')+1,0,{ id:'escape', name:'Salas de Escape', items:this.ESCAPE.map(([tema,id])=>({ id, name:AP[id].name, tema, ready:true })) });   // escape.js
     CATALOG.push({ id:'apoyos', name:'Apoyos', items:ORDEN.filter(id=>!enEmo.has(id)).sort((a,b)=>AP[a].tema-AP[b].tema).map(id=>({ id, name:AP[id].name, tema:TEMAS[AP[id].tema], ready:true })) });
     ORDEN.forEach(id=>{ const a=AP[id];
@@ -679,7 +681,7 @@ window.APOYOS={
       ACTIVITIES[id]={ title:a.name, consigna:a.consigna||'', single:true, cols:1, count:a.cantidad||{ label:'Cantidad de hojas', options:[1,2,3,4,5], def:1 }, groups:G, nota:a.nota||'' };
       DESC[id]=a.desc;
       GEN[id]=(sel,count)=>{ const items=(a.hojas ? a.hojas(sel,count) : Array.from({length:count},()=>a.gen(sel))).map(d=>({ type:'ap', full:true, k:id, sinPic:sel.pictos==='no', d }));
-        const r={ kind:'blocks', ap:true, cols:1, items }; if (a.limpia) r.limpia=true; if (typeof a.noKey==='function' ? a.noKey(sel) : a.noKey){ r.sinRespuestas=true; r.keyItems=SIN_RESP; } else if (a.conSolucion) r.keyItems=items.filter(i=>a.conSolucion(i.d)); return r; };
+        const r={ kind:'blocks', ap:true, cols:1, items }; if (a.limpia) r.limpia=true; if (a.portada) r.portada=r.sinTitulo=true; if (typeof a.noKey==='function' ? a.noKey(sel) : a.noKey){ r.sinRespuestas=true; r.keyItems=SIN_RESP; } else if (a.conSolucion) r.keyItems=items.filter(i=>a.conSolucion(i.d)); return r; };
     });
     BLOCKS.ap={ full:true, h:()=>areaAvail(false),
       draw(els,it,idx,x,y,w,isKey){ sinPic=it.sinPic; const h=contentEnd()-y-(OPT.ap && OPT.ap.grueso ? 3 : 2), q=AP[it.k].minimo, m=typeof q==='function' ? q(it.d) : q, f=m ? Math.min(1,w/m[0],h/m[1]) : 1;

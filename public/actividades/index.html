@@ -19,6 +19,7 @@
 <script src="escape.js"></script>
 <script src="escape-historias.js"></script>
 <script src="colorear.js"></script>
+<script src="caratulas.js"></script>
 <script src="letra-titulo.js"></script>
 <script src="diseno.js"></script>
 <script src="lectura.js"></script>
@@ -1828,7 +1829,7 @@ function selectActivity(id){
   renderItems(); renderOptions(); renderSheetFields(); regenerate();
   $('actNombre').textContent=nombreActividad(id); $('actDesc').textContent=DESC[id]||'';
   const nota=ACTIVITIES[id].nota||''; $('actNota').hidden=!nota; $('actNota').open=true; $('actNota').querySelector('p').textContent=nota;
-  $('regenTxt').textContent = ['sopaN','sopaL','crucigrama','unir','completar','vf','ordenar'].includes(id) ? 'Mezclar de nuevo' : APOYOS.COLOREAR.includes(id) ? 'Cambiar el dibujo' : 'Cambiar los ejercicios';
+  $('regenTxt').textContent = ['sopaN','sopaL','crucigrama','unir','completar','vf','ordenar'].includes(id) ? 'Mezclar de nuevo' : APOYOS.COLOREAR.includes(id) || APOYOS.CARATULAS.includes(id) ? 'Cambiar el dibujo' : 'Cambiar los ejercicios';
   if (typeof syncNivelUI==='function') syncNivelUI();
   syncAlumnosUI();
 }
@@ -4499,8 +4500,9 @@ function sheetPages(snap, isKey){
 const mediaHoja=snap=> snap.data && snap.data.ap ? renderSheet(snap,false).map(els=>els.map(e=>scaleEl(e,PAGE_H/2/PAGE_W))) : renderSheet(snap,false,PAGE_H/2,PAGE_W);
 function sheetPagesOne(snap, isKey){
   if (OPT.media && !isKey){
-    return mediaHoja(snap).map(els=>{
-      const half=PAGE_H/2, shifted=els.map(e=>{ const o={...e};
+    const hojas=mediaHoja(snap), par=snap.data && snap.data.portada && hojas.length>1;   // carátulas: dos distintas por hoja
+    return hojas.filter((_,i)=>!par || i%2===0).map((els,i)=>{
+      const half=PAGE_H/2, shifted=(par ? hojas[2*i+1]||[] : els).map(e=>{ const o={...e};
         if (o.t==='line'){ o.x1+=half; o.x2+=half; } else o.x+=half; return o; });
       return { w:PAGE_H, h:PAGE_W, els:[...els, ...shifted,
         {t:'line', x1:half, y1:3, x2:half, y2:PAGE_W-3, w:.3, c:'#9aa3b5', dash:true}] };
@@ -4530,6 +4532,7 @@ function toSVG(pg){
 }
 function describeData(act, d){
   if (act==='etiquetasArte'){ const n=d.items.flatMap(i=>i.nombres).length; return n+' etiquetas'; }
+  if (d.portada) return d.items.length+(d.items.length===1?' carátula':' carátulas');
   if (d.ap) return d.items.length===1 ? 'Material listo' : d.items.length+' materiales distintos';
   if (d.kind==='ops') return d.list.length+' ejercicios';
   if (d.kind==='sopa') return d.items.length+(act==='sopaL'?' palabras':' números')+' para buscar';
@@ -4573,7 +4576,7 @@ function buildPDF(snaps, week){
     if ($('withKey').checked) snaps.filter(sn=>!(sn.data && sn.data.sinRespuestas) && !sn.noKey).forEach(sn=> all.push(...sheetPages(sn,true)));
   }
   const orient=p=> p.w>p.h?'l':'p';
-  const doc=new jsPDF({unit:'mm', format:'a4', orientation:orient(all[0])}); DISENO.alPDF(doc);
+  const doc=new jsPDF({unit:'mm', format:'a4', orientation:orient(all[0]), compress:snaps.some(sn=>sn.data && sn.data.portada)}); DISENO.alPDF(doc);   // carátulas: son muchas líneas, se comprime
   all.forEach((pg,i)=>{
     if (i) doc.addPage('a4', orient(pg));
     pg.els.forEach(e=>{
@@ -6148,7 +6151,8 @@ function renderHist(){
 $('histClear').onclick=()=>{ historial=[]; saveHist(); renderHist(); renderSumar(); };
 // cada descarga queda en el historial
 /* Lo que se descarga o se imprime: una hoja, o una por alumno si se eligió un equipo */
-const esEquipo=()=>!OPT.apoyoAlumno && (OPT.para||[]).length>1 && state.activity!=='etiquetasArte';
+const sinAlumnos=()=>state.activity==='etiquetasArte' || APOYOS.CARATULAS.includes(state.activity);   // ya salen con los nombres
+const esEquipo=()=>!OPT.apoyoAlumno && (OPT.para||[]).length>1 && !sinAlumnos();
 $('download').onclick=()=>{ if (esEquipo()){ $('dlAlumnos').onclick(); return; } registrarHistorial(); doDownload([snapshot()], cur().title.trim()); };
 $('imprimir').onclick=()=>{
   const snaps=esEquipo()?porAlumno():[snapshot()]; registrarHistorial(esEquipo()?'una hoja por alumno':'');
@@ -6165,7 +6169,7 @@ $('imprimir').onclick=()=>{
 /* ---------- Hojas con los nombres de los alumnos, una por alumno ---------- */
 function syncAlumnosUI(){
   const para=OPT.apoyoAlumno?[]:(OPT.para||[]), n=para.length>1?para.length:LISTA.nombres.length;
-  $('alumnosRow').hidden=!n || para.length===1 || state.activity==='etiquetasArte';
+  $('alumnosRow').hidden=!n || para.length===1 || sinAlumnos();
   if (n) $('dlAlumnosTxt').textContent=`Una hoja por alumno (${n})`;
 }
 function porAlumno(){

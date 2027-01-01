@@ -57,6 +57,7 @@ function inicio(isKey){
   return medidas(isKey).inicio;
 }
 function encabezado(els,isKey,pageNo,total){
+  if (SH.data && SH.data.portada) return;   // carátulas: la hoja entera es el dibujo
   const P=SH, d=P.data||{}, sinT=!!d.sinTitulo && !isKey, z=medidas(isKey), bn=BN(), [m,,a]=pal();
   const titulo=(isKey?'Respuestas · ':'')+(P.title.trim()||'Actividades');
   if (!sinT){
