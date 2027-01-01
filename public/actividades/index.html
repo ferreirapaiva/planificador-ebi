@@ -4491,11 +4491,11 @@ function sheetPages(snap, isKey){
     return snap.variants.flatMap((v,i)=> sheetPagesOne({ ...snap, data:v, variants:null, version:(snap.versionLabels ? snap.versionLabels[i] : LETRAS_V[i]) }, isKey));
   return sheetPagesOne(snap, isKey);
 }
+/* Una hoja del tamaño de media A4. Los materiales de «Apoyos» se arman en la hoja entera y se reducen: así nada queda apretado */
+const mediaHoja=snap=> snap.data && snap.data.ap ? renderSheet(snap,false).map(els=>els.map(e=>scaleEl(e,PAGE_H/2/PAGE_W))) : renderSheet(snap,false,PAGE_H/2,PAGE_W);
 function sheetPagesOne(snap, isKey){
   if (OPT.media && !isKey){
-    // los materiales de «Apoyos» se arman en la hoja entera y se reducen: así nada queda apretado
-    const medias=snap.data && snap.data.ap ? renderSheet(snap,false).map(els=>els.map(e=>scaleEl(e,PAGE_H/2/PAGE_W))) : renderSheet(snap,false,PAGE_H/2,PAGE_W);
-    return medias.map(els=>{
+    return mediaHoja(snap).map(els=>{
       const half=PAGE_H/2, shifted=els.map(e=>{ const o={...e};
         if (o.t==='line'){ o.x1+=half; o.x2+=half; } else o.x+=half; return o; });
       return { w:PAGE_H, h:PAGE_W, els:[...els, ...shifted,
@@ -4799,7 +4799,7 @@ const CORTA={ sumas:6, restas:6, mult:6, div:4, numeracion:6, problemas:2, menta
 /* Semana: con media hoja, dos días por A4 (lunes y martes, miércoles y jueves…) */
 function weekPages(snaps, isKey){
   if (isKey || !OPT.media) return snaps.flatMap(sn=> renderSheet(sn,isKey).map(els=>({w:PAGE_W,h:PAGE_H,els})));
-  const halves=snaps.flatMap(sn=> renderSheet(sn,false,PAGE_H/2,PAGE_W)), half=PAGE_H/2, out=[];
+  const halves=snaps.flatMap(mediaHoja), half=PAGE_H/2, out=[];
   for (let i=0;i<halves.length;i+=2){
     const left=halves[i], right=halves[i+1]||[];
     const shifted=right.map(e=>{ const o={...e}; if (o.t==='line'){ o.x1+=half; o.x2+=half; } else o.x+=half; return o; });
