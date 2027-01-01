@@ -15,6 +15,7 @@
 <script src="emociones-dib2.js"></script>
 <script src="emociones.js"></script>
 <script src="emociones-mas.js"></script>
+<script src="recortables.js"></script>
 <script src="colorear.js"></script>
 <script src="letra-titulo.js"></script>
 <script src="diseno.js"></script>
@@ -4364,7 +4365,8 @@ function bloqueAMedida(o,x,w,isKey,alto,g=1){
   return mejor;
 }
 function layoutBlocks(d, isKey){
-  if (d.ap && !(isKey && d.keyItems)) return d.items.map((it,p)=>{ const els=[]; header(els,isKey,p+1,d.items.length); BLOCKS[it.type].draw(els,it,p,M,headerTop(isKey),W-2*M,isKey); return els; });
+  const apoyo=isKey && d.keyItems ? d.keyItems : d.items;
+  if (d.ap && apoyo.every(it=>it.type==='ap')) return apoyo.map((it,p)=>{ const els=[]; header(els,isKey,p+1,apoyo.length); BLOCKS[it.type].draw(els,it,p,M,headerTop(isKey),W-2*M,isKey); return els; });
   const ITEMS=(isKey && d.keyItems) ? d.keyItems : d.items;
   const startY=headerTop(isKey), endY=contentEnd(), cols=W>=160?(d.cols||1):((d.cols||1)>1 && ITEMS.some(it=>(it.type==='fill'||it.type==='reloj') && !it.full) ? 2 : 1), cw=(W-2*M-(cols-1)*8)/cols, fullW=W-2*M;
   const rows=[]; let curRow=[];

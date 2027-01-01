@@ -621,15 +621,15 @@ const TRABAJAR=[
   ['atencion','Atención','apTachar apDistinto apContar apDiferencias apLaberinto apInstrucciones apMenos apColores apSombra apCompras sopaL'],
   ['memoria','Memoria','apMemoria apCompras apInstrucciones apSeries apJuegos apContrario'],
   ['autocontrol','Autocontrol','apMenos apContrario apColores apSituaciones apSiento apSociales apCalma emRespiro emPlan emGlobo emRincon emLimites emTamano'],
-  ['flexibilidad','Flexibilidad','apRegla apSeries apSituaciones apContrario apSociales'],
+  ['flexibilidad','Flexibilidad','apRegla apSeries apSituaciones apContrario apSociales reEncajar'],
   ['planificar','Planificar y organizar','apPasos apTamano apMochila apSemana apNecesito apLaberinto apAgenda apPrimero apRutina ordenarOr recorrido'],
-  ['razonar','Razonamiento','apSeries apClasificar apFalta apSudoku apAdivinanzas apSituaciones apTamano apRegla recorrido adivNum'],
+  ['razonar','Razonamiento','apSeries apClasificar apFalta apSudoku apAdivinanzas apSituaciones apTamano apRegla recorrido adivNum reTangram reEncajar'],
   ['lenguaje','Lenguaje','apAcciones apContrarios apFrases apEspacio apAdivinanzas apInstrucciones fonologica silabasPal letras nombrarDib lecturaIni comprension ordenarOr unir completar'],
-  ['motricidad','Motricidad','apCaminos apCopiar apPuntos apLaberinto apClasificar apSemana caligrafia pintarNum apMesa'],
-  ['percepcion','Percepción visual','apSombra apDiferencias apDistinto apTachar apCopiar apEspacio apPuntos'],
+  ['motricidad','Motricidad','apCaminos apCopiar apPuntos apLaberinto apClasificar apSemana caligrafia pintarNum apMesa reFormas reTiras reMitad'],
+  ['percepcion','Percepción visual','apSombra apDiferencias apDistinto apTachar apCopiar apEspacio apPuntos reFormas reTangram reMosaico reEncajar reMitad'],
   ['rutinas','Rutinas y comunicación','apAgenda apPrimero apRutina apPasos apNecesito apPedir apSociales'],
   ['lectura','Lectura y escritura','fonologica laQueNoVa silabasPal letras caligrafia cursiva nombrarDib palParecidas lecturaIni comprension ordenarOr loMismo sopaL completar unir apMoviles apMesa apFrases apAcciones'],
-  ['matematica','Matemática','cuentaDib conteoDib sumas restas numCien hora dinero kiosco pintarNum apContar apTamano apSeries apMate'],
+  ['matematica','Matemática','cuentaDib conteoDib sumas restas numCien hora dinero kiosco pintarNum apContar apTamano apSeries apMate reTiras'],
   ['recortar','Para recortar y plastificar',null],
 ];
 const AJUSTES=[['pocos','Menos ejercicios'],['grande','Letra grande'],['mayus','Mayúscula de imprenta'],['separada','Letras más separadas'],['bn','Alto contraste (texto y líneas en negro)'],['grueso','Líneas gruesas'],['pictos','Pictogramas en la consigna'],['recuadros','Cada ejercicio en un recuadro'],['casilla','Casilla para marcar lo hecho'],['ejemplo','Primer ejercicio resuelto como ejemplo'],['facil','Nivel fácil']];
@@ -664,20 +664,22 @@ window.APOYOS={
   kit:{ def, img, txt, caja, linea, corte, consigna, tarjeta, uni, tomar, mez, uno, poco },
   EMOCIONES:[],
   COLOREAR:[],
+  RECORTABLES:[],   // recortables.js: van en «Juegos y repaso»
   TRABAJAR,
   pintarPaneles,
   /* se llama una vez, antes de dibujar la pantalla */
   registrar(){
-    const emo=this.EMOCIONES.flatMap(([tema,l])=>l.split(' ').map(id=>({ id, name:AP[id].name, tema, ready:true }))), enEmo=new Set([...emo.map(i=>i.id),...this.COLOREAR]);
+    const emo=this.EMOCIONES.flatMap(([tema,l])=>l.split(' ').map(id=>({ id, name:AP[id].name, tema, ready:true }))), enEmo=new Set([...emo.map(i=>i.id),...this.COLOREAR,...this.RECORTABLES]);
     CATALOG.splice(3,0,{ id:'emociones', name:'Emociones', items:emo });   // después de Ciencias
     CATALOG.find(a=>a.id==='aula').items.push(...this.COLOREAR.map(id=>({ id, name:AP[id]?AP[id].name:ACTIVITIES[id].title, tema:'Colorear', ready:true })));
+    CATALOG.find(a=>a.id==='juegos').items.push(...this.RECORTABLES.map(id=>({ id, name:AP[id].name, tema:'Rompecabezas para recortar', ready:true })));
     CATALOG.push({ id:'apoyos', name:'Apoyos', items:ORDEN.filter(id=>!enEmo.has(id)).sort((a,b)=>AP[a].tema-AP[b].tema).map(id=>({ id, name:AP[id].name, tema:TEMAS[AP[id].tema], ready:true })) });
     ORDEN.forEach(id=>{ const a=AP[id];
       const G=a.groups.map(g=>({ ...g })); if (!a.sinConsigna && !SIN_CONSIGNA.includes(id)) G.push({ id:'pictos', label:'Pictogramas en la consigna', type:'single', options:[{v:'si',t:'Mostrar'},{v:'no',t:'Ocultar'}], def:'si' });
       ACTIVITIES[id]={ title:a.name, consigna:a.consigna||'', single:true, cols:1, count:{ label:'Cantidad de hojas', options:[1,2,3,4,5], def:1 }, groups:G, nota:a.nota||'' };
       DESC[id]=a.desc;
       GEN[id]=(sel,count)=>{ const items=(a.hojas ? a.hojas(sel,count) : Array.from({length:count},()=>a.gen(sel))).map(d=>({ type:'ap', full:true, k:id, sinPic:sel.pictos==='no', d }));
-        const r={ kind:'blocks', ap:true, cols:1, items }; if (a.limpia) r.limpia=true; if (a.noKey){ r.sinRespuestas=true; r.keyItems=SIN_RESP; } return r; };
+        const r={ kind:'blocks', ap:true, cols:1, items }; if (a.limpia) r.limpia=true; if (typeof a.noKey==='function' ? a.noKey(sel) : a.noKey){ r.sinRespuestas=true; r.keyItems=SIN_RESP; } else if (a.conSolucion) r.keyItems=items.filter(i=>a.conSolucion(i.d)); return r; };
     });
     BLOCKS.ap={ full:true, h:()=>areaAvail(false),
       draw(els,it,idx,x,y,w,isKey){ sinPic=it.sinPic; const h=contentEnd()-y-(OPT.ap && OPT.ap.grueso ? 3 : 2), q=AP[it.k].minimo, m=typeof q==='function' ? q(it.d) : q, f=m ? Math.min(1,w/m[0],h/m[1]) : 1;
