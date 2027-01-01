@@ -22,6 +22,7 @@
 <script src="caratulas.js"></script>
 <script src="stickers.js"></script>
 <script src="indice-arte.js"></script>
+<script src="calendario.js"></script>
 <script src="indicadores-datos.js"></script>
 <script src="indicadores.js"></script>
 <script src="tickets.js"></script>
@@ -356,6 +357,9 @@
   .comp-note.err{color:var(--err); font-weight:700} .comp-note.ok{color:var(--ok); font-weight:700}
   .bank-btns .btn{padding:10px 14px}
   .obras>.field{display:block; margin-top:10px} .obras input[type=date]{display:block; width:100%; margin-top:6px; padding:10px 12px; border:2px solid var(--line); border-radius:11px; background:#fff; color:inherit; font:inherit; font-weight:400}
+  .cal-lista{list-style:none; margin:10px 0 0; padding:0} .cal-lista li{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px 12px; padding:8px 0; border-bottom:1px solid var(--line)} .cal-n{flex:1 1 150px; min-width:0; overflow-wrap:anywhere}
+  .cal-dm{display:inline-flex; gap:6px} .cal-dm select{min-height:44px; padding:8px 10px; border:2px solid var(--line); border-radius:11px; background:#fff; color:inherit; font:inherit} .obras>.cal-dm{display:flex; margin:10px 0}
+  .obras>.mini{margin-top:10px}
   .obras .grande{width:100%; margin-top:12px; padding:12px; font-size:1rem}
   .obras-lista{list-style:none; margin:10px 0 0; padding:0; display:flex; flex-direction:column; gap:10px} .obras-lista>li{border:1.5px solid var(--line); border-radius:14px; padding:12px}
   .obra-t b{display:block; overflow-wrap:anywhere} .obra-t small{color:var(--muted)} .obra-ed{margin-top:10px; padding-top:4px; border-top:1.5px dashed var(--line)} .obra-ed .opts{margin-top:8px}
@@ -4449,6 +4453,11 @@ function sheetPages(snap, isKey){
 /* Una hoja del tamaño de media A4. Los materiales de «Apoyos» se arman en la hoja entera y se reducen: así nada queda apretado */
 const mediaHoja=snap=> snap.data && snap.data.ap ? renderSheet(snap,false).map(els=>els.map(e=>scaleEl(e,PAGE_H/2/PAGE_W))) : renderSheet(snap,false,PAGE_H/2,PAGE_W);
 function sheetPagesOne(snap, isKey){
+  if (snap.data && snap.data.apaisada){   // calendario.js: A4 acostada; en media hoja van dos, una arriba de la otra
+    const P=renderSheet(snap,isKey,PAGE_H,PAGE_W); if (!OPT.media || isKey) return P.map(els=>({ w:PAGE_H, h:PAGE_W, els }));
+    const med=PAGE_H/2, ch=P.map(els=>els.map(e=>scaleEl(e,med/PAGE_W))), baja=els=>els.map(e=>{ const o={...e}; if (o.t==='line'){ o.y1+=med; o.y2+=med; } else o.y+=med; return o; });
+    return ch.filter((_,i)=>i%2===0).map((els,i)=>({ w:PAGE_W, h:PAGE_H, els:[...els, ...baja(ch.length>1 ? ch[2*i+1]||[] : els), {t:'line', x1:3, y1:med, x2:PAGE_W-3, y2:med, w:.3, c:'#9aa3b5', dash:true}] }));
+  }
   if (OPT.media && !isKey){
     const hojas=mediaHoja(snap), par=snap.data && snap.data.portada && hojas.length>1;   // carátulas: dos distintas por hoja
     return hojas.filter((_,i)=>!par || i%2===0).map((els,i)=>{
@@ -4486,6 +4495,7 @@ function describeData(act, d){
   if (d.portada && d.items[0].d.sti) return 'Stickers para recortar';
   if (act===INDICE_ARTE.ID){ const n=INDICE_ARTE.obras().length; return n===1?'1 obra anotada':n+' obras anotadas'; }
   if (act===BANCO_INDICADORES.ID) return d.items.length===1 ? '1 hoja' : d.items.length+' hojas';
+  if (d.apaisada) return d.items.length===1 ? '1 mes' : d.items.length+' meses';
   if (d.portada) return d.items.length+(d.items.length===1?' carátula':' carátulas');
   if (d.ap) return d.items.length===1 ? 'Material listo' : d.items.length+' materiales distintos';
   if (d.kind==='ops') return d.list.length+' ejercicios';
@@ -4656,7 +4666,7 @@ function regenerate(){
     state.versionLabels=null;
   }
   state.data = state.variants[0];
-  $('regen').hidden = state.activity==='etiquetasArte' || state.activity===BANCO_INDICADORES.ID || state.activity===INDICE_ARTE.ID || (state.activity==='comprension' && P.sel.fuente==='propio');
+  $('regen').hidden = state.activity==='etiquetasArte' || state.activity===BANCO_INDICADORES.ID || state.activity===INDICE_ARTE.ID || state.activity===CALENDARIO_MES.ID || (state.activity==='comprension' && P.sel.fuente==='propio');
   fitOver=false; renderPreview(); save();
   if (state.data.warn) flash(state.data.warn,'err');
   else if (fitOver) flash('Son muchas secciones: no entran en una hoja ni achicando. Se imprime en más hojas; probá con menos secciones o ejercicios.','err');
@@ -6105,7 +6115,7 @@ function renderHist(){
 $('histClear').onclick=()=>{ historial=[]; saveHist(); renderHist(); renderSumar(); };
 // cada descarga queda en el historial
 /* Lo que se descarga o se imprime: una hoja, o una por alumno si se eligió un equipo */
-const sinAlumnos=()=>state.activity==='etiquetasArte' || state.activity===BANCO_INDICADORES.ID || state.activity===INDICE_ARTE.ID || APOYOS.CARATULAS.includes(state.activity) || APOYOS.STICKERS.includes(state.activity) || state.activity==='tickets';   // ya salen con los nombres
+const sinAlumnos=()=>state.activity==='etiquetasArte' || state.activity===BANCO_INDICADORES.ID || state.activity===INDICE_ARTE.ID || state.activity===CALENDARIO_MES.ID || APOYOS.CARATULAS.includes(state.activity) || APOYOS.STICKERS.includes(state.activity) || state.activity==='tickets';   // ya salen con los nombres
 const esEquipo=()=>!OPT.apoyoAlumno && (OPT.para||[]).length>1 && !sinAlumnos();
 $('download').onclick=()=>{ if (esEquipo()){ $('dlAlumnos').onclick(); return; } registrarHistorial(); doDownload([snapshot()], cur().title.trim()); };
 $('imprimir').onclick=()=>{
@@ -7826,7 +7836,7 @@ BLOCKS.etiquetas={ full:true, h:()=>areaAvail(false),
       if (it.fecha) txt('Fecha: '+it.fecha,px+cw-4,by,9,{a:'right',max:cw*.5}); else { txt('Fecha:',px+cw*.52,by,9,{a:'left'}); raya(px+cw*.52+12,px+cw-4,by+.8); }
     });
   } };
-APOYOS.registrar(); INDICE_ARTE.leer();   // el menú «Apoyos» va al final, con sus propias hojas
+APOYOS.registrar(); INDICE_ARTE.leer(); CALENDARIO_MES.leer();   // el menú «Apoyos» va al final, con sus propias hojas
 
 /* En qué grados tiene sentido cada actividad (las demás se ocultan al elegir un grado). */
 const RANGO={ mult:[2,6], div:[2,6], tablas:[2,6], medidas:[2,6], logica:[2,6], ortografia:[2,6], acentos:[3,6], verbos:[3,6],
