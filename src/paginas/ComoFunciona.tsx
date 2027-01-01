@@ -135,6 +135,7 @@ const SECCIONES: Seccion[] = [
       'Todas las hojas se pueden imprimir a color o en blanco y negro. En blanco y negro no llevan fondos y los dibujos salen en contorno, para pintar: se elige arriba de la hoja, debajo del botón de descargar.',
       'En «Esquemas para rotular», si marcás uno solo y pedís 2, sale dos veces en la misma hoja, para cortarla o practicar de nuevo.',
       'En «Evaluar» están la evaluación diagnóstica de cada grado, las evaluaciones con rúbrica, los tickets de salida (en cuatro formatos, con temas de todos los espacios y el nombre de cada alumno) y tu banco de preguntas. En «Mi aula», las carátulas, los stickers, planillas, notas para las familias, diplomas y carteles.',
+      'En la evaluación diagnóstica marcás o sacás los ejercicios sugeridos para el grado y agregás los que quieras de las demás hojas. En vocales, sílabas y rimas podés elegir que salga solo el dibujo, sin la palabra escrita.',
       'Con la lista de alumnos de tu grupo, las hojas salen con los nombres, y podés imprimir una hoja por alumno.',
       'En «Emociones» hay medallas y pulseras de logros (con el nombre de cada alumno, si querés), hojas para reconocer lo que se siente, calmarse, animarse de a poco, poner límites, cuidar la amistad y acompañar cambios o despedidas, y materiales para todo el grupo: un cartel de llegada, tarjetas para la ronda, carteles para el rincón de la calma y juegos.',
       'Algunas hojas, sobre todo las de «Emociones», traen un recuadro que dice «Para tener en cuenta antes de usarla». Es para vos y no se imprime.',
