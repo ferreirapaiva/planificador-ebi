@@ -8,7 +8,7 @@ const guardado = new Map<string, string>();
 Object.assign(globalThis, { localStorage: { getItem: (k: string) => guardado.get(k) ?? null, setItem: (k: string, v: string) => void guardado.set(k, v), removeItem: (k: string) => void guardado.delete(k) } });
 
 const { chequeosDe } = await import('../src/datos/avance');
-const { anotarComoSalio, comoSalio, diaAnterior, diaSiguiente, logroPorDefecto, registroDesdeInstrumento, registroNuevo, resumenDeRegistro } = await import('../src/datos/aula');
+const { anotarComoSalio, comoSalio, cuantosPorNivel, diaAnterior, diaSiguiente, logroPorDefecto, registroDesdeInstrumento, registroNuevo, resumenDeRegistro } = await import('../src/datos/aula');
 const { descriptoresDe, INDICADORES, NIVELES_INDICADORES, rubricaDelBanco, tramoDe } = await import('../src/datos/indicadores');
 const { calendarioPorDefecto, motivoSinClase } = await import('../src/datos/calendario');
 const { nivelesActuales, planificacionVacia } = await import('../src/datos/db');
@@ -223,6 +223,8 @@ await prueba('banco de indicadores: completo y con la misma copia en las hojas',
   assert.deepEqual(reg.criterios, INDICADORES.slice(0, 2).map((i) => i.nombre));
   assert.equal(reg.niveles[reg.logro], 'Logrado');
   assert.deepEqual(reg.descriptores?.[0], descriptoresDe(INDICADORES[0]));
+  const con = { ...reg, resultados: { a: { 0: 3 }, b: { 0: 1 }, borrado: { 0: 1 } } };
+  assert.deepEqual(cuantosPorNivel(con, [{ id: 'a', nombre: 'A' }, { id: 'b', nombre: 'B' }, { id: 'c', nombre: 'C' }], 0), [0, 1, 0, 1, 1]);
   assert.deepEqual([logroPorDefecto(['Incipiente', 'En proceso', 'Logrado', 'Destacado']), logroPorDefecto(['No', 'Sí']), tramoDe([5, 6]), tramoDe([4, 5])], [2, 1, '5y6', '1a4']);
 });
 console.log(`✓ ${n} pruebas de los datos`);
