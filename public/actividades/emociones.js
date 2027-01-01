@@ -11,7 +11,9 @@ const reng=(els,x,y,w,n,al=9)=>{ for (let i=0;i<n;i++) linea(els,x,y+i*al,x+w,y+
 const renglones=t=>String(t||'').split('\n').map(s=>s.replace(/\s+/g,' ').trim()).filter(Boolean);
 const PASTEL=['#fff3b0','#cfe8ff','#ffd9d2','#dff3d8','#eadcf8','#ffe3c2','#ffd9e6','#d3f1f4'];
 const FUERTE=['#ffca28','#42a5f5','#ff7043','#66bb6a','#ab47bc','#ffa726','#ec407a','#26a69a'];
-const CARA=[['e_alegria','Alegría'],['e_tristeza','Tristeza'],['e_enojo','Enojo'],['e_miedo','Miedo'],['e_sorpresa','Sorpresa'],['e_calma','Calma'],['e_verguenza','Vergüenza'],['e_carino','Cariño'],['e_aburrido','Aburrimiento'],['e_orgullo','Orgullo']];
+const CARA=[['e_alegria','Alegría'],['e_tristeza','Tristeza'],['e_enojo','Enojo'],['e_miedo','Miedo'],['e_sorpresa','Sorpresa'],['e_calma','Calma'],['e_verguenza','Vergüenza'],['e_carino','Cariño'],['e_aburrido','Aburrimiento'],['e_orgullo','Orgullo'],['e_celos','Celos'],['e_cansancio','Cansancio'],['e_confusion','Confusión'],['e_soledad','Soledad']];
+const TONO=[0,1,2,4,5,3,6,6,7,0,3,4,7,1], tono=i=>col(PASTEL[TONO[i]]);   // un color suave para cada emoción
+APOYOS.emo={ def, Dw, col, parrafo, reng, renglones, PASTEL, CARA };
 
 /* ---------- Medallas y logros ---------- */
 const LOGROS=[['ayude','Ayudé a alguien','elefante'],['anime','Me animé','leon'],['rendi','No me rendí','tortuga'],['equipo','Trabajé en equipo','abeja'],['escuche','Escuché con atención','conejo'],['calma','Me calmé','koala'],['siento','Dije lo que sentía','pajaro'],
@@ -70,10 +72,10 @@ def('emFlor',{ name:'Mi flor de cosas buenas', desc:'Escribir o dibujar en cada 
     txt(els,'Cuando la miro, me siento',x,y+h-7,14,{a:'left',b:true}); linea(els,x+66,y+h-6,x+w,y+h-6,.35,'#777'); } });
 
 /* ---------- Reconocer lo que siento ---------- */
-def('emDiccionario',{ name:'Mi diccionario de emociones', desc:'Diez emociones con su personaje, para completar cuándo las siento.', noKey:true,
+def('emDiccionario',{ name:'Mi diccionario de emociones', desc:'Hasta catorce emociones con su personaje, para completar cuándo las siento.', noKey:true,
   groups:[{ id:'cuales', label:'Emociones', type:'multi', options:CARA.map(([v,t])=>({v,t})), def:CARA.slice(0,8).map(c=>c[0]) }], gen:sel=>({ l:CARA.filter(c=>(sel.cuales||[]).includes(c[0])) }),
   draw(els,d,x,y,w,h){ const cy=y+consigna(els,x,y,w,['mirar','escribir'],'¿Cuándo sentís cada emoción? Escribí o dibujá.'), l=d.l.length?d.l:CARA.slice(0,8), c=2, f=Math.max(3,Math.ceil(l.length/c)), cw=(w-5)/2, ch=(y+h-cy)/f, s=Math.min(ch-13,cw*.36);
-    l.forEach(([k,t],i)=>{ const px=x+(i%2)*(cw+5), py=cy+Math.floor(i/2)*ch; els.push({t:'rect', x:px, y:py, w:cw, h:ch-4, r:5, stroke:'#111', lw:.6, fill:col(PASTEL[[0,1,2,4,5,3,6,6,7,0][CARA.findIndex(z=>z[0]===k)]])}); Dw(els,k,px+3,py+(ch-4-s-7)/2,s); txt(els,t,px+3+s/2,py+(ch-4-s-7)/2+s+5,12,{b:true,w:s+4});
+    l.forEach(([k,t],i)=>{ const px=x+(i%2)*(cw+5), py=cy+Math.floor(i/2)*ch; els.push({t:'rect', x:px, y:py, w:cw, h:ch-4, r:5, stroke:'#111', lw:.6, fill:tono(CARA.findIndex(z=>z[0]===k))}); Dw(els,k,px+3,py+(ch-4-s-7)/2,s); txt(els,t,px+3+s/2,py+(ch-4-s-7)/2+s+5,12,{b:true,w:s+4});
       const tx=px+s+7, tw=cw-s-11; els.push({t:'rect', x:tx, y:py+4, w:tw, h:ch-12, r:3, stroke:'#bbb', lw:.3, fill:'#ffffff'}); txt(els,'Lo siento cuando…',tx+2.5,py+9,10,{a:'left',w:tw-4}); reng(els,tx+2.5,py+17.5,tw-5,Math.max(1,Math.floor((ch-26)/8)+1),8); }); } });
 
 def('emCaras',{ name:'Dibujo la cara', desc:'Dibujar ojos, cejas y boca según la emoción.', noKey:true, groups:[], gen:()=>({ l:tomar(CARA.slice(0,8),poco()?4:6) }),
@@ -141,8 +143,8 @@ def('emMandala',{ name:'Mandalas para pintar', desc:'Un dibujo distinto cada vez
     txt(els,d.frase,cx,y+h-3,15,{b:true,c:'#444'}); } });
 
 def('emFrasco',{ name:'El frasco', desc:'Un frasco para guardar preocupaciones, alegrías o agradecimientos.', noKey:true,
-  groups:[uni('modo','Para guardar',[['preocupa','Lo que me preocupa'],['alegrias','Momentos lindos'],['gracias','Cosas que agradezco']])], gen:sel=>({ m:sel.modo }),
-  draw(els,d,x,y,w,h){ const T={ preocupa:['Escribí o dibujá en el frasco lo que te preocupa. Ahí queda guardado.','Preocupaciones','¿A quién se lo puedo contar?'], alegrias:['Escribí o dibujá en el frasco los momentos lindos de la semana.','Momentos lindos','El que más me gustó fue'], gracias:['Escribí o dibujá en el frasco cosas que agradecés.','Gracias por…','Hoy le doy las gracias a'] }[d.m]||[];
+  groups:[uni('modo','Para guardar',[['preocupa','Lo que me preocupa'],['alegrias','Momentos lindos'],['gracias','Cosas que agradezco'],['logros','Mis logros']])], gen:sel=>({ m:sel.modo }),
+  draw(els,d,x,y,w,h){ const T={ preocupa:['Escribí o dibujá en el frasco lo que te preocupa. Ahí queda guardado.','Preocupaciones','¿A quién se lo puedo contar?'], alegrias:['Escribí o dibujá en el frasco los momentos lindos de la semana.','Momentos lindos','El que más me gustó fue'], gracias:['Escribí o dibujá en el frasco cosas que agradecés.','Gracias por…','Hoy le doy las gracias a'], logros:['Escribí o dibujá en el frasco cada cosa que lograste, aunque sea chiquita.','Mis logros','El que más me costó fue'] }[d.m]||[];
     const cy=y+consigna(els,x,y,w,[d.m==='preocupa'?'pensar':'alegre','escribir'],T[0]), s=Math.min(w*1.12,y+h-cy-14), bx=x+w/2-s/2, u=s/120; Dw(els,'x_frasco',bx,cy,s); txt(els,T[1],x+w/2,cy+35*u,19,{b:true,w:50*u}); for (let i=0;i<4;i++) linea(els,bx+31*u,cy+(56+i*15)*u,bx+91*u,cy+(56+i*15)*u,.3,'#8aa');
     txt(els,T[2],x,y+h-4,14,{a:'left',b:true}); linea(els,x+measure(T[2],14,true)+4,y+h-3,x+w,y+h-3,.35,'#777'); } });
 
@@ -165,9 +167,12 @@ def('emGracias',{ name:'Cartas de agradecimiento', desc:'Cartas cortas para dar 
       const tx=x+s+16, tw=w-s-24; txt(els,'¡Gracias!',tx,py+17,26,{a:'left',b:true}); [['Querido o querida',46],['Te agradezco por',42]].forEach(([t,m],j)=>{ const ly=py+30+j*12; txt(els,t,tx,ly,13,{a:'left'}); linea(els,tx+m-4,ly+1,tx+tw,ly+1,.3,'#777'); }); const ly=py+a-6; if (ly-(py+42)>18) linea(els,tx,py+53,tx+tw,py+53,.3,'#777'); txt(els,'Con cariño,',tx,ly,13,{a:'left'}); linea(els,tx+26,ly+1,tx+tw,ly+1,.3,'#777'); }); } });
 
 /* ---------- Jugar en grupo ---------- */
-def('emRueda',{ name:'La rueda de las emociones', desc:'Una rueda con flecha para recortar: girar y contar.', noKey:true, limpia:true, sinConsigna:true, groups:[], gen:()=>({}),
-  draw(els,d,x,y,w,h){ const s=Math.min(w,h-52), bx=x+(w-s)/2, u=s/120; Dw(els,'x_rueda',bx,y,s); CARA.slice(0,8).forEach(([k,t],i)=>{ const a=(i*45-90)*Math.PI/180, r=39*u, q=19.5*u, px=bx+s/2+r*Math.cos(a), py=y+s/2+r*Math.sin(a); Dw(els,k,px-q/2,py-q/2-2.5*u,q); txt(els,t,px,py+q/2+.8*u,11.5,{b:true,w:30*u}); });
-    const fy=y+s+6; Dw(els,'x_flecha',x,fy,42); txt(els,'Cómo se usa',x+48,fy+7,14,{a:'left',b:true}); ['1. Recortar la rueda y la flecha.','2. Unirlas en el centro con un broche.','3. Girar y contar: «Sentí esto cuando…».'].forEach((t,i)=>txt(els,t,x+48,fy+16+i*8,13,{a:'left',w:w-50})); } });
+const MISIONES=['Mostrala con todo el cuerpo, como una estatua.','Decí qué color tendría y por qué.','Contá algo que la hace aparecer.','Inventá un consejo para alguien que la siente.','Nombrá un cuento o una película donde aparezca.','Buscá a alguien que la haya sentido hoy.'];
+def('emRueda',{ name:'La rueda de las emociones', desc:'Una rueda con flecha para recortar: girar y contar, o cumplir una misión.', noKey:true, limpia:true, sinConsigna:true, groups:[uni('modo','Se juega',[['contar','Girar y contar'],['misiones','Con un dado y misiones']])], gen:sel=>({ m:sel.modo }),
+  draw(els,d,x,y,w,h){ const s=Math.min(w,h-(d.m==='misiones'?62:52)), bx=x+(w-s)/2, u=s/120; Dw(els,'x_rueda',bx,y,s); CARA.slice(0,8).forEach(([k,t],i)=>{ const a=(i*45-90)*Math.PI/180, r=39*u, q=19.5*u, px=bx+s/2+r*Math.cos(a), py=y+s/2+r*Math.sin(a); Dw(els,k,px-q/2,py-q/2-2.5*u,q); txt(els,t,px,py+q/2+.8*u,11.5,{b:true,w:30*u}); });
+    const fy=y+s+6; if (d.m==='misiones'){ Dw(els,'x_flecha',x-5,fy+4,42); txt(els,'Girá la flecha, tirá el dado y cumplí la misión con esa emoción:',x+w/2,fy+2,12.5,{b:true,w}); const mx=x+36, mw=(w-36-3)/2, mh=(y+h-fy-6)/3;
+      MISIONES.forEach((t,i)=>{ const px=mx+(i%2)*(mw+3), py=fy+6+Math.floor(i/2)*mh; els.push({t:'rect', x:px, y:py, w:mw, h:mh-2, r:3, stroke:'#111', lw:.5, fill:col(PASTEL[i])}); txt(els,String(i+1),px+6,py+mh/2+1,17,{b:true}); const L=wrapText(t,11.5,mw-16); L.forEach((q,j)=>txt(els,q,px+12,py+(mh-2)/2+1.5-(L.length-1)*2.4+j*4.8,11.5,{a:'left',w:mw-14})); }); return; }
+    Dw(els,'x_flecha',x,fy,42); txt(els,'Cómo se usa',x+48,fy+7,14,{a:'left',b:true}); ['1. Recortar la rueda y la flecha.','2. Unirlas en el centro con un broche.','3. Girar y contar: «Sentí esto cuando…».'].forEach((t,i)=>txt(els,t,x+48,fy+16+i*8,13,{a:'left',w:w-50})); } });
 
 const DADO={ caras:CARA.slice(0,6).map(([k,t])=>[k,t]), contar:[['e_alegria','Contá algo que te hizo reír'],['e_tristeza','¿Qué te consuela?'],['e_enojo','¿Qué hacés cuando te enojás?'],['e_miedo','Contá un miedo que venciste'],['e_carino','Nombrá a alguien que querés'],['e_orgullo','¿Qué te sale muy bien?']], calma:[['e_calma','Respirá tres veces'],['x_corazon','Date un abrazo'],['sol','Estirate bien alto'],['x_arco','Pensá en un lugar lindo'],['globo','Inflá un globo imaginario'],['mariposa','Mové los brazos despacio']] };
 def('emDado',{ name:'El dado de las emociones', desc:'Un dado para armar: con emociones, para contar o para calmarse.', noKey:true, limpia:true, sinConsigna:true, groups:[uni('modo','Dado',[['caras','Con las emociones'],['contar','Para contar'],['calma','Para calmarse']])], gen:sel=>({ m:sel.modo }),
@@ -186,15 +191,19 @@ def('emJuego',{ name:'El camino de las emociones', desc:'Un tablero para jugar c
       if (e[0]==='c'){ const s=H2*.6; Dw(els,e[1],cx-s/2,b+m+2.5,s); txt(els,e[2],cx,b+ch-m-3.5,12,{b:true,w:W2-3}); } else { const L=wrapText(e[1],12,W2-6); L.forEach((t,j)=>txt(els,t,cx,b+ch/2+2-(L.length-1)*2.6+j*5.2,12,{b:true,w:W2-3})); } }
     const by=y+h-21; txt(els,'Cómo se juega',x,by+5,13,{a:'left',b:true}); parrafo(els,'Tirá el dado y avanzá. Si caés en una emoción, contá cuándo la sentiste. Si caés en un reto, hacelo. Si no querés contar algo, podés decir «paso». Gana todo el grupo cuando llega la última ficha.',x,by+10.5,w,11.5); } });
 
-def('emMemoria',{ name:'Memotest de emociones', desc:'Cartas para recortar: encontrar la emoción y su nombre.', noKey:true, limpia:true, sinConsigna:true, groups:[uni('par','Los pares son',[['palabra','Dibujo y palabra'],['igual','Dos dibujos iguales']])], gen:sel=>({ l:mez(CARA.flatMap(([k,t],i)=>[[k,t,i,1],[k,t,i,sel.par==='igual'?1:0]])) }),
-  draw(els,d,x,y,w,h){ const c=4, f=5, cw=w/c, ch=h/f; d.l.forEach(([k,t,i,di],j)=>{ const px=x+(j%c)*cw, py=y+Math.floor(j/c)*ch; corte(els,px,py,cw,ch); els.push({t:'rect', x:px+2.5, y:py+2.5, w:cw-5, h:ch-5, r:5, stroke:'#111', lw:.6, fill:col(PASTEL[[0,1,2,4,5,3,6,6,7,0][i]])}); const s=Math.min(cw-12,ch-12); if (di) Dw(els,k,px+(cw-s)/2,py+(ch-s)/2,s); else txt(els,t,px+cw/2,py+ch/2+2.4,19,{b:true,w:cw-10}); }); } });
+def('emMemoria',{ name:'Memotest de emociones', desc:'Cartas para recortar, con catorce emociones para elegir.', noKey:true, limpia:true, sinConsigna:true, groups:[uni('par','Los pares son',[['palabra','Dibujo y palabra'],['igual','Dos dibujos iguales'],['cartas','Sin pares: una carta de cada una']]),{ id:'cuales', label:'Emociones (hasta 10 por hoja)', type:'multi', options:CARA.map(([v,t])=>({v,t})), def:CARA.slice(0,10).map(c=>c[0]) }],
+  gen(sel){ const m=CARA.map(([k,t],i)=>[k,t,i]).filter(c=>(sel.cuales||[]).includes(c[0])), l=m.length?m:CARA.slice(0,10).map(([k,t],i)=>[k,t,i]); if (sel.par==='cartas') return { cartas:true, l:l.map(([k,t,i])=>[k,t,i,1]) }; return ({ l:mez(l.slice(0,10).flatMap(([k,t,i])=>[[k,t,i,1],[k,t,i,sel.par==='igual'?1:0]])) }); },
+  draw(els,d,x,y,w,h){ const c=d.cartas?3:4, f=5, cw=w/c, ch=h/f; d.l.forEach(([k,t,i,di],j)=>{ const px=x+(j%c)*cw, py=y+Math.floor(j/c)*ch; corte(els,px,py,cw,ch); els.push({t:'rect', x:px+2.5, y:py+2.5, w:cw-5, h:ch-5, r:5, stroke:'#111', lw:.6, fill:tono(i)}); const s=Math.min(cw-12,ch-(d.cartas?17:12)); if (di){ Dw(els,k,px+(cw-s)/2,py+(d.cartas?5:(ch-s)/2),s); if (d.cartas) txt(els,t,px+cw/2,py+ch-5.5,15,{b:true,w:cw-10}); } else txt(els,t,px+cw/2,py+ch/2+2.4,19,{b:true,w:cw-10}); }); } });
 
 /* Orden de la sección: temas y hojas (con las que ya estaban en Apoyos) */
 APOYOS.EMOCIONES=[
-  ['Medallas y logros','emMedallas emPulseras emLogros emSuper emFlor apAuto'],
-  ['Reconocer lo que siento','apEmociones emDiccionario emCaras emCuerpo emGlobo emDiario emCasos'],
-  ['Calmarme','apSiento apCalma emRespiro emPlan emFrasco'],
-  ['Convivir','emAcuerdo emMensajes emGracias apSociales'],
-  ['Jugar en grupo','emJuego emRueda emDado emMemoria'],
+  ['Reconocer lo que siento','apEmociones emDiccionario emCaras emCuerpo emDiario emClima emCasos'],
+  ['Calmarme','apSiento apCalma emRespiro emPlan emGlobo emRincon'],
+  ['Miedos y preocupaciones','emMiedo emPasos emManos emTamano emFrasco'],
+  ['Confiar en mí','emSuper emFlor emTodavia emError apAuto'],
+  ['Medallas y logros','emMedallas emPulseras emLogros'],
+  ['Convivir','emAcuerdo emLimites emAmistad emBroma emRed emMensajes emGracias apSociales'],
+  ['Familia, cambios y despedidas','emCuidan emCambio emRecuerdos'],
+  ['Para todo el grupo','emLlegamos emRonda emJuego emRueda emDado emMemoria'],
 ];
 })();

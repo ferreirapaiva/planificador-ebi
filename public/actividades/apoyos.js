@@ -509,14 +509,20 @@ def('apPedir',{ tema:6, name:'Tarjetas para comunicarse', desc:'Para pedir, eleg
     d.l.forEach(([k,t],i)=>{ const px=ox+(i%cols)*cw, py=y+Math.floor(i/cols)*ch; tarjeta(els,px,py,cw,ch,k,d.pal?t:'');
       if (d.m==='consignas') els.push({t:'rect', x:px+cw/2-2.5, y:py+2, w:5, h:5, r:2.5, stroke:'#111111', lw:.4}); }); } });
 
-def('apCalma',{ tema:6, name:'Emociones y calma', desc:'Termómetro, semáforo, ruleta, respiración y tablero de logros.', noKey:true, limpia:true,
-  groups:[uni('modo','Material',[['termo','Termómetro de emociones'],['semaforo','Semáforo'],['ruleta','Ruleta para calmarme'],['respirar','Tarjetas para respirar'],['logros','Tablero de logros']])],
+def('apCalma',{ minimo:d=>d.m==='termoc'?[150,200]:null, tema:6, name:'Emociones y calma', desc:'Termómetro, semáforo, ruleta, respiración y tablero de logros.', noKey:true, limpia:true,
+  groups:[uni('modo','Material',[['termo','Termómetro de emociones'],['termoc','Termómetro para completar'],['semaforo','Semáforo'],['ruleta','Ruleta para calmarme'],['respirar','Tarjetas para respirar'],['logros','Tablero de logros']])],
   gen(sel){ return { m:sel.modo }; },
   draw(els,d,x,y,w,h){
     if (d.m==='termo'){ txt(els,'¿Cómo estoy?',x+w/2,y+8,22,{b:true});
       const n=[['enojado','Muy enojado','#e53935'],['nervioso','Nervioso','#fb8c00'],['triste','Triste','#fdd835'],['tranquilo','Tranquilo','#81c784'],['alegre','Contento','#43a047']], fh=(h-20)/5;
       n.forEach(([k,t,c],i)=>{ const py=y+14+i*fh, s=Math.min(fh-6,42); els.push({t:'rect', x:x+w*.14, y:py, w:w*.14, h:fh, r:0, fill:colorDib(c), stroke:'#111111', lw:.6}); img(els,k,x+w*.34,py+(fh-s)/2,s); txt(els,t,x+w*.34+s+6,py+fh/2+2,18,{a:'left',b:true,w:w*.6-s-8}); });
       txt(els,'Se marca con un broche.',x+w/2,y+h-1,10,{c:'#555'}); return; }
+    if (d.m==='termoc'){ txt(els,'Hoy mido esta emoción:',x,y+7,15,{a:'left',b:true}); linea(els,x+measure('Hoy mido esta emoción:',15,true)+3,y+8,x+w,y+8,.35,'#777');
+      const n=[['5','Muy fuerte','#ef5350'],['4','Fuerte','#ffa726'],['3','Mediana','#ffd54f'],['2','Poquita','#c5e1a5'],['1','Casi nada','#81c784']], y0=y+15, fh=(h-32)/5, tw=Math.min(22,w*.13), R=tw*.78;
+      els.push({t:'rect', x:x+R-tw/2, y:y0, w:tw, h:fh*5, r:tw/2, stroke:'#111111', lw:1}); els.push({t:'rect', x:x, y:y0+fh*5-R*1.2, w:2*R, h:2*R, r:R, fill:colorDib('#81c784'), stroke:'#111111', lw:1});
+      n.forEach(([k,t,c],i)=>{ const py=y0+i*fh, px=x+2*R+6, pw=w-2*R-6, a=fh-4; if (i<4){ if (!i) els.push({t:'rect', x:x+R-tw/2+2.5, y:py+2.5, w:tw-5, h:fh*.8, r:(tw-5)/2, fill:colorDib(c)}); const b=i?0:fh*.45; els.push({t:'rect', x:x+R-tw/2+2.5, y:py+b, w:tw-5, h:fh-b, r:0, fill:colorDib(c)}); linea(els,x+R-tw/2,py+fh,x+R+tw/2,py+fh,.6,'#111'); } else { els.push({t:'rect', x:x+R-tw/2+2.5, y:py, w:tw-5, h:fh-R*.9, r:0, fill:colorDib(c)}); txt(els,k,x+R,y0+fh*5-R*.2+2.2,17,{b:true}); } if (i<4) txt(els,k,x+R,py+fh/2+2,17,{b:true});
+        caja(els,px,py,pw,a,{lw:.7,r:4,stroke:'#111'}); txt(els,t,px+5,py+8,15,{a:'left',b:true}); const r=(a-13)/2; ['Lo noto porque','Me ayuda'].forEach((q,j)=>{ const ly=py+9.5+r*(j+1); txt(els,q,px+5,ly,12,{a:'left'}); linea(els,px+5+measure(q,12)+3,ly+1,px+pw-5,ly+1,.3,'#777'); }); });
+      txt(els,'Es más fácil calmarse cuando recién empieza a subir.',x+w/2+R,y+h-1,12,{b:true,w:w-2*R}); return; }
     if (d.m==='semaforo'){ const n=[['#e53935','parar','Paro'],['#fdd835','pensar','Pienso'],['#43a047','hacer','Hago']], fh=h/3, D=Math.min(fh-8,w*.34);
       caja(els,x,y,D+16,h,{lw:1.2,r:8,fill:colorDib('#3a3a3a')}); n.forEach(([c,k,t],i)=>{ const py=y+i*fh+(fh-D)/2; els.push({t:'rect', x:x+8, y:py, w:D, h:D, r:D/2, fill:colorDib(c), stroke:'#111111', lw:.8});
         const s=Math.min(fh-20,w-D-40); img(els,k,x+D+24,y+i*fh+4,s); txt(els,t,x+D+24+s/2,y+i*fh+s+13,22,{b:true}); }); return; }
@@ -614,7 +620,7 @@ const SIN_CONSIGNA=['apAgenda','apPrimero','apRutina','apPedir','apCalma','apJue
 const TRABAJAR=[
   ['atencion','Atención','apTachar apDistinto apContar apDiferencias apLaberinto apInstrucciones apMenos apColores apSombra apCompras sopaL'],
   ['memoria','Memoria','apMemoria apCompras apInstrucciones apSeries apJuegos apContrario'],
-  ['autocontrol','Autocontrol','apMenos apContrario apColores apSituaciones apSiento apSociales apCalma emRespiro emPlan emGlobo'],
+  ['autocontrol','Autocontrol','apMenos apContrario apColores apSituaciones apSiento apSociales apCalma emRespiro emPlan emGlobo emRincon emLimites emTamano'],
   ['flexibilidad','Flexibilidad','apRegla apSeries apSituaciones apContrario apSociales'],
   ['planificar','Planificar y organizar','apPasos apTamano apMochila apSemana apNecesito apLaberinto apAgenda apPrimero apRutina ordenarOr recorrido'],
   ['razonar','Razonamiento','apSeries apClasificar apFalta apSudoku apAdivinanzas apSituaciones apTamano apRegla recorrido adivNum'],
@@ -668,13 +674,13 @@ window.APOYOS={
     CATALOG.push({ id:'apoyos', name:'Apoyos', items:ORDEN.filter(id=>!enEmo.has(id)).sort((a,b)=>AP[a].tema-AP[b].tema).map(id=>({ id, name:AP[id].name, tema:TEMAS[AP[id].tema], ready:true })) });
     ORDEN.forEach(id=>{ const a=AP[id];
       const G=a.groups.map(g=>({ ...g })); if (!a.sinConsigna && !SIN_CONSIGNA.includes(id)) G.push({ id:'pictos', label:'Pictogramas en la consigna', type:'single', options:[{v:'si',t:'Mostrar'},{v:'no',t:'Ocultar'}], def:'si' });
-      ACTIVITIES[id]={ title:a.name, consigna:a.consigna||'', single:true, cols:1, count:{ label:'Cantidad de hojas', options:[1,2,3,4,5], def:1 }, groups:G };
+      ACTIVITIES[id]={ title:a.name, consigna:a.consigna||'', single:true, cols:1, count:{ label:'Cantidad de hojas', options:[1,2,3,4,5], def:1 }, groups:G, nota:a.nota||'' };
       DESC[id]=a.desc;
       GEN[id]=(sel,count)=>{ const items=(a.hojas ? a.hojas(sel,count) : Array.from({length:count},()=>a.gen(sel))).map(d=>({ type:'ap', full:true, k:id, sinPic:sel.pictos==='no', d }));
         const r={ kind:'blocks', ap:true, cols:1, items }; if (a.limpia) r.limpia=true; if (a.noKey){ r.sinRespuestas=true; r.keyItems=SIN_RESP; } return r; };
     });
     BLOCKS.ap={ full:true, h:()=>areaAvail(false),
-      draw(els,it,idx,x,y,w,isKey){ sinPic=it.sinPic; const h=contentEnd()-y-(OPT.ap && OPT.ap.grueso ? 3 : 2), m=AP[it.k].minimo, f=m ? Math.min(1,w/m[0],h/m[1]) : 1;
+      draw(els,it,idx,x,y,w,isKey){ sinPic=it.sinPic; const h=contentEnd()-y-(OPT.ap && OPT.ap.grueso ? 3 : 2), q=AP[it.k].minimo, m=typeof q==='function' ? q(it.d) : q, f=m ? Math.min(1,w/m[0],h/m[1]) : 1;
         if (f===1) AP[it.k].draw(els,it.d,x,y,w,h,isKey);
         else { const t=[]; AP[it.k].draw(t,it.d,x/f,y/f,w/f,h/f,isKey); t.forEach(e=>els.push(scaleEl(e,f))); }   // hoja chica o letra grande: se achica lo justo para que entre
         sinPic=false; } };

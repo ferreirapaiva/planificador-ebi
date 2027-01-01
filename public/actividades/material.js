@@ -4,8 +4,8 @@
 (()=>{
 const CLAVE='hojas-material';
 const NOMBRE_AREA={ mate:'Matemática', lengua:'Lengua', ciencias:'Ciencias', emociones:'Emociones', juegos:'Juegos y repaso', evaluar:'Evaluar', aula:'Mi aula' };
-const RECORTAR=new Set('apClasificar cuerposArmar bingo tarjetas juegos etiquetasArte carteles tickets emMedallas emPulseras emMensajes emGracias emRueda emDado emMemoria colMascara colSenal'.split(' '));
-const JUGAR=new Set('apSudoku apAdivinanzas apLaberinto apMemoria apJuegos apPuntos sopaL sopaN crucigrama ahorcado ordenar pintarNum logica bingo tarjetas juegos emJuego emRueda emDado emMemoria colDado colSecreto'.split(' '));
+const RECORTAR=new Set('apClasificar cuerposArmar bingo tarjetas juegos etiquetasArte carteles tickets emMedallas emPulseras emMensajes emGracias emRueda emDado emMemoria emRonda emRincon emLlegamos colMascara colSenal'.split(' '));
+const JUGAR=new Set('apSudoku apAdivinanzas apLaberinto apMemoria apJuegos apPuntos sopaL sopaN crucigrama ahorcado ordenar pintarNum logica bingo tarjetas juegos emJuego emRueda emDado emMemoria emRonda colDado colSecreto'.split(' '));
 const USOS=[['x','Cualquiera'],['escribir','Para escribir'],['recortar','Para recortar'],['jugar','Para jugar'],['colorear','Para colorear']];
 const PARA=[['grupo','Todo el grupo'],['equipo','Un equipo'],['uno','Un alumno']];
 const M={ modo:'preg', q:'mate', uso:'x', para:'grupo', nombres:[], mas:window.innerWidth>900 };

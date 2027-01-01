@@ -17,7 +17,7 @@ const HOJAS: Record<number, [string, string, string]> = {
 };
 const ZONAS = [
   { t: 'Semana', c: 'text-sol', d: 'Tus clases de lunes a viernes. Tocás una y seguís desde ahí.' },
-  { t: 'Material', c: 'text-pasto', d: '157 hojas para ajustar e imprimir, de 1.º a 6.º.' },
+  { t: 'Material', c: 'text-pasto', d: '198 hojas para ajustar e imprimir, de 1.º a 6.º.' },
   { t: 'Grupo', c: 'text-cielo', d: 'La lista, las evaluaciones, el diario y los juicios.' },
   { t: 'Planificar', c: 'text-durazno', d: 'Unidades, proyectos y plan anual con el programa a mano.' },
 ];
