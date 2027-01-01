@@ -1771,7 +1771,7 @@ function ensurePer(id){
     });
     A.groups.filter(g=>g.type==='bank').forEach(g=>{ if (!P.sel[g.id]) P.sel[g.id]=g.def; });
     if (typeof P.title!=='string') P.title=A.title;
-    if (typeof P.consigna!=='string') P.consigna=A.consigna;
+    if (typeof P.consigna!=='string' || (A.antes||[]).includes(P.consigna)) P.consigna=A.consigna;   // «antes»: consignas que la hoja dejó de usar
     if (!A.count.options.includes(P.count)) P.count=A.count.def;
     return P;
   }
