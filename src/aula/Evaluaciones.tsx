@@ -5,7 +5,7 @@ import { db, nivelesActuales, NIVELES_POR_DEFECTO, type RegistroEvaluacion } fro
 import { guardarRegistro, instrumentosDe, logrosDeCriterio, registroDesdeInstrumento, registroNuevo, useRegistros, fechaCorta } from '../datos/aula';
 import { perteneceAlGrupo, useGrupos } from '../datos/grupos';
 import { hoyIso } from '../datos/planSemanal';
-import { Aviso, AreaTexto, Boton, Campo } from '../componentes/ui';
+import { Aviso, AreaTexto, Boton, Campo, Pildora } from '../componentes/ui';
 import { Guardado } from '../componentes/Guardado';
 import { useDocumento } from '../componentes/useDocumento';
 import { useConfirmar } from '../componentes/Confirmar';
@@ -13,13 +13,26 @@ import { useDeshacer } from '../componentes/Deshacer';
 import { borrarItem } from '../datos/borrar';
 import { BancoIndicadores } from '../componentes/BancoIndicadores';
 import { descriptoresDe, NIVELES_INDICADORES, tramoDe } from '../datos/indicadores';
+import { EvaluarAlumno } from './EvaluarAlumno';
+import { ImprimirEvaluacion } from './HojasEvaluacion';
 import { CLASE_FECHA, CLASE_SELECT, type ContextoClase } from './comun';
 
 /** Celeste: el nivel más alto. Verde: logrado. Amarillo: en camino. Durazno: el más bajo. */
 const colorCelda = (r: RegistroEvaluacion, nivel: number | undefined) =>
   nivel === undefined ? 'bg-white text-slate-500' : nivel < r.logro ? (nivel === 0 ? 'bg-durazno text-tinta' : 'bg-sol text-tinta') : nivel > r.logro ? 'bg-cielo text-tinta' : 'bg-pasto text-tinta';
 
-function Editor({ registro, alumnos, alumnoId, onCerrar }: { registro: RegistroEvaluacion; /** Quien se estaba mirando en «Mi grupo»: su fila queda señalada. */ alumnoId: string | null; alumnos: ContextoClase['alumnos']; onCerrar: () => void }) {
+type Vista = 'alumno' | 'grupo';
+
+function Editor({ registro, grupo, alumnos, alumnoId, vista, onVer, onCerrar }: {
+  registro: RegistroEvaluacion;
+  grupo: ContextoClase['grupo'];
+  alumnos: ContextoClase['alumnos'];
+  /** Quien se está mirando: se abre su hoja y, en la tabla del grupo, su fila queda señalada. */
+  alumnoId: string | null;
+  vista: Vista;
+  onVer: (vista: Vista, alumno?: string) => void;
+  onCerrar: () => void;
+}) {
   const { doc, estado, cambiar } = useDocumento(db.evaluaciones, registro.id, { inicial: registro });
   const r = { ...(doc ?? registro), niveles: nivelesActuales((doc ?? registro).niveles) };
   const deshacer = useDeshacer();
@@ -27,17 +40,19 @@ function Editor({ registro, alumnos, alumnoId, onCerrar }: { registro: RegistroE
   const [dondeTodos, setDondeTodos] = useState('todos');
   const navegar = useNavigate();
   const suFila = useRef<HTMLTableRowElement>(null);
+  const alumno = alumnos.find((a) => a.id === alumnoId) ?? alumnos[0];
   useEffect(() => {
     suFila.current?.scrollIntoView({ block: 'center' });
-  }, []);
-  const poner = (alumnoId: string, i: number, v: string) => {
-    const fila = { ...(r.resultados[alumnoId] ?? {}) };
-    if (v === '') delete fila[i];
-    else fila[i] = Number(v);
-    const resultados = { ...r.resultados, [alumnoId]: fila };
-    if (!Object.keys(fila).length) delete resultados[alumnoId];
-    cambiar({ resultados });
-  };
+  }, [vista]);
+  const poner = (alumnoId: string, i: number, v: number | null) =>
+    cambiar((d) => {
+      const fila = { ...(d.resultados[alumnoId] ?? {}) };
+      if (v === null) delete fila[i];
+      else fila[i] = v;
+      const resultados = { ...d.resultados, [alumnoId]: fila };
+      if (!Object.keys(fila).length) delete resultados[alumnoId];
+      return { resultados };
+    });
 
   const columnas = dondeTodos === 'todos' || !r.criterios[Number(dondeTodos)] ? r.criterios.map((_, i) => i) : [Number(dondeTodos)];
   const sinMarcar = (l: number[]) => alumnos.reduce((n, a) => n + l.filter((i) => r.resultados[a.id]?.[i] === undefined).length, 0);
@@ -78,6 +93,16 @@ function Editor({ registro, alumnos, alumnoId, onCerrar }: { registro: RegistroE
         <Guardado estado={estado} />
       </div>
 
+      <div className="flex flex-wrap gap-2" role="group" aria-label="Cómo querés marcar">
+        <Pildora activa={vista === 'alumno'} onClick={() => onVer('alumno', alumno.id)}>Por alumno</Pildora>
+        <Pildora activa={vista === 'grupo'} onClick={() => onVer('grupo', alumno.id)}>Todo el grupo</Pildora>
+      </div>
+
+      {vista === 'alumno' && (
+        <EvaluarAlumno registro={r} alumnos={alumnos} alumno={alumno} color={(k) => colorCelda(r, k)} onAlumno={(id) => onVer('alumno', id)} onPoner={(i, k) => poner(alumno.id, i, k)} />
+      )}
+
+      {vista === 'grupo' && <>
       <section aria-label="Marcar a todos de una vez" className="flex flex-wrap items-end gap-3 rounded-[14px] border-2 border-slate-900 bg-slate-50 p-4">
         <label className="block min-w-0">
           <span className="text-sm font-bold text-slate-700">Poner a todos</span>
@@ -119,7 +144,7 @@ function Editor({ registro, alumnos, alumnoId, onCerrar }: { registro: RegistroE
                       <select
                         aria-label={`${a.nombre}: ${c}`}
                         value={v ?? ''}
-                        onChange={(e) => poner(a.id, i, e.target.value)}
+                        onChange={(e) => poner(a.id, i, e.target.value === '' ? null : Number(e.target.value))}
                         className={`min-h-10 w-full rounded-[10px] border-2 border-slate-900 px-2 text-sm font-bold ${colorCelda(r, v)}`}
                       >
                         <option value="">—</option>
@@ -151,8 +176,11 @@ function Editor({ registro, alumnos, alumnoId, onCerrar }: { registro: RegistroE
           </ul>
         </details>
       )}
+      </>}
 
-      <section className="flex flex-col gap-3 rounded-[16px] bg-white p-5 shadow-suave">
+      <ImprimirEvaluacion registro={r} grupo={grupo} alumnos={alumnos} alumno={vista === 'alumno' ? alumno : undefined} />
+
+      {vista === 'grupo' && <section className="flex flex-col gap-3 rounded-[16px] bg-white p-5 shadow-suave">
         <h2 className="m-0 text-[20px] font-bold text-slate-900">Quién logró cada criterio</h2>
         <ul className="m-0 grid list-none gap-3 p-0 md:grid-cols-2">
           {r.criterios.map((c, i) => {
@@ -187,7 +215,7 @@ function Editor({ registro, alumnos, alumnoId, onCerrar }: { registro: RegistroE
             );
           })}
         </ul>
-      </section>
+      </section>}
     </div>
   );
 }
@@ -205,6 +233,17 @@ function Nuevo({ grupoKey, onCrear, onCancelar }: { grupoKey: string; onCrear: (
 
   return (
     <div className="space-y-5">
+      <section className="space-y-3 rounded-[16px] bg-white p-5 shadow-suave">
+        <h2 className="m-0 text-[19px] font-extrabold text-slate-900">Con el banco de indicadores</h2>
+        <p className="m-0 text-sm text-slate-600">Indicadores de Matemática y Lengua con lo que se observa en cada nivel. Marcá los que vas a evaluar.</p>
+        <BancoIndicadores
+          tramoInicial={tramoDe(activo?.grados ?? [])}
+          accion="Crear el registro"
+          onElegir={(l) =>
+            onCrear(registroNuevo(grupoKey, { titulo: `Evaluación de ${[...new Set(l.map((i) => i.espacio))].join(' y ')}`, criterios: l.map((i) => i.nombre), niveles: [...NIVELES_INDICADORES], descriptores: l.map(descriptoresDe), fecha: hoyIso() }))
+          }
+        />
+      </section>
       <section className="space-y-3 rounded-[16px] bg-white p-5 shadow-suave">
         <h2 className="m-0 text-[19px] font-extrabold text-slate-900">Desde una rúbrica de tus planificaciones</h2>
         {instrumentos.length === 0 ? (
@@ -224,17 +263,6 @@ function Nuevo({ grupoKey, onCrear, onCancelar }: { grupoKey: string; onCrear: (
         )}
       </section>
       <section className="space-y-3 rounded-[16px] bg-white p-5 shadow-suave">
-        <h2 className="m-0 text-[19px] font-extrabold text-slate-900">Con el banco de indicadores</h2>
-        <p className="m-0 text-sm text-slate-600">Indicadores de Matemática y Lengua con lo que se observa en cada nivel. Marcá los que vas a evaluar.</p>
-        <BancoIndicadores
-          tramoInicial={tramoDe(activo?.grados ?? [])}
-          accion="Crear el registro"
-          onElegir={(l) =>
-            onCrear(registroNuevo(grupoKey, { titulo: `Evaluación de ${[...new Set(l.map((i) => i.espacio))].join(' y ')}`, criterios: l.map((i) => i.nombre), niveles: [...NIVELES_INDICADORES], descriptores: l.map(descriptoresDe), fecha: hoyIso() }))
-          }
-        />
-      </section>
-      <section className="space-y-3 rounded-[16px] bg-white p-5 shadow-suave">
         <h2 className="m-0 text-[19px] font-extrabold text-slate-900">O armarlo en blanco</h2>
         <Campo etiqueta="Título" valor={titulo} onCambio={setTitulo} placeholder="Ej.: Evaluación de matemática de octubre" />
         <AreaTexto etiqueta="Criterios" valor={criterios} onCambio={setCriterios} filas={5} placeholder={'Ej.: Resuelve sumas con llevada\nExplica cómo lo pensó'} ayuda="Lo que vas a mirar, uno por renglón. Pueden ser los temas de la hoja de evaluación." />
@@ -249,7 +277,7 @@ function Nuevo({ grupoKey, onCrear, onCancelar }: { grupoKey: string; onCrear: (
 }
 
 
-export function Evaluaciones({ grupoKey, alumnos }: ContextoClase) {
+export function Evaluaciones({ grupo, grupoKey, alumnos }: ContextoClase) {
   const registros = useRegistros(grupoKey);
   const confirmar = useConfirmar();
   const deshacer = useDeshacer();
@@ -271,13 +299,28 @@ export function Evaluaciones({ grupoKey, alumnos }: ContextoClase) {
       />
     );
   }
-  if (actual) return <Editor key={actual.id} registro={actual} alumnos={alumnos} alumnoId={params.get('alumno')} onCerrar={() => setAbierto(null)} />;
+  if (actual) {
+    // Con una rúbrica (o si se llegó desde un alumno) se empieza por alumno; si no, por la tabla del grupo.
+    const vista: Vista = params.get('vista') === 'grupo' ? 'grupo' : params.get('vista') === 'alumno' || params.get('alumno') || actual.descriptores ? 'alumno' : 'grupo';
+    return (
+      <Editor
+        key={actual.id}
+        registro={actual}
+        grupo={grupo}
+        alumnos={alumnos}
+        alumnoId={params.get('alumno')}
+        vista={vista}
+        onVer={(v, a) => setParams({ ver: 'evaluaciones', registro: actual.id, vista: v, ...(a && { alumno: a }) }, { replace: true })}
+        onCerrar={() => setAbierto(null)}
+      />
+    );
+  }
 
   const ordenados = [...registros].sort((a, b) => b.fecha.localeCompare(a.fecha) || b.modificada - a.modificada);
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center gap-3">
-        <p className="m-0 mr-auto max-w-2xl text-slate-600">Anotá cómo le fue a cada alumno en cada criterio. Con eso ves quién lo logró y quién necesita refuerzo, y se arma el informe para las familias.</p>
+        <p className="m-0 mr-auto max-w-2xl text-slate-600">Marcá cómo le fue a cada alumno en cada indicador, tocando el nivel sobre la rúbrica, e imprimí las hojas ya completas. Con eso también ves quién lo logró y quién necesita refuerzo, y se arma el informe para las familias.</p>
         <Boton onClick={() => setAbierto('nuevo')}>+ Nuevo registro</Boton>
       </div>
       {ordenados.length === 0 ? (

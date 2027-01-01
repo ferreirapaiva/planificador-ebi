@@ -159,6 +159,11 @@ export const ESTILOS_DOCUMENTO = `
 .documento .doc-tabla tbody:last-child tr:last-child td:last-child { border-bottom-right-radius: 9pt; }
 .documento .doc-tabla tr, .documento .doc-tabla.doc-rubrica tbody { break-inside: avoid; }
 .documento .doc-tabla .doc-criterio td { background: #f3f5fb; font-weight: 700; }
+.documento.doc-evaluacion h1 { font-size: 17pt; }
+.documento.doc-evaluacion .doc-tabla { font-size: 8.5pt; line-height: 1.25; table-layout: fixed; }
+.documento.doc-evaluacion .doc-tabla :is(th, td) { padding: 2.6pt 5pt; }
+.documento.doc-evaluacion .doc-tabla td:has(> .doc-cuadro) { vertical-align: top; }
+.documento .doc-tabla td.doc-marcado { box-shadow: inset 0 0 0 1.5pt #141413; }
 .documento .doc-tabla .doc-centro { text-align: center; width: 34pt; }
 .documento .doc-tabla td:has(> .doc-cuadro) { vertical-align: middle; }
 .documento .doc-cuadro { display: inline-block; box-sizing: border-box; width: 11pt; height: 11pt; border: 1pt solid #141413; border-radius: 3pt; font-size: 0; overflow: hidden; vertical-align: -2pt; }

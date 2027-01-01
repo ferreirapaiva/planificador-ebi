@@ -152,6 +152,13 @@ export function logrosDeCriterio(r: RegistroEvaluacion, alumnos: Alumno[], i: nu
   return { evaluados: evaluados.length, lograron, faltan: evaluados.filter((a) => r.resultados[a.id][i] < r.logro) };
 }
 
+/** Cuántos alumnos hay en cada nivel de un criterio; al final, cuántos faltan evaluar. */
+export function cuantosPorNivel(r: RegistroEvaluacion, alumnos: Alumno[], i: number) {
+  const n = [...r.niveles.map(() => 0), 0];
+  for (const a of alumnos) n[r.resultados[a.id]?.[i] ?? r.niveles.length]++;
+  return n;
+}
+
 /** Cómo le fue a un alumno en un registro: su nivel si hay un solo criterio, o cuántos logra. Null si no tiene marcas. */
 export function resumenDeRegistro(r: RegistroEvaluacion, alumnoId: string): { valor: string } | null {
   const marcas = r.criterios.map((_, i) => r.resultados[alumnoId]?.[i]).filter((v) => v !== undefined);
