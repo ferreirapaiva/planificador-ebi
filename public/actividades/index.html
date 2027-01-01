@@ -20,6 +20,7 @@
 <script src="escape-historias.js"></script>
 <script src="colorear.js"></script>
 <script src="caratulas.js"></script>
+<script src="stickers.js"></script>
 <script src="letra-titulo.js"></script>
 <script src="diseno.js"></script>
 <script src="lectura.js"></script>
@@ -1829,7 +1830,7 @@ function selectActivity(id){
   renderItems(); renderOptions(); renderSheetFields(); regenerate();
   $('actNombre').textContent=nombreActividad(id); $('actDesc').textContent=DESC[id]||'';
   const nota=ACTIVITIES[id].nota||''; $('actNota').hidden=!nota; $('actNota').open=true; $('actNota').querySelector('p').textContent=nota;
-  $('regenTxt').textContent = ['sopaN','sopaL','crucigrama','unir','completar','vf','ordenar'].includes(id) ? 'Mezclar de nuevo' : APOYOS.COLOREAR.includes(id) || APOYOS.CARATULAS.includes(id) ? 'Cambiar el dibujo' : 'Cambiar los ejercicios';
+  $('regenTxt').textContent = ['sopaN','sopaL','crucigrama','unir','completar','vf','ordenar'].includes(id) ? 'Mezclar de nuevo' : APOYOS.COLOREAR.includes(id) || APOYOS.CARATULAS.includes(id) || APOYOS.STICKERS.includes(id) ? 'Cambiar el dibujo' : 'Cambiar los ejercicios';
   if (typeof syncNivelUI==='function') syncNivelUI();
   syncAlumnosUI();
 }
@@ -1889,7 +1890,7 @@ function renderOptions(){
           const arr=P.sel[g.id];
           if (inp.checked){ if(!arr.includes(o.v)) arr.push(o.v); }
           else {
-            if (arr.length===1){ inp.checked=true; flash(`Tiene que quedar al menos una opción en "${g.label}".`,'err'); return; }
+            if (arr.length===1 && !g.libre){ inp.checked=true; flash(`Tiene que quedar al menos una opción en "${g.label}".`,'err'); return; }
             arr.splice(arr.indexOf(o.v),1);
           }
         } else P.sel[g.id]=o.v;
@@ -4532,6 +4533,7 @@ function toSVG(pg){
 }
 function describeData(act, d){
   if (act==='etiquetasArte'){ const n=d.items.flatMap(i=>i.nombres).length; return n+' etiquetas'; }
+  if (d.portada && d.items[0].d.sti) return 'Stickers para recortar';
   if (d.portada) return d.items.length+(d.items.length===1?' carátula':' carátulas');
   if (d.ap) return d.items.length===1 ? 'Material listo' : d.items.length+' materiales distintos';
   if (d.kind==='ops') return d.list.length+' ejercicios';
@@ -6151,7 +6153,7 @@ function renderHist(){
 $('histClear').onclick=()=>{ historial=[]; saveHist(); renderHist(); renderSumar(); };
 // cada descarga queda en el historial
 /* Lo que se descarga o se imprime: una hoja, o una por alumno si se eligió un equipo */
-const sinAlumnos=()=>state.activity==='etiquetasArte' || APOYOS.CARATULAS.includes(state.activity);   // ya salen con los nombres
+const sinAlumnos=()=>state.activity==='etiquetasArte' || APOYOS.CARATULAS.includes(state.activity) || APOYOS.STICKERS.includes(state.activity);   // ya salen con los nombres
 const esEquipo=()=>!OPT.apoyoAlumno && (OPT.para||[]).length>1 && !sinAlumnos();
 $('download').onclick=()=>{ if (esEquipo()){ $('dlAlumnos').onclick(); return; } registrarHistorial(); doDownload([snapshot()], cur().title.trim()); };
 $('imprimir').onclick=()=>{
