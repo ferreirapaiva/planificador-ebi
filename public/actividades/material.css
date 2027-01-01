@@ -59,6 +59,7 @@ html[data-theme="dark"] .area.sel{ box-shadow:0 0 0 3px #141413, 0 0 0 6px #fff 
 .area[data-a="ciencias"], .hoja[data-a="ciencias"]{ --ac:#c6efd8 } .area[data-a="juegos"], .hoja[data-a="juegos"]{ --ac:#ffd4c7 }
 .area[data-a="evaluar"], .hoja[data-a="evaluar"]{ --ac:#e6d9ff } .area[data-a="aula"], .hoja[data-a="aula"]{ --ac:#ffe9b8 }
 .area[data-a="apoyos"], .hoja[data-a="apoyos"]{ --ac:#bfeaf0 }
+.area[data-a="escape"], .hoja[data-a="escape"]{ --ac:#d8cff5 }
 .temas{ display:flex; flex-direction:column; align-items:stretch; gap:28px }
 #bancoEvaluar:not(:has(.panel:not([hidden]))){ display:none }
 .panel.fold, .embebido .panel.fold{ padding:0 }
