@@ -57,7 +57,7 @@ export const alumnosATexto = (alumnos: Alumno[] = []) => alumnos.map((a) => a.no
  */
 export function publicarAlumnos(g: Grupo | null) {
   try {
-    if (g?.alumnos?.length) localStorage.setItem(CLAVE_ALUMNOS, JSON.stringify({ grupo: g.nombre, nombres: g.alumnos.map((a) => a.nombre) }));
+    if (g?.alumnos?.length) localStorage.setItem(CLAVE_ALUMNOS, JSON.stringify({ id: g.id, grupo: g.nombre, nombres: g.alumnos.map((a) => a.nombre), ids: g.alumnos.map((a) => a.id) }));
     else localStorage.removeItem(CLAVE_ALUMNOS);
   } catch {
     /* sin almacenamiento disponible: no es grave */
