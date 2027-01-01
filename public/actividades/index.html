@@ -21,6 +21,7 @@
 <script src="colorear.js"></script>
 <script src="caratulas.js"></script>
 <script src="stickers.js"></script>
+<script src="tickets.js"></script>
 <script src="letra-titulo.js"></script>
 <script src="diseno.js"></script>
 <script src="lectura.js"></script>
@@ -4083,28 +4084,6 @@ Object.assign(DESC, {
    TICKETS DE SALIDA: marcapáginas (5 por hoja A4) con preguntas u operaciones
    sobre los temas elegidos, para cortar y entregar al terminar la clase.
    ========================================================= */
-const TK_TEMAS=[
-  { id:'sumas', t:'Sumas', act:'sumas', sel:{ formato:'linea', dif:['con'], cifras:[2], sumandos:[2] } },
-  { id:'restas', t:'Restas', act:'restas', sel:{ formato:'linea', dif:['con'], cifras:[2] } },
-  { id:'mult', t:'Multiplicaciones', act:'mult', sel:{ formato:'linea', cifrasA:[2], cifrasB:[1] } },
-  { id:'div', t:'Divisiones', act:'div', sel:{ formato:'linea', dividendo:[2], divisor:[1], resto:['exacta'] } },
-  { id:'mental', t:'Cálculo mental', act:'mental', sel:{ tipo:['tablas','dobles','complementos'], tablas:[2,3,4,5,6,7,8,9,10], nivel:'basico' } },
-  { id:'tablas', t:'Tablas de multiplicar', act:'tablas', sel:{ tipo:['completar','faltante'], tablas:[2,3,4,5,6,7,8,9], hasta:10 } },
-  { id:'numeracion', t:'Numeración', act:'numeracion', sel:{ tipo:['antpos'], cifras:[3] } },
-  { id:'escribir', t:'Escribir números', act:'escribir', sel:{ tipo:['aPalabras','aNumero','descomponer'], cifras:[3] } },
-  { id:'fracciones', t:'Fracciones', act:'fracciones', sel:{ tipo:['equivalentes','comparar','sumar'], nivel:'basico' } },
-  { id:'decimales', t:'Decimales', act:'fracciones', sel:{ tipo:['decimal','compDec'] } },
-  { id:'medidas', t:'Medidas', act:'medidas', sel:{ tipo:['conversion'], unidades:['long','masa','cap'] } },
-  { id:'patrones', t:'Series y patrones', act:'patrones', sel:{ tipo:['suma','resta','regla'], nivel:'chico' } },
-  { id:'hora', t:'La hora', act:'hora', sel:{ tipo:['cuanto','calendario'], precision:'cuarto' } },
-  { id:'ortografia', t:'Ortografía', act:'ortografia', sel:{ modo:'completar', tipo:['bv','csz','gj','lly'] } },
-  { id:'acentos', t:'Tildes', act:'acentos', sel:{ tipo:['tilde'], clases:['aguda','grave','esdrújula'] } },
-  { id:'clases', t:'Plural y género', act:'clases', sel:{ tipo:['plural','genero'] } },
-  { id:'verbos', t:'Verbos', act:'verbos', sel:{ modo:['frase','tiempo'], tiempo:['presente','pasado','futuro'], conj:['ar','er','ir'] } },
-  { id:'vf', t:'Verdadero o falso', act:'vf', sel:{ corregir:'no' }, banco:true },
-  { id:'definiciones', t:'Definiciones', act:'completar', sel:{ modo:'definicion', banco:'no' }, banco:true },
-  { id:'propias', t:'Mis preguntas' },
-];
 /* Pasa un ejercicio de cualquier actividad a una pregunta corta: {parts} (con espacios en blanco) o {abierta} */
 function tkConvertir(it){
   if (it.kind==='vert' || it.kind==='div' || it.kind==='linea'){
@@ -4126,35 +4105,7 @@ function tkLarga(q){
   if (!u || u.b===undefined || measure(u.b,8.5,true)<=24 || q.parts.slice(0,-1).some(p=>p && p.b!==undefined)) return q;
   return { abierta:true, texto:q.parts.slice(0,-1).map(p=>typeof p==='string'?p:p.t).join(' ').replace(/ →$/,''), resp:String(u.b) };
 }
-function tkGenerar(id,n,nivel,bank){
-  const T=TK_TEMAS.find(x=>x.id===id), A=ACTIVITIES[T.act], sel={};
-  A.groups.forEach(g=>{ sel[g.id]=Array.isArray(g.def)?[...g.def]:g.def; });
-  Object.assign(sel, T.sel||{});
-  if (nivel && DIF[T.act] && DIF[T.act][nivel]){ const d={...DIF[T.act][nivel]}; delete d.tipo; Object.assign(sel,d); }
-  const out=[];
-  for (let intento=0; intento<5 && out.length<n; intento++){
-    const res=GEN[T.act](sel, n*3+2, { bank, comp:null }), lista=Array.isArray(res) ? res : (res.items||[]);
-    out.length=0; lista.forEach(it=>{ if (out.length<n){ const q=tkLarga(tkConvertir(it)); if (q) out.push(q); } });
-  }
-  return out;
-}
-GEN.tickets = function(sel,count,ctx){
-  const temas=sel.temas, T=temas.length, distintos=sel.variantes==='distintos', nivel=sel._n||null; let aviso='';
-  const propias=(sel.propias||'').split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{ const [q,...r]=l.split('|'); return { abierta:true, texto:q.trim(), resp:(r.join('|')||'').trim() }; });
-  if (temas.includes('propias') && !propias.length) aviso='Escribí tus preguntas en "Mis preguntas" (una por renglón).';
-  if (temas.some(id=>(TK_TEMAS.find(x=>x.id===id)||{}).banco) && (!ctx.bank || !ctx.bank.entries.length)) aviso='Elegí un tema para las preguntas de palabras.';
-  const hacer=t=>{
-    const pregs=[];
-    temas.forEach((id,i)=>{ const n=Math.floor(count/T)+(i<count%T?1:0); if (!n) return;
-      if (id==='propias'){ for (let k=0;k<n && propias.length;k++) pregs.push(propias[((distintos?t*n:0)+k)%propias.length]); }
-      else tkGenerar(id,n,nivel,ctx.bank).forEach(q=>pregs.push(q)); });
-    return pregs;
-  };
-  const base=hacer(0);
-  const tickets=Array.from({length:5},(_,t)=>({ pregs: distintos && t ? hacer(t) : JSON.parse(JSON.stringify(base)) }));
-  const rotulo=temas.map(id=>TK_TEMAS.find(x=>x.id===id).t).join(' · ');
-  return { kind:'blocks', cols:1, limpia:true, items:[{ type:'marcapaginas', tickets, rotulo, alto:sel.alto, reflexion:sel.reflexion==='si' }], warn:aviso };
-};
+/* Las opciones y el dibujo de los tickets están en tickets.js; este bloque queda para las hojas ya guardadas */
 /* Dibuja (o mide) una pregunta; devuelve su altura */
 function tkPregunta(els,q,x,y,w,size,isKey){
   const lh=size*.3528*1.6;
@@ -4215,18 +4166,6 @@ BLOCKS.marcapaginas = { full:true,
 
 /* ---------- Catálogo y opciones ---------- */
 CATALOG.find(a=>a.id==='repaso').items.splice(1,0,{ id:'tickets', name:'Tickets de salida', ready:true });
-Object.assign(ACTIVITIES, {
-  tickets:{ title:'Tickets de salida', consigna:'', single:true, cols:1,
-    count:{ label:'Preguntas en cada ticket', options:[2,3,4,5], def:3 }, groups:[
-    { id:'temas', label:'Temas del ticket', type:'multi', options:TK_TEMAS.map(x=>({ v:x.id, t:x.t })), def:['sumas','fracciones'] },
-    { id:'propias', label:'Mis preguntas', type:'texto', rows:5, placeholder:'¿Qué es una fracción?\nEscribí un ejemplo de verbo | respuesta de ejemplo', help:'Una pregunta por renglón. Si querés, escribí la respuesta después de una barra ( | ): aparece en la hoja de respuestas.', def:'', showIf:s=>s.temas.includes('propias') },
-    { id:'tema', label:'Tema para las preguntas de palabras', type:'bank', def:'b-digestivo', showIf:s=>TK_TEMAS.some(x=>x.banco && s.temas.includes(x.id)) },
-    { id:'variantes', label:'Los 5 tickets de la hoja', type:'single', options:[ {v:'iguales',t:'Iguales (después imprimís las copias que necesites)'},{v:'distintos',t:'Con números o preguntas distintos en cada uno'} ], def:'iguales' },
-    { id:'alto', label:'Largo del marcapáginas', type:'single', options:[ {v:'medio',t:'Mediano (20 cm)'},{v:'completo',t:'Largo (toda la hoja)'} ], def:'medio' },
-    { id:'reflexion', label:'Agregar "¿Cómo me fue?" (lo entendí, más o menos, necesito ayuda)', type:'single', options:SINO, def:'si' } ] },
-});
-DESC.tickets='Marcapáginas para cortar (5 por hoja A4) con preguntas u operaciones de los temas trabajados, para que respondan al salir de clase.';
-
 const BILL_W=25, BILL_H=12.5, COIN_D=11.5;
 function moneyRows(money,w){
   const rows=[[]]; let x=0;
@@ -4372,7 +4311,7 @@ function bloqueAMedida(o,x,w,isKey,alto,g=1){
 }
 function layoutBlocks(d, isKey){
   const apoyo=isKey && d.keyItems ? d.keyItems : d.items;
-  if (d.ap && apoyo.every(it=>it.type==='ap')) return apoyo.map((it,p)=>{ const els=[]; header(els,isKey,p+1,apoyo.length); BLOCKS[it.type].draw(els,it,p,M,headerTop(isKey),W-2*M,isKey); return els; });
+  if (d.ap && apoyo.every(it=>it.type==='ap' || it.type==='ticketHoja')) return apoyo.map((it,p)=>{ const els=[]; header(els,isKey,p+1,apoyo.length); BLOCKS[it.type].draw(els,it,p,M,headerTop(isKey),W-2*M,isKey); return els; });
   const ITEMS=(isKey && d.keyItems) ? d.keyItems : d.items;
   const startY=headerTop(isKey), endY=contentEnd(), cols=W>=160?(d.cols||1):((d.cols||1)>1 && ITEMS.some(it=>(it.type==='fill'||it.type==='reloj') && !it.full) ? 2 : 1), cw=(W-2*M-(cols-1)*8)/cols, fullW=W-2*M;
   const rows=[]; let curRow=[];
@@ -4533,6 +4472,7 @@ function toSVG(pg){
 }
 function describeData(act, d){
   if (act==='etiquetasArte'){ const n=d.items.flatMap(i=>i.nombres).length; return n+' etiquetas'; }
+  if (act==='tickets') return d.items.reduce((n,i)=>n+(i.d?i.d.tk.length:5),0)+' tickets';
   if (d.portada && d.items[0].d.sti) return 'Stickers para recortar';
   if (d.portada) return d.items.length+(d.items.length===1?' carátula':' carátulas');
   if (d.ap) return d.items.length===1 ? 'Material listo' : d.items.length+' materiales distintos';
@@ -6092,22 +6032,7 @@ CORTA.misPreguntas=3;
 // En las evaluaciones y en los tickets
 EVAL_SECC.push({ id:'banco', titulo:'Preguntas de mi banco', criterio:'Responde preguntas elaboradas por la docente.', act:'misPreguntas', sel:{ lineas:2 }, m:.67 });
 ACTIVITIES.evaluacion.groups.find(g=>g.id==='secciones').options.push({ v:'banco', t:'Preguntas de mi banco' });
-TK_TEMAS.splice(TK_TEMAS.length-1,0,{ id:'banco', t:'Mi banco de preguntas' });
-{ const gt=ACTIVITIES.tickets.groups.find(g=>g.id==='temas'); gt.options.splice(gt.options.length-1,0,{ v:'banco', t:'Mi banco de preguntas' });
-  const i=ACTIVITIES.tickets.groups.indexOf(gt); ACTIVITIES.tickets.groups.splice(i+1,0,{ ...DEF_TEMA_PREG, showIf:s=>s.temas.includes('banco') }); }
-{ const orig=GEN.tickets;
-  GEN.tickets=function(sel,count,ctx){
-    const temas=sel.temas;
-    if (!temas.includes('banco')) return orig(sel,count,ctx);
-    const banco=bancoFiltrado(sel.bancoTema).map(p=>({ abierta:true, texto:p.texto, resp:p.resp||'' }));
-    // las preguntas del banco entran como si fueran "propias"; los demás temas siguen igual
-    const texto=banco.map(q=>q.texto+(q.resp?' | '+q.resp:'')).join('\n');
-    const sel2={ ...sel, temas:temas.map(t=>t==='banco'?'propias':t), propias: temas.includes('propias') ? (sel.propias||'')+(texto?'\n'+texto:'') : texto };
-    const r=orig(sel2,count,ctx);
-    if (!banco.length) r.warn='Tu banco de preguntas está vacío: agregá preguntas en «Mi banco de preguntas», acá abajo.';
-    return r;
-  };
-}
+TICKETS.instalar();   // tickets.js
 function renderPreguntas(){
   const ul=$('pgList'), fil=$('pgFiltro'), actual=fil.value||'todos';
   $('bancoSub').textContent = preguntas.length ? `${preguntas.length} pregunta${preguntas.length>1?'s':''}` : 'Preguntas tuyas para usar en hojas, evaluaciones y tickets';
@@ -6153,7 +6078,7 @@ function renderHist(){
 $('histClear').onclick=()=>{ historial=[]; saveHist(); renderHist(); renderSumar(); };
 // cada descarga queda en el historial
 /* Lo que se descarga o se imprime: una hoja, o una por alumno si se eligió un equipo */
-const sinAlumnos=()=>state.activity==='etiquetasArte' || APOYOS.CARATULAS.includes(state.activity) || APOYOS.STICKERS.includes(state.activity);   // ya salen con los nombres
+const sinAlumnos=()=>state.activity==='etiquetasArte' || APOYOS.CARATULAS.includes(state.activity) || APOYOS.STICKERS.includes(state.activity) || state.activity==='tickets';   // ya salen con los nombres
 const esEquipo=()=>!OPT.apoyoAlumno && (OPT.para||[]).length>1 && !sinAlumnos();
 $('download').onclick=()=>{ if (esEquipo()){ $('dlAlumnos').onclick(); return; } registrarHistorial(); doDownload([snapshot()], cur().title.trim()); };
 $('imprimir').onclick=()=>{

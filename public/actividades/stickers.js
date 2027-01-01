@@ -118,6 +118,8 @@ lamina('stiMini','mini','Stickers mini para el cuaderno','Cuarenta y ocho sticke
 lamina('stiNombres','nombres','Stickers con el nombre','Doce stickers por hoja, con una frase y el nombre de cada alumno.',[
   { id:'nombres', label:'Nombres', type:'texto', rows:5, def:'', placeholder:'Uno por renglón', help:'Sale uno para cada nombre; si son pocos, varios para cada uno. Los lugares que sobran quedan con un renglón para escribir.' },
   cuales(animales,'¿Qué animales?'),propias('Ej.: ¡Qué buen trabajo','Una por renglón. Después de la frase va el nombre.'),TINTA],true);
+/* Para los tickets de salida */
+APOYOS.STICKERS_DIB={ PAL, corte, osc:OSC, animales:ANI.map(a=>a[0]), dib:a=>(AN[a]||CO[a]||Z[a])({ mate:1 }) };
 APOYOS.STICKERS=['stiRedondos','stiFiguras','stiPremios','stiMini','stiNombres'];
 /* «Cambiar el dibujo» */
 document.addEventListener('click',e=>{ if (e.target.closest && e.target.closest('#regen') && APOYOS.STICKERS.includes(state.activity)) cur().sel.s=1+Math.floor(Math.random()*2e9); },true);
