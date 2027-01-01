@@ -5830,9 +5830,9 @@ GEN.carteles=function(sel,count){
   const lines=t=>(t||'').split('\n').map(x=>x.trim()).filter(Boolean);
   if (sel.tipo==='rutinas') return { kind:'blocks', cols:1, items:[{ type:'cartel', tipo:'rutinas', lista:lines(sel.rutinas).slice(0,10), horas:sel.horas==='si' }], limpia:true, sinTitulo:true, sinRespuestas:true, keyItems:SIN_RESP };
   if (sel.tipo==='responsables'){
-    const roles=lines(sel.roles).slice(0,8), n=LISTA.nombres.length, rell= sel.rellenar==='si' && n>0;
-    const filas=roles.map((r,i)=>({ rol:r, dias:[0,1,2,3,4].map(d=>{ const c=d*roles.length+i; return rell ? LISTA.nombres[(c+Math.floor(c/n))%n] : ''; }) }));
-    return { kind:'blocks', cols:1, items:[{ type:'cartel', tipo:'responsables', filas }], limpia:true, sinTitulo:true, sinRespuestas:true, keyItems:SIN_RESP };
+    const roles=lines(sel.roles).slice(0,8), L=sel.comoNombre==='solo' ? APOYOS.DIBUJO.soloNombres(LISTA.nombres) : LISTA.nombres, n=L.length, rell= sel.rellenar==='si' && n>0;
+    const filas=roles.map((r,i)=>({ rol:r, dias:[0,1,2,3,4].map(d=>{ const c=d*roles.length+i; return rell ? L[(c+Math.floor(c/n))%n] : ''; }) }));
+    return { kind:'blocks', cols:1, items:[{ type:'cartel', tipo:'responsables', filas, solo:sel.comoNombre==='solo' }], limpia:true, sinTitulo:true, sinRespuestas:true, keyItems:SIN_RESP };
   }
   return { kind:'blocks', cols:1, items:[{ type:'cartel', tipo:'calendario', mes:Number(sel.mes), anio:Number(sel.anio), feriados:sel.feriados==='si' }], limpia:true, sinTitulo:true, sinRespuestas:true, keyItems:SIN_RESP };
 };
@@ -5840,6 +5840,13 @@ const FERIADOS_2027_CAL={ '01-01':'Año Nuevo','01-06':'Reyes','02-08':'Carnaval
 /* Marco y título de los carteles para la pared */
 const marcoCartel=(els,x,y,w,h)=>{ CAJA(els,x-3,y,w+6,h,6,DISENO.pal()[2],1); CAJA(els,x,y+3,w,h-6,4,'#ffffff',.8); };
 const bandaCartel=(els,t,x,y,w)=>{ const bn=DISENO.BN(); CAJA(els,x+8,y+8,w-16,18,5,DISENO.pal()[0],1); TIT(els,t,x+w/2,y+20.6,DISENO.cabe(t,36,w-26,true,'baloo'),{ c:bn?'#111111':'#ffffff', fijo:true }); };
+/* Textos adentro de su casillero: achica hasta que entre la palabra más larga y devuelve los renglones */
+function entraEn(txt,w,h,s,bold,max=3){
+  // wrapText mide sin negrita: por eso se le da menos lugar si va en negrita
+  const k=bold?.9:1; let L=wrapText(txt,s,w*k);
+  while (s>2.5 && (L.length>max || L.length*s*.46>h || L.some(l=>measure(l,s,bold)>w))){ s-=.25; L=wrapText(txt,s,w*k); }
+  return { s, L };
+}
 BLOCKS.cartel={ full:true, h:()=>areaAvail(false)-4,
   draw(els,it,idx,x,y,w){
     const h=areaAvail(false)-4, c='#5B4BF5', cx=x+w/2;
@@ -5853,14 +5860,17 @@ BLOCKS.cartel={ full:true, h:()=>areaAvail(false)-4,
         els.push({t:'text', x:x+12+rh+4, y:ry+rh*.5+s*.3528*.35, s:Math.min(s, s*(w-40-rh-(it.horas?36:0))/Math.max(1,measure(t,s))), b:true, str:t});
         if (it.horas){ lineaEsc(els,x+w-44,x+w-18,ry+rh*.5+s*.3528*.35+1,'#777'); els.push({t:'text', x:x+w-16, y:ry+rh*.5+s*.3528*.35, s:Math.min(14,s), c:'#555', str:'h'}); } });
     } else if (it.tipo==='responsables'){
-      const dias=['Lunes','Martes','Miércoles','Jueves','Viernes'], rw=w*.26, cw=(w-24-rw)/5, top=y+34, n=it.filas.length, rh=Math.min(26,(h-60)/Math.max(1,n));
-      cabezal(els,x+12,top,rw,12,'Responsabilidad',14);
-      dias.forEach((d,k)=>{ cabezal(els,x+12+rw+k*cw,top,cw,12,d,13,DISENO.NUMS[k]); });
-      it.filas.forEach((f,r)=>{ const ry=top+12+r*rh, L=wrapText(f.rol,12,rw-4);
-        els.push({t:'rect', x:x+12, y:ry, w:rw, h:rh, stroke:'#333', lw:.4, fill:colorDib(DISENO.pal()[1])}); L.slice(0,3).forEach((ln,j)=>els.push({t:'text', x:x+14, y:ry+rh/2-(Math.min(3,L.length)-1)*2.6+1.3+j*5.2, s:11.5, b:true, str:ln}));
-        f.dias.forEach((nm,k)=>{ els.push({t:'rect', x:x+12+rw+k*cw, y:ry, w:cw, h:rh, stroke:'#333', lw:.4});
-          if (nm){ const L2=wrapText(nm,10,cw-3); L2.slice(0,3).forEach((ln,j)=>els.push({t:'text', x:x+12+rw+(k+.5)*cw, y:ry+rh/2-(Math.min(3,L2.length)-1)*2.3+1.2+j*4.6, s:10, a:'center', str:ln})); } }); });
-      els.push({t:'text', x:x+12, y:top+12+n*rh+9, s:11, b:true, str:'Semana del'}); lineaEsc(els,x+34,x+w*.5,top+12+n*rh+9.8,'#555');
+      const dias=['Lunes','Martes','Miércoles','Jueves','Viernes'], x0=x+7, rw=w*.21, cw=(w-14-rw)/5, top=y+34, n=it.filas.length, rh=Math.min(33,(h-64)/Math.max(1,n));
+      cabezal(els,x0,top,rw,12,'Responsabilidad',14);
+      dias.forEach((d,k)=>{ cabezal(els,x0+rw+k*cw,top,cw,12,d,13,DISENO.NUMS[k]); });
+      // los nombres van parejos: el más largo manda, y los demás no lo pasan por mucho
+      const nom=nm=>entraEn(nm,(cw-2.4)*.96,rh-3,it.solo?14:12), todos=it.filas.flatMap(f=>f.dias).filter(Boolean), tope=todos.length ? Math.min(...todos.map(nm=>nom(nm).s))*1.3 : 0;
+      it.filas.forEach((f,r)=>{ const ry=top+12+r*rh, R=entraEn(f.rol,rw-4,rh-3,12,true,4);
+        els.push({t:'rect', x:x0, y:ry, w:rw, h:rh, stroke:'#333', lw:.4, fill:colorDib(DISENO.pal()[1])}); R.L.forEach((ln,j)=>els.push({t:'text', x:x0+2, y:ry+rh/2-(R.L.length-1)*R.s*.23+R.s*.12+j*R.s*.46, s:R.s, b:true, str:ln}));
+        f.dias.forEach((nm,k)=>{ els.push({t:'rect', x:x0+rw+k*cw, y:ry, w:cw, h:rh, stroke:'#333', lw:.4}); if (!nm) return;
+          const s=Math.min(nom(nm).s,tope), L=wrapText(nm,s,(cw-2.4)*.96);
+          L.forEach((ln,j)=>els.push({t:'text', x:x0+rw+(k+.5)*cw, y:ry+rh/2-(L.length-1)*s*.23+s*.12+j*s*.46, s, a:'center', str:ln})); }); });
+      const ys=top+12+n*rh+9; els.push({t:'text', x:x0, y:ys, s:11, b:true, str:'Semana del'}); lineaEsc(els,x0+measure('Semana del',11,true)*1.12+2,x+w*.6,ys+.8,'#555');
     } else {
       const dias=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'], cw=(w-20)/7, top=y+32;
       const primero=(new Date(it.anio,it.mes-1,1).getDay()+6)%7, nd=new Date(it.anio,it.mes,0).getDate(), filas=Math.ceil((primero+nd)/7), rh=Math.min(28,(h-top+y-30)/filas);
@@ -5961,6 +5971,7 @@ Object.assign(ACTIVITIES, {
     { id:'horas', label:'Lugar para escribir la hora', type:'single', options:SINO, def:'no', showIf:s=>s.tipo==='rutinas' },
     { id:'roles', label:'Responsabilidades', type:'texto', rows:6, placeholder:'Una por renglón', def:'Encargado de la pizarra\nRepartidor de cuadernos\nAyudante de la maestra\nEncargado de las plantas\nLector del día\nEncargado de luces y ventanas', showIf:s=>s.tipo==='responsables' },
     { id:'rellenar', label:'Completar con los nombres de mi lista (van rotando)', type:'single', options:SINO, def:'si', showIf:s=>s.tipo==='responsables' && LISTA.nombres.length>0 },
+    { id:'comoNombre', label:'¿Cómo se escriben los nombres?', type:'single', options:[ {v:'completo',t:'Nombre y apellido'},{v:'solo',t:'Solo el nombre'} ], def:'completo', help:'Con «Solo el nombre», si dos se llaman igual se agrega la inicial del apellido.', showIf:s=>s.tipo==='responsables' && s.rellenar!=='no' && LISTA.nombres.length>0 },
     { id:'mes', label:'Mes', type:'single', options:MESES_ES.slice(1).map((t,i)=>({ v:i+1, t })), def:3, showIf:s=>s.tipo==='calendario' },
     { id:'anio', label:'Año', type:'single', options:[ {v:2026,t:'2026'},{v:2027,t:'2027'},{v:2028,t:'2028'} ], def:2027, showIf:s=>s.tipo==='calendario' },
     { id:'feriados', label:'Marcar los feriados oficiales', type:'single', options:SINO, def:'si', showIf:s=>s.tipo==='calendario' && Number(s.anio)===2027 } ] },
