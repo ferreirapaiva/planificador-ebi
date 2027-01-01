@@ -1,11 +1,11 @@
 /**
  * Lo que guarda la pantalla de Hojas de actividades (otra página del mismo sitio) en este navegador:
- * fichas favoritas, banco de preguntas, temas propios, historial y opciones. Va en la copia de seguridad.
+ * fichas favoritas, banco de preguntas, temas propios, índice de obras de arte, historial y opciones. Va en la copia de seguridad.
  */
 export type HojasGuardadas = Record<string, unknown>;
 
 /** Listas: al restaurar se suma lo que falta. */
-const LISTAS = ['hojas-favs', 'hojas-preguntas', 'hojas-temas', 'hojas-historial'] as const;
+const LISTAS = ['hojas-favs', 'hojas-preguntas', 'hojas-temas', 'hojas-obras', 'hojas-historial'] as const;
 /** Opciones: al restaurar solo se ponen si acá no hay ninguna. */
 const OPCIONES = ['hojas-combinada', 'hojas-cuadernillo-modo', 'hojas-semana', 'hojas-paquete', 'hojas-v2'] as const;
 const MAX_HISTORIAL = 40;
@@ -29,7 +29,7 @@ export function leerHojas(): HojasGuardadas | undefined {
   return Object.keys(r).length ? r : undefined;
 }
 
-/** Fichas favoritas, preguntas y temas propios (sin contar el historial ni las opciones). */
+/** Fichas favoritas, preguntas, temas propios y obras de arte (sin contar el historial ni las opciones). */
 export const cuantasHojas = (h: HojasGuardadas | undefined) => (h ? LISTAS.filter((k) => k !== 'hojas-historial').reduce((n, k) => n + lista(h[k]).length, 0) : 0);
 
 /** Suma lo de la copia a lo de este navegador, sin pisar nada. Devuelve cuántos elementos agregó. */
