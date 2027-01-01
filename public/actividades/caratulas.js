@@ -245,6 +245,10 @@ modelo(IDS[0],A,'Carátula con dibujos','Una tapa llena de dibujos del tema, con
 modelo(IDS[1],B,'Carátula con personajes','Dos personajes simpáticos y una guarda, con el nombre y la clase de cada alumno.');
 modelo(IDS[2],CC,'Carátula con el nombre gigante','El nombre de cada alumno en letras enormes y decoradas, con su clase.');
 APOYOS.CARATULAS=IDS;
+/* El mismo lápiz, para stickers.js */
+APOYOS.DIBUJO={ T,O,Z,L_,ANCHO,SEP,el,su,es,cz,pos,p,l,sl,c,arc,s,r,cara,pierna,brazo,rotulo,medL,anL,solo,mezS,primero,alDerecho,limpio,
+  col:()=>COL, grosor:v=>v===undefined?LW:(LW=v), mas:e=>E.push(e), grupo(fn){ const o=E; E=[]; fn(); const q=E; E=o; return q; },
+  hoja(els,o,fn){ E=[]; M=[1,0,0,1,0,0]; LW=o.lw; COL=o.col; seed=o.s||11; fn(); const q=E, k=W/PAGE_W; E=[]; q.forEach(e=>els.push(k===1?e:scaleEl(e,k))); } };
 /* «Cambiar el dibujo» */
 document.addEventListener('click',e=>{ if (e.target.closest && e.target.closest('#regen') && IDS.includes(state.activity)) cur().sel.s=1+Math.floor(Math.random()*2e9); },true);
 })();

@@ -13,7 +13,7 @@ try{ const g=JSON.parse(localStorage.getItem(CLAVE)||'null')||{}; if (g.modo==='
 /* Para quién es la hoja no se guarda: la próxima vez se empieza otra vez con todo el grupo. */
 const guardar=()=>{ try{ localStorage.setItem(CLAVE, JSON.stringify({ modo:M.modo, q:M.q, uso:M.uso })); }catch(e){} };
 const habilidades=()=>APOYOS.TRABAJAR.filter(x=>x[0]!=='recortar').map(([k,t])=>['h-'+k, k==='matematica'?'Matemática con dibujos':t]);
-const usosDe=it=>{ const u=[]; if (RECORTAR.has(it.id) || it.tema==='Para recortar y plastificar') u.push('recortar'); if (JUGAR.has(it.id) || it.id in APOYOS.escape.historias) u.push('jugar'); if (it.tema==='Colorear' || it.tema==='Carátulas') u.push('colorear'); if (!u.length || it.id==='apClasificar' || it.id==='tickets') u.push('escribir'); return u; };
+const usosDe=it=>{ const u=[]; if (RECORTAR.has(it.id) || it.tema==='Para recortar y plastificar' || it.tema==='Stickers') u.push('recortar'); if (JUGAR.has(it.id) || it.id in APOYOS.escape.historias) u.push('jugar'); if (it.tema==='Colorear' || it.tema==='Carátulas') u.push('colorear'); if (!u.length || it.id==='apClasificar' || it.id==='tickets') u.push('escribir'); return u; };
 
 function boton(clase, texto, puesto, alTocar){
   const b=document.createElement('button'); b.type='button'; b.className=clase+(puesto?' sel':''); b.setAttribute('aria-pressed', !!puesto); b.textContent=texto; b.onclick=alTocar; return b;
@@ -84,7 +84,7 @@ function preguntas(){
 }
 function aplicarPara(){
   OPT.para=M.para==='grupo' ? [] : M.nombres.slice();
-  syncAlumnosUI(); banner(); if (state.data){ if (APOYOS.CARATULAS.includes(state.activity)) regenerate(); else renderPreview(); }
+  syncAlumnosUI(); banner(); if (state.data){ if (state.data.portada) regenerate(); else renderPreview(); }
 }
 /* En la hoja: para quién sale, y cómo cambiarlo */
 function banner(){
