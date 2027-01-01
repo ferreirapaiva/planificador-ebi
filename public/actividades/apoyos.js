@@ -680,7 +680,7 @@ window.APOYOS={
     CATALOG.push({ id:'apoyos', name:'Apoyos', items:ORDEN.filter(id=>!enEmo.has(id)).sort((a,b)=>AP[a].tema-AP[b].tema).map(id=>({ id, name:AP[id].name, tema:TEMAS[AP[id].tema], ready:true })) });
     ORDEN.forEach(id=>{ const a=AP[id];
       const G=a.groups.map(g=>({ ...g })); if (!a.sinConsigna && !SIN_CONSIGNA.includes(id)) G.push({ id:'pictos', label:'Pictogramas en la consigna', type:'single', options:[{v:'si',t:'Mostrar'},{v:'no',t:'Ocultar'}], def:'si' });
-      ACTIVITIES[id]={ title:a.name, consigna:a.consigna||'', single:true, cols:1, count:a.cantidad||{ label:'Cantidad de hojas', options:[1,2,3,4,5], def:1 }, groups:G, nota:a.nota||'' };
+      ACTIVITIES[id]={ title:a.name, consigna:a.consigna||'', antes:a.antes, single:true, cols:1, count:a.cantidad||{ label:'Cantidad de hojas', options:[1,2,3,4,5], def:1 }, groups:G, nota:a.nota||'' };
       DESC[id]=a.desc;
       GEN[id]=(sel,count)=>{ const items=(a.hojas ? a.hojas(sel,count) : Array.from({length:count},()=>a.gen(sel))).map(d=>({ type:'ap', full:true, k:id, sinPic:sel.pictos==='no', d }));
         const r={ kind:'blocks', ap:true, cols:1, items }; if (a.limpia) r.limpia=true; if (a.portada) r.portada=r.sinTitulo=true; if (typeof a.noKey==='function' ? a.noKey(sel) : a.noKey){ r.sinRespuestas=true; r.keyItems=SIN_RESP; } else if (a.conSolucion) r.keyItems=items.filter(i=>a.conSolucion(i.d)); return r; };
