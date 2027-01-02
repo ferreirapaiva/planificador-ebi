@@ -14,7 +14,8 @@ const pal=()=>PAL[areaDe(SH && SH.activity)]||PAL.mate;
 const BN=()=>dibPintar();
 
 /* Dos adornos por hoja: un dibujo de dibujos.js o un signo escrito */
-const ADORNO={ numCien:'100 estrella', numeracion:'123 tren', escribir:'25 lapiz', adivNum:'? foca', patrones:'2·4·6 oruga', multiplos:'×3 conejo', enteros:'−5 montana', conteoDib:'5 pato', cuentaDib:'2+3 flor',
+const ADORNO={ inNumeros:'123 pato', inUnir:'5 manzana', inJuntar:'flor pollito', inMonedas:'$ k_caramelo', inFiguras:'casa tren', inDia:'sol luna', inGrafico:'123 estrella', inMitad:'manzana queso', inNombre:'lapiz estrella', inBusco:'A estrella', inVocales:'aei abeja', inDictado:'lapiz sol', inPares:'conejo zanahoria', inCuento:'k_cuaderno unicornio', inAnimales:'vaca pez', inPlanta:'brote girasol', inCuerpo:'x_corazon sol', inFlota:'barco iman', inTiempo:'sol nube', inCamino:'casa escuela', inVida:'globo estrella', inBingo:'dado estrella', inTarjetas:'elefante tren', inCarrera:'conejo tortuga', inComienzo:'lapiz flor', inTicket:'sol estrella', inRegistro:'k_cuaderno lapiz', inVinimos:'escuela casa',
+  numCien:'100 estrella', numeracion:'123 tren', escribir:'25 lapiz', adivNum:'? foca', patrones:'2·4·6 oruga', multiplos:'×3 conejo', enteros:'−5 montana', conteoDib:'5 pato', cuentaDib:'2+3 flor',
   sumas:'+ manzana', restas:'− banana', mult:'× abeja', div:'÷ uva', tablas:'×7 estrella', mental:'? fuego', kiosco:'k_alfajor k_jugo', dinero:'$ k_caramelo', problemas:'? k_galletitas', uruguay:'nandu playa',
   partesUnidad:'½ naranja', fracciones:'¾ sandia', decimales:'0,5 queso', porcentajes:'% k_figuritas', geoIni:'pelota dado', circulo:'pelota bicicleta', rectas:'k_regla lapiz', cuerposArmar:'dado k_tijera', medidasIni:'k_regla vaso',
   medidas:'cm k_regla', hora:'reloj gallina', recorrido:'conejo zanahoria', plano:'mariposa k_regla', volumen:'dado casa', datosIni:'perro gato', graficos:'helado banana', probabilidad:'dado ?',

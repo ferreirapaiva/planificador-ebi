@@ -23,6 +23,8 @@
 <script src="stickers.js"></script>
 <script src="indice-arte.js"></script>
 <script src="calendario.js"></script>
+<script src="inicial-criterios.js"></script>
+<script src="inicial.js"></script>
 <script src="indicadores-datos.js"></script>
 <script src="indicadores.js"></script>
 <script src="tickets.js"></script>
@@ -443,7 +445,7 @@
       </div>
       <div class="filtros">
         <div class="grado-bar">
-          <b id="gradoT">Grado</b>
+          <b id="gradoT">Nivel o grado</b>
           <div class="items" id="grados" role="group" aria-labelledby="gradoT"></div>
         </div>
         <div class="busca">
@@ -1841,7 +1843,7 @@ function abrirHoja(id){ state.area=CATALOG.find(a=>a.items.some(i=>i.id===id)).i
 function selectActivity(id){
   state.activity=id; ensurePer(id);
   renderItems(); renderOptions(); renderSheetFields(); regenerate();
-  $('actNombre').textContent=nombreActividad(id); $('actDesc').textContent=DESC[id]||'';
+  $('actNombre').textContent=nombreActividad(id); $('actDesc').textContent=[DESC[id]||'', clasificacion(id)+(clasificacion(id)?'.':'')].filter(Boolean).join(' ');
   const nota=ACTIVITIES[id].nota||''; $('actNota').hidden=!nota; $('actNota').open=true; $('actNota').querySelector('p').textContent=nota;
   $('regenTxt').textContent = ['sopaN','sopaL','crucigrama','unir','completar','vf','ordenar'].includes(id) ? 'Mezclar de nuevo' : APOYOS.COLOREAR.includes(id) || APOYOS.CARATULAS.includes(id) || APOYOS.STICKERS.includes(id) ? 'Cambiar el dibujo' : 'Cambiar los ejercicios';
   if (typeof syncNivelUI==='function') syncNivelUI();
@@ -7844,20 +7846,27 @@ const RANGO={ mult:[2,6], div:[2,6], tablas:[2,6], medidas:[2,6], logica:[2,6], 
   porcentajes:[4,6], multiplos:[3,6], enteros:[5,6], plano:[3,6], volumen:[5,6], probabilidad:[3,6], diptongo:[3,6], sujeto:[3,6], vocabulario:[2,6], puntuacion:[1,6], mapasUY:[3,6],
   emCasos:[2,6], emAcuerdo:[2,6], emManos:[2,6], emTamano:[2,6], emPasos:[2,6], emTodavia:[2,6], emError:[2,6], emLimites:[2,6], emAmistad:[2,6], emBroma:[2,6], circulo:[3,6], rectas:[3,6], cuerposArmar:[2,6], decimales:[4,6], concordancia:[1,3], formacion:[4,6], ciclos:[1,4], orientacion:[2,4], pintarNum:[1,4], colIlusion:[3,6], colTramas:[1,6] };
 APOYOS.ESCAPE.forEach(([,id])=>{ RANGO[id]=[2,6]; });
-/* Educación Inicial (3, 4 y 5 años) es un solo «grado», el -1: la app usa -3, -2 y -1. No va por rango: se eligen una por una
-   las hojas que se hacen mirando, trazando, contando, recortando o pintando, y lo que usa la maestra. */
-const INICIAL=new Set(['conteoDib','geoIni','medidasIni','datosIni','recorrido',
-  'fonologica','laQueNoVa','letras','caligrafia','nombrarDib','albumPal','ciclos',
-  'apEmociones','emDiccionario','emCaras','emCuerpo','emClima','apSiento','apCalma','emRespiro','emGlobo','emRincon','emMiedo','emFrasco','emSuper','emFlor','apAuto','emMedallas','emPulseras',
-  'emLogros','emRed','emMensajes','emGracias','apSociales','emCuidan','emCambio','emRecuerdos','emLlegamos','emRonda','emJuego','emRueda','emDado','emMemoria',
-  'reFormas','reTangram','reMosaico','reEncajar','reTiras','reMitad','colEscena','colVitral','emMandala','colTramas','pintarNum','colMitad','colDado','colEstaciones','colTorres','colMezcla',
-  'colTambores','colNombre','colMascara','colSenal','colCamiseta',
-  'rubrica','autoeval','carGarabatos','carPersonajes','carNombre','stiRedondos','stiFiguras','stiPremios','stiMini','stiNombres','calendarioMes','notas','diploma','carteles','indiceArte','etiquetasArte','hojaEscuela',
-  'apTachar','apDistinto','apContar','apDiferencias','apLaberinto','apInstrucciones','apPasos','apTamano','apMochila','apMemoria','apSeries','apClasificar','apFalta','apSudoku','apAdivinanzas','apCaminos',
-  'apCopiar','apPuntos','apSombra','apAcciones','apContrarios','apEspacio','apAgenda','apPrimero','apRutina','apPedir','apJuegos','apMoviles','apMate','apMesa','apContrario']);
-const gradoDe = g => g<0 ? -1 : g;
-const nomGrado = g => g<0 ? 'Inicial' : g+'.º';
-const paraGrado = id => { if (OPT.grado<0) return INICIAL.has(id); const r=RANGO[id]; return !OPT.grado || !r || (OPT.grado>=r[0] && OPT.grado<=r[1]); };
+/* Educación Inicial no va por rango: cada hoja dice desde qué edad se puede usar. Inicial 3, 4 y 5 son -3, -2 y -1, como en la app.
+   Quedan afuera las que exigen leer, escribir palabras o hacer cuentas escritas. Las hechas para Inicial están en inicial.js. */
+const INICIAL={};
+Object.entries({
+  3:`apSiento apCalma emRespiro emRincon emMedallas emPulseras apSociales emLlegamos emRueda emDado emMemoria reFormas reEncajar colEscena colMascara colCamiseta
+    rubrica carGarabatos carPersonajes carNombre stiRedondos stiFiguras stiPremios stiMini stiNombres calendarioMes notas diploma carteles indiceArte etiquetasArte hojaEscuela
+    apDistinto apSeries apClasificar apAdivinanzas apCaminos apSombra apAgenda apPrimero apRutina apPedir apJuegos`,
+  4:`conteoDib medidasIni recorrido fonologica laQueNoVa caligrafia ciclos apEmociones emDiccionario emCaras emCuerpo emClima emFrasco apAuto emLogros emMensajes emGracias emCuidan emRecuerdos emRonda
+    reMosaico colVitral emMandala colDado colEstaciones colTorres colMezcla colNombre autoeval
+    apTachar apContar apLaberinto apInstrucciones apPasos apTamano apMemoria apFalta apContrarios apEspacio apAcciones apMesa apCompras apSituaciones apNecesito`,
+  5:`geoIni datosIni letras nombrarDib albumPal pintarNum cuentaDib partesUnidad emGlobo emMiedo emSuper emRed emCambio emFlor emJuego reTiras reMitad reTangram colTramas colMitad colTambores colSenal
+    apDiferencias apMochila apSudoku apCopiar apPuntos apMoviles apMate apContrario apMenos apRegla apSemana apFrases`,
+}).forEach(([e,l])=>l.trim().split(/\s+/).forEach(id=>{ INICIAL[id]=Number(e); }));
+APOYOS.LISTA_INI.forEach(([id,,,e])=>{ INICIAL[id]=e; RANGO[id]=[1,1]; });
+['inBingo','inTarjetas','inCarrera','inVinimos','inTicket'].forEach(id=>{ RANGO[id]=[1,2]; });
+['inComienzo','inRegistro'].forEach(id=>{ RANGO[id]=[0,0]; });   // solo con Inicial o con «Todos»
+const edadDe = g => g+6;   // -3 → 3 años
+const gradoDe = g => Math.max(-3,g);
+const nomGrado = g => g<0 ? 'Inicial '+edadDe(g) : g+'.º';
+const paraGrado = id => { if (OPT.grado<0) return INICIAL[id]<=edadDe(OPT.grado); const r=RANGO[id]; return !OPT.grado || !r || (OPT.grado>=r[0] && OPT.grado<=r[1]); };
+const clasificacion = id => !INICIAL[id] ? '' : INICIAL[id]===5 ? 'Inicial 5' : 'Desde Inicial '+INICIAL[id];
 
 /* Ajustes de cada actividad para cada grado (se aplican al elegir el grado; después se pueden cambiar). */
 const PRESET={
@@ -7999,26 +8008,41 @@ Object.assign(PRESET,{
   recorrido:{ 1:{tipo:['programar','seguir'],nivel:'facil'}, 2:{tipo:['programar','seguir'],nivel:'facil'}, 3:{tipo:['programar','seguir'],nivel:'medio'}, 4:{tipo:['programar','corregir'],nivel:'medio'}, 5:{tipo:['programar','corregir'],nivel:'dificil'}, 6:{tipo:['programar','corregir'],nivel:'dificil'} },
   adivNum:{ 1:{hasta:20,pistas:['orden','par','cifras']}, 2:{hasta:100,pistas:['orden','par','cifras']}, 3:{hasta:1000,pistas:['orden','par','cifras']}, 4:{hasta:1000,pistas:['orden','par','cifras','suma']}, 5:{hasta:10000,pistas:['par','cifras','suma','multiplos']}, 6:{hasta:10000,pistas:['cifras','suma','multiplos','orden']} },
 });
-/* Los ajustes de Inicial: sin leer ni escribir palabras, con cantidades chicas. */
+/* Los ajustes de Inicial: sin leer ni escribir palabras. Cada hoja parte del ajuste de 5 años y se simplifica para 4 y para 3 ($n: cantidad de ejercicios). */
 Object.entries({
-  conteoDib:{nivel:'facil'}, geoIni:{tipo:['cuadricula'],nivel:'facil'}, medidasIni:{tipo:['comparar','vasos','balanza'],nivel:'facil'}, datosIni:{nivel:'facil'},
-  recorrido:{tipo:['seguir'],nivel:'facil'}, fonologica:{tipo:['vocal','silabas','rima'],palabra:'no',nivel:'facil'}, laQueNoVa:{tipo:['rimas'],nombres:'nada',nivel:'facil'},
-  letras:{modo:'letra',letras:['a','o'],nivel:'facil'}, caligrafia:{tipo:'trazos',tam:'grande',modelo:'gris'}, nombrarDib:{modo:'casillas',ayuda:'inicial',nivel:'facil'}, ciclos:{tipo:['ordenar']},
-  pintarNum:{cuenta:'numeros',hasta:10}, reTiras:{serie:'1'}, emDiccionario:{cuales:['e_alegria','e_tristeza','e_enojo','e_miedo']}, apSudoku:{nivel2:'facil'}, apInstrucciones:{pasos:'1'},
-  autoeval:{escala:'caritas',refl:'no'}, carteles:{numF:'diez'},
-}).forEach(([id,o])=>{ (PRESET[id]=PRESET[id]||{})[-1]=o; });
+  conteoDib:{5:{nivel:'facil',$n:4},4:{$n:3}}, geoIni:{5:{tipo:['cuadricula'],nivel:'facil',$n:4}}, medidasIni:{5:{tipo:['comparar','vasos','balanza'],nivel:'facil'},4:{tipo:['comparar','vasos']}}, datosIni:{5:{tipo:['pictograma'],nivel:'facil',$n:3}},
+  cuentaDib:{5:{tipo:['suma','marco10'],nivel:'facil',$n:3}}, partesUnidad:{5:{tipo:['iguales'],nivel:'facil'}},
+  recorrido:{5:{tipo:['seguir'],nivel:'facil'},4:{$n:2}}, fonologica:{5:{tipo:['vocal','silabas','rima'],palabra:'no',nivel:'facil',$n:4},4:{tipo:['silabas','rima'],$n:3}}, laQueNoVa:{5:{tipo:['rimas'],nombres:'nada',nivel:'facil'},4:{$n:3}},
+  letras:{5:{modo:'letra',letras:['a','o'],nivel:'facil'}}, caligrafia:{5:{tipo:'trazos',tam:'grande',modelo:'gris'},4:{$n:4}}, nombrarDib:{5:{modo:'casillas',ayuda:'inicial',nivel:'facil',$n:6}}, ciclos:{5:{tipo:['ordenar']},4:{$n:2}},
+  pintarNum:{5:{cuenta:'numeros',hasta:10}}, reTiras:{5:{serie:'1'}}, emDiccionario:{5:{cuales:['e_alegria','e_tristeza','e_enojo','e_miedo']}}, emMemoria:{5:{par:'igual'},3:{cuales:['e_alegria','e_tristeza','e_enojo','e_miedo','e_sorpresa','e_calma']}},
+  apEmociones:{5:{modo:'situacion'}}, apSudoku:{5:{nivel2:'facil'}}, apInstrucciones:{5:{pasos:'1'}}, apCaminos:{5:{forma:'mezcla'},4:{forma:'curvas'},3:{forma:'rectas'}}, apMate:{5:{modo:'tira'}}, apMoviles:{5:{modo:'letras',tam:'grande'}}, apMesa:{5:{modo:'nombre'}}, apJuegos:{5:{juego:'memo'}},
+  emMandala:{5:{nivel:'facil'}}, colVitral:{5:{vidrios:'grandes'}}, colNombre:{5:{tramas:'nada'}}, autoeval:{5:{escala:'caritas',refl:'no'},4:{$n:3}}, carteles:{5:{tipo:'cumples',numF:'diez'}},
+  inNumeros:{5:{numeros:[1,2,3,4,5,6,7,8,9,10]},4:{numeros:[1,2,3,4,5]},3:{numeros:[1,2,3]}}, inUnir:{5:{con:'numero',hasta:'10'},4:{con:'puntos',hasta:'5'},3:{con:'igual',hasta:'3'}}, inJuntar:{5:{tipo:['juntar','sacar','repartir'],hasta:'10',resp:'numero'},4:{tipo:['juntar','sacar'],hasta:'5',resp:'pintar'},3:{tipo:['juntar']}},
+  inMonedas:{5:{modo:'uno',hasta:'10'},4:{hasta:'5'}}, inFiguras:{5:{modo:'dibujo',cuantas:'4'},4:{modo:'sueltas',cuantas:'3'},3:{cuantas:'2'}}, inDia:{5:{modo:'semana'},4:{modo:'tres'},3:{modo:'dos'}}, inGrafico:{5:{cols:'4',hasta:'6'},4:{cols:'3',hasta:'4'}}, inMitad:{5:{modo:'iguales'},4:{modo:'partir'}},
+  inBusco:{5:{que:'letra',tam:'5'},4:{que:'numero',tam:'4'}}, inPares:{5:{cant:'5'},4:{cant:'4'},3:{cant:'3'}}, inCuento:{5:{modo:'partes'},4:{modo:'personaje'}}, inDictado:{5:{cant:'6',nivel2:'medio'},4:{cant:'4',nivel2:'facil'}},
+  inAnimales:{5:{modo:'cuerpo'},4:{modo:'mueve'},3:{modo:'lugar'}}, inPlanta:{5:{modo:'partes'},4:{modo:'necesita'}}, inFlota:{5:{cant:'5'},4:{cant:'4'},3:{cant:'3'}}, inVida:{5:{modo:'vida'}}, inCamino:{5:{modo:'dibujar'},4:{modo:'ver'}},
+  inBingo:{5:{que:'numeros',tam:'9',hasta:'10'},4:{que:'puntos',tam:'6',hasta:'6'},3:{que:'dibujos',tam:'4'}}, inTarjetas:{5:{tam:'3'},3:{tam:'2'}}, inCarrera:{5:{dado:'6',largo:'10'},4:{dado:'3',largo:'8'},3:{largo:'6'}},
+  inComienzo:{5:{niv:'-1'},4:{niv:'-2'},3:{niv:'-3'}}, inRegistro:{5:{niv:'-1'},4:{niv:'-2'},3:{niv:'-3'}},
+}).forEach(([id,o])=>{ const P=PRESET[id]=PRESET[id]||{}; P[-1]={...o[5]}; P[-2]={...P[-1],...o[4]}; P[-3]={...P[-2],...o[3]}; });
 /* ---------- Aplicar el grado ---------- */
 OPT.grado=0;
-try{ const g=Number(localStorage.getItem('hojas-grado')); if (g===-1 || g>=1 && g<=6) OPT.grado=g; }catch(e){}
+try{ const g=Number(localStorage.getItem('hojas-grado')); if (g && g>=-3 && g<=6) OPT.grado=g; }catch(e){}
 function presetDe(id,g){
   const A=ACTIVITIES[id], P=(PRESET[id]||{})[g], o={};
   if (P) Object.keys(P).forEach(k=>{ if (A.groups.some(x=>x.id===k)) o[k]=Array.isArray(P[k])?[...P[k]]:P[k]; });
   if (A.groups.some(x=>x.type==='bank') && TEMA_GRADO[g]) A.groups.filter(x=>x.type==='bank').forEach(x=>{ o[x.id]=TEMA_GRADO[g]; });
   return o;
 }
+/* Lo que se ajustó para Inicial y nadie cambió a mano vuelve a su valor de siempre al pasar a otro nivel */
+function soltarInicial(id, P){
+  const A=ACTIVITIES[id], ini=P.ini; delete P.ini; if (!ini || !A) return;
+  Object.keys(ini).forEach(k=>{ if (k==='$n'){ if (P.count===ini.$n) P.count=A.count.def; return; } const g=A.groups.find(x=>x.id===k); if (g && String(P.sel[k])===String(ini[k])) P.sel[k]=Array.isArray(g.def)?[...g.def]:g.def; });
+}
 function aplicarGradoA(id, P){
   const g=OPT.grado; if (!g || !ACTIVITIES[id]) return;
-  Object.assign(P.sel, presetDe(id,g));
+  soltarInicial(id,P);
+  const p=presetDe(id,g); Object.assign(P.sel, p);
+  if (g<0){ const n=((PRESET[id]||{})[g]||{}).$n; if (n && ACTIVITIES[id].count.options.includes(n)){ P.count=n; p.$n=n; } if (Object.keys(p).length) P.ini=JSON.parse(JSON.stringify(p)); }
   if (id==='evaluacion'){
     P.sel.secciones=[...(EVAL_GRADO[g]||P.sel.secciones)];
     EVAL_SECC.forEach(sec=>{ const p=presetDe(sec.act,g); Object.keys(p).forEach(k=>{ if (P.sel[SUB(sec,k)]!==undefined) P.sel[SUB(sec,k)]=p[k]; }); });
@@ -8030,18 +8054,18 @@ ensurePer = function(id){ const nuevo=!state.per[id]; const P=ensurePerBase(id);
 
 function renderGrados(){
   const box=$('grados'); box.innerHTML='';
-  [0,-1,1,2,3,4,5,6].forEach(g=>{
+  [0,-3,-2,-1,1,2,3,4,5,6].forEach(g=>{
     const b=document.createElement('button'); b.type='button'; b.className='item'+(OPT.grado===g?' sel':'');
     b.setAttribute('aria-pressed', OPT.grado===g); b.textContent = g ? nomGrado(g) : 'Todos';
     b.onclick=()=>elegirGrado(g); box.appendChild(b);
   });
   $('gradoHelp').textContent = OPT.grado
-    ? `Ves las hojas de ${nomGrado(OPT.grado)}, ya ajustadas${OPT.grado<0?' para 3, 4 y 5 años':' a ese grado'}. Con «Todos» aparecen las ${CATALOG.reduce((n,a)=>n+a.items.length,0)}.`
-    : 'Elegí tu grado para ver solo sus hojas, ya ajustadas.';
+    ? `Ves las hojas de ${nomGrado(OPT.grado)}, ya ajustadas${OPT.grado<0?` a los ${edadDe(OPT.grado)} años`:' a ese grado'}. Con «Todos» aparecen las ${CATALOG.reduce((n,a)=>n+a.items.length,0)}.`
+    : 'Elegí tu nivel o grado para ver solo sus hojas, ya ajustadas.';
 }
 function elegirGrado(g){
   OPT.grado=g; try{ localStorage.setItem('hojas-grado', String(g)); }catch(e){}
-  if (g) Object.keys(state.per).forEach(id=>aplicarGradoA(id, state.per[id]));
+  Object.keys(state.per).forEach(id=>g ? aplicarGradoA(id, state.per[id]) : soltarInicial(id, state.per[id]));
   if (g) aplicarGradoA(state.activity, ensurePer(state.activity));
   if (!paraGrado(state.activity)){
     const area=CATALOG.find(a=>a.id===state.area), it=area.items.find(i=>i.ready && paraGrado(i.id));

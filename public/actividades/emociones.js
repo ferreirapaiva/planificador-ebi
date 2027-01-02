@@ -7,7 +7,8 @@ const def=(id,o)=>APOYOS.kit.def(id,{ minimo:[158,208], ...o });   // medida mí
 const Dw=(els,k,x,y,s)=>els.push({t:'img', dib:k, x, y, w:s, h:s});
 const col=c=>colorDib(c), PINTAR=()=>dibPintar();
 const parrafo=(els,str,x,y,w,s,o={})=>{ const al=s*.44, l=wrapText(str,s,w); l.forEach((t,j)=>els.push({t:'text', x, y:y+j*al, s, str:t, a:o.a||'left', b:o.b, c:o.c})); return l.length*al; };
-const reng=(els,x,y,w,n,al=9)=>{ for (let i=0;i<n;i++) linea(els,x,y+i*al,x+w,y+i*al,.3,'#777'); };
+/* En Inicial, donde irían varios renglones queda el lugar libre para dibujar */
+const reng=(els,x,y,w,n,al=9)=>{ if (OPT.grado<0 && n>1) return; for (let i=0;i<n;i++) linea(els,x,y+i*al,x+w,y+i*al,.3,'#777'); };
 const renglones=t=>String(t||'').split('\n').map(s=>s.replace(/\s+/g,' ').trim()).filter(Boolean);
 const PASTEL=['#fff3b0','#cfe8ff','#ffd9d2','#dff3d8','#eadcf8','#ffe3c2','#ffd9e6','#d3f1f4'];
 const FUERTE=['#ffca28','#42a5f5','#ff7043','#66bb6a','#ab47bc','#ffa726','#ec407a','#26a69a'];
