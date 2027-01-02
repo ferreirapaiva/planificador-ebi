@@ -1,0 +1,894 @@
+{
+  "id": "musica-t1",
+  "nombre": "Música",
+  "espacio": "Creativo-Artístico",
+  "tramo": 1,
+  "version": "v1",
+  "revisado": false,
+  "notasRevision": [
+    "El programa plantea los mismos contenidos y criterios para todo el tramo: se abordan en los tres niveles de forma recurrente, con progresividad en la profundización. Por eso figuran iguales en Inicial 3, 4 y 5.",
+    "La tabla (págs. 11 y 12) nombra las competencias sin número; se vincularon por su nombre con las CE1 a CE6 de las págs. 9 y 10.",
+    "El programa aclara que todos los contenidos alimentan todas las competencias y que las relaciones de la tabla son sugerencias (pág. 13)."
+  ],
+  "fuente": {
+    "archivo": "Música_-_Tramo_1.pdf",
+    "paginas": [
+      5,
+      7,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ]
+  },
+  "justificacion": "El objetivo de la Educación Musical es musicalizar al individuo de manera que pueda comunicarse con el lenguaje musical. Se propone trabajar las competencias específicas desde el Modelo de Enseñanza Artístico: el abordaje de la enseñanza musical desde la práctica musical activa en el aula, que conduzca a la construcción de conocimientos partiendo de un hacer sensible e inteligente, reflexionando y conceptualizando a partir de este hacer. En la actividad musical y artística, la teoría sucede a la práctica y se procede desde la acción hacia el concepto y el símbolo.",
+  "contenidosEstructurantes": [
+    "Comunicación",
+    "Composición",
+    "Forma",
+    "Sonido",
+    "Imagen",
+    "Creatividad",
+    "Sensibilización"
+  ],
+  "ejes": [],
+  "competenciasEspecificas": [
+    {
+      "codigo": "CE1",
+      "texto": "Competencia sensoperceptiva: se vincula directamente con su entorno sonoro y musical a través de habilidades perceptivas que le permiten (con andamiaje del docente) reconocer, discriminar e identificar aspectos concretos del universo acústico que lo rodea. Establece sencillas conexiones y respuestas de índole musical y corporal ante estímulos sensoriales de su entorno. Desarrolla su memoria auditiva y su sentido rítmico en un nivel básico.",
+      "competenciasMCN": [
+        "Intrapersonal",
+        "Ciudadanía local, global y digital"
+      ]
+    },
+    {
+      "codigo": "CE2",
+      "texto": "Competencia interpretativa: expresa a través de sonidos sencillos melodías, canciones y movimientos corporales, aspectos sensibles vinculados a situaciones concretas, sentimientos y emociones.",
+      "competenciasMCN": [
+        "Intrapersonal",
+        "Comunicación",
+        "Relacionamiento con los otros"
+      ]
+    },
+    {
+      "codigo": "CE3",
+      "texto": "Competencia productivo-creativa: demuestra curiosidad, juega, ensaya, explora y experimenta con diferentes fuentes sonoras. Representa situaciones, sentimientos y emociones mediante la imitación, el juego y la improvisación sonora y vocal.",
+      "competenciasMCN": [
+        "Comunicación",
+        "Pensamiento crítico",
+        "Pensamiento creativo",
+        "Iniciativa y orientación a la acción"
+      ]
+    },
+    {
+      "codigo": "CE4",
+      "texto": "Competencia cultural: reconoce la existencia de entornos sonoros y musicales diferentes al suyo y los valora con el andamiaje del docente. Muestra curiosidad sobre músicas de diversas culturas. Conoce un repertorio básico de canciones vinculadas al patrimonio musical escolar y de su grupo de pares.",
+      "competenciasMCN": [
+        "Comunicación",
+        "Relacionamiento con los otros",
+        "Pensamiento científico",
+        "Ciudadanía local, global y digital"
+      ]
+    },
+    {
+      "codigo": "CE5",
+      "texto": "Competencia en el manejo de los elementos del lenguaje musical: interpreta códigos visuales sobre sencillos diseños rítmicos y melódicos, logrando ejecutarlos en forma grupal con andamiaje del docente (musicogramas). Reconoce y juega con elementos básicos del ritmo y del movimiento melódico.",
+      "competenciasMCN": [
+        "Comunicación",
+        "Pensamiento crítico",
+        "Pensamiento creativo",
+        "Pensamiento computacional",
+        "Iniciativa y orientación a la acción"
+      ]
+    },
+    {
+      "codigo": "CE6",
+      "texto": "Competencia de la práctica musical colectiva: disfruta del canto, el movimiento y el juego musical colectivo. Se vincula afectivamente con sus pares a través de la práctica musical, desarrollando habilidades comunicativas interpersonales. Desarrolla hábitos de escucha y un ámbito de confianza colectiva que habilita y promueve la expresión a través de la voz hablada y cantada.",
+      "competenciasMCN": [
+        "Comunicación",
+        "Relacionamiento con los otros",
+        "Ciudadanía local, global y digital"
+      ]
+    }
+  ],
+  "grados": [
+    {
+      "grado": -3,
+      "bloques": [
+        {
+          "id": "musi3-b1",
+          "titulo": "Contenidos del tramo",
+          "ceVinculadas": [],
+          "contenidos": [
+            {
+              "id": "musi3-b1-1",
+              "texto": "Los sonidos de la comunidad.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE4"
+              ]
+            },
+            {
+              "id": "musi3-b1-2",
+              "texto": "Músicas del mundo: obras musicales vocales e instrumentales de diferentes culturas.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE4"
+              ]
+            },
+            {
+              "id": "musi3-b1-3",
+              "texto": "La canción y sus diferentes géneros.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE4",
+                "CE5",
+                "CE6"
+              ]
+            },
+            {
+              "id": "musi3-b1-4",
+              "texto": "Sonido-silencio.",
+              "ceVinculadas": [
+                "CE1",
+                "CE3",
+                "CE5",
+                "CE6"
+              ]
+            },
+            {
+              "id": "musi3-b1-5",
+              "texto": "Cualidades del sonido (duración, intensidad, timbre, espacialidad).",
+              "ceVinculadas": [
+                "CE1",
+                "CE3",
+                "CE5",
+                "CE6"
+              ]
+            },
+            {
+              "id": "musi3-b1-6",
+              "texto": "Elementos del ritmo (pulso, ritmo).",
+              "ceVinculadas": [
+                "CE1",
+                "CE3",
+                "CE5",
+                "CE6"
+              ]
+            },
+            {
+              "id": "musi3-b1-7",
+              "texto": "Ecos y ostinattos rítmicos.",
+              "ceVinculadas": [
+                "CE1",
+                "CE3",
+                "CE5",
+                "CE6"
+              ]
+            },
+            {
+              "id": "musi3-b1-8",
+              "texto": "Corporización de ritmos.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE3",
+                "CE6"
+              ],
+              "subitems": [
+                {
+                  "id": "musi3-b1-8a",
+                  "texto": "Juegos y rondas."
+                },
+                {
+                  "id": "musi3-b1-8b",
+                  "texto": "Banda rítmica."
+                }
+              ]
+            },
+            {
+              "id": "musi3-b1-9",
+              "texto": "Musicogramas.",
+              "ceVinculadas": [
+                "CE5"
+              ]
+            }
+          ]
+        }
+      ],
+      "criteriosLogro": [
+        {
+          "id": "musi3-cl-01",
+          "ce": "CE1",
+          "texto": "Identifica y reconoce elementos que constituyen su entorno sonoro personal y social.",
+          "contenidos": [
+            "musi3-b1-1",
+            "musi3-b1-2",
+            "musi3-b1-3",
+            "musi3-b1-4",
+            "musi3-b1-5",
+            "musi3-b1-6",
+            "musi3-b1-7",
+            "musi3-b1-8"
+          ]
+        },
+        {
+          "id": "musi3-cl-02",
+          "ce": "CE1",
+          "texto": "Desarrolla sensibilidad ante las variaciones acústicas, identifica fuentes sonoras que aparecen y desaparecen, Reconoce a grandes rasgos variaciones tímbricas, de intensidad, duración y espacialidad.",
+          "contenidos": [
+            "musi3-b1-1",
+            "musi3-b1-2",
+            "musi3-b1-3",
+            "musi3-b1-4",
+            "musi3-b1-5",
+            "musi3-b1-6",
+            "musi3-b1-7",
+            "musi3-b1-8"
+          ]
+        },
+        {
+          "id": "musi3-cl-03",
+          "ce": "CE1",
+          "texto": "Responde en forma de eco a sencillas células rítmicas.",
+          "contenidos": [
+            "musi3-b1-1",
+            "musi3-b1-2",
+            "musi3-b1-3",
+            "musi3-b1-4",
+            "musi3-b1-5",
+            "musi3-b1-6",
+            "musi3-b1-7",
+            "musi3-b1-8"
+          ]
+        },
+        {
+          "id": "musi3-cl-04",
+          "ce": "CE3",
+          "texto": "Realiza sencillas creaciones sonoras en forma colectiva.",
+          "contenidos": [
+            "musi3-b1-4",
+            "musi3-b1-5",
+            "musi3-b1-6",
+            "musi3-b1-7",
+            "musi3-b1-8"
+          ]
+        },
+        {
+          "id": "musi3-cl-05",
+          "ce": "CE3",
+          "texto": "Juega y experimenta con diferentes cualidades del sonido a partir del uso de su voz y de elementos sonoros diversos.",
+          "contenidos": [
+            "musi3-b1-4",
+            "musi3-b1-5",
+            "musi3-b1-6",
+            "musi3-b1-7",
+            "musi3-b1-8"
+          ]
+        },
+        {
+          "id": "musi3-cl-06",
+          "ce": "CE2",
+          "texto": "Internaliza y ejecuta de memoria o con ayuda del docente sencillas melodías y canciones.",
+          "contenidos": [
+            "musi3-b1-1",
+            "musi3-b1-2",
+            "musi3-b1-3",
+            "musi3-b1-8"
+          ]
+        },
+        {
+          "id": "musi3-cl-07",
+          "ce": "CE5",
+          "texto": "Reconoce y ejecuta el pulso en sencillas canciones.",
+          "contenidos": [
+            "musi3-b1-3",
+            "musi3-b1-4",
+            "musi3-b1-5",
+            "musi3-b1-6",
+            "musi3-b1-7",
+            "musi3-b1-9"
+          ]
+        },
+        {
+          "id": "musi3-cl-08",
+          "ce": "CE5",
+          "texto": "Reconoce e interpreta sencillos musicogramas.",
+          "contenidos": [
+            "musi3-b1-3",
+            "musi3-b1-4",
+            "musi3-b1-5",
+            "musi3-b1-6",
+            "musi3-b1-7",
+            "musi3-b1-9"
+          ]
+        },
+        {
+          "id": "musi3-cl-09",
+          "ce": "CE4",
+          "texto": "Demuestra interés ante la audición de propuestas musicales diferentes a las que conforman su entorno cultural habitual.",
+          "contenidos": [
+            "musi3-b1-1",
+            "musi3-b1-2",
+            "musi3-b1-3"
+          ]
+        },
+        {
+          "id": "musi3-cl-10",
+          "ce": "CE6",
+          "texto": "Ejecutan en forma grupal y con apoyo del docente sencillos ostinattos rítmicos.",
+          "contenidos": [
+            "musi3-b1-3",
+            "musi3-b1-4",
+            "musi3-b1-5",
+            "musi3-b1-6",
+            "musi3-b1-7",
+            "musi3-b1-8"
+          ]
+        },
+        {
+          "id": "musi3-cl-11",
+          "ce": "CE6",
+          "texto": "Disfrutan del canto colectivo a través de un rico repertorio de canciones.",
+          "contenidos": [
+            "musi3-b1-3",
+            "musi3-b1-4",
+            "musi3-b1-5",
+            "musi3-b1-6",
+            "musi3-b1-7",
+            "musi3-b1-8"
+          ]
+        }
+      ],
+      "fuente": {
+        "archivo": "Música_-_Tramo_1.pdf",
+        "paginas": [
+          11,
+          12
+        ]
+      }
+    },
+    {
+      "grado": -2,
+      "bloques": [
+        {
+          "id": "musi4-b1",
+          "titulo": "Contenidos del tramo",
+          "ceVinculadas": [],
+          "contenidos": [
+            {
+              "id": "musi4-b1-1",
+              "texto": "Los sonidos de la comunidad.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE4"
+              ]
+            },
+            {
+              "id": "musi4-b1-2",
+              "texto": "Músicas del mundo: obras musicales vocales e instrumentales de diferentes culturas.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE4"
+              ]
+            },
+            {
+              "id": "musi4-b1-3",
+              "texto": "La canción y sus diferentes géneros.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE4",
+                "CE5",
+                "CE6"
+              ]
+            },
+            {
+              "id": "musi4-b1-4",
+              "texto": "Sonido-silencio.",
+              "ceVinculadas": [
+                "CE1",
+                "CE3",
+                "CE5",
+                "CE6"
+              ]
+            },
+            {
+              "id": "musi4-b1-5",
+              "texto": "Cualidades del sonido (duración, intensidad, timbre, espacialidad).",
+              "ceVinculadas": [
+                "CE1",
+                "CE3",
+                "CE5",
+                "CE6"
+              ]
+            },
+            {
+              "id": "musi4-b1-6",
+              "texto": "Elementos del ritmo (pulso, ritmo).",
+              "ceVinculadas": [
+                "CE1",
+                "CE3",
+                "CE5",
+                "CE6"
+              ]
+            },
+            {
+              "id": "musi4-b1-7",
+              "texto": "Ecos y ostinattos rítmicos.",
+              "ceVinculadas": [
+                "CE1",
+                "CE3",
+                "CE5",
+                "CE6"
+              ]
+            },
+            {
+              "id": "musi4-b1-8",
+              "texto": "Corporización de ritmos.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE3",
+                "CE6"
+              ],
+              "subitems": [
+                {
+                  "id": "musi4-b1-8a",
+                  "texto": "Juegos y rondas."
+                },
+                {
+                  "id": "musi4-b1-8b",
+                  "texto": "Banda rítmica."
+                }
+              ]
+            },
+            {
+              "id": "musi4-b1-9",
+              "texto": "Musicogramas.",
+              "ceVinculadas": [
+                "CE5"
+              ]
+            }
+          ]
+        }
+      ],
+      "criteriosLogro": [
+        {
+          "id": "musi4-cl-01",
+          "ce": "CE1",
+          "texto": "Identifica y reconoce elementos que constituyen su entorno sonoro personal y social.",
+          "contenidos": [
+            "musi4-b1-1",
+            "musi4-b1-2",
+            "musi4-b1-3",
+            "musi4-b1-4",
+            "musi4-b1-5",
+            "musi4-b1-6",
+            "musi4-b1-7",
+            "musi4-b1-8"
+          ]
+        },
+        {
+          "id": "musi4-cl-02",
+          "ce": "CE1",
+          "texto": "Desarrolla sensibilidad ante las variaciones acústicas, identifica fuentes sonoras que aparecen y desaparecen, Reconoce a grandes rasgos variaciones tímbricas, de intensidad, duración y espacialidad.",
+          "contenidos": [
+            "musi4-b1-1",
+            "musi4-b1-2",
+            "musi4-b1-3",
+            "musi4-b1-4",
+            "musi4-b1-5",
+            "musi4-b1-6",
+            "musi4-b1-7",
+            "musi4-b1-8"
+          ]
+        },
+        {
+          "id": "musi4-cl-03",
+          "ce": "CE1",
+          "texto": "Responde en forma de eco a sencillas células rítmicas.",
+          "contenidos": [
+            "musi4-b1-1",
+            "musi4-b1-2",
+            "musi4-b1-3",
+            "musi4-b1-4",
+            "musi4-b1-5",
+            "musi4-b1-6",
+            "musi4-b1-7",
+            "musi4-b1-8"
+          ]
+        },
+        {
+          "id": "musi4-cl-04",
+          "ce": "CE3",
+          "texto": "Realiza sencillas creaciones sonoras en forma colectiva.",
+          "contenidos": [
+            "musi4-b1-4",
+            "musi4-b1-5",
+            "musi4-b1-6",
+            "musi4-b1-7",
+            "musi4-b1-8"
+          ]
+        },
+        {
+          "id": "musi4-cl-05",
+          "ce": "CE3",
+          "texto": "Juega y experimenta con diferentes cualidades del sonido a partir del uso de su voz y de elementos sonoros diversos.",
+          "contenidos": [
+            "musi4-b1-4",
+            "musi4-b1-5",
+            "musi4-b1-6",
+            "musi4-b1-7",
+            "musi4-b1-8"
+          ]
+        },
+        {
+          "id": "musi4-cl-06",
+          "ce": "CE2",
+          "texto": "Internaliza y ejecuta de memoria o con ayuda del docente sencillas melodías y canciones.",
+          "contenidos": [
+            "musi4-b1-1",
+            "musi4-b1-2",
+            "musi4-b1-3",
+            "musi4-b1-8"
+          ]
+        },
+        {
+          "id": "musi4-cl-07",
+          "ce": "CE5",
+          "texto": "Reconoce y ejecuta el pulso en sencillas canciones.",
+          "contenidos": [
+            "musi4-b1-3",
+            "musi4-b1-4",
+            "musi4-b1-5",
+            "musi4-b1-6",
+            "musi4-b1-7",
+            "musi4-b1-9"
+          ]
+        },
+        {
+          "id": "musi4-cl-08",
+          "ce": "CE5",
+          "texto": "Reconoce e interpreta sencillos musicogramas.",
+          "contenidos": [
+            "musi4-b1-3",
+            "musi4-b1-4",
+            "musi4-b1-5",
+            "musi4-b1-6",
+            "musi4-b1-7",
+            "musi4-b1-9"
+          ]
+        },
+        {
+          "id": "musi4-cl-09",
+          "ce": "CE4",
+          "texto": "Demuestra interés ante la audición de propuestas musicales diferentes a las que conforman su entorno cultural habitual.",
+          "contenidos": [
+            "musi4-b1-1",
+            "musi4-b1-2",
+            "musi4-b1-3"
+          ]
+        },
+        {
+          "id": "musi4-cl-10",
+          "ce": "CE6",
+          "texto": "Ejecutan en forma grupal y con apoyo del docente sencillos ostinattos rítmicos.",
+          "contenidos": [
+            "musi4-b1-3",
+            "musi4-b1-4",
+            "musi4-b1-5",
+            "musi4-b1-6",
+            "musi4-b1-7",
+            "musi4-b1-8"
+          ]
+        },
+        {
+          "id": "musi4-cl-11",
+          "ce": "CE6",
+          "texto": "Disfrutan del canto colectivo a través de un rico repertorio de canciones.",
+          "contenidos": [
+            "musi4-b1-3",
+            "musi4-b1-4",
+            "musi4-b1-5",
+            "musi4-b1-6",
+            "musi4-b1-7",
+            "musi4-b1-8"
+          ]
+        }
+      ],
+      "fuente": {
+        "archivo": "Música_-_Tramo_1.pdf",
+        "paginas": [
+          11,
+          12
+        ]
+      }
+    },
+    {
+      "grado": -1,
+      "bloques": [
+        {
+          "id": "musi5-b1",
+          "titulo": "Contenidos del tramo",
+          "ceVinculadas": [],
+          "contenidos": [
+            {
+              "id": "musi5-b1-1",
+              "texto": "Los sonidos de la comunidad.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE4"
+              ]
+            },
+            {
+              "id": "musi5-b1-2",
+              "texto": "Músicas del mundo: obras musicales vocales e instrumentales de diferentes culturas.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE4"
+              ]
+            },
+            {
+              "id": "musi5-b1-3",
+              "texto": "La canción y sus diferentes géneros.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE4",
+                "CE5",
+                "CE6"
+              ]
+            },
+            {
+              "id": "musi5-b1-4",
+              "texto": "Sonido-silencio.",
+              "ceVinculadas": [
+                "CE1",
+                "CE3",
+                "CE5",
+                "CE6"
+              ]
+            },
+            {
+              "id": "musi5-b1-5",
+              "texto": "Cualidades del sonido (duración, intensidad, timbre, espacialidad).",
+              "ceVinculadas": [
+                "CE1",
+                "CE3",
+                "CE5",
+                "CE6"
+              ]
+            },
+            {
+              "id": "musi5-b1-6",
+              "texto": "Elementos del ritmo (pulso, ritmo).",
+              "ceVinculadas": [
+                "CE1",
+                "CE3",
+                "CE5",
+                "CE6"
+              ]
+            },
+            {
+              "id": "musi5-b1-7",
+              "texto": "Ecos y ostinattos rítmicos.",
+              "ceVinculadas": [
+                "CE1",
+                "CE3",
+                "CE5",
+                "CE6"
+              ]
+            },
+            {
+              "id": "musi5-b1-8",
+              "texto": "Corporización de ritmos.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE3",
+                "CE6"
+              ],
+              "subitems": [
+                {
+                  "id": "musi5-b1-8a",
+                  "texto": "Juegos y rondas."
+                },
+                {
+                  "id": "musi5-b1-8b",
+                  "texto": "Banda rítmica."
+                }
+              ]
+            },
+            {
+              "id": "musi5-b1-9",
+              "texto": "Musicogramas.",
+              "ceVinculadas": [
+                "CE5"
+              ]
+            }
+          ]
+        }
+      ],
+      "criteriosLogro": [
+        {
+          "id": "musi5-cl-01",
+          "ce": "CE1",
+          "texto": "Identifica y reconoce elementos que constituyen su entorno sonoro personal y social.",
+          "contenidos": [
+            "musi5-b1-1",
+            "musi5-b1-2",
+            "musi5-b1-3",
+            "musi5-b1-4",
+            "musi5-b1-5",
+            "musi5-b1-6",
+            "musi5-b1-7",
+            "musi5-b1-8"
+          ]
+        },
+        {
+          "id": "musi5-cl-02",
+          "ce": "CE1",
+          "texto": "Desarrolla sensibilidad ante las variaciones acústicas, identifica fuentes sonoras que aparecen y desaparecen, Reconoce a grandes rasgos variaciones tímbricas, de intensidad, duración y espacialidad.",
+          "contenidos": [
+            "musi5-b1-1",
+            "musi5-b1-2",
+            "musi5-b1-3",
+            "musi5-b1-4",
+            "musi5-b1-5",
+            "musi5-b1-6",
+            "musi5-b1-7",
+            "musi5-b1-8"
+          ]
+        },
+        {
+          "id": "musi5-cl-03",
+          "ce": "CE1",
+          "texto": "Responde en forma de eco a sencillas células rítmicas.",
+          "contenidos": [
+            "musi5-b1-1",
+            "musi5-b1-2",
+            "musi5-b1-3",
+            "musi5-b1-4",
+            "musi5-b1-5",
+            "musi5-b1-6",
+            "musi5-b1-7",
+            "musi5-b1-8"
+          ]
+        },
+        {
+          "id": "musi5-cl-04",
+          "ce": "CE3",
+          "texto": "Realiza sencillas creaciones sonoras en forma colectiva.",
+          "contenidos": [
+            "musi5-b1-4",
+            "musi5-b1-5",
+            "musi5-b1-6",
+            "musi5-b1-7",
+            "musi5-b1-8"
+          ]
+        },
+        {
+          "id": "musi5-cl-05",
+          "ce": "CE3",
+          "texto": "Juega y experimenta con diferentes cualidades del sonido a partir del uso de su voz y de elementos sonoros diversos.",
+          "contenidos": [
+            "musi5-b1-4",
+            "musi5-b1-5",
+            "musi5-b1-6",
+            "musi5-b1-7",
+            "musi5-b1-8"
+          ]
+        },
+        {
+          "id": "musi5-cl-06",
+          "ce": "CE2",
+          "texto": "Internaliza y ejecuta de memoria o con ayuda del docente sencillas melodías y canciones.",
+          "contenidos": [
+            "musi5-b1-1",
+            "musi5-b1-2",
+            "musi5-b1-3",
+            "musi5-b1-8"
+          ]
+        },
+        {
+          "id": "musi5-cl-07",
+          "ce": "CE5",
+          "texto": "Reconoce y ejecuta el pulso en sencillas canciones.",
+          "contenidos": [
+            "musi5-b1-3",
+            "musi5-b1-4",
+            "musi5-b1-5",
+            "musi5-b1-6",
+            "musi5-b1-7",
+            "musi5-b1-9"
+          ]
+        },
+        {
+          "id": "musi5-cl-08",
+          "ce": "CE5",
+          "texto": "Reconoce e interpreta sencillos musicogramas.",
+          "contenidos": [
+            "musi5-b1-3",
+            "musi5-b1-4",
+            "musi5-b1-5",
+            "musi5-b1-6",
+            "musi5-b1-7",
+            "musi5-b1-9"
+          ]
+        },
+        {
+          "id": "musi5-cl-09",
+          "ce": "CE4",
+          "texto": "Demuestra interés ante la audición de propuestas musicales diferentes a las que conforman su entorno cultural habitual.",
+          "contenidos": [
+            "musi5-b1-1",
+            "musi5-b1-2",
+            "musi5-b1-3"
+          ]
+        },
+        {
+          "id": "musi5-cl-10",
+          "ce": "CE6",
+          "texto": "Ejecutan en forma grupal y con apoyo del docente sencillos ostinattos rítmicos.",
+          "contenidos": [
+            "musi5-b1-3",
+            "musi5-b1-4",
+            "musi5-b1-5",
+            "musi5-b1-6",
+            "musi5-b1-7",
+            "musi5-b1-8"
+          ]
+        },
+        {
+          "id": "musi5-cl-11",
+          "ce": "CE6",
+          "texto": "Disfrutan del canto colectivo a través de un rico repertorio de canciones.",
+          "contenidos": [
+            "musi5-b1-3",
+            "musi5-b1-4",
+            "musi5-b1-5",
+            "musi5-b1-6",
+            "musi5-b1-7",
+            "musi5-b1-8"
+          ]
+        }
+      ],
+      "fuente": {
+        "archivo": "Música_-_Tramo_1.pdf",
+        "paginas": [
+          11,
+          12
+        ]
+      }
+    }
+  ],
+  "orientacionesMetodologicas": [
+    "Abordar los ejes didácticos de la Educación Musical: audición, interpretación, creación y reflexión crítica.",
+    "Toda experiencia musical debería estar centrada en la práctica (haciendo música), ser participativa e integrada.",
+    "Poner en contacto al estudiante con la mayor cantidad posible de obras instrumentales y vocales que no formen parte de su entorno habitual: músicas de diversas culturas, estilos y épocas.",
+    "Trabajar en taller priorizando cada uno de sus momentos: estímulo introductorio y consigna, producción subgrupal, puesta en común y reflexión.",
+    "Evitar trabajar cada contenido en forma aislada; priorizar siempre la escucha activa y la práctica musical, instrumental y vocal.",
+    "Las estrategias lúdicas son un camino privilegiado de comunicación y conexión con la infancia."
+  ],
+  "metodologiasSugeridas": [
+    "Trabajo en taller",
+    "Juegos rítmicos, melódicos y corporales",
+    "Métodos activos (Orff y Kodaly)",
+    "Aprendizaje basado en proyectos",
+    "Análisis de casos",
+    "Aprendizaje en servicio solidario",
+    "Resolución de problemas",
+    "Aprendizaje por experiencias"
+  ]
+}

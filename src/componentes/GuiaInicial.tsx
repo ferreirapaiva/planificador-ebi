@@ -20,7 +20,7 @@ export const PASOS_GUIA: Paso[] = [
     icono: 'grupo',
     color: 'bg-menta-500 text-white',
     titulo: 'Elegí tu grupo',
-    texto: 'Cargá tus grupos (4.º A, 5.º B…) y elegí con cuál trabajás en el botón de arriba a la derecha: cada uno tiene sus planificaciones, horarios y avance del programa. Con la lista de alumnos, que se carga una sola vez, pasás asistencia, evaluás y escribís los juicios.',
+    texto: 'Cargá tus grupos (Inicial 4 A, 4.º B…) y elegí con cuál trabajás en el botón de arriba a la derecha: cada uno tiene sus planificaciones, horarios y avance del programa. Con la lista de alumnos, que se carga una sola vez, pasás asistencia, evaluás y escribís los juicios.',
     enlace: { to: '/grupos', texto: 'Cargar mis grupos' },
   },
   {

@@ -4,9 +4,12 @@ import { textoAAlumnos } from '../datos/aula';
 import { bienvenidaVista, marcarBienvenida } from '../datos/bienvenida';
 import { db, leerPerfil } from '../datos/db';
 import { grupoNuevo, useGrupos } from '../datos/grupos';
+import { esInicial, nombreGrado } from '../datos/grados';
+import { GRADOS } from '../datos/programas';
 import { Logo } from '../componentes/Marco';
 
 const IMAGENES = import.meta.glob<string>('../assets/bienvenida/*.webp', { eager: true, import: 'default', query: '?url' });
+const DE_INICIAL: [string, string, string] = ['Contar y comparar', 'Caligrafía con trazos', 'Dibujo la cara'];
 const HOJAS: Record<number, [string, string, string]> = {
   1: ['Sumas y restas con dibujos', 'Sílabas y palabras', 'Pintar por números'],
   2: ['Hora y calendario', 'Leer con dibujos', 'Clasificar animales'],
@@ -17,7 +20,7 @@ const HOJAS: Record<number, [string, string, string]> = {
 };
 const ZONAS = [
   { t: 'Semana', c: 'text-sol', d: 'Tus clases de lunes a viernes. Tocás una y seguís desde ahí.' },
-  { t: 'Material', c: 'text-pasto', d: '228 hojas para ajustar e imprimir, de 1.º a 6.º.' },
+  { t: 'Material', c: 'text-pasto', d: '231 hojas para ajustar e imprimir, de Inicial a 6.º.' },
   { t: 'Grupo', c: 'text-cielo', d: 'La lista, las evaluaciones, el diario y los juicios.' },
   { t: 'Planificar', c: 'text-durazno', d: 'Unidades, proyectos y plan anual con el programa a mano.' },
 ];
@@ -33,9 +36,10 @@ export function Bienvenida() {
   const [escrito, setEscrito] = useState<string | null>(null);
   const [lista, setLista] = useState('');
   const [guardando, setGuardando] = useState(false);
-  const nombre = escrito ?? `${grado}.º A`;
+  const nombre = escrito ?? `${nombreGrado(grado)} A`;
   const cuantos = textoAAlumnos(lista).length;
-  const hojas = HOJAS[grado];
+  const hojas = HOJAS[grado] ?? DE_INICIAL;
+  const imagenes = esInicial(grado) ? 'inicial' : grado;
 
   const entrar = async (e: FormEvent) => {
     e.preventDefault();
@@ -61,20 +65,22 @@ export function Bienvenida() {
               </p>
             </div>
             <fieldset className="m-0 border-0 p-0">
-              <legend className={`${ROTULO} mb-2.5 p-0`}>1. ¿Qué grado tenés?</legend>
-              <div className="flex flex-wrap gap-2">
-                {[1, 2, 3, 4, 5, 6].map((g) => (
+              <legend className={`${ROTULO} mb-2.5 p-0`}>1. ¿Qué nivel o grado tenés?</legend>
+              {[GRADOS.filter(esInicial), GRADOS.filter((g) => !esInicial(g))].map((fila) => (
+                <div key={fila[0]} className="mt-2 flex flex-wrap gap-2">
+                {fila.map((g) => (
                   <button
                     key={g}
                     type="button"
                     aria-pressed={g === grado}
                     onClick={() => setGrado(g)}
-                    className={`font-titulo h-14 w-[3.1rem] rounded-[14px] border-2 border-slate-900 text-[20px] font-bold sm:w-14 ${g === grado ? 'bg-sol text-tinta' : 'bg-white text-slate-900 hover:bg-slate-100'}`}
+                    className={`font-titulo h-14 rounded-[14px] border-2 border-slate-900 font-bold ${esInicial(g) ? 'px-3 text-[17px] sm:px-4' : 'w-[3.1rem] text-[20px] sm:w-14'} ${g === grado ? 'bg-sol text-tinta' : 'bg-white text-slate-900 hover:bg-slate-100'}`}
                   >
-                    {g}.º
+                    {nombreGrado(g)}
                   </button>
                 ))}
               </div>
+              ))}
             </fieldset>
             <label className="flex flex-col gap-2.5">
               <span className={ROTULO}>2. ¿Cómo se llama el grupo?</span>
@@ -107,7 +113,7 @@ export function Bienvenida() {
             {hojas.map((_, i) => (
               <img
                 key={`${grado}-${i}`}
-                src={IMAGENES[`../assets/bienvenida/${grado}-${i + 1}.webp`]}
+                src={IMAGENES[`../assets/bienvenida/${imagenes}-${i + 1}.webp`]}
                 alt=""
                 width={320}
                 height={452}
@@ -115,7 +121,7 @@ export function Bienvenida() {
               />
             ))}
           </div>
-          <p className="m-0 text-center text-base font-semibold">Hojas para {grado}.º: {hojas[0]}, {hojas[1]} y {hojas[2]}.</p>
+          <p className="m-0 text-center text-base font-semibold">Hojas para {nombreGrado(grado)}: {hojas[0]}, {hojas[1]} y {hojas[2]}.</p>
         </section>
       </div>
       <section aria-label="Qué vas a encontrar" className="grid gap-x-8 gap-y-5 bg-tinta px-5 py-7 text-white sm:grid-cols-2 sm:px-12 lg:grid-cols-4">

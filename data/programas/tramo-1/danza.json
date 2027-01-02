@@ -1,0 +1,462 @@
+{
+  "id": "danza-t1",
+  "nombre": "Danza",
+  "espacio": "Creativo-Artístico",
+  "tramo": 1,
+  "version": "v1",
+  "revisado": false,
+  "notasRevision": [
+    "El programa plantea los mismos contenidos y criterios para todo el tramo: se abordan en los tres niveles de forma recurrente, con progresividad en la profundización. Por eso figuran iguales en Inicial 3, 4 y 5.",
+    "Las partes de cada competencia (CE1.1, CE1.2…) se cargaron juntas, porque la tabla vincula los contenidos con la competencia entera."
+  ],
+  "fuente": {
+    "archivo": "Danza_-_Tramo1.pdf",
+    "paginas": [
+      5,
+      7,
+      10,
+      11,
+      12,
+      13,
+      14
+    ]
+  },
+  "justificacion": "El conocimiento artístico se construye desde el desarrollo de la visión artística, que se logra a través de un proceso y una evolución. La metodología en las artes se fundamenta en tres dimensiones básicas: productiva, crítica y cultural. Los sentidos constituyen la puerta de entrada a la información; a través de la reflexión y el análisis el estudiante llegará al conocimiento. En la dimensión productiva el niño podrá explicitar a través de una obra lo que ha interiorizado, y en la dimensión crítica logrará expresar y verbalizar el significado de su obra, interactuando con sus pares y descubriendo las diversas lecturas y miradas.",
+  "contenidosEstructurantes": [
+    "Comunicación",
+    "Composición",
+    "Forma",
+    "Sonido",
+    "Imagen",
+    "Creatividad",
+    "Sensibilización"
+  ],
+  "ejes": [],
+  "competenciasEspecificas": [
+    {
+      "codigo": "CE1",
+      "texto": "Competencia sensoperceptiva: autoconciencia corporal: reconoce su respiración, peso, grandes estructuras (piel, músculos, huesos), genera un vínculo de confianza consigo mismo. Se vincula directamente con su entorno a través de habilidades perceptivas que le permiten, con el andamiaje del docente, reconocer, discriminar e identificar aspectos vinculados a cuerpo, espacio, tiempo, movimiento, objetos y personas, en una permanente relación entre la expresión, participación y creatividad. Evoca imágenes y las representa corporalmente, a la vez que desarrolla procesos de creatividad e interacción con los objetos, relaciones con las personas y estímulos sensoriales. Desarrolla su sentido rítmico para reproducir y producir movimientos dados y creados. Comparte un ideal de memoria colectiva y aporta a su construcción, favoreciendo la comprensión de una colectividad heterogénea y democrática.",
+      "competenciasMCN": [
+        "Intrapersonal",
+        "Ciudadanía local, global y digital"
+      ]
+    },
+    {
+      "codigo": "CE2",
+      "texto": "Competencia interpretativa: expresa a través de movimientos corporales sencillas melodías y canciones, sentimientos y emociones. Disfruta de la propia danza, juegos corporales y rondas tradicionales nacionales y universales. Realiza sencillas coreografías, jugando y modificando el espacio, con foco en las danzas circulares. Promoción de la organización rítmica y poética de la danza con el acercamiento a distintas obras patrimoniales e inventadas.",
+      "competenciasMCN": [
+        "Intrapersonal",
+        "Ciudadanía local, global y digital"
+      ]
+    },
+    {
+      "codigo": "CE3",
+      "texto": "Competencia productivo-creativa: explora las posibilidades del movimiento en el espacio. Demuestra interés, curiosidad, explora, juega, ensaya, experimenta, usa su cuerpo con movimientos originales generando gestos, baila solo y con otros, en diferentes espacios con o sin objetos. Representa situaciones, sentimientos, emociones mediante la imitación, el juego y la improvisación a través del cuerpo.",
+      "competenciasMCN": [
+        "Intrapersonal",
+        "Ciudadanía local, global y digital"
+      ]
+    },
+    {
+      "codigo": "CE4",
+      "texto": "Competencia cultural: reconoce y valora la danza como patrimonio intangible de la humanidad con el andamiaje del docente. Muestra curiosidad sobre las danzas de diferentes culturas. Reconoce un repertorio básico de rondas infantiles y sencillas danzas circulares vinculadas al folclore y al cancionero infantil. Reconoce y disfruta de una obra de arte a partir de una sensibilidad estética.",
+      "competenciasMCN": [
+        "Comunicación",
+        "Relacionamiento con los otros",
+        "Pensamiento científico",
+        "Ciudadanía local, global y digital"
+      ]
+    },
+    {
+      "codigo": "CE5",
+      "texto": "Competencia de la práctica corporal colectiva: se vincula afectivamente con sus pares a través de la acción poética corporal desarrollando habilidades comunicativas interpersonales. Desarrolla hábitos de escucha y cuidado del cuerpo propio y del otro en un ámbito de confianza y acuerdos colectivos que habilitan y promueven la creación y expresión a través del movimiento poético del cuerpo desde lo global y segmentario. Se implica de forma afectiva generando un sentido propio y singular en la experiencia corporal. Desarrolla hábitos de higiene, orden y convivencia.",
+      "competenciasMCN": [
+        "Comunicación",
+        "Relacionamiento con los otros",
+        "Pensamiento científico",
+        "Ciudadanía local, global y digital"
+      ]
+    }
+  ],
+  "grados": [
+    {
+      "grado": -3,
+      "bloques": [
+        {
+          "id": "dani3-b1",
+          "titulo": "Contenidos del tramo",
+          "ceVinculadas": [],
+          "contenidos": [
+            {
+              "id": "dani3-b1-1",
+              "texto": "Reconocimiento del cuerpo.",
+              "ceVinculadas": [
+                "CE1",
+                "CE3",
+                "CE5"
+              ]
+            },
+            {
+              "id": "dani3-b1-2",
+              "texto": "El cuerpo en el espacio.",
+              "ceVinculadas": [
+                "CE1",
+                "CE3"
+              ]
+            },
+            {
+              "id": "dani3-b1-3",
+              "texto": "El cuerpo en el tiempo.",
+              "ceVinculadas": [
+                "CE2",
+                "CE3",
+                "CE5"
+              ]
+            },
+            {
+              "id": "dani3-b1-4",
+              "texto": "La reproducción de imágenes y elementos de la naturaleza (lo vivido e imaginado).",
+              "ceVinculadas": [
+                "CE1",
+                "CE3"
+              ]
+            },
+            {
+              "id": "dani3-b1-5",
+              "texto": "Las rondas infantiles tradicionales en nuestro país.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE3",
+                "CE4"
+              ]
+            }
+          ]
+        }
+      ],
+      "criteriosLogro": [
+        {
+          "id": "dani3-cl-01",
+          "ce": "CE1",
+          "texto": "Reconoce las posibilidades expresivas propias y de los otros.",
+          "contenidos": [
+            "dani3-b1-1",
+            "dani3-b1-2",
+            "dani3-b1-4",
+            "dani3-b1-5"
+          ]
+        },
+        {
+          "id": "dani3-cl-02",
+          "ce": "CE2",
+          "texto": "Demuestra interés y sensibilidad ante los diferentes géneros musicales y los interpreta con su cuerpo.",
+          "contenidos": [
+            "dani3-b1-3",
+            "dani3-b1-5"
+          ]
+        },
+        {
+          "id": "dani3-cl-03",
+          "ce": "CE3",
+          "texto": "Identifica y reconoce la capacidad creadora en su propio cuerpo.",
+          "contenidos": [
+            "dani3-b1-1",
+            "dani3-b1-2",
+            "dani3-b1-3",
+            "dani3-b1-4",
+            "dani3-b1-5"
+          ]
+        },
+        {
+          "id": "dani3-cl-04",
+          "ce": "CE4",
+          "texto": "Crea, juega y disfruta de diferentes juegos y rondas tradicionales.",
+          "contenidos": [
+            "dani3-b1-5"
+          ]
+        },
+        {
+          "id": "dani3-cl-05",
+          "ce": "CE5",
+          "texto": "Comunica y verbaliza su apreciación ante una determinada situación.",
+          "contenidos": [
+            "dani3-b1-1",
+            "dani3-b1-3"
+          ]
+        },
+        {
+          "id": "dani3-cl-06",
+          "ce": "CE5",
+          "texto": "Utiliza creativamente los objetos como medios auxiliares para la interpretación.",
+          "contenidos": [
+            "dani3-b1-1",
+            "dani3-b1-3"
+          ]
+        }
+      ],
+      "fuente": {
+        "archivo": "Danza_-_Tramo1.pdf",
+        "paginas": [
+          13
+        ]
+      }
+    },
+    {
+      "grado": -2,
+      "bloques": [
+        {
+          "id": "dani4-b1",
+          "titulo": "Contenidos del tramo",
+          "ceVinculadas": [],
+          "contenidos": [
+            {
+              "id": "dani4-b1-1",
+              "texto": "Reconocimiento del cuerpo.",
+              "ceVinculadas": [
+                "CE1",
+                "CE3",
+                "CE5"
+              ]
+            },
+            {
+              "id": "dani4-b1-2",
+              "texto": "El cuerpo en el espacio.",
+              "ceVinculadas": [
+                "CE1",
+                "CE3"
+              ]
+            },
+            {
+              "id": "dani4-b1-3",
+              "texto": "El cuerpo en el tiempo.",
+              "ceVinculadas": [
+                "CE2",
+                "CE3",
+                "CE5"
+              ]
+            },
+            {
+              "id": "dani4-b1-4",
+              "texto": "La reproducción de imágenes y elementos de la naturaleza (lo vivido e imaginado).",
+              "ceVinculadas": [
+                "CE1",
+                "CE3"
+              ]
+            },
+            {
+              "id": "dani4-b1-5",
+              "texto": "Las rondas infantiles tradicionales en nuestro país.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE3",
+                "CE4"
+              ]
+            }
+          ]
+        }
+      ],
+      "criteriosLogro": [
+        {
+          "id": "dani4-cl-01",
+          "ce": "CE1",
+          "texto": "Reconoce las posibilidades expresivas propias y de los otros.",
+          "contenidos": [
+            "dani4-b1-1",
+            "dani4-b1-2",
+            "dani4-b1-4",
+            "dani4-b1-5"
+          ]
+        },
+        {
+          "id": "dani4-cl-02",
+          "ce": "CE2",
+          "texto": "Demuestra interés y sensibilidad ante los diferentes géneros musicales y los interpreta con su cuerpo.",
+          "contenidos": [
+            "dani4-b1-3",
+            "dani4-b1-5"
+          ]
+        },
+        {
+          "id": "dani4-cl-03",
+          "ce": "CE3",
+          "texto": "Identifica y reconoce la capacidad creadora en su propio cuerpo.",
+          "contenidos": [
+            "dani4-b1-1",
+            "dani4-b1-2",
+            "dani4-b1-3",
+            "dani4-b1-4",
+            "dani4-b1-5"
+          ]
+        },
+        {
+          "id": "dani4-cl-04",
+          "ce": "CE4",
+          "texto": "Crea, juega y disfruta de diferentes juegos y rondas tradicionales.",
+          "contenidos": [
+            "dani4-b1-5"
+          ]
+        },
+        {
+          "id": "dani4-cl-05",
+          "ce": "CE5",
+          "texto": "Comunica y verbaliza su apreciación ante una determinada situación.",
+          "contenidos": [
+            "dani4-b1-1",
+            "dani4-b1-3"
+          ]
+        },
+        {
+          "id": "dani4-cl-06",
+          "ce": "CE5",
+          "texto": "Utiliza creativamente los objetos como medios auxiliares para la interpretación.",
+          "contenidos": [
+            "dani4-b1-1",
+            "dani4-b1-3"
+          ]
+        }
+      ],
+      "fuente": {
+        "archivo": "Danza_-_Tramo1.pdf",
+        "paginas": [
+          13
+        ]
+      }
+    },
+    {
+      "grado": -1,
+      "bloques": [
+        {
+          "id": "dani5-b1",
+          "titulo": "Contenidos del tramo",
+          "ceVinculadas": [],
+          "contenidos": [
+            {
+              "id": "dani5-b1-1",
+              "texto": "Reconocimiento del cuerpo.",
+              "ceVinculadas": [
+                "CE1",
+                "CE3",
+                "CE5"
+              ]
+            },
+            {
+              "id": "dani5-b1-2",
+              "texto": "El cuerpo en el espacio.",
+              "ceVinculadas": [
+                "CE1",
+                "CE3"
+              ]
+            },
+            {
+              "id": "dani5-b1-3",
+              "texto": "El cuerpo en el tiempo.",
+              "ceVinculadas": [
+                "CE2",
+                "CE3",
+                "CE5"
+              ]
+            },
+            {
+              "id": "dani5-b1-4",
+              "texto": "La reproducción de imágenes y elementos de la naturaleza (lo vivido e imaginado).",
+              "ceVinculadas": [
+                "CE1",
+                "CE3"
+              ]
+            },
+            {
+              "id": "dani5-b1-5",
+              "texto": "Las rondas infantiles tradicionales en nuestro país.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE3",
+                "CE4"
+              ]
+            }
+          ]
+        }
+      ],
+      "criteriosLogro": [
+        {
+          "id": "dani5-cl-01",
+          "ce": "CE1",
+          "texto": "Reconoce las posibilidades expresivas propias y de los otros.",
+          "contenidos": [
+            "dani5-b1-1",
+            "dani5-b1-2",
+            "dani5-b1-4",
+            "dani5-b1-5"
+          ]
+        },
+        {
+          "id": "dani5-cl-02",
+          "ce": "CE2",
+          "texto": "Demuestra interés y sensibilidad ante los diferentes géneros musicales y los interpreta con su cuerpo.",
+          "contenidos": [
+            "dani5-b1-3",
+            "dani5-b1-5"
+          ]
+        },
+        {
+          "id": "dani5-cl-03",
+          "ce": "CE3",
+          "texto": "Identifica y reconoce la capacidad creadora en su propio cuerpo.",
+          "contenidos": [
+            "dani5-b1-1",
+            "dani5-b1-2",
+            "dani5-b1-3",
+            "dani5-b1-4",
+            "dani5-b1-5"
+          ]
+        },
+        {
+          "id": "dani5-cl-04",
+          "ce": "CE4",
+          "texto": "Crea, juega y disfruta de diferentes juegos y rondas tradicionales.",
+          "contenidos": [
+            "dani5-b1-5"
+          ]
+        },
+        {
+          "id": "dani5-cl-05",
+          "ce": "CE5",
+          "texto": "Comunica y verbaliza su apreciación ante una determinada situación.",
+          "contenidos": [
+            "dani5-b1-1",
+            "dani5-b1-3"
+          ]
+        },
+        {
+          "id": "dani5-cl-06",
+          "ce": "CE5",
+          "texto": "Utiliza creativamente los objetos como medios auxiliares para la interpretación.",
+          "contenidos": [
+            "dani5-b1-1",
+            "dani5-b1-3"
+          ]
+        }
+      ],
+      "fuente": {
+        "archivo": "Danza_-_Tramo1.pdf",
+        "paginas": [
+          13
+        ]
+      }
+    }
+  ],
+  "orientacionesMetodologicas": [
+    "Se pretende que los niños, al trabajar en la Expresión Corporal y al practicar la Danza, aprendan a utilizar destrezas, procedimientos y conceptos para generar conocimientos, habilidades, hábitos y actitudes.",
+    "La danza es acción, es movimiento, y el movimiento humano es un fenómeno de adaptación en sí mismo; los aprendizajes deben ser para la vida.",
+    "En la dimensión productiva son muy importantes la metodología de proyectos y el trabajo en taller."
+  ],
+  "metodologiasSugeridas": [
+    "Trabajo en taller",
+    "Aprendizaje basado en proyectos",
+    "Análisis de casos",
+    "Aprendizaje en servicio solidario",
+    "Resolución de problemas",
+    "Aprendizaje por experiencias"
+  ]
+}

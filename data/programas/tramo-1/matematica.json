@@ -1,0 +1,1337 @@
+{
+  "id": "matematica-t1",
+  "nombre": "Matemática",
+  "espacio": "Científico-Matemático",
+  "tramo": 1,
+  "version": "v1",
+  "revisado": false,
+  "notasRevision": [
+    "En el PDF las competencias específicas figuran por eje (columna de la tabla), no por criterio: cada criterio quedó vinculado a todas las competencias de su eje y a los contenidos de su fila.",
+    "La CE5 no figura en las tablas de contenidos de ningún nivel, y la CE6 solo en 5 años (págs. 12 a 14)."
+  ],
+  "fuente": {
+    "archivo": "Matemática_-_Tramo_1.pdf",
+    "paginas": [
+      4,
+      7,
+      8,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ]
+  },
+  "justificacion": "El conocimiento matemático, como toda construcción humana, se encuentra permeado por dimensiones históricas, sociales, políticas y económicas. La matemática se entiende desde una doble concepción (dialéctica instrumento-objeto): como objeto de estudio en sí misma y como herramienta que retroalimenta a las otras ciencias, lo que la sitúa en dos perspectivas, la formativa y la instrumental. El contenido estructurante es relaciones y funciones, que se sustenta en tres ejes: número, figura y variable (este último se aborda formalmente a partir del tramo 3). Las tareas y secuencias pueden abordar contenidos asociados a dos ejes o incluso a los tres.",
+  "contenidosEstructurantes": [
+    "Relaciones y funciones"
+  ],
+  "ejes": [
+    "Número",
+    "Figura"
+  ],
+  "competenciasEspecificas": [
+    {
+      "codigo": "CE1",
+      "texto": "Comienza a interactuar con el lenguaje matemático para responder a diversas situaciones y al expresar sus ideas.",
+      "competenciasMCN": [
+        "Comunicación",
+        "Pensamiento científico",
+        "Pensamiento computacional",
+        "Metacognitiva",
+        "Relacionamiento con los otros",
+        "Ciudadanía local, global y digital",
+        "Pensamiento crítico",
+        "Iniciativa y orientación a la acción"
+      ]
+    },
+    {
+      "codigo": "CE2",
+      "texto": "Utiliza estrategias personales al resolver diversas situaciones lúdicas y de su entorno más próximo.",
+      "competenciasMCN": [
+        "Pensamiento creativo",
+        "Pensamiento científico",
+        "Pensamiento computacional",
+        "Metacognitiva",
+        "Relacionamiento con los otros",
+        "Pensamiento crítico",
+        "Iniciativa y orientación a la acción",
+        "Comunicación",
+        "Intrapersonal"
+      ]
+    },
+    {
+      "codigo": "CE3",
+      "texto": "Descubre similitudes y diferencias en distintas representaciones de objetos matemáticos para identificar patrones.",
+      "competenciasMCN": [
+        "Pensamiento científico",
+        "Pensamiento computacional",
+        "Metacognitiva",
+        "Relacionamiento con los otros",
+        "Ciudadanía local, global y digital",
+        "Pensamiento crítico",
+        "Iniciativa y orientación a la acción",
+        "Comunicación",
+        "Pensamiento creativo"
+      ]
+    },
+    {
+      "codigo": "CE4",
+      "texto": "Se inicia en el desarrollo del pensamiento matemático, principalmente a través de la exploración, para la construcción de ideas de los objetos matemáticos, mediado por el docente.",
+      "competenciasMCN": [
+        "Comunicación",
+        "Pensamiento científico",
+        "Pensamiento computacional",
+        "Metacognitiva",
+        "Pensamiento crítico",
+        "Pensamiento creativo",
+        "Iniciativa y orientación a la acción",
+        "Intrapersonal"
+      ]
+    },
+    {
+      "codigo": "CE5",
+      "texto": "Reconoce el error, mediado por sus pares o por el docente, en situaciones lúdicas o del contexto cotidiano para encauzarse hacia la resolución.",
+      "competenciasMCN": [
+        "Comunicación",
+        "Pensamiento computacional",
+        "Metacognitiva",
+        "Relacionamiento con los otros",
+        "Ciudadanía local, global y digital",
+        "Pensamiento crítico",
+        "Iniciativa y orientación a la acción",
+        "Intrapersonal"
+      ]
+    },
+    {
+      "codigo": "CE6",
+      "texto": "Identifica el dinero mediante distintas representaciones para utilizarlo en contextos lúdicos o de intercambio.",
+      "competenciasMCN": [
+        "Comunicación",
+        "Pensamiento científico",
+        "Pensamiento crítico",
+        "Metacognitiva",
+        "Relacionamiento con los otros",
+        "Ciudadanía local, global y digital",
+        "Iniciativa y orientación a la acción"
+      ]
+    },
+    {
+      "codigo": "CE7",
+      "texto": "Identifica y organiza información numérica para comparar datos, cuantificar la incertidumbre, establecer relaciones, describir fenómenos y realizar mediciones.",
+      "competenciasMCN": [
+        "Comunicación",
+        "Pensamiento científico",
+        "Metacognitiva",
+        "Relacionamiento con los otros",
+        "Ciudadanía local, global y digital",
+        "Pensamiento crítico",
+        "Iniciativa y orientación a la acción",
+        "Pensamiento creativo",
+        "Pensamiento computacional"
+      ]
+    }
+  ],
+  "grados": [
+    {
+      "grado": -3,
+      "bloques": [
+        {
+          "id": "mati3-b1",
+          "titulo": "Numeración natural",
+          "ceVinculadas": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE7"
+          ],
+          "contenidos": [
+            {
+              "id": "mati3-b1-1",
+              "texto": "Conteo: recitado, correspondencia biunívoca y cardinalización."
+            },
+            {
+              "id": "mati3-b1-2",
+              "texto": "Relación de orden."
+            },
+            {
+              "id": "mati3-b1-3",
+              "texto": "La relación y comparación entre cantidades."
+            },
+            {
+              "id": "mati3-b1-4",
+              "texto": "Representación e identificación de números."
+            }
+          ],
+          "eje": "Número",
+          "contenidoEstructurante": "Relaciones y funciones"
+        },
+        {
+          "id": "mati3-b2",
+          "titulo": "Numeración racional",
+          "ceVinculadas": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE7"
+          ],
+          "contenidos": [
+            {
+              "id": "mati3-b2-1",
+              "texto": "Relación parte-todo en cantidades continuas."
+            },
+            {
+              "id": "mati3-b2-2",
+              "texto": "Noción de mitad."
+            }
+          ],
+          "eje": "Número",
+          "contenidoEstructurante": "Relaciones y funciones"
+        },
+        {
+          "id": "mati3-b3",
+          "titulo": "Operaciones",
+          "ceVinculadas": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE7"
+          ],
+          "contenidos": [
+            {
+              "id": "mati3-b3-1",
+              "texto": "La adición y la sustracción en contextos cotidianos."
+            }
+          ],
+          "eje": "Número",
+          "contenidoEstructurante": "Relaciones y funciones"
+        },
+        {
+          "id": "mati3-b4",
+          "titulo": "Magnitudes y medidas",
+          "ceVinculadas": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE7"
+          ],
+          "contenidos": [
+            {
+              "id": "mati3-b4-1",
+              "texto": "La comparación directa entre objetos de la misma magnitud."
+            },
+            {
+              "id": "mati3-b4-2",
+              "texto": "Las magnitudes medibles de los objetos (longitud, masa)."
+            }
+          ],
+          "eje": "Número",
+          "contenidoEstructurante": "Relaciones y funciones"
+        },
+        {
+          "id": "mati3-b5",
+          "titulo": "Geometría",
+          "ceVinculadas": [
+            "CE4"
+          ],
+          "contenidos": [
+            {
+              "id": "mati3-b5-1",
+              "texto": "Poliedros y no poliedros: superficies planas y curvas."
+            },
+            {
+              "id": "mati3-b5-2",
+              "texto": "Polígonos y no polígonos."
+            }
+          ],
+          "eje": "Figura",
+          "contenidoEstructurante": "Relaciones y funciones"
+        }
+      ],
+      "criteriosLogro": [
+        {
+          "id": "mati3-cl-01",
+          "ce": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE7"
+          ],
+          "texto": "Utiliza la numeración natural al contar y enumerar elementos de un conjunto con cinco elementos como mínimo.",
+          "contenidos": [
+            "mati3-b1-1",
+            "mati3-b1-2",
+            "mati3-b1-3",
+            "mati3-b1-4"
+          ]
+        },
+        {
+          "id": "mati3-cl-02",
+          "ce": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE7"
+          ],
+          "texto": "Identifica y aplica patrones simples aumentando progresivamente la cantidad de elementos, en contextos lúdicos.",
+          "contenidos": [
+            "mati3-b1-1",
+            "mati3-b1-2",
+            "mati3-b1-3",
+            "mati3-b1-4"
+          ]
+        },
+        {
+          "id": "mati3-cl-03",
+          "ce": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE7"
+          ],
+          "texto": "Establece relaciones entre conjuntos al comparar cantidades.",
+          "contenidos": [
+            "mati3-b1-1",
+            "mati3-b1-2",
+            "mati3-b1-3",
+            "mati3-b1-4"
+          ]
+        },
+        {
+          "id": "mati3-cl-04",
+          "ce": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE7"
+          ],
+          "texto": "Representa una cantidad de manera pictórica en diferentes contextos.",
+          "contenidos": [
+            "mati3-b1-1",
+            "mati3-b1-2",
+            "mati3-b1-3",
+            "mati3-b1-4"
+          ]
+        },
+        {
+          "id": "mati3-cl-05",
+          "ce": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE7"
+          ],
+          "texto": "Ensaya con elementos de su entorno para identificar mitades en contextos lúdicos.",
+          "contenidos": [
+            "mati3-b2-1",
+            "mati3-b2-2"
+          ]
+        },
+        {
+          "id": "mati3-cl-06",
+          "ce": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE7"
+          ],
+          "texto": "Utiliza diferentes estrategias personales al resolver situaciones de adición y sustracción valiéndose de recursos del entorno.",
+          "contenidos": [
+            "mati3-b3-1"
+          ]
+        },
+        {
+          "id": "mati3-cl-07",
+          "ce": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE7"
+          ],
+          "texto": "Identifica diferentes magnitudes de un objeto mediante la experimentación, en su entorno inmediato.",
+          "contenidos": [
+            "mati3-b4-1",
+            "mati3-b4-2"
+          ]
+        },
+        {
+          "id": "mati3-cl-08",
+          "ce": "CE4",
+          "texto": "Interactúa con diferentes representaciones de poliedros y no poliedros con material concreto al reconocer sus características.",
+          "contenidos": [
+            "mati3-b5-1",
+            "mati3-b5-2"
+          ]
+        },
+        {
+          "id": "mati3-cl-09",
+          "ce": "CE4",
+          "texto": "Clasifica figuras utilizando diferentes criterios y ensaya diversas formas de explicar.",
+          "contenidos": [
+            "mati3-b5-1",
+            "mati3-b5-2"
+          ]
+        }
+      ],
+      "fuente": {
+        "archivo": "Matemática_-_Tramo_1.pdf",
+        "paginas": [
+          12
+        ]
+      }
+    },
+    {
+      "grado": -2,
+      "bloques": [
+        {
+          "id": "mati4-b1",
+          "titulo": "Numeración natural",
+          "ceVinculadas": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE7"
+          ],
+          "contenidos": [
+            {
+              "id": "mati4-b1-1",
+              "texto": "Conteo: recitado, correspondencia biunívoca, cardinalización."
+            },
+            {
+              "id": "mati4-b1-2",
+              "texto": "Relación de orden."
+            },
+            {
+              "id": "mati4-b1-3",
+              "texto": "Regularidad en el sistema decimal."
+            },
+            {
+              "id": "mati4-b1-4",
+              "texto": "El número: representación simbólica, cuantificador, conocimiento social."
+            }
+          ],
+          "eje": "Número",
+          "contenidoEstructurante": "Relaciones y funciones"
+        },
+        {
+          "id": "mati4-b2",
+          "titulo": "Numeración racional",
+          "ceVinculadas": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE7"
+          ],
+          "contenidos": [
+            {
+              "id": "mati4-b2-1",
+              "texto": "Noción de partes iguales en la división de la unidad (discreta o continua)."
+            },
+            {
+              "id": "mati4-b2-2",
+              "texto": "Noción de partes iguales en contextos continuos."
+            },
+            {
+              "id": "mati4-b2-3",
+              "texto": "Noción de equivalentes."
+            }
+          ],
+          "eje": "Número",
+          "contenidoEstructurante": "Relaciones y funciones"
+        },
+        {
+          "id": "mati4-b3",
+          "titulo": "Operaciones",
+          "ceVinculadas": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE7"
+          ],
+          "contenidos": [
+            {
+              "id": "mati4-b3-1",
+              "texto": "Adición y sustracción."
+            },
+            {
+              "id": "mati4-b3-2",
+              "texto": "Cálculo pensado."
+            },
+            {
+              "id": "mati4-b3-3",
+              "texto": "Reparto y agrupamiento en contextos cotidianos."
+            }
+          ],
+          "eje": "Número",
+          "contenidoEstructurante": "Relaciones y funciones"
+        },
+        {
+          "id": "mati4-b4",
+          "titulo": "Magnitudes y medidas",
+          "ceVinculadas": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE7"
+          ],
+          "contenidos": [
+            {
+              "id": "mati4-b4-1",
+              "texto": "Magnitudes medibles de los objetos (longitud, superficie, masa y capacidad)."
+            },
+            {
+              "id": "mati4-b4-2",
+              "texto": "Distintas medidas para expresar una misma cantidad de magnitud."
+            },
+            {
+              "id": "mati4-b4-3",
+              "texto": "Estimación sensorial de la cantidad de magnitud de un objeto."
+            },
+            {
+              "id": "mati4-b4-4",
+              "texto": "Magnitud tiempo."
+            }
+          ],
+          "eje": "Número",
+          "contenidoEstructurante": "Relaciones y funciones"
+        },
+        {
+          "id": "mati4-b5",
+          "titulo": "Introducción a la probabilidad y la estadística",
+          "ceVinculadas": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE7"
+          ],
+          "contenidos": [
+            {
+              "id": "mati4-b5-1",
+              "texto": "Información estadística: recogida y organización icónica de la información."
+            }
+          ],
+          "eje": "Número",
+          "contenidoEstructurante": "Relaciones y funciones"
+        },
+        {
+          "id": "mati4-b6",
+          "titulo": "Geometría",
+          "ceVinculadas": [
+            "CE4"
+          ],
+          "contenidos": [
+            {
+              "id": "mati4-b6-1",
+              "texto": "Poliedros y no poliedros: superficies planas y curvas."
+            },
+            {
+              "id": "mati4-b6-2",
+              "texto": "Polígonos y no polígonos."
+            }
+          ],
+          "eje": "Figura",
+          "contenidoEstructurante": "Relaciones y funciones"
+        }
+      ],
+      "criteriosLogro": [
+        {
+          "id": "mati4-cl-01",
+          "ce": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE7"
+          ],
+          "texto": "Utiliza la numeración natural al contar y enumerar elementos de un conjunto de diez como mínimo, en el entorno escolar.",
+          "contenidos": [
+            "mati4-b1-1",
+            "mati4-b1-2",
+            "mati4-b1-3",
+            "mati4-b1-4"
+          ]
+        },
+        {
+          "id": "mati4-cl-02",
+          "ce": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE7"
+          ],
+          "texto": "Establece relaciones entre conjuntos de distinta cantidad de elementos.",
+          "contenidos": [
+            "mati4-b1-1",
+            "mati4-b1-2",
+            "mati4-b1-3",
+            "mati4-b1-4"
+          ]
+        },
+        {
+          "id": "mati4-cl-03",
+          "ce": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE7"
+          ],
+          "texto": "Reproduce patrones simples aumentando progresivamente la cantidad de elementos, en contextos áulicos.",
+          "contenidos": [
+            "mati4-b1-1",
+            "mati4-b1-2",
+            "mati4-b1-3",
+            "mati4-b1-4"
+          ]
+        },
+        {
+          "id": "mati4-cl-04",
+          "ce": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE7"
+          ],
+          "texto": "Representa una cantidad de elementos de manera icónica y los compara en diferentes contextos.",
+          "contenidos": [
+            "mati4-b1-1",
+            "mati4-b1-2",
+            "mati4-b1-3",
+            "mati4-b1-4"
+          ]
+        },
+        {
+          "id": "mati4-cl-05",
+          "ce": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE7"
+          ],
+          "texto": "Ensaya con elementos de su entorno al reconocer partes iguales de un todo, al resolver situaciones.",
+          "contenidos": [
+            "mati4-b2-1",
+            "mati4-b2-2",
+            "mati4-b2-3"
+          ]
+        },
+        {
+          "id": "mati4-cl-06",
+          "ce": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE7"
+          ],
+          "texto": "Utiliza diferentes estrategias personales para resolver situaciones de adición y sustracción, en contextos lúdicos.",
+          "contenidos": [
+            "mati4-b3-1",
+            "mati4-b3-2",
+            "mati4-b3-3"
+          ]
+        },
+        {
+          "id": "mati4-cl-07",
+          "ce": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE7"
+          ],
+          "texto": "Genera soluciones a partir del cálculo pensado al resolver problemas en contextos cotidianos y/o lúdicos.",
+          "contenidos": [
+            "mati4-b3-1",
+            "mati4-b3-2",
+            "mati4-b3-3"
+          ]
+        },
+        {
+          "id": "mati4-cl-08",
+          "ce": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE7"
+          ],
+          "texto": "Plantea diferentes estrategias al realizar repartos con materiales concretos, en contextos lúdicos y/o cotidianos.",
+          "contenidos": [
+            "mati4-b3-1",
+            "mati4-b3-2",
+            "mati4-b3-3"
+          ]
+        },
+        {
+          "id": "mati4-cl-09",
+          "ce": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE7"
+          ],
+          "texto": "Identifica diferentes magnitudes de un objeto mediante la experimentación y comparación en su entorno inmediato.",
+          "contenidos": [
+            "mati4-b4-1",
+            "mati4-b4-2",
+            "mati4-b4-3",
+            "mati4-b4-4"
+          ]
+        },
+        {
+          "id": "mati4-cl-10",
+          "ce": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE7"
+          ],
+          "texto": "Elige el instrumento adecuado al realizar mediciones en contextos cotidianos.",
+          "contenidos": [
+            "mati4-b4-1",
+            "mati4-b4-2",
+            "mati4-b4-3",
+            "mati4-b4-4"
+          ]
+        },
+        {
+          "id": "mati4-cl-11",
+          "ce": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE7"
+          ],
+          "texto": "Ensaya procesos de medición con unidades no convencionales a partir de situaciones cotidianas.",
+          "contenidos": [
+            "mati4-b4-1",
+            "mati4-b4-2",
+            "mati4-b4-3",
+            "mati4-b4-4"
+          ]
+        },
+        {
+          "id": "mati4-cl-12",
+          "ce": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE7"
+          ],
+          "texto": "Compara cantidades de magnitud al establecer relaciones en distintos contextos.",
+          "contenidos": [
+            "mati4-b4-1",
+            "mati4-b4-2",
+            "mati4-b4-3",
+            "mati4-b4-4"
+          ]
+        },
+        {
+          "id": "mati4-cl-13",
+          "ce": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE7"
+          ],
+          "texto": "Identifica y ordena diferentes períodos de tiempo en su rutina, a través de imágenes y recursos icónicos.",
+          "contenidos": [
+            "mati4-b4-1",
+            "mati4-b4-2",
+            "mati4-b4-3",
+            "mati4-b4-4"
+          ]
+        },
+        {
+          "id": "mati4-cl-14",
+          "ce": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE7"
+          ],
+          "texto": "Identifica información estadística de forma icónica o numérica al comparar datos de su entorno inmediato, a través de diferentes soportes.",
+          "contenidos": [
+            "mati4-b5-1"
+          ]
+        },
+        {
+          "id": "mati4-cl-15",
+          "ce": "CE4",
+          "texto": "Clasifica poliedros utilizando diferentes criterios y explica sus decisiones.",
+          "contenidos": [
+            "mati4-b6-1",
+            "mati4-b6-2"
+          ]
+        },
+        {
+          "id": "mati4-cl-16",
+          "ce": "CE4",
+          "texto": "Experimenta con distintos materiales la representación de poliedros y no poliedros, al explorar sus propiedades.",
+          "contenidos": [
+            "mati4-b6-1",
+            "mati4-b6-2"
+          ]
+        },
+        {
+          "id": "mati4-cl-17",
+          "ce": "CE4",
+          "texto": "Descubre relaciones, clasifica y representa figuras del plano en diferentes soportes.",
+          "contenidos": [
+            "mati4-b6-1",
+            "mati4-b6-2"
+          ]
+        }
+      ],
+      "fuente": {
+        "archivo": "Matemática_-_Tramo_1.pdf",
+        "paginas": [
+          13
+        ]
+      }
+    },
+    {
+      "grado": -1,
+      "bloques": [
+        {
+          "id": "mati5-b1",
+          "titulo": "Numeración natural",
+          "ceVinculadas": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE4",
+            "CE6",
+            "CE7"
+          ],
+          "contenidos": [
+            {
+              "id": "mati5-b1-1",
+              "texto": "Conteo: recitado, correspondencia biunívoca, cardinalización."
+            },
+            {
+              "id": "mati5-b1-2",
+              "texto": "Relación de orden."
+            },
+            {
+              "id": "mati5-b1-3",
+              "texto": "El número como conocimiento social."
+            },
+            {
+              "id": "mati5-b1-4",
+              "texto": "Número: representación, cuantificador."
+            },
+            {
+              "id": "mati5-b1-5",
+              "texto": "Composición y descomposición de números."
+            },
+            {
+              "id": "mati5-b1-6",
+              "texto": "Regularidad en el sistema decimal. Los intervalos entre decenas."
+            },
+            {
+              "id": "mati5-b1-7",
+              "texto": "Sistema monetario."
+            }
+          ],
+          "eje": "Número",
+          "contenidoEstructurante": "Relaciones y funciones"
+        },
+        {
+          "id": "mati5-b2",
+          "titulo": "Numeración racional",
+          "ceVinculadas": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE4",
+            "CE6",
+            "CE7"
+          ],
+          "contenidos": [
+            {
+              "id": "mati5-b2-1",
+              "texto": "Relación parte-todo en cantidades continuas y discretas."
+            },
+            {
+              "id": "mati5-b2-2",
+              "texto": "Noción de mitad."
+            }
+          ],
+          "eje": "Número",
+          "contenidoEstructurante": "Relaciones y funciones"
+        },
+        {
+          "id": "mati5-b3",
+          "titulo": "Operaciones",
+          "ceVinculadas": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE4",
+            "CE6",
+            "CE7"
+          ],
+          "contenidos": [
+            {
+              "id": "mati5-b3-1",
+              "texto": "Adición y sustracción."
+            },
+            {
+              "id": "mati5-b3-2",
+              "texto": "Cálculo pensado."
+            },
+            {
+              "id": "mati5-b3-3",
+              "texto": "Reparto en un contexto cotidiano."
+            }
+          ],
+          "eje": "Número",
+          "contenidoEstructurante": "Relaciones y funciones"
+        },
+        {
+          "id": "mati5-b4",
+          "titulo": "Magnitudes y medidas",
+          "ceVinculadas": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE4",
+            "CE6",
+            "CE7"
+          ],
+          "contenidos": [
+            {
+              "id": "mati5-b4-1",
+              "texto": "Magnitudes medibles de los objetos (longitud, masa y capacidad)."
+            },
+            {
+              "id": "mati5-b4-2",
+              "texto": "Estimación sensorial de la cantidad de magnitud de un objeto: mucho-poco, largo-corto, entre otros."
+            },
+            {
+              "id": "mati5-b4-3",
+              "texto": "Unidades de medida convencionales y no convencionales. Instrumentos de medida."
+            },
+            {
+              "id": "mati5-b4-4",
+              "texto": "Magnitud tiempo."
+            }
+          ],
+          "eje": "Número",
+          "contenidoEstructurante": "Relaciones y funciones"
+        },
+        {
+          "id": "mati5-b5",
+          "titulo": "Introducción a la probabilidad y la estadística",
+          "ceVinculadas": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE4",
+            "CE6",
+            "CE7"
+          ],
+          "contenidos": [
+            {
+              "id": "mati5-b5-1",
+              "texto": "Información estadística: lectura de listas, tablas y gráficos pictográficos."
+            }
+          ],
+          "eje": "Número",
+          "contenidoEstructurante": "Relaciones y funciones"
+        },
+        {
+          "id": "mati5-b6",
+          "titulo": "Geometría",
+          "ceVinculadas": [
+            "CE4"
+          ],
+          "contenidos": [
+            {
+              "id": "mati5-b6-1",
+              "texto": "Poliedros y no poliedros (conos, esferas y cilindros)."
+            },
+            {
+              "id": "mati5-b6-2",
+              "texto": "Figuras del plano: rectas, polígonos, circunferencia."
+            },
+            {
+              "id": "mati5-b6-3",
+              "texto": "Clasificación de polígonos por sus elementos y algunas características."
+            }
+          ],
+          "eje": "Figura",
+          "contenidoEstructurante": "Relaciones y funciones"
+        }
+      ],
+      "criteriosLogro": [
+        {
+          "id": "mati5-cl-01",
+          "ce": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE4",
+            "CE6",
+            "CE7"
+          ],
+          "texto": "Utiliza la numeración natural al contar y enumerar elementos de un conjunto en el entorno escolar.",
+          "contenidos": [
+            "mati5-b1-1",
+            "mati5-b1-2",
+            "mati5-b1-3",
+            "mati5-b1-4",
+            "mati5-b1-5",
+            "mati5-b1-6",
+            "mati5-b1-7"
+          ]
+        },
+        {
+          "id": "mati5-cl-02",
+          "ce": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE4",
+            "CE6",
+            "CE7"
+          ],
+          "texto": "Establece relaciones biunívocas entre conjuntos que tienen la misma cantidad de elementos, en diferentes contextos.",
+          "contenidos": [
+            "mati5-b1-1",
+            "mati5-b1-2",
+            "mati5-b1-3",
+            "mati5-b1-4",
+            "mati5-b1-5",
+            "mati5-b1-6",
+            "mati5-b1-7"
+          ]
+        },
+        {
+          "id": "mati5-cl-03",
+          "ce": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE4",
+            "CE6",
+            "CE7"
+          ],
+          "texto": "Identifica diferentes usos del número y los utiliza con pertinencia.",
+          "contenidos": [
+            "mati5-b1-1",
+            "mati5-b1-2",
+            "mati5-b1-3",
+            "mati5-b1-4",
+            "mati5-b1-5",
+            "mati5-b1-6",
+            "mati5-b1-7"
+          ]
+        },
+        {
+          "id": "mati5-cl-04",
+          "ce": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE4",
+            "CE6",
+            "CE7"
+          ],
+          "texto": "Representa los elementos de un conjunto de manera simbólica para comunicar.",
+          "contenidos": [
+            "mati5-b1-1",
+            "mati5-b1-2",
+            "mati5-b1-3",
+            "mati5-b1-4",
+            "mati5-b1-5",
+            "mati5-b1-6",
+            "mati5-b1-7"
+          ]
+        },
+        {
+          "id": "mati5-cl-05",
+          "ce": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE4",
+            "CE6",
+            "CE7"
+          ],
+          "texto": "Produce patrones variados en contextos áulicos, con distintos recursos.",
+          "contenidos": [
+            "mati5-b1-1",
+            "mati5-b1-2",
+            "mati5-b1-3",
+            "mati5-b1-4",
+            "mati5-b1-5",
+            "mati5-b1-6",
+            "mati5-b1-7"
+          ]
+        },
+        {
+          "id": "mati5-cl-06",
+          "ce": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE4",
+            "CE6",
+            "CE7"
+          ],
+          "texto": "Descubre progresivamente las regularidades del sistema numérico y comienza a utilizarlas.",
+          "contenidos": [
+            "mati5-b1-1",
+            "mati5-b1-2",
+            "mati5-b1-3",
+            "mati5-b1-4",
+            "mati5-b1-5",
+            "mati5-b1-6",
+            "mati5-b1-7"
+          ]
+        },
+        {
+          "id": "mati5-cl-07",
+          "ce": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE4",
+            "CE6",
+            "CE7"
+          ],
+          "texto": "Realiza cálculos con monedas utilizando diferentes estrategias en contextos diversos.",
+          "contenidos": [
+            "mati5-b1-1",
+            "mati5-b1-2",
+            "mati5-b1-3",
+            "mati5-b1-4",
+            "mati5-b1-5",
+            "mati5-b1-6",
+            "mati5-b1-7"
+          ]
+        },
+        {
+          "id": "mati5-cl-08",
+          "ce": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE4",
+            "CE6",
+            "CE7"
+          ],
+          "texto": "Ensaya con distintos elementos al repartir el todo en partes iguales.",
+          "contenidos": [
+            "mati5-b2-1",
+            "mati5-b2-2"
+          ]
+        },
+        {
+          "id": "mati5-cl-09",
+          "ce": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE4",
+            "CE6",
+            "CE7"
+          ],
+          "texto": "Identifica la relación de igualdad entre las partes.",
+          "contenidos": [
+            "mati5-b2-1",
+            "mati5-b2-2"
+          ]
+        },
+        {
+          "id": "mati5-cl-10",
+          "ce": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE4",
+            "CE6",
+            "CE7"
+          ],
+          "texto": "Utiliza diferentes estrategias personales para resolver situaciones de adición y sustracción en diferentes contextos.",
+          "contenidos": [
+            "mati5-b3-1",
+            "mati5-b3-2",
+            "mati5-b3-3"
+          ]
+        },
+        {
+          "id": "mati5-cl-11",
+          "ce": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE4",
+            "CE6",
+            "CE7"
+          ],
+          "texto": "Propone soluciones a partir del cálculo pensado al resolver problemas en contextos cotidianos y lúdicos.",
+          "contenidos": [
+            "mati5-b3-1",
+            "mati5-b3-2",
+            "mati5-b3-3"
+          ]
+        },
+        {
+          "id": "mati5-cl-12",
+          "ce": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE4",
+            "CE6",
+            "CE7"
+          ],
+          "texto": "Elabora diferentes estrategias para realizar repartos y/o agrupamientos en contextos cotidianos.",
+          "contenidos": [
+            "mati5-b3-1",
+            "mati5-b3-2",
+            "mati5-b3-3"
+          ]
+        },
+        {
+          "id": "mati5-cl-13",
+          "ce": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE4",
+            "CE6",
+            "CE7"
+          ],
+          "texto": "Identifica las diferentes magnitudes de un objeto mediante la experimentación en diferentes contextos.",
+          "contenidos": [
+            "mati5-b4-1",
+            "mati5-b4-2",
+            "mati5-b4-3",
+            "mati5-b4-4"
+          ]
+        },
+        {
+          "id": "mati5-cl-14",
+          "ce": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE4",
+            "CE6",
+            "CE7"
+          ],
+          "texto": "Realiza comparaciones entre cantidades de magnitud para establecer relaciones a partir del juego.",
+          "contenidos": [
+            "mati5-b4-1",
+            "mati5-b4-2",
+            "mati5-b4-3",
+            "mati5-b4-4"
+          ]
+        },
+        {
+          "id": "mati5-cl-15",
+          "ce": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE4",
+            "CE6",
+            "CE7"
+          ],
+          "texto": "Reconoce el instrumento adecuado para realizar la medición en contextos cotidianos.",
+          "contenidos": [
+            "mati5-b4-1",
+            "mati5-b4-2",
+            "mati5-b4-3",
+            "mati5-b4-4"
+          ]
+        },
+        {
+          "id": "mati5-cl-16",
+          "ce": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE4",
+            "CE6",
+            "CE7"
+          ],
+          "texto": "Identifica y ordena diferentes períodos de tiempo en su rutina utilizando diferentes recursos.",
+          "contenidos": [
+            "mati5-b4-1",
+            "mati5-b4-2",
+            "mati5-b4-3",
+            "mati5-b4-4"
+          ]
+        },
+        {
+          "id": "mati5-cl-17",
+          "ce": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE4",
+            "CE6",
+            "CE7"
+          ],
+          "texto": "Identifica, recoge y organiza la información estadística en forma icónica y/o numérica para comparar datos de su entorno inmediato, utilizando diferentes soportes.",
+          "contenidos": [
+            "mati5-b5-1"
+          ]
+        },
+        {
+          "id": "mati5-cl-18",
+          "ce": "CE4",
+          "texto": "Clasifica poliedros utilizando diferentes criterios y ensaya diversas formas de explicar sus decisiones.",
+          "contenidos": [
+            "mati5-b6-1",
+            "mati5-b6-2",
+            "mati5-b6-3"
+          ]
+        },
+        {
+          "id": "mati5-cl-19",
+          "ce": "CE4",
+          "texto": "Identifica características distintivas de poliedros y no poliedros al representarlos a través de distintos materiales.",
+          "contenidos": [
+            "mati5-b6-1",
+            "mati5-b6-2",
+            "mati5-b6-3"
+          ]
+        },
+        {
+          "id": "mati5-cl-20",
+          "ce": "CE4",
+          "texto": "Descubre relaciones, clasifica y traza diferentes figuras del plano en diferentes soportes.",
+          "contenidos": [
+            "mati5-b6-1",
+            "mati5-b6-2",
+            "mati5-b6-3"
+          ]
+        }
+      ],
+      "fuente": {
+        "archivo": "Matemática_-_Tramo_1.pdf",
+        "paginas": [
+          14
+        ]
+      }
+    }
+  ],
+  "orientacionesMetodologicas": [
+    "En el tramo 1 el juego adquiere un papel protagónico, ya que es la manera en que el niño de estas edades se relaciona con el mundo: disfruta, manipula, experimenta, ensaya y vivencia emociones y sentimientos.",
+    "El juego se concibe como contenido (se enseña a jugar: el respeto a las reglas, la consideración de la opinión de los otros y la tolerancia frente al error) y como estrategia metodológica para abordar otros contenidos.",
+    "Para ser una estrategia didáctica, el juego debe abordar un contenido de enseñanza, representar un verdadero problema, favorecer la producción de conocimientos, posibilitar la toma de decisiones, permitir distintos procedimientos y ser reutilizable.",
+    "Es importante que los niños puedan jugar varias veces y que haya instancias de reflexión a través de actividades de evocación del juego.",
+    "Trabajar los contenidos de forma interrelacionada, apoyarse en las diferentes tecnologías y relacionarlos con el mundo real del estudiante; el listado de contenidos no establece el orden de su abordaje."
+  ],
+  "metodologiasSugeridas": [
+    "Juego como estrategia didáctica",
+    "Aprendizaje basado en proyectos",
+    "Análisis de casos",
+    "Aprendizaje en servicio solidario",
+    "Resolución de problemas",
+    "Aprendizaje por experiencias"
+  ]
+}

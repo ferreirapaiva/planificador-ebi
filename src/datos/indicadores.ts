@@ -11,6 +11,7 @@ export const ESPACIOS_INDICADORES = ['Matemática', 'Lengua'];
 
 /** Lo que se observa en cada nivel, de menor a mayor. */
 export const descriptoresDe = (i: Indicador) => [datos.minimo, ...i.niveles];
+/** El banco es de primaria: en Inicial se evalúa con los criterios de logro del programa. */
 export const tramoDe = (grados: number[]) => (grados.length && grados.every((g) => g >= 5) ? '5y6' : '1a4');
 export const rubricaDelBanco = (lista: Indicador[]): Instrumento => ({
   id: nuevoId(),

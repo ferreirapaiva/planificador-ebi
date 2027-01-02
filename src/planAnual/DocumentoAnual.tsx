@@ -9,6 +9,7 @@ import { Cabecera, Datos, EstilosDocumento, Parrafos, Recuadros } from '../docum
 import { AreaTexto } from '../componentes/ui';
 import { BotonesExportar } from '../componentes/BotonesExportar';
 import type { PropsAnual } from './PasoDatosAnual';
+import { nombreGradoLargo, nombresGrados, palabraGrado, sonInicial } from '../datos/grados';
 
 export const DocumentoAnual = forwardRef<HTMLDivElement, { plan: PlanAnual }>(function DocumentoAnual({ plan }, ref) {
   const ahorrar = useAhorro();
@@ -21,7 +22,7 @@ export const DocumentoAnual = forwardRef<HTMLDivElement, { plan: PlanAnual }>(fu
           ['Docente', plan.docente],
           ['Escuela', plan.escuela],
           ['Grupo', plan.grupo],
-          ['Grado', `${plan.grados.map((g) => `${g}.º`).join(' y ')}${plan.grados.length > 1 ? ' (multigrado)' : ''}, ${textoTramo(plan.grados).toLowerCase()}`],
+          [palabraGrado(plan.grados), `${nombresGrados(plan.grados)}${plan.grados.length > 1 ? (sonInicial(plan.grados) ? ' (multinivel)' : ' (multigrado)') : ''}, ${textoTramo(plan.grados).toLowerCase()}`],
           ['Año lectivo', `${fecha(cal.inicio)} al ${fecha(cal.fin)}`],
         ]}
       />
@@ -75,7 +76,7 @@ export const DocumentoAnual = forwardRef<HTMLDivElement, { plan: PlanAnual }>(fu
             <section key={`${ucId}-${grado}`}>
               <h2>
                 {uc.nombre}
-                {plan.grados.length > 1 && `, ${grado}.º grado`}
+                {plan.grados.length > 1 && `, ${nombreGradoLargo(grado)}`}
               </h2>
               {conTemas.length > 0 && (
                 <table className="doc-tabla">

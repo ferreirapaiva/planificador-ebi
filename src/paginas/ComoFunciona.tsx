@@ -10,7 +10,7 @@ const SECCIONES: Seccion[] = [
     tile: 'bg-menta-500 text-white',
     titulo: 'Tus grupos',
     puntos: [
-      'Cargá tus grupos (4.º A, 5.º B…) con su grado, escuela y docente.',
+      'Cargá tus grupos (Inicial 4 A, 4.º B…) con su nivel o grado, escuela y docente.',
       'Elegí con qué grupo trabajás en el botón de arriba a la derecha: la app muestra solo sus planificaciones, horarios y avance.',
       'Lo que creás sale con el grupo, la escuela y la docente ya completados.',
       'Cargá la lista de alumnos una sola vez: se usa en planillas, listas de cotejo, carnés y bingo ya con los nombres, y también en la asistencia, las evaluaciones y los juicios.',
@@ -128,6 +128,7 @@ const SECCIONES: Seccion[] = [
       'Respondés tres preguntas (qué querés trabajar, para quién y cómo se usa) y ves las hojas que sirven, con su imagen. Con «Ver las hojas por materia» recorrés todas, ordenadas por tema.',
       'Se muestran solo las hojas que corresponden al grado elegido, y con «Todos» se ven todas.',
       'En «¿Para quién?» podés elegir un equipo o un alumno de tu lista: la hoja sale con su nombre.',
+      'En «Inicial» están las que se pueden hacer a los 3, 4 y 5 años: trazos, conteo, figuras, recortar, pintar, emociones, apoyos y carteles.',
       'En 1.º y 2.º aparecen también las de empezar a leer, escribir y contar: conciencia fonológica, sílabas, letras, caligrafía con trazos guiados y cuentas con dibujos.',
       'Al tocar una hoja pasás a ajustarla: dificultad, cantidad, tamaño de letra y tipos de ejercicio. Después la descargás en PDF o, en la computadora, la imprimís directo. El título, el papel, las versiones y la versión adaptada están en «Más ajustes».',
       'También podés buscar una hoja por su nombre o su tema.',
@@ -159,7 +160,7 @@ const SECCIONES: Seccion[] = [
     icono: 'libro',
     tile: 'bg-amarillo-400 text-slate-900',
     titulo: 'Programas',
-    puntos: ['Explorá los contenidos y criterios de logro de cada unidad curricular de 1.º a 6.º, con búsqueda.'],
+    puntos: ['Explorá los contenidos y criterios de logro de cada unidad curricular, de Inicial 3 a 6.º, con búsqueda.'],
     enlaces: [{ to: '/programas', texto: 'Programas' }],
   },
   {

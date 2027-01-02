@@ -5,6 +5,7 @@ import { normalizar } from '../datos/programas';
 import { Pildora, TarjetaCasilla } from '../componentes/ui';
 import { PestanasUC, type Combinacion } from './PestanasUC';
 import { alternar, type PropsPaso } from './tipos';
+import { nombreGradoLargo } from '../datos/grados';
 
 /** Metas de aprendizaje de los criterios elegidos en esta pestaña: una por criterio, editable. */
 function Metas({ combinacion, plan, cambiar }: PropsPaso & { combinacion: Combinacion }) {
@@ -56,7 +57,7 @@ function ListaCriterios({ combinacion, plan, cambiar }: PropsPaso & { combinacio
   const [ce, setCe] = useState<string | null>(null);
   const [texto, setTexto] = useState('');
   const g = uc.grados.find((x) => x.grado === grado);
-  if (!g) return <p className="text-sm text-slate-500">Este programa no tiene {grado}.º grado.</p>;
+  if (!g) return <p className="text-sm text-slate-500">Este programa no tiene {nombreGradoLargo(grado)}.</p>;
   const q = normalizar(texto.trim());
   const visibles = g.criteriosLogro.filter((c) => (!ce || cesDe(c).includes(ce)) && (!q || normalizar(c.texto).includes(q)));
   const grupos = new Map<string, CriterioLogro[]>();

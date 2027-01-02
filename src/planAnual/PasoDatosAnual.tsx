@@ -34,7 +34,7 @@ export function PasoDatosAnual({ plan, cambiar }: PropsAnual) {
       </section>
 
       <section>
-        <h3 className="mb-2 font-semibold text-slate-900">Grado</h3>
+        <h3 className="mb-2 font-semibold text-slate-900">Nivel o grado</h3>
         <SelectorGrado grados={plan.grados} onCambio={(grados) => cambiar({ grados, ucIds: ucIdsParaGrados(plan.ucIds, grados) })} />
       </section>
 

@@ -25,6 +25,10 @@ const { planDeLectura, porResponder } = await import('../src/datos/avanceCuadern
 const { leerRespaldo } = await import('../src/datos/respaldo');
 const { anualVacio, semanalVacio } = await import('../src/datos/vacios');
 
+const { nombreGrado, nombresGrados } = await import('../src/datos/grados');
+const { idUC, programasDeGrados, textoTramo, ucIdsParaGrados } = await import('../src/datos/programas');
+const { periodoNuevo } = await import('../src/datos/juicios');
+
 let n = 0;
 const prueba = async (nombre: string, f: () => void | Promise<void>) => { try { await f(); n++; } catch (e) { console.error(`✗ ${nombre}`); throw e; } };
 const perfil = { docente: 'Alex', escuela: 'Escuela de prueba', grupo: '4.º A' };
@@ -41,6 +45,19 @@ await prueba('las copias anteriores se siguen verificando y las nuevas traen las
   assert.deepEqual(r.hojas, hojas);
   await leerRespaldo(archivo({ ...completa, cuaderno: [{ id: 'g|16' }], hojas, huella: huella([[], [], [], [], [], [], [], [], [], [], [], [{ id: 'g|16' }], hojas]) }));
   await assert.rejects(leerRespaldo(archivo({ ...completa, hojas: { 'hojas-favs': [] }, huella: huella([[], [], [], [], [], [], [], [], [], [], [], hojas]) })), /dañado o fue modificado/);
+});
+await prueba('Educación Inicial: nombres, programas y juicios', () => {
+  assert.deepEqual([nombreGrado(-3), nombreGrado(3), nombresGrados([-3, -2, -1]), nombresGrados([-2, -1]), nombresGrados([3, 4])], ['Inicial 3', '3.º', 'Inicial 3, 4 y 5', 'Inicial 4 y 5', '3.º y 4.º']);
+  assert.equal(textoTramo([-3, -2]), 'Tramo 1');
+  assert.equal(programasDeGrados([-2]).length, 14);
+  for (const g of [-3, -2, -1]) for (const uc of programasDeGrados([g])) assert.ok(uc.grados.find((x) => x.grado === g)?.criteriosLogro.length, `${uc.id} ${g}`);
+  // Al pasar un plan de 3.º a Inicial se quedan los mismos programas; los que solo existen en Inicial se van al volver.
+  assert.deepEqual(ucIdsParaGrados([idUC('geografia', 3)], [-1]), ['geografia-t1']);
+  assert.deepEqual(ucIdsParaGrados(['musica-t1', 'geografia-t1'], [3]), [idUC('geografia', 3)]);
+  const grupo = { id: 'g', nombre: 'Inicial 4 A', grados: [-2], escuela: '', docente: '', alumnos: [], creada: 1, modificada: 1 };
+  assert.deepEqual(periodoNuevo(grupo).partes, ['habitos', 'ciencias', 'convivencia']);
+  assert.equal(periodoNuevo(grupo).aspectos.length, 8);
+  assert.equal(periodoNuevo({ ...grupo, grados: [3] }).partes.length, 5);
 });
 await prueba('las copias traen el registro de lectura y escritura', async () => {
   const lectura = [{ id: 'g|a|rimas|2027-05-05' }];

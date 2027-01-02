@@ -2,6 +2,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { db, nuevoId, type Alumno, type Grupo, type Juicio, type ParteJuicio, type PeriodoJuicios } from './db';
 import { BANCO, MARCAS } from './frasesJuicios';
 import { redactar } from './redactar';
+import { sonInicial } from './grados';
 import { hoyIso } from './planSemanal';
 
 export const ESCALA = ['N/A', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10'];
@@ -20,10 +21,12 @@ export function useJuicios(periodoId: string) {
 /** Un período listo para usar; si hay uno anterior, copia su configuración. */
 export function periodoNuevo(grupo: Grupo, anterior?: PeriodoJuicios): PeriodoJuicios {
   const ahora = Date.now(), hoy = hoyIso();
+  const aspectos = BANCO.filter((a) => a.grados.some((g) => grupo.grados.includes(g))).map(({ id, parte, nombre }) => ({ id, parte, nombre }));
+  const partes = (['habitos', 'lengua', 'matematica', 'ciencias', 'convivencia'] satisfies ParteJuicio[]).filter((p) => !sonInicial(grupo.grados) || aspectos.some((a) => a.parte === p));
   return {
     id: nuevoId(), grupoKey: grupo.id, nombre: '', desde: `${hoy.slice(0, 4)}-03-01`, hasta: hoy, tipo: 'durante',
-    partes: anterior?.partes ?? (['habitos', 'lengua', 'matematica', 'ciencias', 'convivencia'] satisfies ParteJuicio[]),
-    aspectos: anterior?.aspectos ?? BANCO.filter((a) => a.grados.some((g) => grupo.grados.includes(g))).map(({ id, parte, nombre }) => ({ id, parte, nombre })),
+    partes: anterior?.partes ?? partes,
+    aspectos: anterior?.aspectos ?? aspectos,
     criterios: anterior?.criterios ?? MARCAS.map((m) => m.id),
     tratoFinal: anterior?.tratoFinal ?? 'tu', escala: anterior?.escala ?? ESCALA, maxCaracteres: anterior?.maxCaracteres ?? 0, creada: ahora, modificada: ahora,
   };

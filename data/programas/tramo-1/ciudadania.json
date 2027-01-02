@@ -1,0 +1,779 @@
+{
+  "id": "ciudadania-t1",
+  "nombre": "Formación para la Ciudadanía",
+  "espacio": "Ciencias Sociales y Humanidades",
+  "tramo": 1,
+  "version": "v1",
+  "revisado": false,
+  "notasRevision": [
+    "Los títulos de los bloques son las «categorías conceptuales» de las tablas (págs. 11 a 13). En 5 años, «Normas de convivencia en Internet» está dentro de la categoría DD.HH.; se cargó como bloque aparte porque tiene sus propias competencias.",
+    "Los contenidos estructurantes son los del espacio Ciencias Sociales y Humanidades (pág. 3).",
+    "Los criterios que el PDF repite en varias filas del mismo nivel se cargaron una sola vez, vinculados a todas esas filas y sus competencias."
+  ],
+  "fuente": {
+    "archivo": "Formación_para_la_Ciudadanía_-_Tramo_1.pdf",
+    "paginas": [
+      3,
+      7,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ]
+  },
+  "justificacion": "Formación para la Ciudadanía se encuentra en el campo Social y Humanístico. Su incorporación en la malla curricular implica una mirada holística y problematizadora del ser ciudadano en la sociedad actual. Su finalidad es promover espacios de construcción colectiva donde repensar la ciudadanía desde una concepción sociojurídica y sociocultural, integrando lo diverso y heterogéneo, para concebirla como un proceso activo. En los niveles tres, cuatro y cinco años se pone énfasis en el abordaje de los conceptos cultura, convivencia, familia y derechos humanos.",
+  "contenidosEstructurantes": [
+    "El rol del Estado democrático",
+    "Construcción del concepto de ciudadanía",
+    "Ciudadanía y convivencia en los grupos humanos",
+    "Sociedades y sus interrelaciones históricas",
+    "Democracia",
+    "Los derechos humanos como construcción: logros y tensiones",
+    "Los niños, niñas, adolescentes y jóvenes como sujetos de derecho",
+    "Diversidad cultural: las manifestaciones culturales como signo de identidad",
+    "La violencia y sus distintas manifestaciones",
+    "Cultura y patrimonio"
+  ],
+  "ejes": [],
+  "competenciasEspecificas": [
+    {
+      "codigo": "CE1.1",
+      "texto": "Expresa ideas en diferentes formatos para comunicar temas relacionados con los fenómenos sociales estudiados.",
+      "competenciasMCN": [
+        "Comunicación"
+      ]
+    },
+    {
+      "codigo": "CE2.1",
+      "texto": "Explora a través del juego diferentes objetos y situaciones para conocer su entorno social.",
+      "competenciasMCN": [
+        "Pensamiento creativo"
+      ]
+    },
+    {
+      "codigo": "CE3.1",
+      "texto": "Identifica las normas de convivencia de diferentes grupos sociales con los que interactúa y logra incorporarlas de forma pertinente.",
+      "competenciasMCN": [
+        "Pensamiento crítico"
+      ]
+    },
+    {
+      "codigo": "CE4.1",
+      "texto": "Elabora preguntas sobre los fenómenos sociales.",
+      "competenciasMCN": [
+        "Pensamiento científico"
+      ]
+    },
+    {
+      "codigo": "CE5.1",
+      "texto": "Identifica y utiliza herramientas tecnológicas con la mediación de personas adultas, para conocer fenómenos sociales cercanos o lejanos a su entorno.",
+      "competenciasMCN": [
+        "Pensamiento computacional"
+      ]
+    },
+    {
+      "codigo": "CE6.1",
+      "texto": "Reconoce cambios en sus acciones y saberes a partir de las situaciones de aprendizaje sobre fenómenos sociales.",
+      "competenciasMCN": [
+        "Metacognitiva"
+      ]
+    },
+    {
+      "codigo": "CE7.1",
+      "texto": "Reconoce la diversidad de sujetos y grupos sociales y sus diferentes intereses.",
+      "competenciasMCN": [
+        "Intrapersonal"
+      ]
+    },
+    {
+      "codigo": "CE8.1",
+      "texto": "Valora roles y actividades que favorecen la vida en comunidad.",
+      "competenciasMCN": [
+        "Iniciativa y orientación a la acción"
+      ]
+    },
+    {
+      "codigo": "CE9.1",
+      "texto": "Propone, a través del juego, posibles soluciones a diferentes conflictos de su entorno.",
+      "competenciasMCN": [
+        "Relacionamiento con los otros"
+      ]
+    },
+    {
+      "codigo": "CE10.1",
+      "texto": "Reconoce y valora las diversas manifestaciones culturales que conforman el patrimonio de la humanidad.",
+      "competenciasMCN": [
+        "Ciudadanía local, global y digital"
+      ]
+    },
+    {
+      "codigo": "CE10.2",
+      "texto": "Reconoce nociones de derechos vinculadas a la participación, el juego, el conocimiento, entre otros.",
+      "competenciasMCN": [
+        "Ciudadanía local, global y digital"
+      ]
+    },
+    {
+      "codigo": "CE10.3",
+      "texto": "Reconoce diferentes trabajos y sus funciones.",
+      "competenciasMCN": [
+        "Ciudadanía local, global y digital"
+      ]
+    }
+  ],
+  "grados": [
+    {
+      "grado": -3,
+      "bloques": [
+        {
+          "id": "ciui3-b1",
+          "titulo": "Familias",
+          "ceVinculadas": [
+            "CE1.1",
+            "CE2.1",
+            "CE3.1",
+            "CE4.1",
+            "CE5.1",
+            "CE6.1",
+            "CE7.1",
+            "CE10.1"
+          ],
+          "contenidos": [
+            {
+              "id": "ciui3-b1-1",
+              "texto": "Fiestas nacionales y familiares en diferentes culturas."
+            },
+            {
+              "id": "ciui3-b1-2",
+              "texto": "Símbolos, fechas y tradiciones patrias."
+            }
+          ]
+        },
+        {
+          "id": "ciui3-b2",
+          "titulo": "Culturas",
+          "ceVinculadas": [
+            "CE1.1",
+            "CE4.1",
+            "CE5.1",
+            "CE6.1",
+            "CE8.1",
+            "CE10.3"
+          ],
+          "contenidos": [
+            {
+              "id": "ciui3-b2-1",
+              "texto": "Oficios y tradiciones."
+            }
+          ]
+        },
+        {
+          "id": "ciui3-b3",
+          "titulo": "Convivencia",
+          "ceVinculadas": [
+            "CE1.1",
+            "CE2.1",
+            "CE3.1",
+            "CE4.1",
+            "CE5.1",
+            "CE6.1",
+            "CE7.1",
+            "CE9.1",
+            "CE10.2"
+          ],
+          "contenidos": [
+            {
+              "id": "ciui3-b3-1",
+              "texto": "Vivir con los otros: acuerdos de convivencia."
+            }
+          ]
+        }
+      ],
+      "criteriosLogro": [
+        {
+          "id": "ciui3-cl-01",
+          "ce": [
+            "CE1.1",
+            "CE2.1",
+            "CE3.1",
+            "CE4.1",
+            "CE5.1",
+            "CE6.1",
+            "CE7.1",
+            "CE10.1"
+          ],
+          "texto": "Se relaciona con su entorno cercano y reconoce la diversidad.",
+          "contenidos": [
+            "ciui3-b1-1",
+            "ciui3-b1-2"
+          ]
+        },
+        {
+          "id": "ciui3-cl-02",
+          "ce": [
+            "CE1.1",
+            "CE2.1",
+            "CE3.1",
+            "CE4.1",
+            "CE5.1",
+            "CE6.1",
+            "CE7.1",
+            "CE10.1"
+          ],
+          "texto": "Se relaciona con su entorno cercano y percibe que existen diferentes realidades (familias, culturas…) a la suya, las valora con guía del adulto.",
+          "contenidos": [
+            "ciui3-b1-1",
+            "ciui3-b1-2"
+          ]
+        },
+        {
+          "id": "ciui3-cl-03",
+          "ce": [
+            "CE1.1",
+            "CE2.1",
+            "CE3.1",
+            "CE4.1",
+            "CE5.1",
+            "CE6.1",
+            "CE7.1",
+            "CE10.1"
+          ],
+          "texto": "Explora e identifica elementos culturales y los expresa mediante la imitación y el arte.",
+          "contenidos": [
+            "ciui3-b1-1",
+            "ciui3-b1-2"
+          ]
+        },
+        {
+          "id": "ciui3-cl-04",
+          "ce": [
+            "CE1.1",
+            "CE2.1",
+            "CE3.1",
+            "CE4.1",
+            "CE5.1",
+            "CE6.1",
+            "CE7.1",
+            "CE9.1",
+            "CE10.1",
+            "CE10.2"
+          ],
+          "texto": "Elabora preguntas asociadas a su experiencia personal, el ámbito familiar y social que lo rodea.",
+          "contenidos": [
+            "ciui3-b1-1",
+            "ciui3-b1-2",
+            "ciui3-b3-1"
+          ]
+        },
+        {
+          "id": "ciui3-cl-05",
+          "ce": [
+            "CE1.1",
+            "CE4.1",
+            "CE5.1",
+            "CE6.1",
+            "CE8.1",
+            "CE10.3"
+          ],
+          "texto": "Reconoce diferentes oficios y sus funciones en su entorno cercano.",
+          "contenidos": [
+            "ciui3-b2-1"
+          ]
+        },
+        {
+          "id": "ciui3-cl-06",
+          "ce": [
+            "CE1.1",
+            "CE4.1",
+            "CE5.1",
+            "CE6.1",
+            "CE8.1",
+            "CE10.3"
+          ],
+          "texto": "Identifica y utiliza herramientas tecnológicas para conocer las tradiciones, familias y oficios en su entorno.",
+          "contenidos": [
+            "ciui3-b2-1"
+          ]
+        },
+        {
+          "id": "ciui3-cl-07",
+          "ce": [
+            "CE1.1",
+            "CE2.1",
+            "CE3.1",
+            "CE4.1",
+            "CE5.1",
+            "CE6.1",
+            "CE7.1",
+            "CE9.1",
+            "CE10.2"
+          ],
+          "texto": "Identifica e incorpora paulatinamente hábitos y pautas de convivencia social con mediación del adulto.",
+          "contenidos": [
+            "ciui3-b3-1"
+          ]
+        },
+        {
+          "id": "ciui3-cl-08",
+          "ce": [
+            "CE1.1",
+            "CE2.1",
+            "CE3.1",
+            "CE4.1",
+            "CE5.1",
+            "CE6.1",
+            "CE7.1",
+            "CE9.1",
+            "CE10.2"
+          ],
+          "texto": "Identifica e incorpora gradualmente pautas en el juego y elabora nuevas en la participación colectiva.",
+          "contenidos": [
+            "ciui3-b3-1"
+          ]
+        },
+        {
+          "id": "ciui3-cl-09",
+          "ce": [
+            "CE1.1",
+            "CE2.1",
+            "CE3.1",
+            "CE4.1",
+            "CE5.1",
+            "CE6.1",
+            "CE7.1",
+            "CE9.1",
+            "CE10.2"
+          ],
+          "texto": "Identifica e interactúa con los grupos de referencia y reconoce el rol que cumple en cada uno con mediación del docente.",
+          "contenidos": [
+            "ciui3-b3-1"
+          ]
+        }
+      ],
+      "fuente": {
+        "archivo": "Formación_para_la_Ciudadanía_-_Tramo_1.pdf",
+        "paginas": [
+          11
+        ]
+      }
+    },
+    {
+      "grado": -2,
+      "bloques": [
+        {
+          "id": "ciui4-b1",
+          "titulo": "Convivencia",
+          "ceVinculadas": [
+            "CE1.1",
+            "CE2.1",
+            "CE3.1",
+            "CE4.1",
+            "CE5.1",
+            "CE6.1",
+            "CE7.1",
+            "CE8.1",
+            "CE9.1"
+          ],
+          "contenidos": [
+            {
+              "id": "ciui4-b1-1",
+              "texto": "Prácticas solidarias y cooperativas para resolver situaciones."
+            }
+          ]
+        },
+        {
+          "id": "ciui4-b2",
+          "titulo": "Culturas",
+          "ceVinculadas": [
+            "CE1.1",
+            "CE2.1",
+            "CE3.1",
+            "CE4.1",
+            "CE5.1",
+            "CE6.1",
+            "CE7.1",
+            "CE8.1",
+            "CE10.1"
+          ],
+          "contenidos": [
+            {
+              "id": "ciui4-b2-1",
+              "texto": "Símbolos, fechas y tradiciones patrias."
+            },
+            {
+              "id": "ciui4-b2-2",
+              "texto": "Testimonios de migrantes: un equipaje lleno de tradiciones."
+            }
+          ]
+        },
+        {
+          "id": "ciui4-b3",
+          "titulo": "Familias y culturas",
+          "ceVinculadas": [
+            "CE1.1",
+            "CE2.1",
+            "CE3.1",
+            "CE4.1",
+            "CE5.1",
+            "CE6.1",
+            "CE8.1",
+            "CE10.1"
+          ],
+          "contenidos": [
+            {
+              "id": "ciui4-b3-1",
+              "texto": "Las familias en diferentes culturas."
+            }
+          ]
+        },
+        {
+          "id": "ciui4-b4",
+          "titulo": "Convivencia y derechos humanos",
+          "ceVinculadas": [
+            "CE1.1",
+            "CE2.1",
+            "CE3.1",
+            "CE4.1",
+            "CE5.1",
+            "CE6.1",
+            "CE9.1",
+            "CE10.2"
+          ],
+          "contenidos": [
+            {
+              "id": "ciui4-b4-1",
+              "texto": "El juego como derecho. Las reglas en el juego."
+            }
+          ]
+        }
+      ],
+      "criteriosLogro": [
+        {
+          "id": "ciui4-cl-01",
+          "ce": [
+            "CE1.1",
+            "CE2.1",
+            "CE3.1",
+            "CE4.1",
+            "CE5.1",
+            "CE6.1",
+            "CE7.1",
+            "CE8.1",
+            "CE9.1"
+          ],
+          "texto": "Identifica, respeta y sigue las reglas del juego para internalizar prácticas solidarias y cooperativas en la cotidianidad con o sin mediación.",
+          "contenidos": [
+            "ciui4-b1-1"
+          ]
+        },
+        {
+          "id": "ciui4-cl-02",
+          "ce": [
+            "CE1.1",
+            "CE2.1",
+            "CE3.1",
+            "CE4.1",
+            "CE5.1",
+            "CE6.1",
+            "CE7.1",
+            "CE8.1",
+            "CE9.1"
+          ],
+          "texto": "Formula preguntas e identifica prácticas solidarias y colaborativas en su grupo de referencia.",
+          "contenidos": [
+            "ciui4-b1-1"
+          ]
+        },
+        {
+          "id": "ciui4-cl-03",
+          "ce": [
+            "CE1.1",
+            "CE2.1",
+            "CE3.1",
+            "CE4.1",
+            "CE5.1",
+            "CE6.1",
+            "CE7.1",
+            "CE8.1",
+            "CE9.1"
+          ],
+          "texto": "Identifica situaciones conflictivas a través del juego y en narrativas, brindando soluciones con guía del adulto.",
+          "contenidos": [
+            "ciui4-b1-1"
+          ]
+        },
+        {
+          "id": "ciui4-cl-04",
+          "ce": [
+            "CE1.1",
+            "CE2.1",
+            "CE3.1",
+            "CE4.1",
+            "CE5.1",
+            "CE6.1",
+            "CE7.1",
+            "CE8.1",
+            "CE10.1"
+          ],
+          "texto": "Anticipa, identifica y comunica ideas sobre las historias de vida de migrantes y sus tradiciones con mediación.",
+          "contenidos": [
+            "ciui4-b2-1",
+            "ciui4-b2-2"
+          ]
+        },
+        {
+          "id": "ciui4-cl-05",
+          "ce": [
+            "CE1.1",
+            "CE2.1",
+            "CE3.1",
+            "CE4.1",
+            "CE5.1",
+            "CE6.1",
+            "CE8.1",
+            "CE10.1"
+          ],
+          "texto": "Identifica a las familias en diferentes culturas con mediación.",
+          "contenidos": [
+            "ciui4-b3-1"
+          ]
+        },
+        {
+          "id": "ciui4-cl-06",
+          "ce": [
+            "CE1.1",
+            "CE2.1",
+            "CE3.1",
+            "CE4.1",
+            "CE5.1",
+            "CE6.1",
+            "CE9.1",
+            "CE10.2"
+          ],
+          "texto": "Explora, experimenta y reconoce a través del juego las reglas de convivencia en su entorno.",
+          "contenidos": [
+            "ciui4-b4-1"
+          ]
+        }
+      ],
+      "fuente": {
+        "archivo": "Formación_para_la_Ciudadanía_-_Tramo_1.pdf",
+        "paginas": [
+          12
+        ]
+      }
+    },
+    {
+      "grado": -1,
+      "bloques": [
+        {
+          "id": "ciui5-b1",
+          "titulo": "Convivencia y derechos humanos",
+          "ceVinculadas": [
+            "CE1.1",
+            "CE2.1",
+            "CE4.1",
+            "CE5.1",
+            "CE6.1",
+            "CE7.1",
+            "CE8.1",
+            "CE10.3"
+          ],
+          "contenidos": [
+            {
+              "id": "ciui5-b1-1",
+              "texto": "Mujeres y hombres en el mundo del trabajo."
+            }
+          ]
+        },
+        {
+          "id": "ciui5-b2",
+          "titulo": "Culturas y convivencia",
+          "ceVinculadas": [
+            "CE1.1",
+            "CE2.1",
+            "CE4.1",
+            "CE5.1",
+            "CE6.1",
+            "CE8.1",
+            "CE7.1",
+            "CE10.1"
+          ],
+          "contenidos": [
+            {
+              "id": "ciui5-b2-1",
+              "texto": "Migrantes y migraciones: ayer y hoy."
+            },
+            {
+              "id": "ciui5-b2-2",
+              "texto": "Símbolos, fechas y tradiciones patrias."
+            }
+          ]
+        },
+        {
+          "id": "ciui5-b3",
+          "titulo": "Familias",
+          "ceVinculadas": [
+            "CE1.1",
+            "CE2.1",
+            "CE3.1",
+            "CE4.1",
+            "CE5.1",
+            "CE6.1",
+            "CE9.1"
+          ],
+          "contenidos": [
+            {
+              "id": "ciui5-b3-1",
+              "texto": "Las familias: distribución de roles entre géneros y entre generaciones."
+            }
+          ]
+        },
+        {
+          "id": "ciui5-b4",
+          "titulo": "Derechos humanos",
+          "ceVinculadas": [
+            "CE1.1",
+            "CE2.1",
+            "CE4.1",
+            "CE6.1",
+            "CE10.2"
+          ],
+          "contenidos": [
+            {
+              "id": "ciui5-b4-1",
+              "texto": "El derecho a tener una familia."
+            }
+          ]
+        },
+        {
+          "id": "ciui5-b5",
+          "titulo": "Derechos humanos: convivencia en internet",
+          "ceVinculadas": [
+            "CE1.1",
+            "CE3.1",
+            "CE5.1",
+            "CE6.1",
+            "CE7.1",
+            "CE8.1",
+            "CE10.2"
+          ],
+          "contenidos": [
+            {
+              "id": "ciui5-b5-1",
+              "texto": "Normas de convivencia en Internet: Netiquetas."
+            }
+          ]
+        }
+      ],
+      "criteriosLogro": [
+        {
+          "id": "ciui5-cl-01",
+          "ce": [
+            "CE1.1",
+            "CE2.1",
+            "CE4.1",
+            "CE5.1",
+            "CE6.1",
+            "CE7.1",
+            "CE8.1",
+            "CE10.3"
+          ],
+          "texto": "Reconoce el trabajo y su importancia en su entorno cercano.",
+          "contenidos": [
+            "ciui5-b1-1"
+          ]
+        },
+        {
+          "id": "ciui5-cl-02",
+          "ce": [
+            "CE1.1",
+            "CE2.1",
+            "CE4.1",
+            "CE5.1",
+            "CE6.1",
+            "CE8.1",
+            "CE7.1",
+            "CE10.1"
+          ],
+          "texto": "Explora, distingue y describe formas de vida de migrantes con guía del adulto.",
+          "contenidos": [
+            "ciui5-b2-1",
+            "ciui5-b2-2"
+          ]
+        },
+        {
+          "id": "ciui5-cl-03",
+          "ce": [
+            "CE1.1",
+            "CE2.1",
+            "CE3.1",
+            "CE4.1",
+            "CE5.1",
+            "CE6.1",
+            "CE9.1"
+          ],
+          "texto": "Participa e identifica, en diversas dinámicas lúdicas, el rol de la mujer en el ámbito laboral.",
+          "contenidos": [
+            "ciui5-b3-1"
+          ]
+        },
+        {
+          "id": "ciui5-cl-04",
+          "ce": [
+            "CE1.1",
+            "CE2.1",
+            "CE4.1",
+            "CE6.1",
+            "CE10.2"
+          ],
+          "texto": "Reconoce y comunica a través de diversas representaciones la importancia de tener una familia.",
+          "contenidos": [
+            "ciui5-b4-1"
+          ]
+        },
+        {
+          "id": "ciui5-cl-05",
+          "ce": [
+            "CE1.1",
+            "CE3.1",
+            "CE5.1",
+            "CE6.1",
+            "CE7.1",
+            "CE8.1",
+            "CE10.2"
+          ],
+          "texto": "Identifica y utiliza reglas en el ámbito digital (netiquetas) con mediación.",
+          "contenidos": [
+            "ciui5-b5-1"
+          ]
+        }
+      ],
+      "fuente": {
+        "archivo": "Formación_para_la_Ciudadanía_-_Tramo_1.pdf",
+        "paginas": [
+          13
+        ]
+      }
+    }
+  ],
+  "orientacionesMetodologicas": [
+    "Privilegiar lo lúdico como metodología y como campo de conocimiento: el juego es la forma de expresión de las infancias y su manera de conocer el mundo.",
+    "Situar al estudiante en el centro de los procesos de aprendizaje: que explore sus potencialidades y desarrolle nuevas habilidades.",
+    "Problematizar el saber para entrar en diálogo con los saberes previos de los estudiantes, sus valoraciones y sus representaciones.",
+    "La pregunta y la problematización son parte fundamental de la metodología: invitan a desnaturalizar lo cotidiano, a cuestionar lo obvio y a justificar las creencias personales."
+  ],
+  "metodologiasSugeridas": [
+    "Actividades lúdicas",
+    "Aprendizaje basado en problemas",
+    "Aula invertida",
+    "Gamificación",
+    "Aprendizaje basado en proyectos",
+    "Análisis de casos",
+    "Aprendizaje en servicio solidario",
+    "Resolución de problemas",
+    "Aprendizaje por experiencias"
+  ]
+}

@@ -1,0 +1,724 @@
+{
+  "id": "teatro-t1",
+  "nombre": "Teatro",
+  "espacio": "Creativo-Artístico",
+  "tramo": 1,
+  "version": "v1",
+  "revisado": false,
+  "notasRevision": [
+    "El programa plantea los mismos contenidos y criterios para todo el tramo: se abordan en los tres niveles de forma recurrente, con progresividad en la profundización. Por eso figuran iguales en Inicial 3, 4 y 5.",
+    "El criterio CL1.1 dice en el PDF «a través el juego simbólico»; se corrigió la errata."
+  ],
+  "fuente": {
+    "archivo": "Teatro_-_Tramo_1.pdf",
+    "paginas": [
+      5,
+      7,
+      11,
+      12,
+      13,
+      14,
+      15
+    ]
+  },
+  "justificacion": "El teatro es una herramienta transformadora que permite descubrirse, socializar, exteriorizar ideas y emociones, cuestionar la realidad, comunicar, aprender y divertirse. Educar en teatro aumenta la capacidad creativa de los niños y les permite exteriorizar sentimientos, emociones y subjetividades. Es una disciplina participativa, donde el trabajo grupal es la base del proceso creativo. Lejos de buscar la perfección artística y estética, descubrir talentos o habilidades, el teatro en la escuela tiene como objetivo generar un espacio para hacerse presente, expresarse, vincularse, descubrirse y crecer.",
+  "contenidosEstructurantes": [
+    "Comunicación",
+    "Composición",
+    "Forma",
+    "Sonido",
+    "Imagen",
+    "Creatividad",
+    "Sensibilización"
+  ],
+  "ejes": [],
+  "competenciasEspecificas": [
+    {
+      "codigo": "CE1",
+      "texto": "Expresa sus ideas, sentimientos y emociones a través del lenguaje corporal, gestual y verbal. Comprende y realiza consignas simples guiadas desde lo verbal y gestual.",
+      "competenciasMCN": [
+        "Comunicación"
+      ]
+    },
+    {
+      "codigo": "CE2",
+      "texto": "Explora sus sentimientos, sentidos e imaginación a través del juego creativo. Observa e investiga la interacción con objetos de su entorno en situaciones reales y ficcionales.",
+      "competenciasMCN": [
+        "Pensamiento creativo",
+        "Pensamiento científico"
+      ]
+    },
+    {
+      "codigo": "CE3",
+      "texto": "Reconoce y diferencia la realidad de la ficción en relación con la representación de situaciones.",
+      "competenciasMCN": [
+        "Pensamiento crítico",
+        "Pensamiento computacional"
+      ]
+    },
+    {
+      "codigo": "CE4",
+      "texto": "Vivencia, imita y aprende a través del juego espacial, corporal y gestual. Responde a las consignas de acción-reacción de forma espontánea.",
+      "competenciasMCN": [
+        "Metacognitiva"
+      ]
+    },
+    {
+      "codigo": "CE5",
+      "texto": "Se descubre a sí mismo emocional y corporalmente. Juega con su propio lenguaje corporal y expresivo. Adquiere y fortalece la confianza en sí mismo.",
+      "competenciasMCN": [
+        "Intrapersonal"
+      ]
+    },
+    {
+      "codigo": "CE6",
+      "texto": "Se descubre como parte de un grupo, incorporando el cuidado y la confianza en el otro.",
+      "competenciasMCN": [
+        "Relacionamiento con los otros",
+        "Iniciativa y orientación a la acción"
+      ]
+    },
+    {
+      "codigo": "CE7",
+      "texto": "Observa y juega con situaciones de su contexto tendiendo un puente con la imaginación.",
+      "competenciasMCN": [
+        "Ciudadanía local, global y digital"
+      ]
+    }
+  ],
+  "grados": [
+    {
+      "grado": -3,
+      "bloques": [
+        {
+          "id": "teai3-b1",
+          "titulo": "Contenidos del tramo",
+          "ceVinculadas": [],
+          "contenidos": [
+            {
+              "id": "teai3-b1-1",
+              "texto": "Juego colectivo en el espacio.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE4",
+                "CE5"
+              ]
+            },
+            {
+              "id": "teai3-b1-2",
+              "texto": "Investigación lúdico-expresiva del cuerpo.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE3",
+                "CE4",
+                "CE5",
+                "CE6"
+              ]
+            },
+            {
+              "id": "teai3-b1-3",
+              "texto": "Juego simbólico.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE3",
+                "CE4",
+                "CE5",
+                "CE6",
+                "CE7"
+              ]
+            },
+            {
+              "id": "teai3-b1-4",
+              "texto": "Juego de expresión.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE3",
+                "CE4",
+                "CE5",
+                "CE6",
+                "CE7"
+              ]
+            }
+          ]
+        }
+      ],
+      "criteriosLogro": [
+        {
+          "id": "teai3-cl-01",
+          "ce": "CE1",
+          "texto": "Explora sus sentimientos, sentidos e imaginación a través del juego simbólico.",
+          "contenidos": [
+            "teai3-b1-1",
+            "teai3-b1-2",
+            "teai3-b1-3",
+            "teai3-b1-4"
+          ]
+        },
+        {
+          "id": "teai3-cl-02",
+          "ce": "CE1",
+          "texto": "Vivencia, imita y aprende a través del juego espacial, corporal y gestual.",
+          "contenidos": [
+            "teai3-b1-1",
+            "teai3-b1-2",
+            "teai3-b1-3",
+            "teai3-b1-4"
+          ]
+        },
+        {
+          "id": "teai3-cl-03",
+          "ce": "CE1",
+          "texto": "Comprende y ejecuta las consignas en el juego colectivo.",
+          "contenidos": [
+            "teai3-b1-1",
+            "teai3-b1-2",
+            "teai3-b1-3",
+            "teai3-b1-4"
+          ]
+        },
+        {
+          "id": "teai3-cl-04",
+          "ce": "CE2",
+          "texto": "Descubre sus posibilidades expresivas, interpretativas y emocionales a través del juego simbólico y de expresión.",
+          "contenidos": [
+            "teai3-b1-1",
+            "teai3-b1-2",
+            "teai3-b1-3",
+            "teai3-b1-4"
+          ]
+        },
+        {
+          "id": "teai3-cl-05",
+          "ce": "CE2",
+          "texto": "Juega con su cuerpo en la construcción de personajes.",
+          "contenidos": [
+            "teai3-b1-1",
+            "teai3-b1-2",
+            "teai3-b1-3",
+            "teai3-b1-4"
+          ]
+        },
+        {
+          "id": "teai3-cl-06",
+          "ce": "CE3",
+          "texto": "Diferencia el mundo real del imaginario a través de la creación de situaciones escénicas influenciadas por su contexto.",
+          "contenidos": [
+            "teai3-b1-2",
+            "teai3-b1-3",
+            "teai3-b1-4"
+          ]
+        },
+        {
+          "id": "teai3-cl-07",
+          "ce": "CE4",
+          "texto": "Experimenta el juego colectivo en el espacio a través de diferentes consignas.",
+          "contenidos": [
+            "teai3-b1-1",
+            "teai3-b1-2",
+            "teai3-b1-3",
+            "teai3-b1-4"
+          ]
+        },
+        {
+          "id": "teai3-cl-08",
+          "ce": "CE4",
+          "texto": "Desarrolla la atención, la percepción y la expresión corporal.",
+          "contenidos": [
+            "teai3-b1-1",
+            "teai3-b1-2",
+            "teai3-b1-3",
+            "teai3-b1-4"
+          ]
+        },
+        {
+          "id": "teai3-cl-09",
+          "ce": "CE5",
+          "texto": "Juega con su propio cuerpo en el juego colectivo en el espacio.",
+          "contenidos": [
+            "teai3-b1-1",
+            "teai3-b1-2",
+            "teai3-b1-3",
+            "teai3-b1-4"
+          ]
+        },
+        {
+          "id": "teai3-cl-10",
+          "ce": "CE6",
+          "texto": "Se reconoce como parte de un grupo fortaleciendo la confianza en el colectivo.",
+          "contenidos": [
+            "teai3-b1-2",
+            "teai3-b1-3",
+            "teai3-b1-4"
+          ]
+        },
+        {
+          "id": "teai3-cl-11",
+          "ce": "CE6",
+          "texto": "Incorpora el respeto y la escucha como parte fundamental del trabajo grupal.",
+          "contenidos": [
+            "teai3-b1-2",
+            "teai3-b1-3",
+            "teai3-b1-4"
+          ]
+        },
+        {
+          "id": "teai3-cl-12",
+          "ce": "CE7",
+          "texto": "Reconoce e imita acciones y situaciones de la vida cotidiana en el juego simbólico.",
+          "contenidos": [
+            "teai3-b1-3",
+            "teai3-b1-4"
+          ]
+        },
+        {
+          "id": "teai3-cl-13",
+          "ce": "CE7",
+          "texto": "Vivencia sus sentimientos, pone en juego su imaginación y comienza a crear situaciones reales y ficcionales.",
+          "contenidos": [
+            "teai3-b1-3",
+            "teai3-b1-4"
+          ]
+        }
+      ],
+      "fuente": {
+        "archivo": "Teatro_-_Tramo_1.pdf",
+        "paginas": [
+          12,
+          13
+        ]
+      }
+    },
+    {
+      "grado": -2,
+      "bloques": [
+        {
+          "id": "teai4-b1",
+          "titulo": "Contenidos del tramo",
+          "ceVinculadas": [],
+          "contenidos": [
+            {
+              "id": "teai4-b1-1",
+              "texto": "Juego colectivo en el espacio.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE4",
+                "CE5"
+              ]
+            },
+            {
+              "id": "teai4-b1-2",
+              "texto": "Investigación lúdico-expresiva del cuerpo.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE3",
+                "CE4",
+                "CE5",
+                "CE6"
+              ]
+            },
+            {
+              "id": "teai4-b1-3",
+              "texto": "Juego simbólico.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE3",
+                "CE4",
+                "CE5",
+                "CE6",
+                "CE7"
+              ]
+            },
+            {
+              "id": "teai4-b1-4",
+              "texto": "Juego de expresión.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE3",
+                "CE4",
+                "CE5",
+                "CE6",
+                "CE7"
+              ]
+            }
+          ]
+        }
+      ],
+      "criteriosLogro": [
+        {
+          "id": "teai4-cl-01",
+          "ce": "CE1",
+          "texto": "Explora sus sentimientos, sentidos e imaginación a través del juego simbólico.",
+          "contenidos": [
+            "teai4-b1-1",
+            "teai4-b1-2",
+            "teai4-b1-3",
+            "teai4-b1-4"
+          ]
+        },
+        {
+          "id": "teai4-cl-02",
+          "ce": "CE1",
+          "texto": "Vivencia, imita y aprende a través del juego espacial, corporal y gestual.",
+          "contenidos": [
+            "teai4-b1-1",
+            "teai4-b1-2",
+            "teai4-b1-3",
+            "teai4-b1-4"
+          ]
+        },
+        {
+          "id": "teai4-cl-03",
+          "ce": "CE1",
+          "texto": "Comprende y ejecuta las consignas en el juego colectivo.",
+          "contenidos": [
+            "teai4-b1-1",
+            "teai4-b1-2",
+            "teai4-b1-3",
+            "teai4-b1-4"
+          ]
+        },
+        {
+          "id": "teai4-cl-04",
+          "ce": "CE2",
+          "texto": "Descubre sus posibilidades expresivas, interpretativas y emocionales a través del juego simbólico y de expresión.",
+          "contenidos": [
+            "teai4-b1-1",
+            "teai4-b1-2",
+            "teai4-b1-3",
+            "teai4-b1-4"
+          ]
+        },
+        {
+          "id": "teai4-cl-05",
+          "ce": "CE2",
+          "texto": "Juega con su cuerpo en la construcción de personajes.",
+          "contenidos": [
+            "teai4-b1-1",
+            "teai4-b1-2",
+            "teai4-b1-3",
+            "teai4-b1-4"
+          ]
+        },
+        {
+          "id": "teai4-cl-06",
+          "ce": "CE3",
+          "texto": "Diferencia el mundo real del imaginario a través de la creación de situaciones escénicas influenciadas por su contexto.",
+          "contenidos": [
+            "teai4-b1-2",
+            "teai4-b1-3",
+            "teai4-b1-4"
+          ]
+        },
+        {
+          "id": "teai4-cl-07",
+          "ce": "CE4",
+          "texto": "Experimenta el juego colectivo en el espacio a través de diferentes consignas.",
+          "contenidos": [
+            "teai4-b1-1",
+            "teai4-b1-2",
+            "teai4-b1-3",
+            "teai4-b1-4"
+          ]
+        },
+        {
+          "id": "teai4-cl-08",
+          "ce": "CE4",
+          "texto": "Desarrolla la atención, la percepción y la expresión corporal.",
+          "contenidos": [
+            "teai4-b1-1",
+            "teai4-b1-2",
+            "teai4-b1-3",
+            "teai4-b1-4"
+          ]
+        },
+        {
+          "id": "teai4-cl-09",
+          "ce": "CE5",
+          "texto": "Juega con su propio cuerpo en el juego colectivo en el espacio.",
+          "contenidos": [
+            "teai4-b1-1",
+            "teai4-b1-2",
+            "teai4-b1-3",
+            "teai4-b1-4"
+          ]
+        },
+        {
+          "id": "teai4-cl-10",
+          "ce": "CE6",
+          "texto": "Se reconoce como parte de un grupo fortaleciendo la confianza en el colectivo.",
+          "contenidos": [
+            "teai4-b1-2",
+            "teai4-b1-3",
+            "teai4-b1-4"
+          ]
+        },
+        {
+          "id": "teai4-cl-11",
+          "ce": "CE6",
+          "texto": "Incorpora el respeto y la escucha como parte fundamental del trabajo grupal.",
+          "contenidos": [
+            "teai4-b1-2",
+            "teai4-b1-3",
+            "teai4-b1-4"
+          ]
+        },
+        {
+          "id": "teai4-cl-12",
+          "ce": "CE7",
+          "texto": "Reconoce e imita acciones y situaciones de la vida cotidiana en el juego simbólico.",
+          "contenidos": [
+            "teai4-b1-3",
+            "teai4-b1-4"
+          ]
+        },
+        {
+          "id": "teai4-cl-13",
+          "ce": "CE7",
+          "texto": "Vivencia sus sentimientos, pone en juego su imaginación y comienza a crear situaciones reales y ficcionales.",
+          "contenidos": [
+            "teai4-b1-3",
+            "teai4-b1-4"
+          ]
+        }
+      ],
+      "fuente": {
+        "archivo": "Teatro_-_Tramo_1.pdf",
+        "paginas": [
+          12,
+          13
+        ]
+      }
+    },
+    {
+      "grado": -1,
+      "bloques": [
+        {
+          "id": "teai5-b1",
+          "titulo": "Contenidos del tramo",
+          "ceVinculadas": [],
+          "contenidos": [
+            {
+              "id": "teai5-b1-1",
+              "texto": "Juego colectivo en el espacio.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE4",
+                "CE5"
+              ]
+            },
+            {
+              "id": "teai5-b1-2",
+              "texto": "Investigación lúdico-expresiva del cuerpo.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE3",
+                "CE4",
+                "CE5",
+                "CE6"
+              ]
+            },
+            {
+              "id": "teai5-b1-3",
+              "texto": "Juego simbólico.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE3",
+                "CE4",
+                "CE5",
+                "CE6",
+                "CE7"
+              ]
+            },
+            {
+              "id": "teai5-b1-4",
+              "texto": "Juego de expresión.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE3",
+                "CE4",
+                "CE5",
+                "CE6",
+                "CE7"
+              ]
+            }
+          ]
+        }
+      ],
+      "criteriosLogro": [
+        {
+          "id": "teai5-cl-01",
+          "ce": "CE1",
+          "texto": "Explora sus sentimientos, sentidos e imaginación a través del juego simbólico.",
+          "contenidos": [
+            "teai5-b1-1",
+            "teai5-b1-2",
+            "teai5-b1-3",
+            "teai5-b1-4"
+          ]
+        },
+        {
+          "id": "teai5-cl-02",
+          "ce": "CE1",
+          "texto": "Vivencia, imita y aprende a través del juego espacial, corporal y gestual.",
+          "contenidos": [
+            "teai5-b1-1",
+            "teai5-b1-2",
+            "teai5-b1-3",
+            "teai5-b1-4"
+          ]
+        },
+        {
+          "id": "teai5-cl-03",
+          "ce": "CE1",
+          "texto": "Comprende y ejecuta las consignas en el juego colectivo.",
+          "contenidos": [
+            "teai5-b1-1",
+            "teai5-b1-2",
+            "teai5-b1-3",
+            "teai5-b1-4"
+          ]
+        },
+        {
+          "id": "teai5-cl-04",
+          "ce": "CE2",
+          "texto": "Descubre sus posibilidades expresivas, interpretativas y emocionales a través del juego simbólico y de expresión.",
+          "contenidos": [
+            "teai5-b1-1",
+            "teai5-b1-2",
+            "teai5-b1-3",
+            "teai5-b1-4"
+          ]
+        },
+        {
+          "id": "teai5-cl-05",
+          "ce": "CE2",
+          "texto": "Juega con su cuerpo en la construcción de personajes.",
+          "contenidos": [
+            "teai5-b1-1",
+            "teai5-b1-2",
+            "teai5-b1-3",
+            "teai5-b1-4"
+          ]
+        },
+        {
+          "id": "teai5-cl-06",
+          "ce": "CE3",
+          "texto": "Diferencia el mundo real del imaginario a través de la creación de situaciones escénicas influenciadas por su contexto.",
+          "contenidos": [
+            "teai5-b1-2",
+            "teai5-b1-3",
+            "teai5-b1-4"
+          ]
+        },
+        {
+          "id": "teai5-cl-07",
+          "ce": "CE4",
+          "texto": "Experimenta el juego colectivo en el espacio a través de diferentes consignas.",
+          "contenidos": [
+            "teai5-b1-1",
+            "teai5-b1-2",
+            "teai5-b1-3",
+            "teai5-b1-4"
+          ]
+        },
+        {
+          "id": "teai5-cl-08",
+          "ce": "CE4",
+          "texto": "Desarrolla la atención, la percepción y la expresión corporal.",
+          "contenidos": [
+            "teai5-b1-1",
+            "teai5-b1-2",
+            "teai5-b1-3",
+            "teai5-b1-4"
+          ]
+        },
+        {
+          "id": "teai5-cl-09",
+          "ce": "CE5",
+          "texto": "Juega con su propio cuerpo en el juego colectivo en el espacio.",
+          "contenidos": [
+            "teai5-b1-1",
+            "teai5-b1-2",
+            "teai5-b1-3",
+            "teai5-b1-4"
+          ]
+        },
+        {
+          "id": "teai5-cl-10",
+          "ce": "CE6",
+          "texto": "Se reconoce como parte de un grupo fortaleciendo la confianza en el colectivo.",
+          "contenidos": [
+            "teai5-b1-2",
+            "teai5-b1-3",
+            "teai5-b1-4"
+          ]
+        },
+        {
+          "id": "teai5-cl-11",
+          "ce": "CE6",
+          "texto": "Incorpora el respeto y la escucha como parte fundamental del trabajo grupal.",
+          "contenidos": [
+            "teai5-b1-2",
+            "teai5-b1-3",
+            "teai5-b1-4"
+          ]
+        },
+        {
+          "id": "teai5-cl-12",
+          "ce": "CE7",
+          "texto": "Reconoce e imita acciones y situaciones de la vida cotidiana en el juego simbólico.",
+          "contenidos": [
+            "teai5-b1-3",
+            "teai5-b1-4"
+          ]
+        },
+        {
+          "id": "teai5-cl-13",
+          "ce": "CE7",
+          "texto": "Vivencia sus sentimientos, pone en juego su imaginación y comienza a crear situaciones reales y ficcionales.",
+          "contenidos": [
+            "teai5-b1-3",
+            "teai5-b1-4"
+          ]
+        }
+      ],
+      "fuente": {
+        "archivo": "Teatro_-_Tramo_1.pdf",
+        "paginas": [
+          12,
+          13
+        ]
+      }
+    }
+  ],
+  "orientacionesMetodologicas": [
+    "Considerar el valor educativo del juego como herramienta medular de la enseñanza teatral.",
+    "De 2 a 5 años la forma dramática es el juego simbólico: el juego espontáneo en donde el niño transforma la funcionalidad de las cosas (una caja pasa a ser un auto) y la representación que hace de una situación cotidiana.",
+    "De la pedagogía del juego se desprenden dos conceptos: la improvisación y la creación colectiva, que requieren de un trabajo en equipo.",
+    "Promover el rol del espectador: desarrollar una mirada crítica, respetando el trabajo y el tiempo del otro.",
+    "El proceso va a primar siempre sobre el producto: el objetivo es generar un espacio de expresión y crecimiento, no una carrera de formación de actores y actrices."
+  ],
+  "metodologiasSugeridas": [
+    "Juego simbólico",
+    "Improvisación",
+    "Creación colectiva",
+    "Trabajo en equipo",
+    "Aprendizaje basado en proyectos",
+    "Análisis de casos",
+    "Aprendizaje en servicio solidario",
+    "Resolución de problemas",
+    "Aprendizaje por experiencias"
+  ]
+}

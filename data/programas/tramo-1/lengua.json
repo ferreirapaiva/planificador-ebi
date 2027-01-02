@@ -1,0 +1,1196 @@
+{
+  "id": "lengua-t1",
+  "nombre": "Lengua Española",
+  "espacio": "Comunicación",
+  "tramo": 1,
+  "version": "v1",
+  "revisado": false,
+  "notasRevision": [
+    "El PDF presenta una tabla por competencia, cada una con su propia lista de contenidos; aquí cada contenido figura una vez, vinculado a todas las competencias en cuyas filas aparece.",
+    "El PDF señala con color los contenidos que se abordan tanto desde la lectura como desde la escritura: el reconocimiento del nombre propio (3 años) y el abecedario interactivo (los tres niveles). Ese color no se ve en la app.",
+    "En las tablas, las CE9 y CE10 tienen una redacción algo distinta de la lista de las págs. 8 y 9; se cargó la de la lista."
+  ],
+  "fuente": {
+    "archivo": "Lengua_Española_-_Tramo_1.pdf",
+    "paginas": [
+      3,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30
+    ]
+  },
+  "justificacion": "El desarrollo y la apropiación gradual de la comunicación a través de la escritura, en los distintos tramos del aprendizaje, son el eje de la alfabetización primaria. La escritura representa gráficamente la lengua y constituye un sistema diferente de esta: es un fenómeno cultural que requiere aprendizaje, puesto que no se adquiere espontáneamente como la oralidad. Los programas dedicados a guiar el trabajo en la enseñanza inicial y primaria parten de reconocer la necesidad de estimular las competencias básicas y el trabajo en lengua española con atención en la oralidad, la lectura y la escritura en las distintas etapas de su desarrollo.",
+  "contenidosEstructurantes": [
+    "Hablar",
+    "Escuchar",
+    "Leer",
+    "Escribir",
+    "Reflexión metalingüística"
+  ],
+  "ejes": [
+    "Oralidad",
+    "Lectura",
+    "Escritura",
+    "Reflexión metalingüística"
+  ],
+  "competenciasEspecificas": [
+    {
+      "codigo": "CE1",
+      "texto": "Expresa ideas y emociones mediante diversos lenguajes para comunicarse según los requerimientos de cada situación.",
+      "competenciasMCN": [
+        "Comunicación",
+        "Pensamiento creativo",
+        "Pensamiento crítico",
+        "Intrapersonal",
+        "Relacionamiento con los otros"
+      ]
+    },
+    {
+      "codigo": "CE2",
+      "texto": "Organiza ideas e información con mediación del docente para producir textos orales y escritos.",
+      "competenciasMCN": [
+        "Comunicación",
+        "Pensamiento creativo",
+        "Intrapersonal",
+        "Relacionamiento con los otros",
+        "Ciudadanía local, global y digital"
+      ]
+    },
+    {
+      "codigo": "CE3",
+      "texto": "Formula preguntas, dialoga y da razones para construir sus puntos de vista.",
+      "competenciasMCN": [
+        "Comunicación",
+        "Pensamiento crítico",
+        "Pensamiento computacional",
+        "Intrapersonal",
+        "Relacionamiento con los otros"
+      ]
+    },
+    {
+      "codigo": "CE4",
+      "texto": "Elabora hipótesis a partir de sus saberes lingüísticos para expresarse de forma oral y escrita.",
+      "competenciasMCN": [
+        "Comunicación",
+        "Pensamiento científico",
+        "Metacognitiva",
+        "Iniciativa y orientación a la acción"
+      ]
+    },
+    {
+      "codigo": "CE5",
+      "texto": "Opina ante diferentes situaciones del entorno e incorpora los «por qué» para la resolución de problemas.",
+      "competenciasMCN": [
+        "Comunicación",
+        "Pensamiento crítico",
+        "Pensamiento computacional",
+        "Ciudadanía local, global y digital"
+      ]
+    },
+    {
+      "codigo": "CE6",
+      "texto": "Reflexiona sobre el aprendizaje de la lengua para avanzar en el proceso de apropiación de la lectura y la escritura.",
+      "competenciasMCN": [
+        "Comunicación",
+        "Pensamiento crítico",
+        "Metacognitiva",
+        "Intrapersonal"
+      ]
+    },
+    {
+      "codigo": "CE7",
+      "texto": "Utiliza recursos lingüísticos y paralingüísticos para comunicar sus emociones en relación con los otros y su entorno.",
+      "competenciasMCN": [
+        "Comunicación",
+        "Pensamiento creativo",
+        "Metacognitiva",
+        "Intrapersonal",
+        "Ciudadanía local, global y digital"
+      ]
+    },
+    {
+      "codigo": "CE8",
+      "texto": "Manifiesta sus inquietudes y toma decisiones de forma creativa en distintos ámbitos de interacción.",
+      "competenciasMCN": [
+        "Comunicación",
+        "Pensamiento creativo",
+        "Pensamiento computacional",
+        "Intrapersonal",
+        "Iniciativa y orientación a la acción",
+        "Relacionamiento con los otros"
+      ]
+    },
+    {
+      "codigo": "CE9",
+      "texto": "Descubre y utiliza estrategias comunicativas orales para la construcción de vínculos en situaciones lúdicas.",
+      "competenciasMCN": [
+        "Comunicación",
+        "Pensamiento creativo",
+        "Intrapersonal",
+        "Iniciativa y orientación a la acción",
+        "Relacionamiento con los otros"
+      ]
+    },
+    {
+      "codigo": "CE10",
+      "texto": "Utiliza recursos de la lengua oral para la participación democrática y el ejercicio de los derechos, con mediación del docente.",
+      "competenciasMCN": [
+        "Comunicación",
+        "Pensamiento creativo",
+        "Metacognitiva",
+        "Intrapersonal",
+        "Iniciativa y orientación a la acción",
+        "Ciudadanía local, global y digital"
+      ]
+    }
+  ],
+  "grados": [
+    {
+      "grado": -3,
+      "bloques": [
+        {
+          "id": "lei3-b1",
+          "titulo": "Oralidad: hablar y escuchar",
+          "ceVinculadas": [],
+          "contenidos": [
+            {
+              "id": "lei3-b1-1",
+              "texto": "Las fórmulas de cortesía en las conversaciones cotidianas.",
+              "ceVinculadas": [
+                "CE1",
+                "CE9",
+                "CE10"
+              ]
+            },
+            {
+              "id": "lei3-b1-2",
+              "texto": "La descripción oral de personajes, objetos, lugares, en contextos ficticios y cotidianos.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE3"
+              ]
+            },
+            {
+              "id": "lei3-b1-3",
+              "texto": "Los recursos de la comunicación no verbal (gestos, movimiento, voz) en la representación escénica de personajes de cuentos y en la creación de historias.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE3",
+                "CE7",
+                "CE8",
+                "CE9",
+                "CE10"
+              ]
+            },
+            {
+              "id": "lei3-b1-4",
+              "texto": "La conversación sobre temas de interés.",
+              "ceVinculadas": [
+                "CE1",
+                "CE3",
+                "CE5",
+                "CE7",
+                "CE8",
+                "CE9",
+                "CE10"
+              ]
+            },
+            {
+              "id": "lei3-b1-5",
+              "texto": "La ampliación del repertorio lingüístico a través de nanas, rimas, rondas y poemas sencillos.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE3",
+                "CE4",
+                "CE6",
+                "CE8"
+              ]
+            },
+            {
+              "id": "lei3-b1-6",
+              "texto": "La narración en contextos cotidianos y lúdicos, en entornos físicos y virtuales.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE3",
+                "CE4",
+                "CE6",
+                "CE10"
+              ]
+            }
+          ],
+          "eje": "Oralidad",
+          "contenidoEstructurante": "Macrohabilidades"
+        },
+        {
+          "id": "lei3-b2",
+          "titulo": "Lectura",
+          "ceVinculadas": [],
+          "contenidos": [
+            {
+              "id": "lei3-b2-1",
+              "texto": "Lectura de textos mediada por el docente.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE4",
+                "CE6",
+                "CE7",
+                "CE9",
+                "CE10"
+              ]
+            },
+            {
+              "id": "lei3-b2-2",
+              "texto": "La familiarización con materiales de la cultura escrita: libros y diversos textos escritos.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE3",
+                "CE4"
+              ]
+            },
+            {
+              "id": "lei3-b2-3",
+              "texto": "Reconocimiento del nombre propio.",
+              "ceVinculadas": [
+                "CE1",
+                "CE4",
+                "CE6",
+                "CE9",
+                "CE10"
+              ]
+            },
+            {
+              "id": "lei3-b2-4",
+              "texto": "La interpretación de imágenes y marcas iconográficas.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE4",
+                "CE6",
+                "CE7",
+                "CE9",
+                "CE10"
+              ]
+            },
+            {
+              "id": "lei3-b2-5",
+              "texto": "El abecedario interactivo icónico.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE4",
+                "CE6",
+                "CE9"
+              ]
+            }
+          ],
+          "eje": "Lectura",
+          "contenidoEstructurante": "Macrohabilidades"
+        },
+        {
+          "id": "lei3-b3",
+          "titulo": "Escritura",
+          "ceVinculadas": [],
+          "contenidos": [
+            {
+              "id": "lei3-b3-1",
+              "texto": "La escritura autónoma.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE4",
+                "CE9"
+              ]
+            },
+            {
+              "id": "lei3-b3-2",
+              "texto": "La escritura del nombre propio a través de la guía del docente.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE4",
+                "CE9"
+              ]
+            },
+            {
+              "id": "lei3-b3-3",
+              "texto": "El divertimento gráfico: distintos espacios, soportes e instrumentos.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE4",
+                "CE7",
+                "CE9"
+              ]
+            }
+          ],
+          "eje": "Escritura",
+          "contenidoEstructurante": "Macrohabilidades"
+        },
+        {
+          "id": "lei3-b4",
+          "titulo": "Reflexión metalingüística",
+          "ceVinculadas": [],
+          "contenidos": [
+            {
+              "id": "lei3-b4-1",
+              "texto": "La diferenciación dibujo-escritura.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE4",
+                "CE6",
+                "CE7",
+                "CE9",
+                "CE10"
+              ]
+            },
+            {
+              "id": "lei3-b4-2",
+              "texto": "La adquisición graduada del código escrito orientada y mediada por el docente.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE4",
+                "CE9"
+              ]
+            }
+          ],
+          "eje": "Reflexión metalingüística",
+          "contenidoEstructurante": "Reflexión metalingüística"
+        }
+      ],
+      "criteriosLogro": [
+        {
+          "id": "lei3-cl-01",
+          "ce": "CE1",
+          "texto": "Expresa sus ideas oralmente en forma pertinente en situaciones de aula."
+        },
+        {
+          "id": "lei3-cl-02",
+          "ce": "CE2",
+          "texto": "Reconoce dibujo, imagen y grafía en relación a textos narrativos."
+        },
+        {
+          "id": "lei3-cl-03",
+          "ce": "CE3",
+          "texto": "Conversa sobre temas de interés en situaciones comunicativas dentro del aula."
+        },
+        {
+          "id": "lei3-cl-04",
+          "ce": "CE4",
+          "texto": "Reconoce su nombre y es capaz de identificar la grafía inicial en soportes del aula."
+        },
+        {
+          "id": "lei3-cl-05",
+          "ce": "CE4",
+          "texto": "Dibuja y realiza algunas marcas gráficas, trazos o protografemas a los que adjudica intención comunicativa."
+        },
+        {
+          "id": "lei3-cl-06",
+          "ce": "CE5",
+          "texto": "Ensaya opiniones sobre los personajes de los cuentos."
+        },
+        {
+          "id": "lei3-cl-07",
+          "ce": "CE6",
+          "texto": "Distingue dibujos de letras en diferentes soportes."
+        },
+        {
+          "id": "lei3-cl-08",
+          "ce": "CE7",
+          "texto": "Desarrolla actividades motrices en la comunicación en su entorno inmediato."
+        },
+        {
+          "id": "lei3-cl-09",
+          "ce": "CE7",
+          "texto": "Utiliza su cuerpo y otros recursos en la comunicación oral."
+        },
+        {
+          "id": "lei3-cl-10",
+          "ce": "CE8",
+          "texto": "Relata inquietudes en situaciones comunicativas cotidianas."
+        },
+        {
+          "id": "lei3-cl-11",
+          "ce": "CE9",
+          "texto": "Incorpora algunas fórmulas de cortesía frente al docente y compañeros."
+        },
+        {
+          "id": "lei3-cl-12",
+          "ce": "CE10",
+          "texto": "Brinda opiniones acerca del cuidado de su entorno inmediato."
+        }
+      ],
+      "fuente": {
+        "archivo": "Lengua_Española_-_Tramo_1.pdf",
+        "paginas": [
+          10,
+          11,
+          12,
+          13,
+          14
+        ]
+      }
+    },
+    {
+      "grado": -2,
+      "bloques": [
+        {
+          "id": "lei4-b1",
+          "titulo": "Oralidad: hablar y escuchar",
+          "ceVinculadas": [],
+          "contenidos": [
+            {
+              "id": "lei4-b1-1",
+              "texto": "Las fórmulas de cortesía en las conversaciones cotidianas.",
+              "ceVinculadas": [
+                "CE1",
+                "CE9",
+                "CE10"
+              ]
+            },
+            {
+              "id": "lei4-b1-2",
+              "texto": "La ampliación del repertorio lingüístico: nanas, rimas, poemas, canciones, retahílas, adivinanzas, jitanjáforas, limericks. Memorización de textos breves.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE3",
+                "CE4",
+                "CE6",
+                "CE8"
+              ]
+            },
+            {
+              "id": "lei4-b1-3",
+              "texto": "La reconstrucción de sucesos y la narración en contextos ficticios y cotidianos.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE3"
+              ]
+            },
+            {
+              "id": "lei4-b1-4",
+              "texto": "Los recursos de la comunicación no verbal (gestos, movimiento, voz, mirada) en la representación escénica de personajes de cuentos y en la creación de historias.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE3",
+                "CE7",
+                "CE8",
+                "CE9",
+                "CE10"
+              ]
+            },
+            {
+              "id": "lei4-b1-5",
+              "texto": "La conversación en variados contextos: organización, respeto de turnos, tema.",
+              "ceVinculadas": [
+                "CE1",
+                "CE3",
+                "CE5",
+                "CE7",
+                "CE8",
+                "CE9",
+                "CE10"
+              ]
+            },
+            {
+              "id": "lei4-b1-6",
+              "texto": "La expresión de la opinión en situaciones cotidianas y lúdicas.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE3",
+                "CE4",
+                "CE5",
+                "CE6",
+                "CE8",
+                "CE9",
+                "CE10"
+              ]
+            },
+            {
+              "id": "lei4-b1-7",
+              "texto": "La narración en contextos cotidianos y lúdicos en entornos físicos y virtuales.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE3",
+                "CE4",
+                "CE6",
+                "CE10"
+              ]
+            }
+          ],
+          "eje": "Oralidad",
+          "contenidoEstructurante": "Macrohabilidades"
+        },
+        {
+          "id": "lei4-b2",
+          "titulo": "Lectura",
+          "ceVinculadas": [],
+          "contenidos": [
+            {
+              "id": "lei4-b2-1",
+              "texto": "La lectura de textos modélicos realizada por el docente.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE4",
+                "CE6",
+                "CE7",
+                "CE9",
+                "CE10"
+              ]
+            },
+            {
+              "id": "lei4-b2-2",
+              "texto": "El reconocimiento del nombre propio.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE3",
+                "CE4",
+                "CE5",
+                "CE6",
+                "CE8"
+              ]
+            },
+            {
+              "id": "lei4-b2-3",
+              "texto": "La anticipación a partir de elementos paratextuales, imágenes, marcas iconográficas y grafías convencionales.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE3",
+                "CE4",
+                "CE5",
+                "CE6",
+                "CE8"
+              ]
+            },
+            {
+              "id": "lei4-b2-4",
+              "texto": "El barrido lector.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE4",
+                "CE6",
+                "CE7",
+                "CE9",
+                "CE10"
+              ]
+            },
+            {
+              "id": "lei4-b2-5",
+              "texto": "El abecedario interactivo (diversas representaciones icónicas y palabras variadas).",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE4",
+                "CE6",
+                "CE9"
+              ]
+            }
+          ],
+          "eje": "Lectura",
+          "contenidoEstructurante": "Macrohabilidades"
+        },
+        {
+          "id": "lei4-b3",
+          "titulo": "Escritura",
+          "ceVinculadas": [],
+          "contenidos": [
+            {
+              "id": "lei4-b3-1",
+              "texto": "La escritura guiada por la intervención del docente.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE4",
+                "CE9"
+              ]
+            },
+            {
+              "id": "lei4-b3-2",
+              "texto": "La escritura del nombre propio.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE4",
+                "CE9"
+              ]
+            },
+            {
+              "id": "lei4-b3-3",
+              "texto": "La escritura colectiva e individual, sin mediación del docente.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE4",
+                "CE9"
+              ]
+            },
+            {
+              "id": "lei4-b3-4",
+              "texto": "El divertimento gráfico y la escritura en distintos espacios, soportes e instrumentos. El desarrollo del esquema corporal y su vínculo con la adquisición del sistema de escritura.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE4",
+                "CE7",
+                "CE9"
+              ]
+            }
+          ],
+          "eje": "Escritura",
+          "contenidoEstructurante": "Macrohabilidades"
+        },
+        {
+          "id": "lei4-b4",
+          "titulo": "Reflexión metalingüística: ortografía y gramática",
+          "ceVinculadas": [],
+          "contenidos": [
+            {
+              "id": "lei4-b4-1",
+              "texto": "La anticipación icónica: diferenciación de imagen, letra y número.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE3",
+                "CE4"
+              ]
+            },
+            {
+              "id": "lei4-b4-2",
+              "texto": "Las reflexiones sobre el lenguaje escrito a partir de las hipótesis: del nombre, de cantidad, de variedad.",
+              "ceVinculadas": [
+                "CE1",
+                "CE4",
+                "CE6"
+              ]
+            },
+            {
+              "id": "lei4-b4-3",
+              "texto": "El vínculo fonográfico.",
+              "ceVinculadas": [
+                "CE1",
+                "CE4",
+                "CE6"
+              ]
+            },
+            {
+              "id": "lei4-b4-4",
+              "texto": "Clases de palabras: el sustantivo común y propio.",
+              "ceVinculadas": [
+                "CE1",
+                "CE4",
+                "CE6"
+              ]
+            },
+            {
+              "id": "lei4-b4-5",
+              "texto": "Las reflexiones sobre la relación entre fonemas y grafemas en el autodictado.",
+              "ceVinculadas": [
+                "CE1",
+                "CE4",
+                "CE6"
+              ]
+            }
+          ],
+          "eje": "Reflexión metalingüística",
+          "contenidoEstructurante": "Reflexión metalingüística"
+        }
+      ],
+      "criteriosLogro": [
+        {
+          "id": "lei4-cl-01",
+          "ce": "CE1",
+          "texto": "Expresa sus ideas relacionándolas con pertinencia a la situación de comunicación."
+        },
+        {
+          "id": "lei4-cl-02",
+          "ce": "CE2",
+          "texto": "Establece relaciones entre las imágenes y la historia leída."
+        },
+        {
+          "id": "lei4-cl-03",
+          "ce": "CE2",
+          "texto": "Diferencia números de letras en variados soportes y contextos."
+        },
+        {
+          "id": "lei4-cl-04",
+          "ce": "CE3",
+          "texto": "Conversa y dialoga sobre sucesos de los textos narrativos trabajados en clase."
+        },
+        {
+          "id": "lei4-cl-05",
+          "ce": "CE4",
+          "texto": "Reconoce su nombre y establece relaciones con los nombres de sus compañeros."
+        },
+        {
+          "id": "lei4-cl-06",
+          "ce": "CE4",
+          "texto": "Adjudica en forma oral el significado de sus garabatos, marcas gráficas y protografemas."
+        },
+        {
+          "id": "lei4-cl-07",
+          "ce": "CE5",
+          "texto": "Construye opiniones frente a situaciones de la clase."
+        },
+        {
+          "id": "lei4-cl-08",
+          "ce": "CE6",
+          "texto": "Construye hipótesis de nombre, cantidad y variedad en situaciones comunicativas."
+        },
+        {
+          "id": "lei4-cl-09",
+          "ce": "CE6",
+          "texto": "Comienza a establecer el vínculo fonema - grafema en textos escritos."
+        },
+        {
+          "id": "lei4-cl-10",
+          "ce": "CE7",
+          "texto": "Recurre a gestos, voz, mirada en una comunicación oral asertiva."
+        },
+        {
+          "id": "lei4-cl-11",
+          "ce": "CE8",
+          "texto": "Relata inquietudes y manifiesta decisiones frente a ellas en situaciones intra escolares."
+        },
+        {
+          "id": "lei4-cl-12",
+          "ce": "CE9",
+          "texto": "Respeta los turnos en conversaciones entre pares."
+        },
+        {
+          "id": "lei4-cl-13",
+          "ce": "CE9",
+          "texto": "Utiliza fórmulas de cortesía en situaciones áulicas."
+        },
+        {
+          "id": "lei4-cl-14",
+          "ce": "CE10",
+          "texto": "Expresa oralmente posibles soluciones para resolver situaciones vinculadas al medio ambiente."
+        }
+      ],
+      "fuente": {
+        "archivo": "Lengua_Española_-_Tramo_1.pdf",
+        "paginas": [
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ]
+      }
+    },
+    {
+      "grado": -1,
+      "bloques": [
+        {
+          "id": "lei5-b1",
+          "titulo": "Oralidad: hablar y escuchar",
+          "ceVinculadas": [],
+          "contenidos": [
+            {
+              "id": "lei5-b1-1",
+              "texto": "Las fórmulas de cortesía en las conversaciones cotidianas.",
+              "ceVinculadas": [
+                "CE1",
+                "CE9",
+                "CE10"
+              ]
+            },
+            {
+              "id": "lei5-b1-2",
+              "texto": "Los recursos de la comunicación no verbal (gestos, movimiento, voz, velocidad, pausa, silencio, mirada) en la conversación, en la representación escénica de personajes de cuentos y en la creación de historias.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE3",
+                "CE7",
+                "CE8",
+                "CE9",
+                "CE10"
+              ]
+            },
+            {
+              "id": "lei5-b1-3",
+              "texto": "Las onomatopeyas en la construcción de sentido de algunos textos.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE3",
+                "CE4",
+                "CE5",
+                "CE6",
+                "CE7"
+              ]
+            },
+            {
+              "id": "lei5-b1-4",
+              "texto": "La conversación sobre temas de interés. Los turnos del habla.",
+              "ceVinculadas": [
+                "CE1",
+                "CE3",
+                "CE5",
+                "CE7",
+                "CE8",
+                "CE9",
+                "CE10"
+              ]
+            },
+            {
+              "id": "lei5-b1-5",
+              "texto": "El diálogo en los textos literarios.",
+              "ceVinculadas": [
+                "CE1",
+                "CE3",
+                "CE5",
+                "CE7",
+                "CE8",
+                "CE9",
+                "CE10"
+              ]
+            },
+            {
+              "id": "lei5-b1-6",
+              "texto": "La descripción oral de personajes, objetos, lugares, en contextos ficticios y cotidianos.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE3"
+              ]
+            },
+            {
+              "id": "lei5-b1-7",
+              "texto": "La expresión de la opinión en situaciones cotidianas y lúdicas.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE3"
+              ]
+            },
+            {
+              "id": "lei5-b1-8",
+              "texto": "Ampliación del repertorio lingüístico: nanas, rimas, poemas, canciones, retahílas, adivinanzas, jitanjáforas, limericks.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE3",
+                "CE4",
+                "CE6",
+                "CE8"
+              ]
+            },
+            {
+              "id": "lei5-b1-9",
+              "texto": "La narración de experiencias personales.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE3",
+                "CE4",
+                "CE6",
+                "CE10"
+              ]
+            }
+          ],
+          "eje": "Oralidad",
+          "contenidoEstructurante": "Macrohabilidades"
+        },
+        {
+          "id": "lei5-b2",
+          "titulo": "Lectura",
+          "ceVinculadas": [],
+          "contenidos": [
+            {
+              "id": "lei5-b2-1",
+              "texto": "La lectura de textos modélicos mediada por el docente.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE4",
+                "CE6",
+                "CE7",
+                "CE9",
+                "CE10"
+              ]
+            },
+            {
+              "id": "lei5-b2-2",
+              "texto": "La anticipación y lectura autónoma a partir de imágenes, marcas gráficas y grafías convencionales.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE3",
+                "CE4",
+                "CE5",
+                "CE6",
+                "CE7",
+                "CE8",
+                "CE9",
+                "CE10"
+              ]
+            },
+            {
+              "id": "lei5-b2-3",
+              "texto": "La polisemia de las palabras en el comentario interpretativo de los textos.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE3",
+                "CE4",
+                "CE6",
+                "CE7",
+                "CE9"
+              ]
+            },
+            {
+              "id": "lei5-b2-4",
+              "texto": "El abecedario interactivo (diversas representaciones icónicas y palabras variadas).",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE4",
+                "CE6",
+                "CE9"
+              ]
+            }
+          ],
+          "eje": "Lectura",
+          "contenidoEstructurante": "Macrohabilidades"
+        },
+        {
+          "id": "lei5-b3",
+          "titulo": "Escritura",
+          "ceVinculadas": [],
+          "contenidos": [
+            {
+              "id": "lei5-b3-1",
+              "texto": "La exploración del gesto gráfico: distintos espacios, soportes e instrumentos.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE4",
+                "CE7",
+                "CE9"
+              ]
+            },
+            {
+              "id": "lei5-b3-2",
+              "texto": "La escritura colectiva e individual según las necesidades del entorno comunicativo.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE4",
+                "CE9"
+              ]
+            },
+            {
+              "id": "lei5-b3-3",
+              "texto": "La creación de rimas y cuentos.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE3",
+                "CE4",
+                "CE6",
+                "CE8"
+              ]
+            },
+            {
+              "id": "lei5-b3-4",
+              "texto": "Las nociones topológicas: arriba, abajo, izquierda, derecha, adentro y afuera (desde lo corporal) y su representación gráfica.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE6",
+                "CE7",
+                "CE8"
+              ]
+            }
+          ],
+          "eje": "Escritura",
+          "contenidoEstructurante": "Macrohabilidades"
+        },
+        {
+          "id": "lei5-b4",
+          "titulo": "Reflexión metalingüística: ortografía y gramática",
+          "ceVinculadas": [],
+          "contenidos": [
+            {
+              "id": "lei5-b4-1",
+              "texto": "El reconocimiento y la escritura de los nombres propios y comunes en el ámbito del aula.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE4",
+                "CE9"
+              ]
+            },
+            {
+              "id": "lei5-b4-2",
+              "texto": "Las reflexiones sobre el lenguaje escrito: la escritura convencional.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE4",
+                "CE9"
+              ]
+            },
+            {
+              "id": "lei5-b4-3",
+              "texto": "Las familias de palabras y la reflexión primaria sobre los procesos derivativos. Los campos semánticos.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE4",
+                "CE9"
+              ]
+            }
+          ],
+          "eje": "Reflexión metalingüística",
+          "contenidoEstructurante": "Reflexión metalingüística"
+        }
+      ],
+      "criteriosLogro": [
+        {
+          "id": "lei5-cl-01",
+          "ce": "CE1",
+          "texto": "Expresa y relaciona varias ideas con pertinencia en situaciones del contexto intra y extraescolar."
+        },
+        {
+          "id": "lei5-cl-02",
+          "ce": "CE2",
+          "texto": "Establece relaciones entre las imágenes, las marcas gráficas y la historia leída por el docente."
+        },
+        {
+          "id": "lei5-cl-03",
+          "ce": "CE2",
+          "texto": "Comienza a adjudicar valor sonoro a grafías que le resultan familiares en situaciones cotidianas."
+        },
+        {
+          "id": "lei5-cl-04",
+          "ce": "CE3",
+          "texto": "Dialoga y formula opiniones sobre situaciones cotidianas."
+        },
+        {
+          "id": "lei5-cl-05",
+          "ce": "CE4",
+          "texto": "Utiliza las letras de su nombre y otras conocidas en la producción de palabras y enunciados."
+        },
+        {
+          "id": "lei5-cl-06",
+          "ce": "CE5",
+          "texto": "Elabora opiniones y explicita los “porqué” en situaciones intra y extraescolares."
+        },
+        {
+          "id": "lei5-cl-07",
+          "ce": "CE6",
+          "texto": "Afianza el vínculo fonema - grafema en textos escritos."
+        },
+        {
+          "id": "lei5-cl-08",
+          "ce": "CE6",
+          "texto": "Inicia la escritura silábica y silábico - alfabética en textos escritos."
+        },
+        {
+          "id": "lei5-cl-09",
+          "ce": "CE7",
+          "texto": "Incorpora otros elementos paralingüísticos como la velocidad y el volumen en textos orales."
+        },
+        {
+          "id": "lei5-cl-10",
+          "ce": "CE7",
+          "texto": "Complementa los textos escritos que produce con íconos significativos."
+        },
+        {
+          "id": "lei5-cl-11",
+          "ce": "CE8",
+          "texto": "Expresa inquietudes y verbaliza caminos resolutivos creados frente a situaciones intra y extra escolares."
+        },
+        {
+          "id": "lei5-cl-12",
+          "ce": "CE9",
+          "texto": "Respeta los turnos en conversaciones y contextos lúdicos."
+        },
+        {
+          "id": "lei5-cl-13",
+          "ce": "CE9",
+          "texto": "Incorpora expresiones que denotan vínculos empáticos con sus pares."
+        },
+        {
+          "id": "lei5-cl-14",
+          "ce": "CE10",
+          "texto": "Utiliza la lengua escrita (verbal e icónica) en diferentes soportes para compartir inquietudes en relación al cuidado medio ambiental."
+        }
+      ],
+      "fuente": {
+        "archivo": "Lengua_Española_-_Tramo_1.pdf",
+        "paginas": [
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ]
+      }
+    }
+  ],
+  "orientacionesMetodologicas": [
+    "La enseñanza de la lectura y la escritura son actividades del lenguaje que tienen que desarrollarse en forma articulada y no escindida, con consignas claras e intervenciones oportunas del docente.",
+    "Antes de escribir en forma alfabética, los niños dibujan, realizan grafismos y trazan letras con intencionalidad comunicativa; la participación en prácticas sociales de lectura y escritura permite que comprendan el sistema de escritura.",
+    "El maestro como modelo lector y escritor es fundamental en la enseñanza.",
+    "Un recurso ineludible en todos los tramos es el abecedario interactivo: tiene que estar al alcance de los estudiantes; los íconos se cambian cada dos o tres semanas y luego se usan en propuestas lúdicas.",
+    "Cuidar el aula como ambiente alfabetizador, con textos variados y de calidad, exploración gráfica con diferentes soportes y el juego en todas sus dimensiones.",
+    "Diseñar nexos para involucrar a la familia como agente coeducador."
+  ],
+  "metodologiasSugeridas": [
+    "Abecedario interactivo",
+    "Talleres interdisciplinares e interciclos",
+    "Aprendizaje colaborativo",
+    "Juego como estrategia",
+    "Aprendizaje basado en proyectos",
+    "Análisis de casos",
+    "Aprendizaje en servicio solidario",
+    "Resolución de problemas",
+    "Aprendizaje por experiencias"
+  ]
+}
