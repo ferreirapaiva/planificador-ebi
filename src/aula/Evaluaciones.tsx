@@ -12,6 +12,7 @@ import { useConfirmar } from '../componentes/Confirmar';
 import { useDeshacer } from '../componentes/Deshacer';
 import { borrarItem } from '../datos/borrar';
 import { BancoIndicadores } from '../componentes/BancoIndicadores';
+import { sonInicial } from '../datos/grados';
 import { descriptoresDe, NIVELES_INDICADORES, tramoDe } from '../datos/indicadores';
 import { EvaluarAlumno } from './EvaluarAlumno';
 import { ImprimirEvaluacion } from './HojasEvaluacion';
@@ -235,7 +236,7 @@ function Nuevo({ grupoKey, onCrear, onCancelar }: { grupoKey: string; onCrear: (
     <div className="space-y-5">
       <section className="space-y-3 rounded-[16px] bg-white p-5 shadow-suave">
         <h2 className="m-0 text-[19px] font-extrabold text-slate-900">Con el banco de indicadores</h2>
-        <p className="m-0 text-sm text-slate-600">Indicadores de Matemática y Lengua con lo que se observa en cada nivel. Marcá los que vas a evaluar.</p>
+        <p className="m-0 text-sm text-slate-600">Indicadores de Matemática y Lengua con lo que se observa en cada nivel. Marcá los que vas a evaluar.{sonInicial(activo?.grados ?? []) && ' Son de primaria: en Inicial conviene usar los criterios de logro del programa, que salen de tus planificaciones.'}</p>
         <BancoIndicadores
           tramoInicial={tramoDe(activo?.grados ?? [])}
           accion="Crear el registro"

@@ -1,0 +1,456 @@
+{
+  "id": "literatura-t1",
+  "nombre": "Literatura",
+  "espacio": "Creativo-Artístico",
+  "tramo": 1,
+  "version": "v1",
+  "revisado": false,
+  "notasRevision": [
+    "El PDF organiza la tabla por competencia; cada criterio se cargó con su competencia (CL1 → CE1, etc.) y los géneros quedaron vinculados a las competencias de las filas donde aparecen.",
+    "El cuadro de la pág. 10 ubica los limericks junto a los cuentos (CE1, CE2, CE3 y CE5); la tabla de 5 años, en el género poético. Se siguió la tabla de 5 años."
+  ],
+  "fuente": {
+    "archivo": "Literatura_-_Tramo_1.pdf",
+    "paginas": [
+      7,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ]
+  },
+  "justificacion": "Se desarrollan habilidades literarias antes de la adquisición de la lectura y la escritura; este hecho ya es justificación suficiente para que los docentes generen el encuentro entre los niveles 3, 4 y 5 y la literatura. Los primeros encuentros entre los niños y los cuentos, las rimas y las canciones de cuna, entre otras expresiones literarias, son determinantes para el desarrollo posterior del habla, la lectura, la escritura y la competencia interpretativa de los hechos de la realidad.",
+  "contenidosEstructurantes": [
+    "Género narrativo",
+    "Género poético",
+    "Juegos corporales versificados"
+  ],
+  "ejes": [],
+  "competenciasEspecificas": [
+    {
+      "codigo": "CE1",
+      "texto": "Desarrolla procesos cognitivos durante la recepción de un cuento. Desarrolla su conciencia narrativa: Expresa expectativas sobre la conducta de los personajes. Anticipa y realiza inferencias a partir del código verbal o no verbal. Identifica personajes provenientes de la realidad o de otros relatos ficcionales. Reconoce las connotaciones que se atribuyen culturalmente a animales y seres fantásticos.",
+      "competenciasMCN": [
+        "Comunicación",
+        "Iniciativa y orientación a la acción"
+      ]
+    },
+    {
+      "codigo": "CE2",
+      "texto": "Experimenta con la imaginación, conecta objetos o personajes pertenecientes a otras creaciones artísticas.",
+      "competenciasMCN": [
+        "Pensamiento creativo"
+      ]
+    },
+    {
+      "codigo": "CE3",
+      "texto": "Ordena los hechos de un cuento que posee una estructura narrativa clásica.",
+      "competenciasMCN": [
+        "Pensamiento computacional"
+      ]
+    },
+    {
+      "codigo": "CE4",
+      "texto": "Explora su corporalidad para la construcción de su imagen a través de los juegos corporales versificados, las rondas que se apoyan en canciones y movimientos corporales colectivos.",
+      "competenciasMCN": [
+        "Intrapersonal",
+        "Relacionamiento con los otros"
+      ]
+    },
+    {
+      "codigo": "CE5",
+      "texto": "Desarrolla procesos afectivos durante la recepción de una obra literaria. Se identifica y empatiza con ciertos personajes y rechaza la aparición de otros. Expresa su empatía o rechazo con los personajes a través de comentarios o creaciones visuales durante o después de la lectura.",
+      "competenciasMCN": [
+        "Comunicación",
+        "Relacionamiento con los otros"
+      ]
+    }
+  ],
+  "grados": [
+    {
+      "grado": -3,
+      "bloques": [
+        {
+          "id": "liti3-b1",
+          "titulo": "Género narrativo",
+          "ceVinculadas": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE5"
+          ],
+          "contenidos": [
+            {
+              "id": "liti3-b1-1",
+              "texto": "El cuento de tradición oral."
+            },
+            {
+              "id": "liti3-b1-2",
+              "texto": "Título."
+            },
+            {
+              "id": "liti3-b1-3",
+              "texto": "Personaje."
+            },
+            {
+              "id": "liti3-b1-4",
+              "texto": "Repeticiones."
+            },
+            {
+              "id": "liti3-b1-5",
+              "texto": "Énfasis en la relación complementaria entre la palabra y la ilustración."
+            }
+          ]
+        },
+        {
+          "id": "liti3-b2",
+          "titulo": "Género poético",
+          "ceVinculadas": [
+            "CE2",
+            "CE5"
+          ],
+          "contenidos": [
+            {
+              "id": "liti3-b2-1",
+              "texto": "Nanas."
+            },
+            {
+              "id": "liti3-b2-2",
+              "texto": "Rondas."
+            },
+            {
+              "id": "liti3-b2-3",
+              "texto": "Rimas."
+            },
+            {
+              "id": "liti3-b2-4",
+              "texto": "Canciones creadas para público infantil."
+            }
+          ]
+        },
+        {
+          "id": "liti3-b3",
+          "titulo": "Juegos corporales versificados",
+          "ceVinculadas": [
+            "CE4"
+          ],
+          "contenidos": [
+            {
+              "id": "liti3-b3-1",
+              "texto": "Juegos corporales versificados."
+            }
+          ]
+        }
+      ],
+      "criteriosLogro": [
+        {
+          "id": "liti3-cl-01",
+          "ce": "CE1",
+          "texto": "Anticipa los hechos de un cuento a partir de la recepción parcial del texto o la ilustración."
+        },
+        {
+          "id": "liti3-cl-02",
+          "ce": "CE2",
+          "texto": "Crea enunciados personales a partir de las ilustraciones de un libro."
+        },
+        {
+          "id": "liti3-cl-03",
+          "ce": "CE3",
+          "texto": "Comprende enunciados claros y simples en un nivel literal."
+        },
+        {
+          "id": "liti3-cl-04",
+          "ce": "CE4",
+          "texto": "Participa desde la palabra y la corporalidad de los juegos en ronda."
+        },
+        {
+          "id": "liti3-cl-05",
+          "ce": "CE5",
+          "texto": "Elabora afirmaciones sencillas a partir de la mediación docente."
+        }
+      ],
+      "fuente": {
+        "archivo": "Literatura_-_Tramo_1.pdf",
+        "paginas": [
+          11,
+          12
+        ]
+      }
+    },
+    {
+      "grado": -2,
+      "bloques": [
+        {
+          "id": "liti4-b1",
+          "titulo": "Género narrativo",
+          "ceVinculadas": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE5"
+          ],
+          "contenidos": [
+            {
+              "id": "liti4-b1-1",
+              "texto": "El cuento maravilloso."
+            },
+            {
+              "id": "liti4-b1-2",
+              "texto": "Título."
+            },
+            {
+              "id": "liti4-b1-3",
+              "texto": "Personajes."
+            },
+            {
+              "id": "liti4-b1-4",
+              "texto": "Objetos."
+            },
+            {
+              "id": "liti4-b1-5",
+              "texto": "Repeticiones."
+            },
+            {
+              "id": "liti4-b1-6",
+              "texto": "Énfasis en la relación complementaria entre la palabra y la ilustración."
+            }
+          ]
+        },
+        {
+          "id": "liti4-b2",
+          "titulo": "Género poético",
+          "ceVinculadas": [
+            "CE2",
+            "CE5"
+          ],
+          "contenidos": [
+            {
+              "id": "liti4-b2-1",
+              "texto": "Jitanjáforas."
+            },
+            {
+              "id": "liti4-b2-2",
+              "texto": "Trabalenguas."
+            },
+            {
+              "id": "liti4-b2-3",
+              "texto": "Canciones creadas para público infantil."
+            }
+          ]
+        },
+        {
+          "id": "liti4-b3",
+          "titulo": "Juegos corporales versificados",
+          "ceVinculadas": [
+            "CE4"
+          ],
+          "contenidos": [
+            {
+              "id": "liti4-b3-1",
+              "texto": "Énfasis en la presencia de rima."
+            },
+            {
+              "id": "liti4-b3-2",
+              "texto": "Énfasis en el aspecto lúdico de estas construcciones."
+            }
+          ]
+        }
+      ],
+      "criteriosLogro": [
+        {
+          "id": "liti4-cl-01",
+          "ce": "CE1",
+          "texto": "Anticipa los hechos de un cuento a partir de la recepción parcial del texto o la ilustración."
+        },
+        {
+          "id": "liti4-cl-02",
+          "ce": "CE2",
+          "texto": "Elabora afirmaciones sencillas a partir de la mediación docente."
+        },
+        {
+          "id": "liti4-cl-03",
+          "ce": "CE2",
+          "texto": "Memoriza y expresa desde la oralidad trabalenguas."
+        },
+        {
+          "id": "liti4-cl-04",
+          "ce": "CE3",
+          "texto": "Anticipa los parlamentos de los personajes o expresiones de la voz narrativa que aparecen intencionalmente repetidas veces a lo largo de un cuento."
+        },
+        {
+          "id": "liti4-cl-05",
+          "ce": "CE4",
+          "texto": "Participa desde la palabra y la corporalidad de los juegos en ronda."
+        },
+        {
+          "id": "liti4-cl-06",
+          "ce": "CE5",
+          "texto": "Expresa mediante la oralidad su empatía o rechazo hacia determinado personaje."
+        }
+      ],
+      "fuente": {
+        "archivo": "Literatura_-_Tramo_1.pdf",
+        "paginas": [
+          13,
+          14
+        ]
+      }
+    },
+    {
+      "grado": -1,
+      "bloques": [
+        {
+          "id": "liti5-b1",
+          "titulo": "Género narrativo",
+          "ceVinculadas": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE5"
+          ],
+          "contenidos": [
+            {
+              "id": "liti5-b1-1",
+              "texto": "Cuento tradicional: la versión original y la pluralidad de versiones."
+            },
+            {
+              "id": "liti5-b1-2",
+              "texto": "Título."
+            },
+            {
+              "id": "liti5-b1-3",
+              "texto": "Personajes."
+            },
+            {
+              "id": "liti5-b1-4",
+              "texto": "Objetos."
+            },
+            {
+              "id": "liti5-b1-5",
+              "texto": "Repeticiones."
+            },
+            {
+              "id": "liti5-b1-6",
+              "texto": "Énfasis en la relación complementaria entre la palabra y la ilustración."
+            },
+            {
+              "id": "liti5-b1-7",
+              "texto": "Cambios en el contexto histórico cultural en el que se crearon las distintas versiones."
+            }
+          ]
+        },
+        {
+          "id": "liti5-b2",
+          "titulo": "Género poético",
+          "ceVinculadas": [
+            "CE2",
+            "CE5"
+          ],
+          "contenidos": [
+            {
+              "id": "liti5-b2-1",
+              "texto": "Limericks."
+            },
+            {
+              "id": "liti5-b2-2",
+              "texto": "Retahílas."
+            },
+            {
+              "id": "liti5-b2-3",
+              "texto": "Coplas."
+            },
+            {
+              "id": "liti5-b2-4",
+              "texto": "Pregones."
+            },
+            {
+              "id": "liti5-b2-5",
+              "texto": "Adivinanzas en verso."
+            }
+          ]
+        },
+        {
+          "id": "liti5-b3",
+          "titulo": "Juegos corporales versificados",
+          "ceVinculadas": [
+            "CE4"
+          ],
+          "contenidos": [
+            {
+              "id": "liti5-b3-1",
+              "texto": "Énfasis en la presencia de la rima."
+            },
+            {
+              "id": "liti5-b3-2",
+              "texto": "Énfasis en presentar sinónimos ante palabras desconocidas."
+            }
+          ]
+        }
+      ],
+      "criteriosLogro": [
+        {
+          "id": "liti5-cl-01",
+          "ce": "CE1",
+          "texto": "Anticipa los hechos de un cuento a partir de la recepción parcial del texto o la ilustración."
+        },
+        {
+          "id": "liti5-cl-02",
+          "ce": "CE1",
+          "texto": "Expresa sus expectativas sobre la conducta futura de los personajes de una narración."
+        },
+        {
+          "id": "liti5-cl-03",
+          "ce": "CE2",
+          "texto": "Crea nuevas rimas para sustituir las ya existentes en una canción o poema."
+        },
+        {
+          "id": "liti5-cl-04",
+          "ce": "CE3",
+          "texto": "Ordena cronológicamente los hechos de una historia en una secuencia lógica."
+        },
+        {
+          "id": "liti5-cl-05",
+          "ce": "CE4",
+          "texto": "Participa desde la palabra y la corporalidad de los juegos en ronda."
+        },
+        {
+          "id": "liti5-cl-06",
+          "ce": "CE5",
+          "texto": "Expone afirmaciones sencillas y ante la solicitud de un mediador incluye la justificación (conector porque)."
+        }
+      ],
+      "fuente": {
+        "archivo": "Literatura_-_Tramo_1.pdf",
+        "paginas": [
+          15,
+          16
+        ]
+      }
+    }
+  ],
+  "orientacionesMetodologicas": [
+    "Comprender la presencia de la literatura en la escuela no como un mero instrumento para el entretenimiento, sino como una experiencia imprescindible para el desarrollo de las competencias interpretativas.",
+    "No basta con dar de leer ni con disponer un rincón literario: el docente es mediador entre los libros y los receptores infantiles.",
+    "Planificar actividades creativas que permitan el desarrollo de las competencias expuestas en el programa.",
+    "Intervenir con preguntas y comentarios que estimulen tanto a atender a los detalles y sentimientos suscitados como a observar y apreciar las obras.",
+    "El programa incluye sugerencias de autoras, autores y sitios web; se recomienda el vínculo con el proyecto Biblioteca Solidaria de la DGEIP y conocer las creaciones del medio local."
+  ],
+  "metodologiasSugeridas": [
+    "Proyectos o unidades prolongadas de trabajo",
+    "Lectura en varias ocasiones del día",
+    "Relectura de las obras",
+    "Actividades de respuesta creativa",
+    "Recomendaciones mutuas",
+    "Aprendizaje basado en proyectos",
+    "Análisis de casos",
+    "Aprendizaje en servicio solidario",
+    "Resolución de problemas",
+    "Aprendizaje por experiencias"
+  ]
+}

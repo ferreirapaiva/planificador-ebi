@@ -1,0 +1,545 @@
+{
+  "id": "tierra-espacio-t1",
+  "nombre": "Ciencias de la Tierra y el Espacio",
+  "espacio": "Científico-Matemático",
+  "tramo": 1,
+  "version": "v1",
+  "revisado": false,
+  "notasRevision": [
+    "El programa no vincula la CE2 con ningún contenido del tramo 1 (págs. 11 a 14).",
+    "Los criterios que el PDF repite en varias filas del mismo nivel se cargaron una sola vez, vinculados a todas esas filas y sus competencias."
+  ],
+  "fuente": {
+    "archivo": "Ciencias_de_la_Tierra_y_el_Espacio_-_Tramo_1.pdf",
+    "paginas": [
+      4,
+      7,
+      8,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ]
+  },
+  "justificacion": "La unidad curricular está integrada por Geología y Astronomía; esto permite que el estudiante pueda conocer, comprender y maravillarse con su entorno entramando los saberes. Situar al estudiante en la realidad ambiental con un enfoque interdisciplinario en clave de competencia es promover el pensamiento global y local, para actuar local y globalmente. Conocer el ambiente desde una perspectiva integral permite acercarlo a experiencias que promuevan una mirada que trascienda lo cotidiano. Interactuamos en un espacio que habitamos, por lo que se hace necesario visibilizar y sensibilizar sobre cómo habitarlo de forma sustentable, a fin de formar individuos comprometidos con su entorno, responsables y críticos.",
+  "contenidosEstructurantes": [
+    "Sistemas de la Tierra y el Espacio"
+  ],
+  "ejes": [],
+  "competenciasEspecificas": [
+    {
+      "codigo": "CE1",
+      "texto": "Explora y percibe en situaciones lúdicas y cotidianas los elementos y características de su entorno para el disfrute, de acuerdo a sus intereses y motivaciones.",
+      "competenciasMCN": [
+        "Pensamiento creativo",
+        "Pensamiento científico",
+        "Intrapersonal",
+        "Ciudadanía local, global y digital"
+      ]
+    },
+    {
+      "codigo": "CE2",
+      "texto": "Reconoce e incorpora relaciones espaciales respecto de sí mismo, de los objetos y en los recorridos para construir una visión integral del espacio, la noción de lugar.",
+      "competenciasMCN": [
+        "Comunicación",
+        "Intrapersonal",
+        "Relacionamiento con los otros",
+        "Ciudadanía local, global y digital"
+      ]
+    },
+    {
+      "codigo": "CE3",
+      "texto": "Reconoce y clasifica los bienes naturales y culturales del entorno y sus usos para interactuar con el ambiente de forma armónica.",
+      "competenciasMCN": [
+        "Comunicación",
+        "Relacionamiento con los otros",
+        "Iniciativa y orientación a la acción",
+        "Ciudadanía local, global y digital",
+        "Pensamiento científico"
+      ]
+    },
+    {
+      "codigo": "CE4",
+      "texto": "Observa, indaga y reconoce características de los diferentes territorios (escuela, barrio, localidad, comunidad) para comenzar a construir representaciones espaciales.",
+      "competenciasMCN": [
+        "Pensamiento científico",
+        "Ciudadanía local, global y digital",
+        "Intrapersonal",
+        "Relacionamiento con los otros",
+        "Metacognitiva"
+      ]
+    },
+    {
+      "codigo": "CE5",
+      "texto": "Identifica situaciones ambientales en su entorno, propone preguntas y respuestas alternativas para encontrar explicaciones provisorias, intercambiando información con otros.",
+      "competenciasMCN": [
+        "Comunicación",
+        "Iniciativa y orientación a la acción",
+        "Pensamiento científico",
+        "Pensamiento crítico",
+        "Pensamiento creativo",
+        "Metacognitiva"
+      ]
+    },
+    {
+      "codigo": "CE6",
+      "texto": "Reconoce y utiliza los recursos tecnológicos disponibles para conocer, comunicar, expresar y representar hechos, conceptos y procesos del medio socionatural.",
+      "competenciasMCN": [
+        "Comunicación",
+        "Pensamiento computacional",
+        "Pensamiento científico",
+        "Ciudadanía local, global y digital",
+        "Pensamiento creativo",
+        "Iniciativa y orientación a la acción"
+      ]
+    },
+    {
+      "codigo": "CE7",
+      "texto": "Participa en actividades colaborativas, cooperativas y solidarias mediadas por el docente para reconocer la diversidad.",
+      "competenciasMCN": [
+        "Relacionamiento con los otros",
+        "Comunicación",
+        "Intrapersonal",
+        "Iniciativa y orientación a la acción",
+        "Pensamiento creativo",
+        "Metacognitiva",
+        "Pensamiento crítico",
+        "Ciudadanía local, global y digital"
+      ]
+    }
+  ],
+  "grados": [
+    {
+      "grado": -3,
+      "bloques": [
+        {
+          "id": "ctei3-b1",
+          "titulo": "El agua y el suelo",
+          "ceVinculadas": [
+            "CE3",
+            "CE4",
+            "CE5",
+            "CE6"
+          ],
+          "contenidos": [
+            {
+              "id": "ctei3-b1-1",
+              "texto": "El agua como componente del suelo."
+            }
+          ]
+        },
+        {
+          "id": "ctei3-b2",
+          "titulo": "La luz solar",
+          "ceVinculadas": [
+            "CE1",
+            "CE3",
+            "CE4",
+            "CE5"
+          ],
+          "contenidos": [
+            {
+              "id": "ctei3-b2-1",
+              "texto": "La luz solar. La sombra."
+            }
+          ]
+        }
+      ],
+      "criteriosLogro": [
+        {
+          "id": "ctei3-cl-01",
+          "ce": [
+            "CE1",
+            "CE3",
+            "CE4",
+            "CE5",
+            "CE6"
+          ],
+          "texto": "Explora libremente el entorno según sus intereses.",
+          "contenidos": [
+            "ctei3-b1-1",
+            "ctei3-b2-1"
+          ]
+        },
+        {
+          "id": "ctei3-cl-02",
+          "ce": [
+            "CE1",
+            "CE3",
+            "CE4",
+            "CE5",
+            "CE6"
+          ],
+          "texto": "Identifica las características de su entorno inmediato.",
+          "contenidos": [
+            "ctei3-b1-1",
+            "ctei3-b2-1"
+          ]
+        },
+        {
+          "id": "ctei3-cl-03",
+          "ce": [
+            "CE1",
+            "CE3",
+            "CE4",
+            "CE5",
+            "CE6"
+          ],
+          "texto": "Comunica las características de su entorno a través de diferentes lenguajes y soportes.",
+          "contenidos": [
+            "ctei3-b1-1",
+            "ctei3-b2-1"
+          ]
+        },
+        {
+          "id": "ctei3-cl-04",
+          "ce": [
+            "CE1",
+            "CE3",
+            "CE4",
+            "CE5",
+            "CE6"
+          ],
+          "texto": "Disfruta de los bienes comunes ambientales explorando a través de la acción y los sentidos.",
+          "contenidos": [
+            "ctei3-b1-1",
+            "ctei3-b2-1"
+          ]
+        },
+        {
+          "id": "ctei3-cl-05",
+          "ce": [
+            "CE1",
+            "CE3",
+            "CE4",
+            "CE5",
+            "CE6"
+          ],
+          "texto": "Manifiesta curiosidad y propone preguntas sobre fenómenos naturales.",
+          "contenidos": [
+            "ctei3-b1-1",
+            "ctei3-b2-1"
+          ]
+        },
+        {
+          "id": "ctei3-cl-06",
+          "ce": [
+            "CE3",
+            "CE4",
+            "CE5",
+            "CE6"
+          ],
+          "texto": "Explora y vivencia la relación entre el agua y el suelo a través del juego.",
+          "contenidos": [
+            "ctei3-b1-1"
+          ]
+        },
+        {
+          "id": "ctei3-cl-07",
+          "ce": [
+            "CE1",
+            "CE3",
+            "CE4",
+            "CE5"
+          ],
+          "texto": "Explora, disfruta y experimenta la relación entre luces y sombras en actividades vivenciadas.",
+          "contenidos": [
+            "ctei3-b2-1"
+          ]
+        }
+      ],
+      "fuente": {
+        "archivo": "Ciencias_de_la_Tierra_y_el_Espacio_-_Tramo_1.pdf",
+        "paginas": [
+          12
+        ]
+      }
+    },
+    {
+      "grado": -2,
+      "bloques": [
+        {
+          "id": "ctei4-b1",
+          "titulo": "Bienes comunes ambientales",
+          "ceVinculadas": [
+            "CE1",
+            "CE3",
+            "CE4",
+            "CE5",
+            "CE7"
+          ],
+          "contenidos": [
+            {
+              "id": "ctei4-b1-1",
+              "texto": "El suelo: componentes y propiedades."
+            },
+            {
+              "id": "ctei4-b1-2",
+              "texto": "Cuidados y preservación."
+            }
+          ]
+        },
+        {
+          "id": "ctei4-b2",
+          "titulo": "Elementos del cielo",
+          "ceVinculadas": [
+            "CE1",
+            "CE3",
+            "CE4",
+            "CE5",
+            "CE6"
+          ],
+          "contenidos": [
+            {
+              "id": "ctei4-b2-1",
+              "texto": "Elementos del cielo diurno y nocturno."
+            }
+          ]
+        }
+      ],
+      "criteriosLogro": [
+        {
+          "id": "ctei4-cl-01",
+          "ce": [
+            "CE1",
+            "CE3",
+            "CE4",
+            "CE5",
+            "CE6",
+            "CE7"
+          ],
+          "texto": "Representa y comunica las características de su entorno a través de diferentes lenguajes y soportes.",
+          "contenidos": [
+            "ctei4-b1-1",
+            "ctei4-b1-2",
+            "ctei4-b2-1"
+          ]
+        },
+        {
+          "id": "ctei4-cl-02",
+          "ce": [
+            "CE1",
+            "CE3",
+            "CE4",
+            "CE5",
+            "CE7"
+          ],
+          "texto": "Clasifica elementos del suelo en actividades colaborativas.",
+          "contenidos": [
+            "ctei4-b1-1",
+            "ctei4-b1-2"
+          ]
+        },
+        {
+          "id": "ctei4-cl-03",
+          "ce": [
+            "CE1",
+            "CE3",
+            "CE4",
+            "CE5",
+            "CE6",
+            "CE7"
+          ],
+          "texto": "Manifiesta curiosidad y propone preguntas sobre los fenómenos naturales.",
+          "contenidos": [
+            "ctei4-b1-1",
+            "ctei4-b1-2",
+            "ctei4-b2-1"
+          ]
+        },
+        {
+          "id": "ctei4-cl-04",
+          "ce": [
+            "CE1",
+            "CE3",
+            "CE4",
+            "CE5",
+            "CE7"
+          ],
+          "texto": "Imita diferentes roles relacionados a las actividades económicas del entorno en interacciones lúdicas.",
+          "contenidos": [
+            "ctei4-b1-1",
+            "ctei4-b1-2"
+          ]
+        },
+        {
+          "id": "ctei4-cl-05",
+          "ce": [
+            "CE1",
+            "CE3",
+            "CE4",
+            "CE5",
+            "CE6"
+          ],
+          "texto": "Observa e identifica elementos del cielo diurno y nocturno en el contexto cotidiano.",
+          "contenidos": [
+            "ctei4-b2-1"
+          ]
+        }
+      ],
+      "fuente": {
+        "archivo": "Ciencias_de_la_Tierra_y_el_Espacio_-_Tramo_1.pdf",
+        "paginas": [
+          13
+        ]
+      }
+    },
+    {
+      "grado": -1,
+      "bloques": [
+        {
+          "id": "ctei5-b1",
+          "titulo": "Los cambios del suelo",
+          "ceVinculadas": [
+            "CE1",
+            "CE3",
+            "CE4",
+            "CE5",
+            "CE7"
+          ],
+          "contenidos": [
+            {
+              "id": "ctei5-b1-1",
+              "texto": "Los cambios del suelo por acción del agua."
+            }
+          ]
+        },
+        {
+          "id": "ctei5-b2",
+          "titulo": "Elementos del tiempo atmosférico",
+          "ceVinculadas": [
+            "CE1",
+            "CE4",
+            "CE5",
+            "CE6"
+          ],
+          "contenidos": [
+            {
+              "id": "ctei5-b2-1",
+              "texto": "Elementos del tiempo atmosférico: variaciones."
+            }
+          ]
+        },
+        {
+          "id": "ctei5-b3",
+          "titulo": "El sistema Tierra-Sol",
+          "ceVinculadas": [
+            "CE1",
+            "CE4",
+            "CE5",
+            "CE6"
+          ],
+          "contenidos": [
+            {
+              "id": "ctei5-b3-1",
+              "texto": "El sistema Tierra-Sol: movimiento aparente diario del sol."
+            }
+          ]
+        }
+      ],
+      "criteriosLogro": [
+        {
+          "id": "ctei5-cl-01",
+          "ce": [
+            "CE1",
+            "CE3",
+            "CE4",
+            "CE5",
+            "CE6",
+            "CE7"
+          ],
+          "texto": "Representa e identifica las características de su entorno a través de diferentes lenguajes y soportes.",
+          "contenidos": [
+            "ctei5-b1-1",
+            "ctei5-b2-1",
+            "ctei5-b3-1"
+          ]
+        },
+        {
+          "id": "ctei5-cl-02",
+          "ce": [
+            "CE1",
+            "CE3",
+            "CE4",
+            "CE5",
+            "CE6",
+            "CE7"
+          ],
+          "texto": "Propone preguntas y confronta sus ideas sobre los fenómenos naturales, con o sin mediación.",
+          "contenidos": [
+            "ctei5-b1-1",
+            "ctei5-b2-1",
+            "ctei5-b3-1"
+          ]
+        },
+        {
+          "id": "ctei5-cl-03",
+          "ce": [
+            "CE1",
+            "CE4",
+            "CE5",
+            "CE6"
+          ],
+          "texto": "Identifica y describe los elementos del tiempo atmosférico en diferentes situaciones, con o sin mediación.",
+          "contenidos": [
+            "ctei5-b2-1"
+          ]
+        },
+        {
+          "id": "ctei5-cl-04",
+          "ce": [
+            "CE1",
+            "CE4",
+            "CE5",
+            "CE6"
+          ],
+          "texto": "Indaga y reconoce los cambios que tienen lugar en el paisaje por influencia de las variaciones de los elementos del tiempo atmosférico.",
+          "contenidos": [
+            "ctei5-b2-1"
+          ]
+        },
+        {
+          "id": "ctei5-cl-05",
+          "ce": [
+            "CE1",
+            "CE4",
+            "CE5",
+            "CE6"
+          ],
+          "texto": "Vivencia y propone explicaciones provisorias en relación con el sistema Tierra-Sol.",
+          "contenidos": [
+            "ctei5-b3-1"
+          ]
+        }
+      ],
+      "fuente": {
+        "archivo": "Ciencias_de_la_Tierra_y_el_Espacio_-_Tramo_1.pdf",
+        "paginas": [
+          14
+        ]
+      }
+    }
+  ],
+  "orientacionesMetodologicas": [
+    "Diseñar situaciones de aprendizaje con un enfoque interdisciplinar y metodologías activas que sitúen al estudiante en el centro de los procesos de aprendizaje.",
+    "Habilitar una participación real de los estudiantes en asuntos de su interés personal y colectivo, en proyectos que se desarrollen en su centro educativo y en su entorno barrial.",
+    "El docente orienta, monitorea, brinda apoyos, favorece intercambios y gestiona tiempos, espacios y agrupamientos.",
+    "Incorporar los principios del diseño universal de aprendizajes: múltiples formas de participación, implicación y representación."
+  ],
+  "metodologiasSugeridas": [
+    "Centros de interés",
+    "Trabajo colaborativo y cooperativo",
+    "Gamificación",
+    "Aprendizaje basado en el juego",
+    "Aprendizaje basado en problemas",
+    "Aula invertida y aprendizaje en ambientes mixtos",
+    "STEAHM",
+    "Aprendizaje basado en proyectos",
+    "Análisis de casos",
+    "Aprendizaje en servicio solidario",
+    "Resolución de problemas",
+    "Aprendizaje por experiencias"
+  ]
+}

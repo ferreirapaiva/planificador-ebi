@@ -11,6 +11,7 @@ import { useDeshacer } from '../componentes/Deshacer';
 import { borrarGrupo } from '../datos/borrar';
 import { Icono } from '../componentes/Iconos';
 import { SelectorGrado } from '../componentes/SelectorGrado';
+import { nombresGrados } from '../datos/grados';
 
 function Formulario({ inicial, onGuardar, onCancelar }: { inicial: Grupo; onGuardar: (g: Grupo) => void; onCancelar: () => void }) {
   const [g, setG] = useState(inicial);
@@ -28,7 +29,7 @@ function Formulario({ inicial, onGuardar, onCancelar }: { inicial: Grupo; onGuar
       <div className="grid gap-4 sm:grid-cols-2">
         <Campo etiqueta="Nombre del grupo" valor={g.nombre} onCambio={(v) => set({ nombre: v })} placeholder="Ej.: 4.º A" />
         <div>
-          <span className="text-sm font-bold text-slate-700">Grado</span>
+          <span className="text-sm font-bold text-slate-700">Nivel o grado</span>
           <div className="mt-1.5">
             <SelectorGrado grados={g.grados} onCambio={(grados) => set({ grados })} />
           </div>
@@ -118,7 +119,7 @@ export function Grupos() {
         <div className="mr-auto">
           <h1 className="text-[32px] leading-[1.1] font-bold tracking-tight sm:text-[40px] text-slate-900">Mis grupos</h1>
           <p className="mt-1 max-w-2xl text-slate-600">
-            Cargá tus grupos (4.º A, 5.º B…). Al elegir uno arriba a la derecha, la app muestra solo sus planificaciones, horarios y avance del programa, y lo que
+            Cargá tus grupos (Inicial 4 A, 4.º B…). Al elegir uno arriba a la derecha, la app muestra solo sus planificaciones, horarios y avance del programa, y lo que
             creás sale con su grupo, escuela y docente.
           </p>
         </div>
@@ -171,7 +172,7 @@ export function Grupos() {
               <article key={g.id} className={`flex flex-col rounded-[16px] p-5 shadow-suave ${activo?.id === g.id ? 'bg-white outline-4 outline-sol' : 'bg-white'}`}>
                 <p className="m-0 flex items-center gap-2 text-[11px] font-extrabold tracking-[0.08em] text-blue-600 uppercase">
                   <span className="flex h-8 w-8 items-center justify-center rounded-[10px] bg-cielo text-tinta"><Icono nombre="grupo" tamano={18} /></span>
-                  {g.grados.map((x) => `${x}.º`).join(' y ')}
+                  {nombresGrados(g.grados)}
                   {activo?.id === g.id && ' · en uso'}
                 </p>
                 <h2 className="mt-2 text-[21px] font-extrabold text-slate-900">{g.nombre}</h2>

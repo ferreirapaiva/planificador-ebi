@@ -130,8 +130,8 @@ export function MiGrupo({ grupo, grupoKey, alumnos }: ContextoClase) {
   const datos = useDatosDelGrupo(grupoKey, grupo?.id);
   if (!datos) return null;
   const { asistencias, registros, periodo, juicios, ptps, diario, lectura } = datos;
-  // El registro de lectura y escritura es para los primeros grados: en los demás está en el menú.
-  const conLectura = !!grupo?.grados.some((g) => g <= 2) || lectura.length > 0, mirados = alumnos.filter((a) => lectura.some((m) => m.alumnoId === a.id)).length;
+  // El registro de lectura y escritura es para Inicial 5 (-1), 1.º y 2.º: en los demás está en el menú.
+  const conLectura = !!grupo?.grados.some((g) => g >= -1 && g <= 2) || lectura.length > 0, mirados = alumnos.filter((a) => lectura.some((m) => m.alumnoId === a.id)).length;
   const elegido = alumnos.find((a) => a.id === params.get('alumno'));
   const elegir = (alumno: string) => setParams({ alumno }, { replace: true });
   const deHoy = asistencias.find((a) => a.id === idAsistencia(grupoKey, hoyIso()))?.estados ?? {};

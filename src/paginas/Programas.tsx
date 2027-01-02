@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useGrupos } from '../datos/grupos';
-import { ESPACIOS, PROGRAMAS, TRAMOS, UC_BASE, idUC, tramoDeGrado } from '../datos/programas';
+import { ESPACIOS, PROGRAMAS, TRAMOS, UC_BASE, idUC, tramoDeGrado, ucEnTramo } from '../datos/programas';
 import { Pildora } from '../componentes/ui';
 import { colorDeClase } from '../semana/colores';
+import { nombresGrados } from '../datos/grados';
 
 const CLAVE_TRAMO = 'programas-tramo';
 /** El último tramo que se miró, si fue con este mismo grupo. */
@@ -41,7 +42,7 @@ export function Programas() {
       <div className="flex flex-wrap gap-2" role="group" aria-label="Tramo">
         {TRAMOS.map((t) => (
           <Pildora key={t.tramo} activa={tramo === t.tramo} onClick={() => elegir(t.tramo)}>
-            Tramo {t.tramo} · {t.grados.map((g) => `${g}.º`).join(' y ')}
+            Tramo {t.tramo} · {nombresGrados(t.grados)}
           </Pildora>
         ))}
       </div>
@@ -51,14 +52,14 @@ export function Programas() {
             {esp.nombre}
           </h2>
           <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-            {UC_BASE.filter((u) => u.espacio === esp.nombre).map((u) => {
+            {UC_BASE.filter((u) => u.espacio === esp.nombre && ucEnTramo(u, tramo)).map((u) => {
               const id = idUC(u.id, tramo);
               const cargada = PROGRAMAS.find((p) => p.id === id);
               return cargada ? (
                 <Link key={id} to={`/programas/${id}`} className={`flex min-h-[104px] flex-col justify-between gap-2 rounded-[14px] border-2 border-slate-900 p-4 text-[17px] leading-tight font-bold break-words transition-transform hover:-translate-y-0.5 ${colorDeClase({ area: u.nombre, actividad: '' })}`}>
                   {u.nombre}
                   <span className="block text-[13px] font-semibold">
-                    {cargada.grados.map((g) => `${g.grado}.º`).join(' y ')} · {cargada.revisado ? 'revisado' : 'en revisión'}
+                    {nombresGrados(cargada.grados.map((g) => g.grado))} · {cargada.revisado ? 'revisado' : 'en revisión'}
                   </span>
                 </Link>
               ) : (

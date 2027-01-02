@@ -14,8 +14,9 @@ export const ESPACIOS = [
   { nombre: 'Comunicación', color: 'bg-emerald-600', suave: 'bg-emerald-50 text-emerald-900 border-emerald-200' },
 ] as const;
 
-/** Tramos de Educación Básica Integrada que tienen programas en la app, con sus grados. */
+/** Tramos de Educación Básica Integrada que tienen programas en la app, con sus grados (los de Inicial son negativos: ver grados.ts). */
 export const TRAMOS = [
+  { tramo: 1, grados: [-3, -2, -1] },
   { tramo: 2, grados: [1, 2] },
   { tramo: 3, grados: [3, 4] },
   { tramo: 4, grados: [5, 6] },
@@ -30,7 +31,7 @@ export const textoTramo = (grados: number[]) => {
 };
 
 /** Unidades curriculares de cada tramo, en el orden en que se muestran. */
-export const UC_BASE: { id: string; nombre: string; espacio: string }[] = [
+export const UC_BASE: { id: string; nombre: string; espacio: string; /** Si el programa existe solo en algunos tramos. */ tramos?: number[] }[] = [
   { id: 'matematica', nombre: 'Matemática', espacio: 'Científico-Matemático' },
   { id: 'fisica-quimica', nombre: 'Física-Química', espacio: 'Científico-Matemático' },
   { id: 'biologia', nombre: 'Ciencias del Ambiente (Biología)', espacio: 'Científico-Matemático' },
@@ -40,8 +41,14 @@ export const UC_BASE: { id: string; nombre: string; espacio: string }[] = [
   { id: 'ciudadania', nombre: 'Formación para la Ciudadanía', espacio: 'Ciencias Sociales y Humanidades' },
   { id: 'artes-visuales', nombre: 'Artes Visuales y Plásticas', espacio: 'Creativo-Artístico' },
   { id: 'literatura', nombre: 'Literatura', espacio: 'Creativo-Artístico' },
+  { id: 'musica', nombre: 'Música', espacio: 'Creativo-Artístico', tramos: [1] },
+  { id: 'danza', nombre: 'Danza', espacio: 'Creativo-Artístico', tramos: [1] },
+  { id: 'teatro', nombre: 'Teatro', espacio: 'Creativo-Artístico', tramos: [1] },
+  { id: 'conciencia-corporal', nombre: 'Conciencia y Conocimiento Corporal', espacio: 'Creativo-Artístico', tramos: [1] },
   { id: 'lengua', nombre: 'Lengua Española', espacio: 'Comunicación' },
 ];
+
+export const ucEnTramo = (u: { tramos?: number[] }, tramo: number) => !u.tramos || u.tramos.includes(tramo);
 
 /** Id del programa de una unidad curricular en un tramo. */
 export const idUC = (base: string, tramo: number) => (tramo === 3 ? base : `${base}-t${tramo}`);

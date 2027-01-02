@@ -4,6 +4,7 @@ import { buscarCriterio, descriptoresSugeridos, textoDeFila } from '../datos/con
 import { AreaTexto, Aviso, Boton } from '../componentes/ui';
 import { reponer, useDeshacerAca } from '../componentes/Deshacer';
 import { BancoIndicadores } from '../componentes/BancoIndicadores';
+import { sonInicial } from '../datos/grados';
 import { rubricaDelBanco, tramoDe } from '../datos/indicadores';
 import type { PropsPaso } from './tipos';
 
@@ -156,7 +157,7 @@ export function PasoEvaluacion({ plan, cambiar }: PropsPaso) {
         <Boton variante="secundario" onClick={() => setBanco(!banco)}>{banco ? 'Cerrar el banco de indicadores' : '+ Rúbrica del banco de indicadores'}</Boton>
         {banco && (
           <div className="rounded-[16px] border-2 border-slate-900 bg-slate-50 p-4">
-            <p className="mt-0 mb-3 text-[15px] text-slate-700">Indicadores de Matemática y Lengua con sus cuatro niveles ya escritos. Después los podés cambiar.</p>
+            <p className="mt-0 mb-3 text-[15px] text-slate-700">Indicadores de Matemática y Lengua con sus cuatro niveles ya escritos. Después los podés cambiar.{sonInicial(plan.grados) && ' Son de primaria: en Inicial conviene usar los criterios de logro del programa, que salen de tus planificaciones.'}</p>
             <BancoIndicadores
               tramoInicial={tramoDe(plan.grados)}
               accion="Armar la rúbrica"

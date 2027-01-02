@@ -5,6 +5,7 @@ import { buscarContenido } from '../datos/consultas';
 import { PestanasUC, type Combinacion } from '../asistente/PestanasUC';
 import { Aviso } from '../componentes/ui';
 import type { PropsAnual } from './PasoDatosAnual';
+import { nombreGradoLargo } from '../datos/grados';
 
 const inicial = (m: number) => NOMBRE_MES[m].slice(0, 3);
 
@@ -62,7 +63,7 @@ function SelectorMeses({ meses, onCambio }: { meses: number[]; onCambio: (m: num
 
 function ListaDistribucion({ plan, cambiar, combinacion }: PropsAnual & { combinacion: Combinacion }) {
   const g = combinacion.uc.grados.find((x) => x.grado === combinacion.grado);
-  if (!g) return <p className="text-sm text-slate-500">Este programa no tiene {combinacion.grado}.º grado.</p>;
+  if (!g) return <p className="text-sm text-slate-500">Este programa no tiene {nombreGradoLargo(combinacion.grado)}.</p>;
   const setMeses = (ids: string[], meses: number[]) => {
     const d = { ...plan.distribucion };
     ids.forEach((id) => (meses.length ? (d[id] = meses) : delete d[id]));

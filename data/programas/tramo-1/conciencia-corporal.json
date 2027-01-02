@@ -1,0 +1,952 @@
+{
+  "id": "conciencia-corporal-t1",
+  "nombre": "Conciencia y Conocimiento Corporal",
+  "espacio": "Creativo-Artístico",
+  "tramo": 1,
+  "version": "v1",
+  "revisado": false,
+  "notasRevision": [
+    "El programa plantea los mismos contenidos y criterios para todo el tramo: se abordan en los tres niveles de forma recurrente, con progresividad en la profundización. Por eso figuran iguales en Inicial 3, 4 y 5."
+  ],
+  "fuente": {
+    "archivo": "Conciencia_y_conocimiento_corporal_-_Tramo_1.pdf",
+    "paginas": [
+      5,
+      7,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ]
+  },
+  "justificacion": "El cuerpo, como lugar donde confluyen todos los lenguajes artísticos, es el medio por el cual el ser humano expresa sensaciones, emociones, sentimientos y pensamientos a partir del movimiento singular y único. La autoobservación es el punto de partida para desarrollar la sensibilización y la conciencia corporal, que se nutre de la capacidad de observar a otros. Se pretende que los niños, al trabajar en expresión corporal, aprendan a utilizar su cuerpo en forma creativa y expresiva mediante la acción, el juego y la investigación. Cuerpo, movimiento, comunicación y creatividad confluyen para desarrollar un lenguaje propio, singular y libre.",
+  "contenidosEstructurantes": [
+    "Comunicación",
+    "Composición",
+    "Forma",
+    "Sonido",
+    "Imagen",
+    "Creatividad",
+    "Sensibilización"
+  ],
+  "ejes": [],
+  "competenciasEspecificas": [
+    {
+      "codigo": "CE1",
+      "texto": "Competencia sensoperceptiva: desarrolla autoconciencia corporal al reconocer su respiración, peso, partes blandas y duras, grandes estructuras (piel, músculos, huesos), generando un vínculo de confianza consigo mismo y conocimiento de su cuerpo. Se vincula directamente con su entorno a través de habilidades perceptivas que le permiten, con el andamiaje del docente, reconocer, discriminar e identificar aspectos vinculados a cuerpo, espacio, tiempo, movimiento, objetos y personas, en una permanente relación entre la expresión, participación y creatividad. Evoca imágenes y las representa corporalmente desarrollando procesos de creatividad e interacción con los objetos, relaciones con las personas y estímulos sensoriales. Desarrolla su sentido rítmico para reproducir y producir movimientos dados y creados. Explora y desarrolla la sensibilidad mediante las creaciones corporales en escenarios lúdicos contemporáneos y tradicionales.",
+      "competenciasMCN": [
+        "Comunicación",
+        "Pensamiento creativo",
+        "Pensamiento crítico",
+        "Metacognitiva",
+        "Intrapersonal",
+        "Iniciativa y orientación a la acción",
+        "Relacionamiento con los otros",
+        "Ciudadanía local, global y digital"
+      ]
+    },
+    {
+      "codigo": "CE2",
+      "texto": "Competencia interpretativa: interpreta corporalmente melodías, canciones, estructuras poéticas y narrativas. Expresa a través del movimiento corporal, sentimientos y emociones. Disfruta de la búsqueda en la propia danza y el juego corporal. Realiza creaciones, modificando el espacio y los materiales.",
+      "competenciasMCN": [
+        "Comunicación",
+        "Pensamiento creativo",
+        "Pensamiento crítico",
+        "Metacognitiva",
+        "Intrapersonal",
+        "Iniciativa y orientación a la acción",
+        "Relacionamiento con los otros",
+        "Ciudadanía local, global y digital"
+      ]
+    },
+    {
+      "codigo": "CE3",
+      "texto": "Competencia productivo-creativa: explora las posibilidades expresivas y creativas de su cuerpo para desarrollar un movimiento poético. Utiliza y explora las posibilidades del espacio y los materiales para expresar, representar y componer. Demuestra interés, curiosidad hacia la exploración, el juego y la experimentación. Realiza gestos y movimientos originales, bailando solo y con otros. Utiliza el espacio con o sin objetos. Representa y juega corporalmente a partir de diferentes estímulos sensoperceptivos. Improvisa e interpreta corporalmente obras plásticas, musicales, literarias.",
+      "competenciasMCN": [
+        "Comunicación",
+        "Pensamiento creativo",
+        "Pensamiento crítico",
+        "Metacognitiva",
+        "Intrapersonal",
+        "Iniciativa y orientación a la acción",
+        "Relacionamiento con los otros",
+        "Ciudadanía local, global y digital"
+      ]
+    },
+    {
+      "codigo": "CE4",
+      "texto": "Competencia cultural: reconoce y valora la danza como patrimonio intangible de la humanidad con el andamiaje del docente. Reconoce y disfruta de una obra de arte a partir de una sensibilidad estética.",
+      "competenciasMCN": [
+        "Comunicación",
+        "Pensamiento creativo",
+        "Pensamiento crítico",
+        "Metacognitiva",
+        "Intrapersonal",
+        "Iniciativa y orientación a la acción",
+        "Relacionamiento con los otros",
+        "Ciudadanía local, global y digital"
+      ]
+    },
+    {
+      "codigo": "CE5",
+      "texto": "Competencia de la práctica corporal colectiva: se vinculan afectivamente con sus pares a través de la acción poética corporal desarrollando habilidades comunicativas interpersonales. Desarrolla hábitos de escucha y cuidado del cuerpo propio y del otro en un ámbito de confianza y acuerdos colectivos que habilitan y promueven la creación y expresión a través del movimiento poético del cuerpo, desde lo global y segmentario. Se implica de forma afectiva generando un sentido propio y singular en la experiencia corporal. Desarrolla hábitos de higiene, orden y convivencia.",
+      "competenciasMCN": [
+        "Comunicación",
+        "Pensamiento creativo",
+        "Pensamiento crítico",
+        "Metacognitiva",
+        "Intrapersonal",
+        "Iniciativa y orientación a la acción",
+        "Relacionamiento con los otros",
+        "Ciudadanía local, global y digital"
+      ]
+    }
+  ],
+  "grados": [
+    {
+      "grado": -3,
+      "bloques": [
+        {
+          "id": "cci3-b1",
+          "titulo": "Contenidos del tramo",
+          "ceVinculadas": [],
+          "contenidos": [
+            {
+              "id": "cci3-b1-1",
+              "texto": "Los límites y dimensiones del espacio físico.",
+              "ceVinculadas": [
+                "CE1",
+                "CE4",
+                "CE5"
+              ]
+            },
+            {
+              "id": "cci3-b1-2",
+              "texto": "El reconocimiento del cuerpo. Las partes del cuerpo y sus movimientos: cabeza y tronco. Los sentidos: vista y olfato.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE5"
+              ]
+            },
+            {
+              "id": "cci3-b1-3",
+              "texto": "La reproducción de objetos e imágenes del entorno.",
+              "ceVinculadas": [
+                "CE2",
+                "CE5"
+              ]
+            },
+            {
+              "id": "cci3-b1-4",
+              "texto": "La improvisación de movimientos a partir de estímulos sonoros.",
+              "ceVinculadas": [
+                "CE1",
+                "CE3",
+                "CE4",
+                "CE5"
+              ]
+            },
+            {
+              "id": "cci3-b1-5",
+              "texto": "El espacio vivenciado a través de diferentes movimientos.",
+              "ceVinculadas": [
+                "CE2",
+                "CE3",
+                "CE4",
+                "CE5"
+              ]
+            },
+            {
+              "id": "cci3-b1-6",
+              "texto": "El reconocimiento y movimientos de las extremidades del cuerpo. El sentido del tacto.",
+              "ceVinculadas": [
+                "CE1",
+                "CE5"
+              ]
+            },
+            {
+              "id": "cci3-b1-7",
+              "texto": "La reproducción de imágenes de elementos de la naturaleza.",
+              "ceVinculadas": [
+                "CE2",
+                "CE4",
+                "CE5"
+              ]
+            },
+            {
+              "id": "cci3-b1-8",
+              "texto": "La creación de movimientos con distintos ritmos.",
+              "ceVinculadas": [
+                "CE3",
+                "CE4",
+                "CE5"
+              ]
+            },
+            {
+              "id": "cci3-b1-9",
+              "texto": "Los cambios de dirección y sentido en los desplazamientos espaciales. La lateralidad.",
+              "ceVinculadas": [
+                "CE3",
+                "CE4",
+                "CE5"
+              ]
+            },
+            {
+              "id": "cci3-b1-10",
+              "texto": "El cuerpo y los movimientos corporales. Las posibilidades de movimiento de las articulaciones y los puntos de apoyo. El equilibrio postural. Los sentidos del oído y del gusto.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE3",
+                "CE5"
+              ]
+            },
+            {
+              "id": "cci3-b1-11",
+              "texto": "La reproducción de imágenes de elementos de la naturaleza (lo vivido e imaginado).",
+              "ceVinculadas": [
+                "CE2",
+                "CE5"
+              ]
+            },
+            {
+              "id": "cci3-b1-12",
+              "texto": "La duración del movimiento.",
+              "ceVinculadas": [
+                "CE2",
+                "CE3",
+                "CE5"
+              ]
+            }
+          ]
+        }
+      ],
+      "criteriosLogro": [
+        {
+          "id": "cci3-cl-01",
+          "ce": [
+            "CE1",
+            "CE3",
+            "CE5"
+          ],
+          "texto": "Crea, juega y disfruta de diferentes juegos y actividades corporales.",
+          "contenidos": [
+            "cci3-b1-1",
+            "cci3-b1-2",
+            "cci3-b1-4",
+            "cci3-b1-6",
+            "cci3-b1-10",
+            "cci3-b1-5",
+            "cci3-b1-8",
+            "cci3-b1-9",
+            "cci3-b1-12",
+            "cci3-b1-3",
+            "cci3-b1-7",
+            "cci3-b1-11"
+          ]
+        },
+        {
+          "id": "cci3-cl-02",
+          "ce": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE4"
+          ],
+          "texto": "Demuestra interés y sensibilidad ante los diferentes géneros musicales y los interpreta con su cuerpo.",
+          "contenidos": [
+            "cci3-b1-1",
+            "cci3-b1-2",
+            "cci3-b1-4",
+            "cci3-b1-6",
+            "cci3-b1-10",
+            "cci3-b1-3",
+            "cci3-b1-5",
+            "cci3-b1-7",
+            "cci3-b1-11",
+            "cci3-b1-12",
+            "cci3-b1-8",
+            "cci3-b1-9"
+          ]
+        },
+        {
+          "id": "cci3-cl-03",
+          "ce": [
+            "CE2",
+            "CE3",
+            "CE5"
+          ],
+          "texto": "Identifica y reconoce la capacidad creadora en su propio cuerpo.",
+          "contenidos": [
+            "cci3-b1-2",
+            "cci3-b1-3",
+            "cci3-b1-5",
+            "cci3-b1-7",
+            "cci3-b1-10",
+            "cci3-b1-11",
+            "cci3-b1-12",
+            "cci3-b1-4",
+            "cci3-b1-8",
+            "cci3-b1-9",
+            "cci3-b1-1",
+            "cci3-b1-6"
+          ]
+        },
+        {
+          "id": "cci3-cl-04",
+          "ce": [
+            "CE2",
+            "CE3"
+          ],
+          "texto": "Utiliza creativamente los objetos como medios auxiliares para la interpretación.",
+          "contenidos": [
+            "cci3-b1-2",
+            "cci3-b1-3",
+            "cci3-b1-5",
+            "cci3-b1-7",
+            "cci3-b1-10",
+            "cci3-b1-11",
+            "cci3-b1-12",
+            "cci3-b1-4",
+            "cci3-b1-8",
+            "cci3-b1-9"
+          ]
+        },
+        {
+          "id": "cci3-cl-05",
+          "ce": [
+            "CE3",
+            "CE4",
+            "CE5"
+          ],
+          "texto": "Comunica y verbaliza su apreciación ante una determinada composición corporal.",
+          "contenidos": [
+            "cci3-b1-4",
+            "cci3-b1-5",
+            "cci3-b1-8",
+            "cci3-b1-9",
+            "cci3-b1-10",
+            "cci3-b1-12",
+            "cci3-b1-1",
+            "cci3-b1-7",
+            "cci3-b1-2",
+            "cci3-b1-3",
+            "cci3-b1-6",
+            "cci3-b1-11"
+          ]
+        },
+        {
+          "id": "cci3-cl-06",
+          "ce": "CE4",
+          "texto": "Desarrolla sensibilidad ante las distintas obras patrimoniales.",
+          "contenidos": [
+            "cci3-b1-1",
+            "cci3-b1-4",
+            "cci3-b1-5",
+            "cci3-b1-7",
+            "cci3-b1-8",
+            "cci3-b1-9"
+          ]
+        },
+        {
+          "id": "cci3-cl-07",
+          "ce": "CE5",
+          "texto": "Reconoce las posibilidades expresivas propias y de los otros.",
+          "contenidos": [
+            "cci3-b1-1",
+            "cci3-b1-2",
+            "cci3-b1-3",
+            "cci3-b1-4",
+            "cci3-b1-5",
+            "cci3-b1-6",
+            "cci3-b1-7",
+            "cci3-b1-8",
+            "cci3-b1-9",
+            "cci3-b1-10",
+            "cci3-b1-11",
+            "cci3-b1-12"
+          ]
+        }
+      ],
+      "fuente": {
+        "archivo": "Conciencia_y_conocimiento_corporal_-_Tramo_1.pdf",
+        "paginas": [
+          13,
+          14,
+          15
+        ]
+      }
+    },
+    {
+      "grado": -2,
+      "bloques": [
+        {
+          "id": "cci4-b1",
+          "titulo": "Contenidos del tramo",
+          "ceVinculadas": [],
+          "contenidos": [
+            {
+              "id": "cci4-b1-1",
+              "texto": "Los límites y dimensiones del espacio físico.",
+              "ceVinculadas": [
+                "CE1",
+                "CE4",
+                "CE5"
+              ]
+            },
+            {
+              "id": "cci4-b1-2",
+              "texto": "El reconocimiento del cuerpo. Las partes del cuerpo y sus movimientos: cabeza y tronco. Los sentidos: vista y olfato.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE5"
+              ]
+            },
+            {
+              "id": "cci4-b1-3",
+              "texto": "La reproducción de objetos e imágenes del entorno.",
+              "ceVinculadas": [
+                "CE2",
+                "CE5"
+              ]
+            },
+            {
+              "id": "cci4-b1-4",
+              "texto": "La improvisación de movimientos a partir de estímulos sonoros.",
+              "ceVinculadas": [
+                "CE1",
+                "CE3",
+                "CE4",
+                "CE5"
+              ]
+            },
+            {
+              "id": "cci4-b1-5",
+              "texto": "El espacio vivenciado a través de diferentes movimientos.",
+              "ceVinculadas": [
+                "CE2",
+                "CE3",
+                "CE4",
+                "CE5"
+              ]
+            },
+            {
+              "id": "cci4-b1-6",
+              "texto": "El reconocimiento y movimientos de las extremidades del cuerpo. El sentido del tacto.",
+              "ceVinculadas": [
+                "CE1",
+                "CE5"
+              ]
+            },
+            {
+              "id": "cci4-b1-7",
+              "texto": "La reproducción de imágenes de elementos de la naturaleza.",
+              "ceVinculadas": [
+                "CE2",
+                "CE4",
+                "CE5"
+              ]
+            },
+            {
+              "id": "cci4-b1-8",
+              "texto": "La creación de movimientos con distintos ritmos.",
+              "ceVinculadas": [
+                "CE3",
+                "CE4",
+                "CE5"
+              ]
+            },
+            {
+              "id": "cci4-b1-9",
+              "texto": "Los cambios de dirección y sentido en los desplazamientos espaciales. La lateralidad.",
+              "ceVinculadas": [
+                "CE3",
+                "CE4",
+                "CE5"
+              ]
+            },
+            {
+              "id": "cci4-b1-10",
+              "texto": "El cuerpo y los movimientos corporales. Las posibilidades de movimiento de las articulaciones y los puntos de apoyo. El equilibrio postural. Los sentidos del oído y del gusto.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE3",
+                "CE5"
+              ]
+            },
+            {
+              "id": "cci4-b1-11",
+              "texto": "La reproducción de imágenes de elementos de la naturaleza (lo vivido e imaginado).",
+              "ceVinculadas": [
+                "CE2",
+                "CE5"
+              ]
+            },
+            {
+              "id": "cci4-b1-12",
+              "texto": "La duración del movimiento.",
+              "ceVinculadas": [
+                "CE2",
+                "CE3",
+                "CE5"
+              ]
+            }
+          ]
+        }
+      ],
+      "criteriosLogro": [
+        {
+          "id": "cci4-cl-01",
+          "ce": [
+            "CE1",
+            "CE3",
+            "CE5"
+          ],
+          "texto": "Crea, juega y disfruta de diferentes juegos y actividades corporales.",
+          "contenidos": [
+            "cci4-b1-1",
+            "cci4-b1-2",
+            "cci4-b1-4",
+            "cci4-b1-6",
+            "cci4-b1-10",
+            "cci4-b1-5",
+            "cci4-b1-8",
+            "cci4-b1-9",
+            "cci4-b1-12",
+            "cci4-b1-3",
+            "cci4-b1-7",
+            "cci4-b1-11"
+          ]
+        },
+        {
+          "id": "cci4-cl-02",
+          "ce": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE4"
+          ],
+          "texto": "Demuestra interés y sensibilidad ante los diferentes géneros musicales y los interpreta con su cuerpo.",
+          "contenidos": [
+            "cci4-b1-1",
+            "cci4-b1-2",
+            "cci4-b1-4",
+            "cci4-b1-6",
+            "cci4-b1-10",
+            "cci4-b1-3",
+            "cci4-b1-5",
+            "cci4-b1-7",
+            "cci4-b1-11",
+            "cci4-b1-12",
+            "cci4-b1-8",
+            "cci4-b1-9"
+          ]
+        },
+        {
+          "id": "cci4-cl-03",
+          "ce": [
+            "CE2",
+            "CE3",
+            "CE5"
+          ],
+          "texto": "Identifica y reconoce la capacidad creadora en su propio cuerpo.",
+          "contenidos": [
+            "cci4-b1-2",
+            "cci4-b1-3",
+            "cci4-b1-5",
+            "cci4-b1-7",
+            "cci4-b1-10",
+            "cci4-b1-11",
+            "cci4-b1-12",
+            "cci4-b1-4",
+            "cci4-b1-8",
+            "cci4-b1-9",
+            "cci4-b1-1",
+            "cci4-b1-6"
+          ]
+        },
+        {
+          "id": "cci4-cl-04",
+          "ce": [
+            "CE2",
+            "CE3"
+          ],
+          "texto": "Utiliza creativamente los objetos como medios auxiliares para la interpretación.",
+          "contenidos": [
+            "cci4-b1-2",
+            "cci4-b1-3",
+            "cci4-b1-5",
+            "cci4-b1-7",
+            "cci4-b1-10",
+            "cci4-b1-11",
+            "cci4-b1-12",
+            "cci4-b1-4",
+            "cci4-b1-8",
+            "cci4-b1-9"
+          ]
+        },
+        {
+          "id": "cci4-cl-05",
+          "ce": [
+            "CE3",
+            "CE4",
+            "CE5"
+          ],
+          "texto": "Comunica y verbaliza su apreciación ante una determinada composición corporal.",
+          "contenidos": [
+            "cci4-b1-4",
+            "cci4-b1-5",
+            "cci4-b1-8",
+            "cci4-b1-9",
+            "cci4-b1-10",
+            "cci4-b1-12",
+            "cci4-b1-1",
+            "cci4-b1-7",
+            "cci4-b1-2",
+            "cci4-b1-3",
+            "cci4-b1-6",
+            "cci4-b1-11"
+          ]
+        },
+        {
+          "id": "cci4-cl-06",
+          "ce": "CE4",
+          "texto": "Desarrolla sensibilidad ante las distintas obras patrimoniales.",
+          "contenidos": [
+            "cci4-b1-1",
+            "cci4-b1-4",
+            "cci4-b1-5",
+            "cci4-b1-7",
+            "cci4-b1-8",
+            "cci4-b1-9"
+          ]
+        },
+        {
+          "id": "cci4-cl-07",
+          "ce": "CE5",
+          "texto": "Reconoce las posibilidades expresivas propias y de los otros.",
+          "contenidos": [
+            "cci4-b1-1",
+            "cci4-b1-2",
+            "cci4-b1-3",
+            "cci4-b1-4",
+            "cci4-b1-5",
+            "cci4-b1-6",
+            "cci4-b1-7",
+            "cci4-b1-8",
+            "cci4-b1-9",
+            "cci4-b1-10",
+            "cci4-b1-11",
+            "cci4-b1-12"
+          ]
+        }
+      ],
+      "fuente": {
+        "archivo": "Conciencia_y_conocimiento_corporal_-_Tramo_1.pdf",
+        "paginas": [
+          13,
+          14,
+          15
+        ]
+      }
+    },
+    {
+      "grado": -1,
+      "bloques": [
+        {
+          "id": "cci5-b1",
+          "titulo": "Contenidos del tramo",
+          "ceVinculadas": [],
+          "contenidos": [
+            {
+              "id": "cci5-b1-1",
+              "texto": "Los límites y dimensiones del espacio físico.",
+              "ceVinculadas": [
+                "CE1",
+                "CE4",
+                "CE5"
+              ]
+            },
+            {
+              "id": "cci5-b1-2",
+              "texto": "El reconocimiento del cuerpo. Las partes del cuerpo y sus movimientos: cabeza y tronco. Los sentidos: vista y olfato.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE5"
+              ]
+            },
+            {
+              "id": "cci5-b1-3",
+              "texto": "La reproducción de objetos e imágenes del entorno.",
+              "ceVinculadas": [
+                "CE2",
+                "CE5"
+              ]
+            },
+            {
+              "id": "cci5-b1-4",
+              "texto": "La improvisación de movimientos a partir de estímulos sonoros.",
+              "ceVinculadas": [
+                "CE1",
+                "CE3",
+                "CE4",
+                "CE5"
+              ]
+            },
+            {
+              "id": "cci5-b1-5",
+              "texto": "El espacio vivenciado a través de diferentes movimientos.",
+              "ceVinculadas": [
+                "CE2",
+                "CE3",
+                "CE4",
+                "CE5"
+              ]
+            },
+            {
+              "id": "cci5-b1-6",
+              "texto": "El reconocimiento y movimientos de las extremidades del cuerpo. El sentido del tacto.",
+              "ceVinculadas": [
+                "CE1",
+                "CE5"
+              ]
+            },
+            {
+              "id": "cci5-b1-7",
+              "texto": "La reproducción de imágenes de elementos de la naturaleza.",
+              "ceVinculadas": [
+                "CE2",
+                "CE4",
+                "CE5"
+              ]
+            },
+            {
+              "id": "cci5-b1-8",
+              "texto": "La creación de movimientos con distintos ritmos.",
+              "ceVinculadas": [
+                "CE3",
+                "CE4",
+                "CE5"
+              ]
+            },
+            {
+              "id": "cci5-b1-9",
+              "texto": "Los cambios de dirección y sentido en los desplazamientos espaciales. La lateralidad.",
+              "ceVinculadas": [
+                "CE3",
+                "CE4",
+                "CE5"
+              ]
+            },
+            {
+              "id": "cci5-b1-10",
+              "texto": "El cuerpo y los movimientos corporales. Las posibilidades de movimiento de las articulaciones y los puntos de apoyo. El equilibrio postural. Los sentidos del oído y del gusto.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE3",
+                "CE5"
+              ]
+            },
+            {
+              "id": "cci5-b1-11",
+              "texto": "La reproducción de imágenes de elementos de la naturaleza (lo vivido e imaginado).",
+              "ceVinculadas": [
+                "CE2",
+                "CE5"
+              ]
+            },
+            {
+              "id": "cci5-b1-12",
+              "texto": "La duración del movimiento.",
+              "ceVinculadas": [
+                "CE2",
+                "CE3",
+                "CE5"
+              ]
+            }
+          ]
+        }
+      ],
+      "criteriosLogro": [
+        {
+          "id": "cci5-cl-01",
+          "ce": [
+            "CE1",
+            "CE3",
+            "CE5"
+          ],
+          "texto": "Crea, juega y disfruta de diferentes juegos y actividades corporales.",
+          "contenidos": [
+            "cci5-b1-1",
+            "cci5-b1-2",
+            "cci5-b1-4",
+            "cci5-b1-6",
+            "cci5-b1-10",
+            "cci5-b1-5",
+            "cci5-b1-8",
+            "cci5-b1-9",
+            "cci5-b1-12",
+            "cci5-b1-3",
+            "cci5-b1-7",
+            "cci5-b1-11"
+          ]
+        },
+        {
+          "id": "cci5-cl-02",
+          "ce": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE4"
+          ],
+          "texto": "Demuestra interés y sensibilidad ante los diferentes géneros musicales y los interpreta con su cuerpo.",
+          "contenidos": [
+            "cci5-b1-1",
+            "cci5-b1-2",
+            "cci5-b1-4",
+            "cci5-b1-6",
+            "cci5-b1-10",
+            "cci5-b1-3",
+            "cci5-b1-5",
+            "cci5-b1-7",
+            "cci5-b1-11",
+            "cci5-b1-12",
+            "cci5-b1-8",
+            "cci5-b1-9"
+          ]
+        },
+        {
+          "id": "cci5-cl-03",
+          "ce": [
+            "CE2",
+            "CE3",
+            "CE5"
+          ],
+          "texto": "Identifica y reconoce la capacidad creadora en su propio cuerpo.",
+          "contenidos": [
+            "cci5-b1-2",
+            "cci5-b1-3",
+            "cci5-b1-5",
+            "cci5-b1-7",
+            "cci5-b1-10",
+            "cci5-b1-11",
+            "cci5-b1-12",
+            "cci5-b1-4",
+            "cci5-b1-8",
+            "cci5-b1-9",
+            "cci5-b1-1",
+            "cci5-b1-6"
+          ]
+        },
+        {
+          "id": "cci5-cl-04",
+          "ce": [
+            "CE2",
+            "CE3"
+          ],
+          "texto": "Utiliza creativamente los objetos como medios auxiliares para la interpretación.",
+          "contenidos": [
+            "cci5-b1-2",
+            "cci5-b1-3",
+            "cci5-b1-5",
+            "cci5-b1-7",
+            "cci5-b1-10",
+            "cci5-b1-11",
+            "cci5-b1-12",
+            "cci5-b1-4",
+            "cci5-b1-8",
+            "cci5-b1-9"
+          ]
+        },
+        {
+          "id": "cci5-cl-05",
+          "ce": [
+            "CE3",
+            "CE4",
+            "CE5"
+          ],
+          "texto": "Comunica y verbaliza su apreciación ante una determinada composición corporal.",
+          "contenidos": [
+            "cci5-b1-4",
+            "cci5-b1-5",
+            "cci5-b1-8",
+            "cci5-b1-9",
+            "cci5-b1-10",
+            "cci5-b1-12",
+            "cci5-b1-1",
+            "cci5-b1-7",
+            "cci5-b1-2",
+            "cci5-b1-3",
+            "cci5-b1-6",
+            "cci5-b1-11"
+          ]
+        },
+        {
+          "id": "cci5-cl-06",
+          "ce": "CE4",
+          "texto": "Desarrolla sensibilidad ante las distintas obras patrimoniales.",
+          "contenidos": [
+            "cci5-b1-1",
+            "cci5-b1-4",
+            "cci5-b1-5",
+            "cci5-b1-7",
+            "cci5-b1-8",
+            "cci5-b1-9"
+          ]
+        },
+        {
+          "id": "cci5-cl-07",
+          "ce": "CE5",
+          "texto": "Reconoce las posibilidades expresivas propias y de los otros.",
+          "contenidos": [
+            "cci5-b1-1",
+            "cci5-b1-2",
+            "cci5-b1-3",
+            "cci5-b1-4",
+            "cci5-b1-5",
+            "cci5-b1-6",
+            "cci5-b1-7",
+            "cci5-b1-8",
+            "cci5-b1-9",
+            "cci5-b1-10",
+            "cci5-b1-11",
+            "cci5-b1-12"
+          ]
+        }
+      ],
+      "fuente": {
+        "archivo": "Conciencia_y_conocimiento_corporal_-_Tramo_1.pdf",
+        "paginas": [
+          13,
+          14,
+          15
+        ]
+      }
+    }
+  ],
+  "orientacionesMetodologicas": [
+    "Enseñar la expresión corporal desde la interdisciplinariedad y el enfoque lúdico, privilegiando el rol de la palabra para consignar y generar metáforas.",
+    "Usar de forma variada materiales tangibles e intangibles y recursos de otras disciplinas artísticas, como obras musicales, literarias y pictóricas.",
+    "Trabajar el cuerpo en el espacio, solo y con los otros, con y sin objetos, con una improvisación que puede ser dirigida, semidirigida o libre.",
+    "Plantear el taller como oportunidad ineludible de experimentación: privilegiar la vivencia para luego generar espacios de reflexión.",
+    "Transformar el espacio físico creando un orden diferente que invite a poner el cuerpo en acción."
+  ],
+  "metodologiasSugeridas": [
+    "Trabajo en taller",
+    "Improvisación dirigida, semidirigida o libre",
+    "Actividades lúdicas",
+    "Aprendizaje basado en proyectos",
+    "Análisis de casos",
+    "Aprendizaje en servicio solidario",
+    "Resolución de problemas",
+    "Aprendizaje por experiencias"
+  ]
+}

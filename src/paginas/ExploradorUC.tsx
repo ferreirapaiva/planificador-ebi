@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { cesDe, type Contenido, type CriterioLogro, type GradoUC, type UnidadCurricular } from '../datos/esquema';
 import { useGrupos } from '../datos/grupos';
 import { PROGRAMAS, colorEspacio, normalizar } from '../datos/programas';
+import { nombreGrado, nombresGrados, palabraGrado } from '../datos/grados';
 
 type Vista = number | 'comparar';
 type Filtros = { eje: string | null; ce: string | null; texto: string };
@@ -96,7 +97,7 @@ function PanelGrado({ uc, grado, f }: { uc: UnidadCurricular; grado: GradoUC; f:
     <div className="space-y-6">
       <section>
         <h3 className="mb-3 text-[21px] font-extrabold text-slate-900">
-          Contenidos específicos de {grado.grado}.º <span className="text-sm font-normal text-slate-500">({bloques.length})</span>
+          Contenidos específicos de {nombreGrado(grado.grado)} <span className="text-sm font-normal text-slate-500">({bloques.length})</span>
         </h3>
         {bloques.length === 0 && <p className="text-sm text-slate-500">Ningún contenido coincide con los filtros.</p>}
         <div className="space-y-3">
@@ -126,7 +127,7 @@ function PanelGrado({ uc, grado, f }: { uc: UnidadCurricular; grado: GradoUC; f:
       </section>
       <section>
         <h3 className="mb-3 text-[21px] font-extrabold text-slate-900">
-          Criterios de logro de {grado.grado}.º <span className="text-sm font-normal text-slate-500">({criterios.length})</span>
+          Criterios de logro de {nombreGrado(grado.grado)} <span className="text-sm font-normal text-slate-500">({criterios.length})</span>
         </h3>
         {grupos.length === 0 && <p className="text-sm text-slate-500">Ningún criterio coincide con los filtros.</p>}
         <div className="space-y-3">
@@ -227,11 +228,11 @@ function Explorador({ ucId }: { ucId?: string }) {
 
       <div className="sticky top-0 z-10 space-y-3 rounded-[16px] border-[1.5px] border-slate-900 bg-white/95 p-4 shadow-sm backdrop-blur">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-sm font-medium text-slate-600">Grado:</span>
+          <span className="text-sm font-medium text-slate-600">{palabraGrado(grados.map((g) => g.grado))}:</span>
           {grados.map((g) => (
-            <Chip key={g.grado} activo={vista === g.grado} onClick={() => setVista(g.grado)}>{g.grado}.º</Chip>
+            <Chip key={g.grado} activo={vista === g.grado} onClick={() => setVista(g.grado)}>{nombreGrado(g.grado)}</Chip>
           ))}
-          <Chip activo={vista === 'comparar'} onClick={() => setVista('comparar')}>Comparar {grados.map((g) => `${g.grado}.º`).join(' y ')}</Chip>
+          <Chip activo={vista === 'comparar'} onClick={() => setVista('comparar')}>Comparar {nombresGrados(grados.map((g) => g.grado))}</Chip>
           <input
             type="search"
             value={f.texto}
@@ -261,7 +262,7 @@ function Explorador({ ucId }: { ucId?: string }) {
         </div>
       </div>
 
-      <div className={vista === 'comparar' ? 'grid gap-6 lg:grid-cols-2' : ''}>
+      <div className={vista === 'comparar' ? `grid gap-6 ${grados.length > 2 ? 'lg:grid-cols-3' : 'lg:grid-cols-2'}` : ''}>
         {visibles.map((g) => (
           <PanelGrado key={g.grado} uc={uc} grado={g} f={f} />
         ))}

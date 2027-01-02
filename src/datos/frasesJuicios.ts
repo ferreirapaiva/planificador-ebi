@@ -1,4 +1,5 @@
 import type { MarcaJuicio, ParteJuicio } from './db';
+import { INICIAL } from './grados';
 
 /**
  * Banco de frases de los juicios (ver docs/GUIA_DE_ESTILO_JUICIOS.md).
@@ -50,13 +51,15 @@ export type AspectoBanco = {
 };
 
 const TODOS = [1, 2, 3, 4, 5, 6];
+/** Lo que también corresponde a Educación Inicial; lo demás se puede agregar a mano. */
+const CON_INICIAL = [...INICIAL, ...TODOS];
 const asp = (parte: ParteJuicio, id: string, nombre: string, sustantivo: string, grados: number[], destaca: string[], logra: string[], proceso: string[], dificultad: string[]): AspectoBanco => ({
   id, parte, nombre, sustantivo, grados, frases: { destaca, logra, proceso, dificultad },
 });
 
 export const BANCO: AspectoBanco[] = [
   /* Hábitos */
-  asp('habitos', 'atencion', 'Atención', 'la atención', TODOS,
+  asp('habitos', 'atencion', 'Atención', 'la atención', CON_INICIAL,
     ['mantiene una escucha atenta durante toda la jornada', 'sostiene muy bien la atención, lo que favorece sus aprendizajes'],
     ['logra concentrarse en las propuestas de clase', 'mantiene buenos períodos de atención'],
     ['ha mejorado sus períodos de atención, que seguimos fortaleciendo', 'por momentos se distrae, pero logra retomar la tarea'],
@@ -66,12 +69,12 @@ export const BANCO: AspectoBanco[] = [
     ['culmina las actividades en los tiempos esperados', 'mantiene un buen ritmo de trabajo'],
     ['culmina la mayoría de las actividades, y algunas le llevan más tiempo', 'viene mejorando su ritmo de trabajo'],
     ['necesita más tiempo del previsto para terminar las actividades', 'aún le cuesta culminar las tareas en el tiempo de clase']),
-  asp('habitos', 'autonomia', 'Autonomía', 'la autonomía', TODOS,
+  asp('habitos', 'autonomia', 'Autonomía', 'la autonomía', CON_INICIAL,
     ['trabaja con gran autonomía y busca sus propias estrategias', 'resuelve las propuestas por su cuenta y con seguridad'],
     ['trabaja de manera autónoma', 'resuelve las tareas por su cuenta y consulta cuando lo necesita'],
     ['va ganando autonomía y suele requerir una guía previa', 'cada vez resuelve más tareas por su cuenta'],
     ['requiere acompañamiento cercano para iniciar y terminar las tareas', 'todavía necesita el apoyo docente para resolver las actividades']),
-  asp('habitos', 'participacion', 'Participación oral', 'la participación oral', TODOS,
+  asp('habitos', 'participacion', 'Participación oral', 'la participación oral', CON_INICIAL,
     ['realiza aportes orales que enriquecen al grupo', 'participa con entusiasmo y comparte ideas muy interesantes'],
     ['participa en clase con aportes pertinentes', 'comparte sus ideas y respeta los turnos para hablar'],
     ['se anima cada vez más a compartir sus ideas', 'participa cuando el tema es de su interés, y buscamos que lo haga con más frecuencia'],
@@ -182,7 +185,7 @@ export const BANCO: AspectoBanco[] = [
     ['necesita ayuda para manejar los instrumentos de geometría', 'el uso de la regla y el compás aún le presenta dificultades']),
 
   /* Ciencias */
-  asp('ciencias', 'interes', 'Interés y curiosidad', 'el interés por las ciencias', TODOS,
+  asp('ciencias', 'interes', 'Interés y curiosidad', 'el interés por las ciencias', CON_INICIAL,
     ['demuestra una gran curiosidad y propone temas para investigar', 'se involucra con entusiasmo y formula preguntas muy interesantes'],
     ['muestra interés por los temas trabajados', 'disfruta de las propuestas y participa en ellas'],
     ['se interesa cada vez más por los temas trabajados', 'participa en las propuestas que despiertan su curiosidad'],
@@ -209,17 +212,17 @@ export const BANCO: AspectoBanco[] = [
     ['necesita acompañamiento para sostener su tarea en los proyectos', 'aún le cuesta integrarse al trabajo en proyectos']),
 
   /* Convivencia */
-  asp('convivencia', 'normas', 'Normas de convivencia', 'las normas de convivencia', TODOS,
+  asp('convivencia', 'normas', 'Normas de convivencia', 'las normas de convivencia', CON_INICIAL,
     ['respeta las normas y ayuda a mantener un buen clima de trabajo', 'es un ejemplo en el cuidado de los acuerdos del grupo'],
     ['respeta las normas de convivencia', 'cumple con los acuerdos del grupo'],
     ['avanza en la apropiación de las normas de convivencia', 'respeta los acuerdos cuando los recordamos en conjunto'],
     ['seguimos trabajando para que respete los acuerdos del grupo', 'aún le cuesta aceptar algunas normas, y al conversarlo logra reflexionar']),
-  asp('convivencia', 'vinculo', 'Vínculo con sus pares', 'el vínculo con sus pares', TODOS,
+  asp('convivencia', 'vinculo', 'Vínculo con sus pares', 'el vínculo con sus pares', CON_INICIAL,
     ['construye vínculos muy afectuosos y ayuda a quien lo necesita', 'su actitud solidaria favorece a todo el grupo'],
     ['mantiene un buen vínculo con sus pares', 'se integra bien en los juegos y en las actividades'],
     ['va fortaleciendo el vínculo con sus pares', 'se integra cada vez más al grupo'],
     ['necesita apoyo para integrarse con sus pares', 'aún le cuesta vincularse con sus pares, y trabajamos en ello']),
-  asp('convivencia', 'equipo', 'Trabajo en equipo', 'el trabajo en equipo', [],
+  asp('convivencia', 'equipo', 'Trabajo en equipo', 'el trabajo en equipo', INICIAL,
     ['organiza el trabajo en equipo y escucha las ideas de los demás', 'colabora con generosidad en los trabajos en equipo'],
     ['trabaja bien en equipo', 'colabora en los trabajos grupales'],
     ['se anima cada vez más a trabajar en equipo', 'participa en los equipos y aprende a escuchar otras ideas'],
@@ -229,7 +232,7 @@ export const BANCO: AspectoBanco[] = [
     ['resuelve las diferencias mediante el diálogo', 'conversa para solucionar los conflictos'],
     ['cada vez recurre más al diálogo ante un conflicto', 'reflexiona sobre lo ocurrido cuando lo conversamos'],
     ['necesita ayuda para resolver los conflictos con diálogo', 'seguimos trabajando para que resuelva las diferencias conversando']),
-  asp('convivencia', 'emociones', 'Manejo de las emociones', 'el manejo de sus emociones', [],
+  asp('convivencia', 'emociones', 'Manejo de las emociones', 'el manejo de sus emociones', INICIAL,
     ['expresa lo que siente y lo maneja con mucha madurez', 'reconoce sus emociones y las comparte con confianza'],
     ['expresa sus emociones de manera adecuada', 'logra calmarse y retomar la tarea ante una dificultad'],
     ['avanza en el manejo de sus emociones', 'logra calmarse cuando cuenta con el apoyo de un adulto'],

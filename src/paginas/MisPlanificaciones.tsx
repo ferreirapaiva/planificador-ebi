@@ -18,6 +18,7 @@ import { useConfirmar } from '../componentes/Confirmar';
 import { Icono } from '../componentes/Iconos';
 import { haceCuanto, useEstadoCopia } from '../datos/copias';
 import { TarjetaSemanal } from './PlanSemanal';
+import { nombresGrados } from '../datos/grados';
 
 const cuando = (ms: number) =>
   new Date(ms).toLocaleDateString('es-UY', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
@@ -66,7 +67,7 @@ function Tarjeta({ p }: { p: Planificacion }) {
         <span className="flex h-8 w-8 items-center justify-center rounded-[10px] bg-cielo text-tinta">
           <Icono nombre={TIPOS[p.tipo].icono} tamano={18} />
         </span>
-        {TIPOS[p.tipo].nombre} · {p.grados.map((g) => `${g}.º`).join(' y ')}
+        {TIPOS[p.tipo].nombre} · {nombresGrados(p.grados)}
         {p.grupo.trim() && ` · ${p.grupo}`}
       </p>
       <Link to={`/planificacion/${p.id}`} className="mt-2 text-lg font-extrabold text-slate-900 hover:text-blue-700">
@@ -106,7 +107,7 @@ function TarjetaAnual({ p }: { p: PlanAnual }) {
         <span className="flex h-8 w-8 items-center justify-center rounded-[10px] bg-durazno text-tinta">
           <Icono nombre="calendario" tamano={18} />
         </span>
-        Plan anual · {p.grados.map((g) => `${g}.º`).join(' y ')}
+        Plan anual · {nombresGrados(p.grados)}
       </p>
       <Link to={`/plan-anual/${p.id}`} className="mt-1 text-[21px] font-extrabold text-slate-900 hover:text-blue-700">
         {p.anio}

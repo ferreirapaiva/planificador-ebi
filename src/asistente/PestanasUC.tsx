@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import type { UnidadCurricular } from '../datos/esquema';
 import { buscarUC, claveUCGrado } from '../datos/consultas';
+import { nombreGrado } from '../datos/grados';
 
 export type Combinacion = { uc: UnidadCurricular; grado: number; clave: string };
 
@@ -41,7 +42,7 @@ export function PestanasUC({
                 }`}
               >
                 {c.uc.nombre}
-                {grados.length > 1 && ` · ${c.grado}.º`}
+                {grados.length > 1 && ` · ${nombreGrado(c.grado)}`}
                 {n > 0 && <span className="rounded-full bg-tinta px-2 text-xs leading-5 text-[#ffffff]">{n}</span>}
               </button>
             );

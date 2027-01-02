@@ -4,6 +4,7 @@ import { Pildora, TarjetaCasilla } from '../componentes/ui';
 import { buscarContenido } from '../datos/consultas';
 import type { BloqueHorario } from '../datos/db';
 import { baseUC, GRADOS, normalizar, programasDeGrados, UC_BASE } from '../datos/programas';
+import { nombreGrado, nombresGrados } from '../datos/grados';
 
 type Props = { bloque: BloqueHorario; onCambio: (b: BloqueHorario) => void };
 
@@ -65,9 +66,12 @@ export function ContenidosDelMomento({ bloque, grados, onCambio }: Props & { gra
   const listas = programasDeGrados(queGrados)
     .filter((uc) => bases.some((u) => u.id === baseUC(uc.id)))
     .flatMap((uc) => uc.grados.filter((g) => queGrados.includes(g.grado)).map((g) => ({ uc, g })));
+  // Música, Danza, Teatro y Conciencia Corporal tienen programa solo en Inicial: en primaria no hay nada para mostrar.
+  const hayPrograma = bases.length > 0 && (!queGrados.length || !grados.length || listas.length > 0);
+  if (!hayPrograma && !elegidos.length) return null;
   return (
     <div className="mt-3">
-      {bases.length > 0 && (
+      {hayPrograma && (
         <button
           type="button"
           aria-expanded={abierto}
@@ -78,19 +82,20 @@ export function ContenidosDelMomento({ bloque, grados, onCambio }: Props & { gra
           <span className="shrink-0 text-[13px]">{abierto ? 'Cerrar ▴' : 'Ver ▾'}</span>
         </button>
       )}
-      {abierto && bases.length > 0 && (
+      {abierto && hayPrograma && (
         <div className="mt-2 rounded-[14px] border-2 border-slate-900 bg-white p-3">
           {!grados.length && (
-            <div className="mb-3 flex flex-wrap items-center gap-2" role="group" aria-label="Grado">
-              <span className="text-sm font-bold text-slate-700">¿De qué grado?</span>
-              {GRADOS.map((g) => <Pildora key={g} activa={g === grado} onClick={() => setGrado(g)}>{g}.º</Pildora>)}
+            <div className="mb-3 flex flex-wrap items-center gap-2" role="group" aria-label="Nivel o grado">
+              <span className="text-sm font-bold text-slate-700">¿De qué nivel o grado?</span>
+              {GRADOS.map((g) => <Pildora key={g} activa={g === grado} onClick={() => setGrado(g)}>{nombreGrado(g)}</Pildora>)}
             </div>
           )}
+          {queGrados.length > 0 && !listas.length && <p className="m-0 text-[15px] text-slate-700">Este espacio no tiene programa cargado para {nombresGrados(queGrados)}.</p>}
           {listas.length > 0 && (
             <div className="flex max-h-[60vh] flex-col gap-5 overflow-y-auto p-1">
               {listas.map(({ uc, g }) => (
                 <div key={uc.id + g.grado} className="flex flex-col gap-4">
-                  {listas.length > 1 && <p className="m-0 text-[17px] font-bold text-slate-900">{uc.nombre}, {g.grado}.º</p>}
+                  {listas.length > 1 && <p className="m-0 text-[17px] font-bold text-slate-900">{uc.nombre}, {nombreGrado(g.grado)}</p>}
                   {g.bloques.map((b) => (
                     <div key={b.id}>
                       <p className="m-0 mb-2 text-[15px] font-bold text-slate-900">{b.titulo}</p>
@@ -116,7 +121,7 @@ export function ContenidosDelMomento({ bloque, grados, onCambio }: Props & { gra
             const r = buscarContenido(id);
             return r && (
               <li key={id} className="flex items-center gap-2 rounded-[12px] bg-sol py-1 pr-1 pl-3 text-[14px] leading-snug font-semibold text-tinta">
-                <span className="min-w-0 flex-1 break-words">{r.contenido.texto}{!!grados.length && !grados.includes(r.grado) && ` (${r.grado}.º)`}</span>
+                <span className="min-w-0 flex-1 break-words">{r.contenido.texto}{!!grados.length && !grados.includes(r.grado) && ` (${nombreGrado(r.grado)})`}</span>
                 <button type="button" onClick={() => cambiar(id, false)} aria-label={`Quitar el contenido ${r.contenido.texto}`} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full hover:bg-black/10">✕</button>
               </li>
             );

@@ -15,6 +15,7 @@ import { PasoDatosAnual } from '../planAnual/PasoDatosAnual';
 import { PasoDistribucion } from '../planAnual/PasoDistribucion';
 import { PasoCobertura } from '../planAnual/PasoCobertura';
 import { PasoDocumentoAnual } from '../planAnual/DocumentoAnual';
+import { nombresGrados } from '../datos/grados';
 
 const PASOS = [
   { titulo: 'Datos y calendario', pregunta: '¿Para qué grupo y qué año?' },
@@ -96,7 +97,7 @@ export function EditorPlanAnual() {
     <div ref={arriba} className="space-y-6">
       <header className="no-imprimir flex flex-col gap-4">
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-          <p className="m-0 text-[15px] font-bold text-blue-700">Plan anual {plan.anio}, {plan.grupo.trim() || plan.grados.map((g) => `${g}.º`).join(' y ')}</p>
+          <p className="m-0 text-[15px] font-bold text-blue-700">Plan anual {plan.anio}, {plan.grupo.trim() || nombresGrados(plan.grados)}</p>
           <Guardado estado={estado} />
         </div>
         <Pasos pasos={PASOS} actual={paso} onIr={irAPaso} />

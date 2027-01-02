@@ -43,10 +43,10 @@ export function PasoDatos({ plan, cambiar }: PropsPaso) {
       </section>
 
       <section>
-        <h3 className="mb-2 text-[20px] font-bold text-slate-900">Grado</h3>
+        <h3 className="mb-2 text-[20px] font-bold text-slate-900">Nivel o grado</h3>
         <SelectorGrado grados={plan.grados} onCambio={(grados) => cambiar({ grados, ucIds: ucIdsParaGrados(plan.ucIds, grados) })} />
         {multigrado && (
-          <p className="mt-2 text-sm text-slate-600">En los pasos siguientes vas a elegir criterios y contenidos de cada grado por separado.</p>
+          <p className="mt-2 text-sm text-slate-600">En los pasos siguientes vas a elegir criterios y contenidos de cada uno por separado.</p>
         )}
       </section>
 

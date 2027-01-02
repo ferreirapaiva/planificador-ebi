@@ -1,0 +1,811 @@
+{
+  "id": "geografia-t1",
+  "nombre": "Geografía",
+  "espacio": "Ciencias Sociales y Humanidades",
+  "tramo": 1,
+  "version": "v1",
+  "revisado": false,
+  "notasRevision": [
+    "Los cuatro ejes transversales de la unidad curricular (pág. 3) se cargaron como contenidos estructurantes.",
+    "Los títulos de los bloques salen del comienzo de cada fila de las tablas (págs. 7 a 9).",
+    "Los criterios que el PDF repite en varias filas del mismo nivel se cargaron una sola vez, vinculados a todas esas filas y sus competencias."
+  ],
+  "fuente": {
+    "archivo": "Geografía_-_Tramo_1.pdf",
+    "paginas": [
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ]
+  },
+  "justificacion": "La Geografía le permite al estudiante conocer, comprender y maravillarse con su entorno, entramando los saberes de las demás ciencias sociales. Situarlo en la realidad ambiental, bajo un enfoque interdisciplinario en clave de competencia, es promover el pensamiento global y local para actuar local y globalmente. Conocer el ambiente desde una mirada integral permite acercarlo a experiencias que promuevan una mirada que trascienda lo cotidiano, desde la complejidad de su propio entorno, y el desarrollo de individuos conscientes en el cuidado de su entorno. Los ejes transversales de la unidad curricular son: alfabetización cartográfica y social, sustentabilidades humanas, ordenamiento ambiental y humano del territorio y bienes comunes ambientales.",
+  "contenidosEstructurantes": [
+    "Alfabetización cartográfica y social",
+    "Sustentabilidades humanas",
+    "Ordenamiento ambiental y humano del territorio",
+    "Bienes comunes ambientales"
+  ],
+  "ejes": [],
+  "competenciasEspecificas": [
+    {
+      "codigo": "CE1",
+      "texto": "Explora, percibe y describe en situaciones lúdicas y cotidianas los elementos y características de su entorno para el disfrute, de acuerdo a sus intereses y motivaciones.",
+      "competenciasMCN": [
+        "Pensamiento creativo",
+        "Pensamiento científico",
+        "Intrapersonal",
+        "Ciudadanía local, global y digital"
+      ]
+    },
+    {
+      "codigo": "CE2",
+      "texto": "Imita, reconoce e incorpora relaciones espaciales respecto de sí mismo, de los objetos y en los recorridos para construir una visión integral del espacio, la noción de lugar.",
+      "competenciasMCN": [
+        "Comunicación",
+        "Intrapersonal",
+        "Relacionamiento con los otros",
+        "Ciudadanía local, global y digital"
+      ]
+    },
+    {
+      "codigo": "CE3",
+      "texto": "Anticipa, distingue y clasifica los bienes naturales y culturales del entorno y sus usos para interactuar con el ambiente de forma armónica.",
+      "competenciasMCN": [
+        "Comunicación",
+        "Relacionamiento con los otros",
+        "Iniciativa y orientación a la acción",
+        "Ciudadanía local, global y digital",
+        "Pensamiento científico"
+      ]
+    },
+    {
+      "codigo": "CE4",
+      "texto": "Observa, indaga, reconoce, representa, crea y expone características de los diferentes territorios (escuela, barrio, localidad, comunidad) para comenzar a construir representaciones espaciales.",
+      "competenciasMCN": [
+        "Pensamiento científico",
+        "Ciudadanía local, global y digital",
+        "Intrapersonal",
+        "Relacionamiento con los otros",
+        "Metacognitiva"
+      ]
+    },
+    {
+      "codigo": "CE5",
+      "texto": "Identifica situaciones ambientales en su entorno, propone preguntas, ensaya respuestas y opina para encontrar explicaciones provisorias, intercambiando información con otros.",
+      "competenciasMCN": [
+        "Comunicación",
+        "Iniciativa y orientación a la acción",
+        "Pensamiento científico",
+        "Pensamiento crítico",
+        "Pensamiento creativo",
+        "Metacognitiva"
+      ]
+    },
+    {
+      "codigo": "CE6",
+      "texto": "Disfruta, experimenta, reconoce y utiliza los recursos tecnológicos disponibles para conocer, comunicar, expresar y representar hechos, conceptos y procesos del medio socionatural.",
+      "competenciasMCN": [
+        "Comunicación",
+        "Pensamiento computacional",
+        "Pensamiento científico",
+        "Ciudadanía local, global y digital",
+        "Pensamiento creativo",
+        "Iniciativa y orientación a la acción"
+      ]
+    },
+    {
+      "codigo": "CE7",
+      "texto": "Participa en actividades colaborativas, cooperativas y solidarias mediadas por el docente para reconocer y vivenciar la diversidad.",
+      "competenciasMCN": [
+        "Relacionamiento con los otros",
+        "Comunicación",
+        "Intrapersonal",
+        "Iniciativa y orientación a la acción",
+        "Pensamiento creativo",
+        "Metacognitiva",
+        "Pensamiento crítico",
+        "Ciudadanía local, global y digital"
+      ]
+    }
+  ],
+  "grados": [
+    {
+      "grado": -3,
+      "bloques": [
+        {
+          "id": "geoi3-b1",
+          "titulo": "Lugar",
+          "ceVinculadas": [
+            "CE1",
+            "CE2",
+            "CE4"
+          ],
+          "contenidos": [
+            {
+              "id": "geoi3-b1-1",
+              "texto": "El entorno inmediato."
+            }
+          ]
+        },
+        {
+          "id": "geoi3-b2",
+          "titulo": "Orientación en el lugar",
+          "ceVinculadas": [
+            "CE1",
+            "CE2",
+            "CE4",
+            "CE5"
+          ],
+          "contenidos": [
+            {
+              "id": "geoi3-b2-1",
+              "texto": "Posición de su cuerpo en relación con puntos de referencia (localización, representación)."
+            },
+            {
+              "id": "geoi3-b2-2",
+              "texto": "Desplazamientos libres y dirigidos."
+            },
+            {
+              "id": "geoi3-b2-3",
+              "texto": "Referencias cartográficas: códigos e íconos en el entorno."
+            }
+          ]
+        },
+        {
+          "id": "geoi3-b3",
+          "titulo": "Bienes comunes ambientales",
+          "ceVinculadas": [
+            "CE1",
+            "CE3",
+            "CE4",
+            "CE5",
+            "CE7"
+          ],
+          "contenidos": [
+            {
+              "id": "geoi3-b3-1",
+              "texto": "El agua: uso responsable."
+            }
+          ]
+        },
+        {
+          "id": "geoi3-b4",
+          "titulo": "El trabajo y los trabajadores",
+          "ceVinculadas": [
+            "CE1",
+            "CE3",
+            "CE4",
+            "CE5",
+            "CE7"
+          ],
+          "contenidos": [
+            {
+              "id": "geoi3-b4-1",
+              "texto": "Las personas y sus actividades."
+            }
+          ]
+        },
+        {
+          "id": "geoi3-b5",
+          "titulo": "Influencia de la tecnología en la vida diaria",
+          "ceVinculadas": [
+            "CE1",
+            "CE3",
+            "CE4",
+            "CE5",
+            "CE6"
+          ],
+          "contenidos": [
+            {
+              "id": "geoi3-b5-1",
+              "texto": "El juego."
+            }
+          ]
+        }
+      ],
+      "criteriosLogro": [
+        {
+          "id": "geoi3-cl-01",
+          "ce": [
+            "CE1",
+            "CE2",
+            "CE4"
+          ],
+          "texto": "Explora, experimenta y percibe libremente el entorno según sus intereses con guía del adulto, siguiendo recorridos preestablecidos.",
+          "contenidos": [
+            "geoi3-b1-1"
+          ]
+        },
+        {
+          "id": "geoi3-cl-02",
+          "ce": [
+            "CE1",
+            "CE2",
+            "CE4"
+          ],
+          "texto": "Anticipa y distingue las características de su entorno inmediato.",
+          "contenidos": [
+            "geoi3-b1-1"
+          ]
+        },
+        {
+          "id": "geoi3-cl-03",
+          "ce": [
+            "CE1",
+            "CE2",
+            "CE4",
+            "CE5"
+          ],
+          "texto": "Observa y comunica las características de su entorno a través de diferentes lenguajes y soportes.",
+          "contenidos": [
+            "geoi3-b2-1",
+            "geoi3-b2-2",
+            "geoi3-b2-3"
+          ]
+        },
+        {
+          "id": "geoi3-cl-04",
+          "ce": [
+            "CE1",
+            "CE2",
+            "CE4",
+            "CE5"
+          ],
+          "texto": "Reconoce y ensaya los usos de los códigos e íconos del entorno inmediato.",
+          "contenidos": [
+            "geoi3-b2-1",
+            "geoi3-b2-2",
+            "geoi3-b2-3"
+          ]
+        },
+        {
+          "id": "geoi3-cl-05",
+          "ce": [
+            "CE1",
+            "CE3",
+            "CE4",
+            "CE5",
+            "CE7"
+          ],
+          "texto": "Disfruta de los bienes comunes ambientales explorando a través de la acción y los sentidos.",
+          "contenidos": [
+            "geoi3-b3-1"
+          ]
+        },
+        {
+          "id": "geoi3-cl-06",
+          "ce": [
+            "CE1",
+            "CE3",
+            "CE4",
+            "CE5",
+            "CE7"
+          ],
+          "texto": "Manifiesta curiosidad, propone preguntas y opina sobre los bienes comunes ambientales del entorno inmediato.",
+          "contenidos": [
+            "geoi3-b3-1"
+          ]
+        },
+        {
+          "id": "geoi3-cl-07",
+          "ce": [
+            "CE1",
+            "CE3",
+            "CE4",
+            "CE5",
+            "CE7"
+          ],
+          "texto": "Incorpora hábitos y colabora en el cuidado de los bienes comunes ambientales en rutinas diarias.",
+          "contenidos": [
+            "geoi3-b3-1"
+          ]
+        },
+        {
+          "id": "geoi3-cl-08",
+          "ce": [
+            "CE1",
+            "CE3",
+            "CE4",
+            "CE5",
+            "CE7"
+          ],
+          "texto": "Explora y vivencia la relación entre el agua y el suelo a través del juego.",
+          "contenidos": [
+            "geoi3-b3-1"
+          ]
+        },
+        {
+          "id": "geoi3-cl-09",
+          "ce": [
+            "CE1",
+            "CE3",
+            "CE4",
+            "CE5",
+            "CE7"
+          ],
+          "texto": "Identifica e imita roles de los trabajadores en situaciones lúdicas.",
+          "contenidos": [
+            "geoi3-b4-1"
+          ]
+        },
+        {
+          "id": "geoi3-cl-10",
+          "ce": [
+            "CE1",
+            "CE3",
+            "CE4",
+            "CE5",
+            "CE6"
+          ],
+          "texto": "Imita diferentes roles relacionados a las actividades culturales del entorno en interacciones lúdicas, atravesadas por la tecnología.",
+          "contenidos": [
+            "geoi3-b5-1"
+          ]
+        }
+      ],
+      "fuente": {
+        "archivo": "Geografía_-_Tramo_1.pdf",
+        "paginas": [
+          7
+        ]
+      }
+    },
+    {
+      "grado": -2,
+      "bloques": [
+        {
+          "id": "geoi4-b1",
+          "titulo": "La representación del lugar",
+          "ceVinculadas": [
+            "CE1",
+            "CE2",
+            "CE4",
+            "CE6"
+          ],
+          "contenidos": [
+            {
+              "id": "geoi4-b1-1",
+              "texto": "Posición, dirección, movimiento, distancia y orientación en el salón y en la escuela."
+            }
+          ]
+        },
+        {
+          "id": "geoi4-b2",
+          "titulo": "Representación gráfica",
+          "ceVinculadas": [
+            "CE2",
+            "CE4",
+            "CE5",
+            "CE6"
+          ],
+          "contenidos": [
+            {
+              "id": "geoi4-b2-1",
+              "texto": "Representación gráfica de los recorridos y mojones."
+            }
+          ]
+        },
+        {
+          "id": "geoi4-b3",
+          "titulo": "Bienes comunes ambientales",
+          "ceVinculadas": [
+            "CE1",
+            "CE3",
+            "CE4",
+            "CE5",
+            "CE7"
+          ],
+          "contenidos": [
+            {
+              "id": "geoi4-b3-1",
+              "texto": "El suelo: cuidados y preservación."
+            },
+            {
+              "id": "geoi4-b3-2",
+              "texto": "El reconocimiento y uso de la luz solar."
+            }
+          ]
+        },
+        {
+          "id": "geoi4-b4",
+          "titulo": "Actividades económicas y culturales",
+          "ceVinculadas": [
+            "CE1",
+            "CE3",
+            "CE4",
+            "CE5",
+            "CE6",
+            "CE7"
+          ],
+          "contenidos": [
+            {
+              "id": "geoi4-b4-1",
+              "texto": "Actividades económicas y culturales del entorno."
+            }
+          ]
+        },
+        {
+          "id": "geoi4-b5",
+          "titulo": "Influencia de la tecnología en la vida diaria",
+          "ceVinculadas": [
+            "CE1",
+            "CE3",
+            "CE4",
+            "CE5",
+            "CE6"
+          ],
+          "contenidos": [
+            {
+              "id": "geoi4-b5-1",
+              "texto": "Comunicación y transporte."
+            }
+          ]
+        }
+      ],
+      "criteriosLogro": [
+        {
+          "id": "geoi4-cl-01",
+          "ce": [
+            "CE1",
+            "CE2",
+            "CE4",
+            "CE6"
+          ],
+          "texto": "Representa y comunica las características de su entorno a través de diferentes lenguajes y soportes.",
+          "contenidos": [
+            "geoi4-b1-1"
+          ]
+        },
+        {
+          "id": "geoi4-cl-02",
+          "ce": [
+            "CE2",
+            "CE4",
+            "CE5",
+            "CE6"
+          ],
+          "texto": "Clasifica elementos de su entorno cotidiano: salón y escuela.",
+          "contenidos": [
+            "geoi4-b2-1"
+          ]
+        },
+        {
+          "id": "geoi4-cl-03",
+          "ce": [
+            "CE1",
+            "CE3",
+            "CE4",
+            "CE5",
+            "CE7"
+          ],
+          "texto": "Disfruta de los bienes comunes ambientales explorando con otros a través de la acción y los sentidos.",
+          "contenidos": [
+            "geoi4-b3-1",
+            "geoi4-b3-2"
+          ]
+        },
+        {
+          "id": "geoi4-cl-04",
+          "ce": [
+            "CE1",
+            "CE3",
+            "CE4",
+            "CE5",
+            "CE7"
+          ],
+          "texto": "Manifiesta curiosidad y propone preguntas sobre los bienes comunes ambientales del entorno inmediato.",
+          "contenidos": [
+            "geoi4-b3-1",
+            "geoi4-b3-2"
+          ]
+        },
+        {
+          "id": "geoi4-cl-05",
+          "ce": [
+            "CE1",
+            "CE3",
+            "CE4",
+            "CE5",
+            "CE7"
+          ],
+          "texto": "Incorpora hábitos de cuidado de los bienes comunes ambientales en el entorno inmediato.",
+          "contenidos": [
+            "geoi4-b3-1",
+            "geoi4-b3-2"
+          ]
+        },
+        {
+          "id": "geoi4-cl-06",
+          "ce": [
+            "CE1",
+            "CE3",
+            "CE4",
+            "CE5",
+            "CE6",
+            "CE7"
+          ],
+          "texto": "Imita diferentes roles relacionados a las actividades económicas y culturales del entorno en interacciones lúdicas.",
+          "contenidos": [
+            "geoi4-b4-1"
+          ]
+        },
+        {
+          "id": "geoi4-cl-07",
+          "ce": [
+            "CE1",
+            "CE3",
+            "CE4",
+            "CE5",
+            "CE6"
+          ],
+          "texto": "Imita diferentes roles relacionados a las actividades económicas y culturales del entorno en interacciones lúdicas, atravesado por la tecnología.",
+          "contenidos": [
+            "geoi4-b5-1"
+          ]
+        }
+      ],
+      "fuente": {
+        "archivo": "Geografía_-_Tramo_1.pdf",
+        "paginas": [
+          8
+        ]
+      }
+    },
+    {
+      "grado": -1,
+      "bloques": [
+        {
+          "id": "geoi5-b1",
+          "titulo": "El lugar",
+          "ceVinculadas": [
+            "CE1",
+            "CE2",
+            "CE4",
+            "CE6",
+            "CE7"
+          ],
+          "contenidos": [
+            {
+              "id": "geoi5-b1-1",
+              "texto": "Representación de elementos del entorno cotidiano: barrio, pueblo, localidad."
+            }
+          ]
+        },
+        {
+          "id": "geoi5-b2",
+          "titulo": "Representación gráfica de recorridos",
+          "ceVinculadas": [
+            "CE2",
+            "CE4",
+            "CE5",
+            "CE6"
+          ],
+          "contenidos": [
+            {
+              "id": "geoi5-b2-1",
+              "texto": "Representación gráfica de recorridos en dos y tres dimensiones con inclusión de referencias."
+            }
+          ]
+        },
+        {
+          "id": "geoi5-b3",
+          "titulo": "Bienes comunes ambientales: reconocimiento, uso y preservación",
+          "ceVinculadas": [
+            "CE1",
+            "CE3",
+            "CE4",
+            "CE5",
+            "CE7"
+          ],
+          "contenidos": [
+            {
+              "id": "geoi5-b3-1",
+              "texto": "Elementos naturales bióticos y abióticos."
+            }
+          ]
+        },
+        {
+          "id": "geoi5-b4",
+          "titulo": "Actividades económicas y culturales",
+          "ceVinculadas": [
+            "CE1",
+            "CE3",
+            "CE4",
+            "CE5",
+            "CE6",
+            "CE7"
+          ],
+          "contenidos": [
+            {
+              "id": "geoi5-b4-1",
+              "texto": "Actividades económicas y culturales del lugar y de la localidad."
+            },
+            {
+              "id": "geoi5-b4-2",
+              "texto": "El tiempo atmosférico y las actividades humanas."
+            }
+          ]
+        },
+        {
+          "id": "geoi5-b5",
+          "titulo": "La influencia de la tecnología en la vida diaria",
+          "ceVinculadas": [
+            "CE1",
+            "CE3",
+            "CE4",
+            "CE5",
+            "CE6"
+          ],
+          "contenidos": [
+            {
+              "id": "geoi5-b5-1",
+              "texto": "Actividades económicas y culturales."
+            }
+          ]
+        }
+      ],
+      "criteriosLogro": [
+        {
+          "id": "geoi5-cl-01",
+          "ce": [
+            "CE1",
+            "CE2",
+            "CE4",
+            "CE6",
+            "CE7"
+          ],
+          "texto": "Identifica, representa y expone características de su entorno a través de diferentes lenguajes y soportes con mediación.",
+          "contenidos": [
+            "geoi5-b1-1"
+          ]
+        },
+        {
+          "id": "geoi5-cl-02",
+          "ce": [
+            "CE1",
+            "CE2",
+            "CE4",
+            "CE6",
+            "CE7"
+          ],
+          "texto": "Clasifica elementos de su entorno cotidiano: barrio, pueblo, localidad.",
+          "contenidos": [
+            "geoi5-b1-1"
+          ]
+        },
+        {
+          "id": "geoi5-cl-03",
+          "ce": [
+            "CE2",
+            "CE4",
+            "CE5",
+            "CE6"
+          ],
+          "texto": "Crea y utiliza códigos para representar elementos del entorno con mediación del adulto en interacción con sus pares.",
+          "contenidos": [
+            "geoi5-b2-1"
+          ]
+        },
+        {
+          "id": "geoi5-cl-04",
+          "ce": [
+            "CE1",
+            "CE3",
+            "CE4",
+            "CE5",
+            "CE7"
+          ],
+          "texto": "Disfruta de los bienes comunes ambientales participando con otros a través de la acción y los sentidos.",
+          "contenidos": [
+            "geoi5-b3-1"
+          ]
+        },
+        {
+          "id": "geoi5-cl-05",
+          "ce": [
+            "CE1",
+            "CE3",
+            "CE4",
+            "CE5",
+            "CE7"
+          ],
+          "texto": "Propone preguntas y confronta sus ideas sobre los bienes comunes ambientales del entorno inmediato, con o sin mediación.",
+          "contenidos": [
+            "geoi5-b3-1"
+          ]
+        },
+        {
+          "id": "geoi5-cl-06",
+          "ce": [
+            "CE1",
+            "CE3",
+            "CE4",
+            "CE5",
+            "CE7"
+          ],
+          "texto": "Expresa, comunica y participa con otros sobre hábitos de cuidado de los bienes comunes ambientales, con o sin mediación.",
+          "contenidos": [
+            "geoi5-b3-1"
+          ]
+        },
+        {
+          "id": "geoi5-cl-07",
+          "ce": [
+            "CE1",
+            "CE3",
+            "CE4",
+            "CE5",
+            "CE6",
+            "CE7"
+          ],
+          "texto": "Imita, reconoce y da razones sobre diferentes roles relacionados a las actividades económicas y culturales del lugar y la localidad en interacciones lúdicas.",
+          "contenidos": [
+            "geoi5-b4-1",
+            "geoi5-b4-2"
+          ]
+        },
+        {
+          "id": "geoi5-cl-08",
+          "ce": [
+            "CE1",
+            "CE3",
+            "CE4",
+            "CE5",
+            "CE6",
+            "CE7"
+          ],
+          "texto": "Identifica y describe los elementos del tiempo atmosférico en diferentes situaciones en relación con las actividades humanas, con o sin mediación.",
+          "contenidos": [
+            "geoi5-b4-1",
+            "geoi5-b4-2"
+          ]
+        },
+        {
+          "id": "geoi5-cl-09",
+          "ce": [
+            "CE1",
+            "CE3",
+            "CE4",
+            "CE5",
+            "CE6"
+          ],
+          "texto": "Indaga y reconoce los cambios que tienen lugar en las actividades económicas y culturales por influencia de la tecnología, optando entre múltiples modos de representación y soportes.",
+          "contenidos": [
+            "geoi5-b5-1"
+          ]
+        }
+      ],
+      "fuente": {
+        "archivo": "Geografía_-_Tramo_1.pdf",
+        "paginas": [
+          9
+        ]
+      }
+    }
+  ],
+  "orientacionesMetodologicas": [
+    "Trabajar a partir de una visión problematizadora y crítica de la realidad, que supere la relación causa-efecto e incorpore la idea de procesos multicausales, multiperspectivas y multidimensionales.",
+    "Seleccionar los contenidos de forma significativa y relevante para el grupo concreto de estudiantes, en atención a sus trayectorias y las metas de aprendizaje.",
+    "Usar fuentes variadas: mapas, planos, imágenes, videos, testimonios, textos literarios, obras de arte y canciones.",
+    "Reivindicar el valor del disfrute del ambiente: solo si el estudiante vivencia, explora y disfruta el territorio que habita podrá valorarlo.",
+    "Cada docente, de acuerdo a sus propios contextos, decide lo que vale la pena enseñar."
+  ],
+  "metodologiasSugeridas": [
+    "Salida de campo",
+    "Casos de estudio",
+    "Método de indagación",
+    "Aprendizaje basado en juegos",
+    "Cartografía social",
+    "Aprendizaje basado en proyectos",
+    "Análisis de casos",
+    "Aprendizaje en servicio solidario",
+    "Resolución de problemas",
+    "Aprendizaje por experiencias"
+  ]
+}

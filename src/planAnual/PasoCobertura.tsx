@@ -6,6 +6,7 @@ import { cobertura, porcentaje, type CoberturaUC } from '../datos/planAnual';
 import { colorEspacio } from '../datos/programas';
 import { Aviso, Pildora } from '../componentes/ui';
 import type { PropsAnual } from './PasoDatosAnual';
+import { nombreGrado, nombresGrados } from '../datos/grados';
 
 function Barra({ etiqueta, n, total, color }: { etiqueta: string; n: number; total: number; color: string }) {
   const p = porcentaje(n, total);
@@ -44,7 +45,7 @@ function TarjetaUC({ c, soloPendientes, multigrado }: { c: CoberturaUC; soloPend
       <h4 className="mb-3 flex items-center gap-2 font-semibold text-slate-900">
         <span className={`h-2.5 w-2.5 rounded-full ${colorEspacio(c.uc.espacio).color}`} aria-hidden />
         {c.uc.nombre}
-        {multigrado && <span className="text-sm font-normal text-slate-500">· {c.grado}.º</span>}
+        {multigrado && <span className="text-sm font-normal text-slate-500">· {nombreGrado(c.grado)}</span>}
       </h4>
       <div className="space-y-2">
         <Barra etiqueta="Contenidos ubicados en el año" n={ubicados} total={contenidos.length} color="bg-amarillo-400" />
@@ -98,7 +99,7 @@ export function PasoCobertura({ plan }: PropsAnual) {
   return (
     <div className="space-y-5">
       <Aviso>
-        El mapa cruza tu plan anual con las unidades, proyectos y secuencias de {plan.grados.map((g) => `${g}.º`).join(' y ')} del {plan.anio}{' '}
+        El mapa cruza tu plan anual con las unidades, proyectos y secuencias de {nombresGrados(plan.grados)} del {plan.anio}{' '}
         (o sin fecha). <span className="ml-1 inline-flex items-center gap-1"><Semaforo estado="verde" /> planificado en detalle</span>
         <span className="ml-2 inline-flex items-center gap-1"><Semaforo estado="amarillo" /> solo en el plan anual</span>
         <span className="ml-2 inline-flex items-center gap-1"><Semaforo estado="gris" /> sin planificar</span>

@@ -15,6 +15,7 @@ import { PasoContenidos } from '../asistente/PasoContenidos';
 import { PasoEvaluacion } from '../asistente/PasoEvaluacion';
 import { PasoEnsenanza } from '../asistente/PasoEnsenanza';
 import { PasoRevision } from '../asistente/PasoRevision';
+import { nombresGrados } from '../datos/grados';
 
 const PASOS = [
   { titulo: 'Datos generales', pregunta: '¿Qué, para quién y cuándo?', nota: 'Para el borrador' },
@@ -62,7 +63,7 @@ export function Asistente() {
   const puedeAvanzar = paso !== 0 || plan.ucIds.length > 0;
   const props = { plan, cambiar };
   const ultimo = PASOS.length - 1, chequeos = chequeosDe(plan), faltaBorrador = chequeos.filter((c) => c.borrador && !c.ok);
-  const deQue = [TIPOS[plan.tipo].nombre, plan.grupo.trim() || plan.grados.map((g) => `${g}.º`).join(' y ')].join(', ');
+  const deQue = [TIPOS[plan.tipo].nombre, plan.grupo.trim() || nombresGrados(plan.grados)].join(', ');
 
   return (
     <div ref={arriba} className="scroll-mt-4 space-y-6">

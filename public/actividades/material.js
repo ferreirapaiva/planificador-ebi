@@ -55,7 +55,7 @@ function preguntas(){
   const elegir=k=>{ M.q=k; if (NOMBRE_AREA[k]) state.area=k; if (M.uso==='colorear' && !['todo','juegos','aula'].includes(k)) M.uso='x'; guardar(); pintar(); };
 
   const a=bloque(1,'¿Qué querés trabajar?');
-  chips(fila(a,1), [['todo','Todo'],...Object.entries(NOMBRE_AREA)], M.q, elegir);
+  chips(fila(a,1), [['todo','Todo'],...Object.entries(NOMBRE_AREA).filter(([k])=>CATALOG.find(a=>a.id===k).items.some(i=>paraGrado(i.id)))], M.q, elegir);
   const det=document.createElement('details'); det.className='habil'; det.open=M.mas || M.q.startsWith('h-');
   det.innerHTML='<summary>Atención, memoria y otras habilidades</summary>'; det.ontoggle=()=>{ M.mas=det.open; };
   chips(fila(det,1), habilidades(), M.q, elegir); a.appendChild(det);
@@ -117,6 +117,7 @@ function resultados(){
 function pintar(){
   document.body.dataset.area=state.area;
   if (M.q!=='todo' && !NOMBRE_AREA[M.q] && !habilidades().some(h=>h[0]===M.q)) M.q='mate';
+  if (NOMBRE_AREA[M.q] && !CATALOG.find(a=>a.id===M.q).items.some(i=>paraGrado(i.id))) M.q='todo';   // Salas de Escape no tiene hojas para Inicial
   const preg=M.modo==='preg', total=CATALOG.reduce((n,a)=>n+a.items.length,0);
   $('eleT').textContent=preg?'Armá material en tres preguntas':'Todas las hojas';
   $('eleModo').textContent=preg?`Ver las ${total} hojas por materia`:'Volver a las tres preguntas';

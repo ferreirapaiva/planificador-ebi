@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db, type Grupo } from '../datos/db';
 import { useGrupos } from '../datos/grupos';
+import { nombreGrado } from '../datos/grados';
 import { GRADOS, PROGRAMAS } from '../datos/programas';
 import { claveGrupo, marcarContenidos, progresoUC, siguienteEstado, useSeguimiento, type EstadoSeg, type FilaBloque } from '../datos/seguimiento';
 import { Pildora } from '../componentes/ui';
@@ -141,10 +142,10 @@ export function Seguimiento() {
           </label>
         )}
         <div>
-          <span className="text-sm font-bold text-slate-700">Grado</span>
+          <span className="text-sm font-bold text-slate-700">Nivel o grado</span>
           <div className="mt-1.5 flex flex-wrap gap-2">
             {GRADOS.map((g) => (
-              <Pildora key={g} activa={grado === g} onClick={() => setGrado(g)}>{g}.º</Pildora>
+              <Pildora key={g} activa={grado === g} onClick={() => setGrado(g)}>{nombreGrado(g)}</Pildora>
             ))}
           </div>
         </div>

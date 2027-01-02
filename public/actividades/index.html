@@ -339,7 +339,7 @@
     .barra button{flex:1 1 auto; padding:8px 6px; font-size:.95rem}
     .barra .lg{display:none}
     .barra .cu::first-letter{text-transform:uppercase}
-    .grado-bar .items{gap:5px; flex-wrap:nowrap}
+    .grado-bar .items{gap:5px; display:grid; grid-template-columns:repeat(4,minmax(0,1fr))}
     .grado-bar .item{flex:1 1 auto; min-width:0; padding:7px 4px}
     .combo-list li .txt{flex:1 1 calc(100% - 40px)}
     .temas{grid-template-columns:minmax(0,1fr); gap:20px}
@@ -1613,7 +1613,7 @@ function bankGroupUI(g, P){
   const opt = b => `<option value="${b.id}" ${b.id===bank.id?'selected':''}>${esc(b.name)} (${b.entries.length})</option>`;
   wrap.innerHTML = `
     <select id="bankSel" class="bank-sel">
-      <optgroup label="Temas incluidos${OPT.grado?' para '+OPT.grado+'.º':''}">${BUILTIN_BANKS.filter(b=>bancoVisible(b)||b.id===bank.id).map(opt).join('')}</optgroup>
+      <optgroup label="Temas incluidos${OPT.grado?' para '+nomGrado(OPT.grado):''}">${BUILTIN_BANKS.filter(b=>bancoVisible(b)||b.id===bank.id).map(opt).join('')}</optgroup>
       ${userBanks.length?`<optgroup label="Mis temas">${userBanks.map(opt).join('')}</optgroup>`:''}
     </select>
     <div class="bank-btns">
@@ -7558,7 +7558,7 @@ Object.assign(ACTIVITIES,{
   orientacion:{ title:'Puntos cardinales y planos', consigna:'Observá el plano y resolvé.', cols:1, single:true, count:CNT('Cantidad de ejercicios',[4,5,6,8,10],6), groups:[
     { id:'tipo', label:'Tipo de actividad', type:'multi', options:[ {v:'casillas',t:'Ubicar lugares en un plano'},{v:'direccion',t:'¿Hacia dónde voy?'},{v:'recorrido',t:'Seguir un recorrido'},{v:'rosa',t:'Completar la rosa de los vientos'},{v:'sol',t:'Orientarse con el Sol y los mapas'} ], def:['casillas','direccion','recorrido'] },
     { id:'nivel', label:'Dificultad', type:'single', options:[ {v:'facil',t:'Fácil (6 lugares, 4 puntos cardinales)'},{v:'medio',t:'Medio (8 lugares, 8 direcciones)'},{v:'dificil',t:'Difícil (sin ninguna pista en la rosa)'} ], def:'facil' } ] },
-  pintarNum:{ title:'Pintar por números', consigna:'Resolvé cada cuenta y pintá el casillero del color que indica la clave.', cols:1, single:true, count:CNT('Hojas',[1],1), groups:[
+  pintarNum:{ title:'Pintar por números', consigna:'Mirá el número o resolvé la cuenta, y pintá el casillero del color que indica la clave.', antes:['Resolvé cada cuenta y pintá el casillero del color que indica la clave.'], cols:1, single:true, count:CNT('Hojas',[1],1), groups:[
     { id:'cuenta', label:'Qué llevan los casilleros', type:'single', options:[ {v:'numeros',t:'Números (sin cuentas)'},{v:'suma',t:'Sumas'},{v:'resta',t:'Restas'},{v:'tablas',t:'Tablas de multiplicar'} ], def:'suma' },
     { id:'hasta', label:'Números hasta', type:'single', options:[ {v:10,t:'10'},{v:20,t:'20'},{v:50,t:'50'},{v:100,t:'100'} ], def:20, showIf:s=>s.cuenta!=='tablas' },
     { id:'tablas', label:'Tablas', type:'multi', options:rango(2,10).map(n=>({ v:n, t:'Del '+n })), def:[2,3,4,5], showIf:s=>s.cuenta==='tablas' },
@@ -7844,7 +7844,20 @@ const RANGO={ mult:[2,6], div:[2,6], tablas:[2,6], medidas:[2,6], logica:[2,6], 
   porcentajes:[4,6], multiplos:[3,6], enteros:[5,6], plano:[3,6], volumen:[5,6], probabilidad:[3,6], diptongo:[3,6], sujeto:[3,6], vocabulario:[2,6], puntuacion:[1,6], mapasUY:[3,6],
   emCasos:[2,6], emAcuerdo:[2,6], emManos:[2,6], emTamano:[2,6], emPasos:[2,6], emTodavia:[2,6], emError:[2,6], emLimites:[2,6], emAmistad:[2,6], emBroma:[2,6], circulo:[3,6], rectas:[3,6], cuerposArmar:[2,6], decimales:[4,6], concordancia:[1,3], formacion:[4,6], ciclos:[1,4], orientacion:[2,4], pintarNum:[1,4], colIlusion:[3,6], colTramas:[1,6] };
 APOYOS.ESCAPE.forEach(([,id])=>{ RANGO[id]=[2,6]; });
-const paraGrado = id => { const r=RANGO[id]; return !OPT.grado || !r || (OPT.grado>=r[0] && OPT.grado<=r[1]); };
+/* Educación Inicial (3, 4 y 5 años) es un solo «grado», el -1: la app usa -3, -2 y -1. No va por rango: se eligen una por una
+   las hojas que se hacen mirando, trazando, contando, recortando o pintando, y lo que usa la maestra. */
+const INICIAL=new Set(['conteoDib','geoIni','medidasIni','datosIni','recorrido',
+  'fonologica','laQueNoVa','letras','caligrafia','nombrarDib','albumPal','ciclos',
+  'apEmociones','emDiccionario','emCaras','emCuerpo','emClima','apSiento','apCalma','emRespiro','emGlobo','emRincon','emMiedo','emFrasco','emSuper','emFlor','apAuto','emMedallas','emPulseras',
+  'emLogros','emRed','emMensajes','emGracias','apSociales','emCuidan','emCambio','emRecuerdos','emLlegamos','emRonda','emJuego','emRueda','emDado','emMemoria',
+  'reFormas','reTangram','reMosaico','reEncajar','reTiras','reMitad','colEscena','colVitral','emMandala','colTramas','pintarNum','colMitad','colDado','colEstaciones','colTorres','colMezcla',
+  'colTambores','colNombre','colMascara','colSenal','colCamiseta',
+  'rubrica','autoeval','carGarabatos','carPersonajes','carNombre','stiRedondos','stiFiguras','stiPremios','stiMini','stiNombres','calendarioMes','notas','diploma','carteles','indiceArte','etiquetasArte','hojaEscuela',
+  'apTachar','apDistinto','apContar','apDiferencias','apLaberinto','apInstrucciones','apPasos','apTamano','apMochila','apMemoria','apSeries','apClasificar','apFalta','apSudoku','apAdivinanzas','apCaminos',
+  'apCopiar','apPuntos','apSombra','apAcciones','apContrarios','apEspacio','apAgenda','apPrimero','apRutina','apPedir','apJuegos','apMoviles','apMate','apMesa','apContrario']);
+const gradoDe = g => g<0 ? -1 : g;
+const nomGrado = g => g<0 ? 'Inicial' : g+'.º';
+const paraGrado = id => { if (OPT.grado<0) return INICIAL.has(id); const r=RANGO[id]; return !OPT.grado || !r || (OPT.grado>=r[0] && OPT.grado<=r[1]); };
 
 /* Ajustes de cada actividad para cada grado (se aplican al elegir el grado; después se pueden cambiar). */
 const PRESET={
@@ -7986,9 +7999,17 @@ Object.assign(PRESET,{
   recorrido:{ 1:{tipo:['programar','seguir'],nivel:'facil'}, 2:{tipo:['programar','seguir'],nivel:'facil'}, 3:{tipo:['programar','seguir'],nivel:'medio'}, 4:{tipo:['programar','corregir'],nivel:'medio'}, 5:{tipo:['programar','corregir'],nivel:'dificil'}, 6:{tipo:['programar','corregir'],nivel:'dificil'} },
   adivNum:{ 1:{hasta:20,pistas:['orden','par','cifras']}, 2:{hasta:100,pistas:['orden','par','cifras']}, 3:{hasta:1000,pistas:['orden','par','cifras']}, 4:{hasta:1000,pistas:['orden','par','cifras','suma']}, 5:{hasta:10000,pistas:['par','cifras','suma','multiplos']}, 6:{hasta:10000,pistas:['cifras','suma','multiplos','orden']} },
 });
+/* Los ajustes de Inicial: sin leer ni escribir palabras, con cantidades chicas. */
+Object.entries({
+  conteoDib:{nivel:'facil'}, geoIni:{tipo:['cuadricula'],nivel:'facil'}, medidasIni:{tipo:['comparar','vasos','balanza'],nivel:'facil'}, datosIni:{nivel:'facil'},
+  recorrido:{tipo:['seguir'],nivel:'facil'}, fonologica:{tipo:['vocal','silabas','rima'],palabra:'no',nivel:'facil'}, laQueNoVa:{tipo:['rimas'],nombres:'nada',nivel:'facil'},
+  letras:{modo:'letra',letras:['a','o'],nivel:'facil'}, caligrafia:{tipo:'trazos',tam:'grande',modelo:'gris'}, nombrarDib:{modo:'casillas',ayuda:'inicial',nivel:'facil'}, ciclos:{tipo:['ordenar']},
+  pintarNum:{cuenta:'numeros',hasta:10}, reTiras:{serie:'1'}, emDiccionario:{cuales:['e_alegria','e_tristeza','e_enojo','e_miedo']}, apSudoku:{nivel2:'facil'}, apInstrucciones:{pasos:'1'},
+  autoeval:{escala:'caritas',refl:'no'}, carteles:{numF:'diez'},
+}).forEach(([id,o])=>{ (PRESET[id]=PRESET[id]||{})[-1]=o; });
 /* ---------- Aplicar el grado ---------- */
 OPT.grado=0;
-try{ const g=Number(localStorage.getItem('hojas-grado')); if (g>=1 && g<=6) OPT.grado=g; }catch(e){}
+try{ const g=Number(localStorage.getItem('hojas-grado')); if (g===-1 || g>=1 && g<=6) OPT.grado=g; }catch(e){}
 function presetDe(id,g){
   const A=ACTIVITIES[id], P=(PRESET[id]||{})[g], o={};
   if (P) Object.keys(P).forEach(k=>{ if (A.groups.some(x=>x.id===k)) o[k]=Array.isArray(P[k])?[...P[k]]:P[k]; });
@@ -8009,13 +8030,13 @@ ensurePer = function(id){ const nuevo=!state.per[id]; const P=ensurePerBase(id);
 
 function renderGrados(){
   const box=$('grados'); box.innerHTML='';
-  [0,1,2,3,4,5,6].forEach(g=>{
+  [0,-1,1,2,3,4,5,6].forEach(g=>{
     const b=document.createElement('button'); b.type='button'; b.className='item'+(OPT.grado===g?' sel':'');
-    b.setAttribute('aria-pressed', OPT.grado===g); b.textContent = g ? g+'.º' : 'Todos';
+    b.setAttribute('aria-pressed', OPT.grado===g); b.textContent = g ? nomGrado(g) : 'Todos';
     b.onclick=()=>elegirGrado(g); box.appendChild(b);
   });
   $('gradoHelp').textContent = OPT.grado
-    ? `Ves las hojas de ${OPT.grado}.º, ya ajustadas a ese grado. Con «Todos» aparecen las ${CATALOG.reduce((n,a)=>n+a.items.length,0)}.`
+    ? `Ves las hojas de ${nomGrado(OPT.grado)}, ya ajustadas${OPT.grado<0?' para 3, 4 y 5 años':' a ese grado'}. Con «Todos» aparecen las ${CATALOG.reduce((n,a)=>n+a.items.length,0)}.`
     : 'Elegí tu grado para ver solo sus hojas, ya ajustadas.';
 }
 function elegirGrado(g){
@@ -8027,7 +8048,7 @@ function elegirGrado(g){
     if (it) state.activity=it.id; else { state.area='mate'; state.activity='sumas'; }
   }
   renderGrados(); renderAreas(); selectActivity(state.activity); renderBusca(); renderSumar(); save();
-  if (g) flash(`Listo: hojas ajustadas para ${g}.º.`,'ok');
+  if (g) flash(`Listo: hojas ajustadas para ${nomGrado(g)}.`,'ok');
 }
 renderGrados();
 
@@ -8074,9 +8095,9 @@ ensurePer(state.activity);
 renderAreas(); selectActivity(state.activity); renderFavs();
 renderPreguntas(); renderHist(); renderSumar(); syncAlumnosUI(); syncAdaptUI();
 /* El grado del grupo elegido en la app: se toma cuando cambia el grupo (o su grado); si después se elige otro a mano, se respeta. */
-{ const qs=new URLSearchParams(location.search), g=Number(qs.get('g')), de=(qs.get('de')||'')+'|'+g; let ultimo='';
+{ const qs=new URLSearchParams(location.search), g=gradoDe(Number(qs.get('g'))), de=(qs.get('de')||'')+'|'+g; let ultimo='';
   try{ ultimo=localStorage.getItem('hojas-grado-grupo')||''; }catch(e){}
-  if (g>=1 && g<=6 && ultimo!==de){
+  if (g && g<=6 && ultimo!==de){
     try{ localStorage.setItem('hojas-grado-grupo', de); }catch(e){}
     if (OPT.grado!==g) elegirGrado(g);
   } }

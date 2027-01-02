@@ -23,7 +23,7 @@ Los PDF de los programas (`PROGRAMAS/`) no se suben al repositorio: son document
 
 - `PROGRAMAS/` — PDF originales.
 - `data/raw/` — texto extraído de los PDF (generado).
-- `data/programas/tramo-N/*.json` — programas estructurados (uno por unidad curricular y tramo: 2 = 1.º y 2.º, 3 = 3.º y 4.º, 4 = 5.º y 6.º). La app carga automáticamente todos los que estén ahí.
+- `data/programas/tramo-N/*.json` — programas estructurados (uno por unidad curricular y tramo: 1 = Inicial 3, 4 y 5 años, guardados como grados -3, -2 y -1; 2 = 1.º y 2.º, 3 = 3.º y 4.º, 4 = 5.º y 6.º). La app carga automáticamente todos los que estén ahí.
 - `src/datos/esquema.ts` — modelo de datos y validaciones.
 - `src/paginas/` — pantallas de la app.
 

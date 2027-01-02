@@ -5,6 +5,7 @@ import { perteneceAlGrupo, useGrupos } from '../datos/grupos';
 import { sumarDias } from '../datos/planSemanal';
 import { copiarPlanAnual, copiarPlanificacion, copiarPlanSemanal, moverAGrupo } from '../datos/reutilizar';
 import { Campo } from './ui';
+import { nombresGrados } from '../datos/grados';
 
 type Props =
   | { tipo: 'planificacion'; item: Planificacion; onCerrar: () => void }
@@ -108,7 +109,7 @@ export function DialogoReutilizar(props: Props) {
             </label>
             {otroGrado && (
               <p className="rounded-[14px] bg-amarillo-50 px-3.5 py-2.5 text-sm text-amarillo-800">
-                Este grupo es de {grupo!.grados.map((g) => `${g}.º`).join(' y ')}. Los criterios y contenidos de los programas cambian con el grado: revisalos después.
+                Este grupo es de {nombresGrados(grupo!.grados)}. Los criterios y contenidos de los programas cambian con el grado: revisalos después.
               </p>
             )}
           </div>

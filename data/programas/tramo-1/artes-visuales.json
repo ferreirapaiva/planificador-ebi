@@ -1,0 +1,1592 @@
+{
+  "id": "artes-visuales-t1",
+  "nombre": "Artes Visuales y Plásticas",
+  "espacio": "Creativo-Artístico",
+  "tramo": 1,
+  "version": "v1",
+  "revisado": false,
+  "notasRevision": [
+    "Los títulos en mayúscula del PDF (Lenguajes del espacio, del plano, etc.) se cargaron como contenido estructurante de cada bloque.",
+    "4 años, el dibujo: la tabla de la pág. 16 dice «Representaciones del mundo» y el cuadro de la pág. 13, «Representaciones del mundo real»; se cargó esta última. Se corrigieron tres erratas («linea», «tactiles» y un punto doble)."
+  ],
+  "fuente": {
+    "archivo": "Artes_visuales_y_plásticas_-_Tramo_1.pdf",
+    "paginas": [
+      7,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ]
+  },
+  "justificacion": "El lenguaje visual junto a la cultura de la imagen está inmerso en toda nuestra vida y constituye un medio de comunicación importante. Sensibilizar al niño en este sistema representativo hace que desarrolle su inteligencia, su subjetividad, su imaginación y su creatividad, y pueda comunicarse con los demás. Este lenguaje no debe simplificarse a la aplicación de técnicas plásticas, sino apuntar a la construcción del pensamiento: educar una mirada inteligente, analítica y reflexiva, tomar decisiones en el momento de la creación y valorar las obras de arte como bienes culturales. El programa fue pensado para abordarse en forma recursiva y secuenciada, desde los lenguajes del espacio y los lenguajes del plano.",
+  "contenidosEstructurantes": [
+    "Lenguajes del espacio",
+    "Lenguajes del plano",
+    "Lenguaje audiovisual",
+    "Géneros",
+    "Elementos plásticos",
+    "Cultura visual",
+    "Apreciación, lectura e interpretación de imágenes"
+  ],
+  "ejes": [],
+  "competenciasEspecificas": [
+    {
+      "codigo": "CE1",
+      "texto": "Competencia sensoperceptiva: se relaciona directamente con su entorno a través de habilidades perceptivas para reconocer, discriminar e identificar aspectos concretos del universo que lo rodea.",
+      "competenciasMCN": [
+        "Intrapersonal",
+        "Ciudadanía local, global y digital"
+      ]
+    },
+    {
+      "codigo": "CE2",
+      "texto": "Competencia interpretativa: descubre mensajes implícitos en las imágenes a partir de asociaciones y relaciones para favorecer la reflexión e interpretación de su significado.",
+      "competenciasMCN": [
+        "Metacognitiva",
+        "Intrapersonal",
+        "Ciudadanía local, global y digital"
+      ]
+    },
+    {
+      "codigo": "CE3",
+      "texto": "Competencia productivo-creativa: demuestra curiosidad, juega, ensaya, explora y experimenta con diferentes técnicas y procedimientos para construir conocimiento y expresar sus ideas, sentimientos y su sensibilidad.",
+      "competenciasMCN": [
+        "Comunicación",
+        "Pensamiento crítico",
+        "Pensamiento creativo",
+        "Iniciativa y orientación a la acción",
+        "Metacognitiva"
+      ]
+    },
+    {
+      "codigo": "CE4",
+      "texto": "Competencia cultural: muestra curiosidad sobre las producciones de diferentes artistas y culturas para relacionarla con su entorno cultural.",
+      "competenciasMCN": [
+        "Comunicación",
+        "Relacionamiento con los otros",
+        "Pensamiento científico",
+        "Ciudadanía local, global y digital"
+      ]
+    },
+    {
+      "codigo": "CE5",
+      "texto": "Competencia en el manejo de los elementos del lenguaje visual: reconoce los códigos del lenguaje visual y juega con elementos plásticos básicos para comunicar la idea que subyace a la imagen y lo que quiso expresar el autor.",
+      "competenciasMCN": [
+        "Comunicación",
+        "Pensamiento creativo",
+        "Pensamiento computacional",
+        "Iniciativa y orientación a la acción"
+      ]
+    },
+    {
+      "codigo": "CE6",
+      "texto": "Competencia en la práctica de artes visuales colectiva: favorece la realización de proyectos, para promover la interacción, el diálogo de la comunidad, el individuo y su localidad.",
+      "competenciasMCN": [
+        "Metacognitiva",
+        "Comunicación",
+        "Relacionamiento con los otros",
+        "Ciudadanía local, global y digital"
+      ]
+    }
+  ],
+  "grados": [
+    {
+      "grado": -3,
+      "bloques": [
+        {
+          "id": "avi3-b1",
+          "titulo": "La escultura",
+          "ceVinculadas": [
+            "CE1",
+            "CE3",
+            "CE5",
+            "CE6"
+          ],
+          "contenidos": [
+            {
+              "id": "avi3-b1-1",
+              "texto": "Modelado."
+            },
+            {
+              "id": "avi3-b1-2",
+              "texto": "Ensamblaje."
+            }
+          ],
+          "contenidoEstructurante": "Lenguajes del espacio"
+        },
+        {
+          "id": "avi3-b2",
+          "titulo": "La instalación y la intervención",
+          "ceVinculadas": [
+            "CE1",
+            "CE3",
+            "CE5",
+            "CE6"
+          ],
+          "contenidos": [
+            {
+              "id": "avi3-b2-1",
+              "texto": "Exploraciones en espacios."
+            }
+          ],
+          "contenidoEstructurante": "Lenguajes del espacio"
+        },
+        {
+          "id": "avi3-b3",
+          "titulo": "El dibujo",
+          "ceVinculadas": [
+            "CE1",
+            "CE3",
+            "CE5",
+            "CE6"
+          ],
+          "contenidos": [
+            {
+              "id": "avi3-b3-1",
+              "texto": "Exploraciones de grafismos."
+            }
+          ],
+          "contenidoEstructurante": "Lenguajes del plano"
+        },
+        {
+          "id": "avi3-b4",
+          "titulo": "La pintura",
+          "ceVinculadas": [
+            "CE1",
+            "CE3",
+            "CE5",
+            "CE6"
+          ],
+          "contenidos": [
+            {
+              "id": "avi3-b4-1",
+              "texto": "Exploraciones con la mancha."
+            }
+          ],
+          "contenidoEstructurante": "Lenguajes del plano"
+        },
+        {
+          "id": "avi3-b5",
+          "titulo": "El collage",
+          "ceVinculadas": [
+            "CE1",
+            "CE3",
+            "CE5"
+          ],
+          "contenidos": [
+            {
+              "id": "avi3-b5-1",
+              "texto": "Exploraciones de troceado y pegado."
+            }
+          ],
+          "contenidoEstructurante": "Lenguajes del plano"
+        },
+        {
+          "id": "avi3-b6",
+          "titulo": "Técnicas de impresión",
+          "ceVinculadas": [
+            "CE1",
+            "CE3",
+            "CE5"
+          ],
+          "contenidos": [
+            {
+              "id": "avi3-b6-1",
+              "texto": "Impresiones con objetos."
+            }
+          ],
+          "contenidoEstructurante": "Lenguajes del plano"
+        },
+        {
+          "id": "avi3-b7",
+          "titulo": "La fotografía",
+          "ceVinculadas": [
+            "CE1",
+            "CE3",
+            "CE5"
+          ],
+          "contenidos": [
+            {
+              "id": "avi3-b7-1",
+              "texto": "Encuadre."
+            }
+          ],
+          "contenidoEstructurante": "Lenguajes del plano"
+        },
+        {
+          "id": "avi3-b8",
+          "titulo": "Lenguaje audiovisual",
+          "ceVinculadas": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE4",
+            "CE5"
+          ],
+          "contenidos": [
+            {
+              "id": "avi3-b8-1",
+              "texto": "Encuadre y grabaciones."
+            }
+          ],
+          "contenidoEstructurante": "Lenguaje audiovisual"
+        },
+        {
+          "id": "avi3-b9",
+          "titulo": "Géneros",
+          "ceVinculadas": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE4",
+            "CE5"
+          ],
+          "contenidos": [
+            {
+              "id": "avi3-b9-1",
+              "texto": "Figura humana."
+            }
+          ],
+          "contenidoEstructurante": "Géneros"
+        },
+        {
+          "id": "avi3-b10",
+          "titulo": "Color",
+          "ceVinculadas": [
+            "CE1",
+            "CE3",
+            "CE5"
+          ],
+          "contenidos": [
+            {
+              "id": "avi3-b10-1",
+              "texto": "Colores primarios y colores secundarios."
+            }
+          ],
+          "contenidoEstructurante": "Elementos plásticos"
+        },
+        {
+          "id": "avi3-b11",
+          "titulo": "El punto y la línea",
+          "ceVinculadas": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE5"
+          ],
+          "contenidos": [
+            {
+              "id": "avi3-b11-1",
+              "texto": "Exploraciones con punto y línea."
+            }
+          ],
+          "contenidoEstructurante": "Elementos plásticos"
+        },
+        {
+          "id": "avi3-b12",
+          "titulo": "Materia",
+          "ceVinculadas": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE5"
+          ],
+          "contenidos": [
+            {
+              "id": "avi3-b12-1",
+              "texto": "Texturas de diferentes materiales."
+            }
+          ],
+          "contenidoEstructurante": "Elementos plásticos"
+        },
+        {
+          "id": "avi3-b13",
+          "titulo": "Luz",
+          "ceVinculadas": [
+            "CE1",
+            "CE3",
+            "CE5"
+          ],
+          "contenidos": [
+            {
+              "id": "avi3-b13-1",
+              "texto": "Exploraciones con luz natural y artificial."
+            }
+          ],
+          "contenidoEstructurante": "Elementos plásticos"
+        },
+        {
+          "id": "avi3-b14",
+          "titulo": "Cultura visual",
+          "ceVinculadas": [
+            "CE1",
+            "CE2",
+            "CE4"
+          ],
+          "contenidos": [
+            {
+              "id": "avi3-b14-1",
+              "texto": "Artistas y sus obras."
+            },
+            {
+              "id": "avi3-b14-2",
+              "texto": "El diseño en juguetes y objetos de uso infantil."
+            }
+          ],
+          "contenidoEstructurante": "Cultura visual"
+        },
+        {
+          "id": "avi3-b15",
+          "titulo": "Apreciación de imágenes",
+          "ceVinculadas": [
+            "CE1",
+            "CE2",
+            "CE4"
+          ],
+          "contenidos": [
+            {
+              "id": "avi3-b15-1",
+              "texto": "Descripción y evocación de imágenes."
+            }
+          ],
+          "contenidoEstructurante": "Apreciación, lectura e interpretación de imágenes"
+        }
+      ],
+      "criteriosLogro": [
+        {
+          "id": "avi3-cl-01",
+          "ce": [
+            "CE1",
+            "CE3",
+            "CE5",
+            "CE6"
+          ],
+          "texto": "Experimenta el modelado con distintos materiales.",
+          "contenidos": [
+            "avi3-b1-1",
+            "avi3-b1-2"
+          ]
+        },
+        {
+          "id": "avi3-cl-02",
+          "ce": [
+            "CE1",
+            "CE3",
+            "CE5",
+            "CE6"
+          ],
+          "texto": "Construye ensamblajes con distintos materiales.",
+          "contenidos": [
+            "avi3-b1-1",
+            "avi3-b1-2"
+          ]
+        },
+        {
+          "id": "avi3-cl-03",
+          "ce": [
+            "CE1",
+            "CE3",
+            "CE5",
+            "CE6"
+          ],
+          "texto": "Realiza exploraciones en el espacio con distintos materiales.",
+          "contenidos": [
+            "avi3-b2-1"
+          ]
+        },
+        {
+          "id": "avi3-cl-04",
+          "ce": [
+            "CE1",
+            "CE3",
+            "CE5",
+            "CE6"
+          ],
+          "texto": "Realiza exploraciones de grafismos con distintos materiales.",
+          "contenidos": [
+            "avi3-b3-1"
+          ]
+        },
+        {
+          "id": "avi3-cl-05",
+          "ce": [
+            "CE1",
+            "CE3",
+            "CE5",
+            "CE6"
+          ],
+          "texto": "Produce exploraciones con la mancha sobre distintos soportes.",
+          "contenidos": [
+            "avi3-b4-1"
+          ]
+        },
+        {
+          "id": "avi3-cl-06",
+          "ce": [
+            "CE1",
+            "CE3",
+            "CE5"
+          ],
+          "texto": "Realiza exploraciones con distintos materiales troceados y pegados.",
+          "contenidos": [
+            "avi3-b5-1"
+          ]
+        },
+        {
+          "id": "avi3-cl-07",
+          "ce": [
+            "CE1",
+            "CE3",
+            "CE5"
+          ],
+          "texto": "Efectúa impresiones con objetos cotidianos y de la naturaleza.",
+          "contenidos": [
+            "avi3-b6-1"
+          ]
+        },
+        {
+          "id": "avi3-cl-08",
+          "ce": [
+            "CE1",
+            "CE3",
+            "CE5"
+          ],
+          "texto": "Realiza encuadres focalizándose en forma libre.",
+          "contenidos": [
+            "avi3-b7-1"
+          ]
+        },
+        {
+          "id": "avi3-cl-09",
+          "ce": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE4",
+            "CE5"
+          ],
+          "texto": "Realiza encuadre y grabaciones en forma libre.",
+          "contenidos": [
+            "avi3-b8-1"
+          ]
+        },
+        {
+          "id": "avi3-cl-10",
+          "ce": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE4",
+            "CE5"
+          ],
+          "texto": "Reconoce la figura humana en las producciones artísticas.",
+          "contenidos": [
+            "avi3-b9-1"
+          ]
+        },
+        {
+          "id": "avi3-cl-11",
+          "ce": [
+            "CE1",
+            "CE3",
+            "CE5"
+          ],
+          "texto": "Identifica colores primarios y colores secundarios con distintas técnicas.",
+          "contenidos": [
+            "avi3-b10-1"
+          ]
+        },
+        {
+          "id": "avi3-cl-12",
+          "ce": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE5"
+          ],
+          "texto": "Realiza exploraciones de punto y línea con diferentes herramientas.",
+          "contenidos": [
+            "avi3-b11-1"
+          ]
+        },
+        {
+          "id": "avi3-cl-13",
+          "ce": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE5"
+          ],
+          "texto": "Realiza producciones con distintas texturas.",
+          "contenidos": [
+            "avi3-b12-1"
+          ]
+        },
+        {
+          "id": "avi3-cl-14",
+          "ce": [
+            "CE1",
+            "CE3",
+            "CE5"
+          ],
+          "texto": "Produce exploraciones con luz natural y artificial en actividades lúdicas.",
+          "contenidos": [
+            "avi3-b13-1"
+          ]
+        },
+        {
+          "id": "avi3-cl-15",
+          "ce": [
+            "CE1",
+            "CE2",
+            "CE4"
+          ],
+          "texto": "Identifica artistas y sus obras en la región.",
+          "contenidos": [
+            "avi3-b14-1",
+            "avi3-b14-2"
+          ]
+        },
+        {
+          "id": "avi3-cl-16",
+          "ce": [
+            "CE1",
+            "CE2",
+            "CE4"
+          ],
+          "texto": "Identifica distintos diseños en los juguetes y objetos de uso infantil.",
+          "contenidos": [
+            "avi3-b14-1",
+            "avi3-b14-2"
+          ]
+        },
+        {
+          "id": "avi3-cl-17",
+          "ce": [
+            "CE1",
+            "CE2",
+            "CE4"
+          ],
+          "texto": "Realiza descripciones y evocación de imágenes en forma grupal.",
+          "contenidos": [
+            "avi3-b15-1"
+          ]
+        }
+      ],
+      "fuente": {
+        "archivo": "Artes_visuales_y_plásticas_-_Tramo_1.pdf",
+        "paginas": [
+          14,
+          15
+        ]
+      }
+    },
+    {
+      "grado": -2,
+      "bloques": [
+        {
+          "id": "avi4-b1",
+          "titulo": "La escultura",
+          "ceVinculadas": [
+            "CE1",
+            "CE3",
+            "CE5",
+            "CE6"
+          ],
+          "contenidos": [
+            {
+              "id": "avi4-b1-1",
+              "texto": "Procedimientos de modelado."
+            },
+            {
+              "id": "avi4-b1-2",
+              "texto": "Procedimientos de ensamblaje."
+            }
+          ],
+          "contenidoEstructurante": "Lenguajes del espacio"
+        },
+        {
+          "id": "avi4-b2",
+          "titulo": "La instalación y la intervención",
+          "ceVinculadas": [
+            "CE1",
+            "CE3",
+            "CE5",
+            "CE6"
+          ],
+          "contenidos": [
+            {
+              "id": "avi4-b2-1",
+              "texto": "Transformaciones de espacios."
+            }
+          ],
+          "contenidoEstructurante": "Lenguajes del espacio"
+        },
+        {
+          "id": "avi4-b3",
+          "titulo": "El dibujo",
+          "ceVinculadas": [
+            "CE1",
+            "CE3",
+            "CE5",
+            "CE6"
+          ],
+          "contenidos": [
+            {
+              "id": "avi4-b3-1",
+              "texto": "Representaciones del mundo real."
+            }
+          ],
+          "contenidoEstructurante": "Lenguajes del plano"
+        },
+        {
+          "id": "avi4-b4",
+          "titulo": "La pintura",
+          "ceVinculadas": [
+            "CE1",
+            "CE3",
+            "CE5",
+            "CE6"
+          ],
+          "contenidos": [
+            {
+              "id": "avi4-b4-1",
+              "texto": "Procedimientos en la pintura."
+            }
+          ],
+          "contenidoEstructurante": "Lenguajes del plano"
+        },
+        {
+          "id": "avi4-b5",
+          "titulo": "El collage",
+          "ceVinculadas": [
+            "CE1",
+            "CE3",
+            "CE5"
+          ],
+          "contenidos": [
+            {
+              "id": "avi4-b5-1",
+              "texto": "Recortado y pegado."
+            }
+          ],
+          "contenidoEstructurante": "Lenguajes del plano"
+        },
+        {
+          "id": "avi4-b6",
+          "titulo": "Técnicas de impresión",
+          "ceVinculadas": [
+            "CE1",
+            "CE3",
+            "CE5"
+          ],
+          "contenidos": [
+            {
+              "id": "avi4-b6-1",
+              "texto": "El frotado."
+            }
+          ],
+          "contenidoEstructurante": "Lenguajes del plano"
+        },
+        {
+          "id": "avi4-b7",
+          "titulo": "La fotografía",
+          "ceVinculadas": [
+            "CE1",
+            "CE3",
+            "CE5"
+          ],
+          "contenidos": [
+            {
+              "id": "avi4-b7-1",
+              "texto": "Planos."
+            }
+          ],
+          "contenidoEstructurante": "Lenguajes del plano"
+        },
+        {
+          "id": "avi4-b8",
+          "titulo": "Lenguaje audiovisual",
+          "ceVinculadas": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE4",
+            "CE5"
+          ],
+          "contenidos": [
+            {
+              "id": "avi4-b8-1",
+              "texto": "Planos y movimientos de cámara."
+            }
+          ],
+          "contenidoEstructurante": "Lenguaje audiovisual"
+        },
+        {
+          "id": "avi4-b9",
+          "titulo": "Géneros",
+          "ceVinculadas": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE4",
+            "CE5"
+          ],
+          "contenidos": [
+            {
+              "id": "avi4-b9-1",
+              "texto": "Paisaje."
+            }
+          ],
+          "contenidoEstructurante": "Géneros"
+        },
+        {
+          "id": "avi4-b10",
+          "titulo": "Color",
+          "ceVinculadas": [
+            "CE1",
+            "CE3",
+            "CE5"
+          ],
+          "contenidos": [
+            {
+              "id": "avi4-b10-1",
+              "texto": "Cualidades del color: variaciones de matiz."
+            }
+          ],
+          "contenidoEstructurante": "Elementos plásticos"
+        },
+        {
+          "id": "avi4-b11",
+          "titulo": "El punto y la línea",
+          "ceVinculadas": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE5"
+          ],
+          "contenidos": [
+            {
+              "id": "avi4-b11-1",
+              "texto": "Materialidad del punto y la línea."
+            }
+          ],
+          "contenidoEstructurante": "Elementos plásticos"
+        },
+        {
+          "id": "avi4-b12",
+          "titulo": "Materia",
+          "ceVinculadas": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE5"
+          ],
+          "contenidos": [
+            {
+              "id": "avi4-b12-1",
+              "texto": "Texturas táctiles."
+            }
+          ],
+          "contenidoEstructurante": "Elementos plásticos"
+        },
+        {
+          "id": "avi4-b13",
+          "titulo": "Luz",
+          "ceVinculadas": [
+            "CE1",
+            "CE3",
+            "CE5"
+          ],
+          "contenidos": [
+            {
+              "id": "avi4-b13-1",
+              "texto": "Exploraciones de luz y sombra."
+            }
+          ],
+          "contenidoEstructurante": "Elementos plásticos"
+        },
+        {
+          "id": "avi4-b14",
+          "titulo": "Cultura visual",
+          "ceVinculadas": [
+            "CE1",
+            "CE2",
+            "CE4"
+          ],
+          "contenidos": [
+            {
+              "id": "avi4-b14-1",
+              "texto": "Artistas y sus obras."
+            },
+            {
+              "id": "avi4-b14-2",
+              "texto": "Imágenes en los medios masivos de comunicación."
+            }
+          ],
+          "contenidoEstructurante": "Cultura visual"
+        },
+        {
+          "id": "avi4-b15",
+          "titulo": "Apreciación de imágenes",
+          "ceVinculadas": [
+            "CE1",
+            "CE2",
+            "CE4"
+          ],
+          "contenidos": [
+            {
+              "id": "avi4-b15-1",
+              "texto": "Interpretación comprensiva de imágenes."
+            }
+          ],
+          "contenidoEstructurante": "Apreciación, lectura e interpretación de imágenes"
+        }
+      ],
+      "criteriosLogro": [
+        {
+          "id": "avi4-cl-01",
+          "ce": [
+            "CE1",
+            "CE3",
+            "CE5",
+            "CE6"
+          ],
+          "texto": "Investiga diferentes procedimientos de modelado con diferentes materiales.",
+          "contenidos": [
+            "avi4-b1-1",
+            "avi4-b1-2"
+          ]
+        },
+        {
+          "id": "avi4-cl-02",
+          "ce": [
+            "CE1",
+            "CE3",
+            "CE5",
+            "CE6"
+          ],
+          "texto": "Investiga diferentes procedimientos de ensamblaje con diferentes materiales.",
+          "contenidos": [
+            "avi4-b1-1",
+            "avi4-b1-2"
+          ]
+        },
+        {
+          "id": "avi4-cl-03",
+          "ce": [
+            "CE1",
+            "CE3",
+            "CE5",
+            "CE6"
+          ],
+          "texto": "Realiza transformaciones de espacios con distintos objetos.",
+          "contenidos": [
+            "avi4-b2-1"
+          ]
+        },
+        {
+          "id": "avi4-cl-04",
+          "ce": [
+            "CE1",
+            "CE3",
+            "CE5",
+            "CE6"
+          ],
+          "texto": "Crea representaciones del mundo real.",
+          "contenidos": [
+            "avi4-b3-1"
+          ]
+        },
+        {
+          "id": "avi4-cl-05",
+          "ce": [
+            "CE1",
+            "CE3",
+            "CE5",
+            "CE6"
+          ],
+          "texto": "Indaga procedimientos en la pintura con distintos instrumentos y soportes.",
+          "contenidos": [
+            "avi4-b4-1"
+          ]
+        },
+        {
+          "id": "avi4-cl-06",
+          "ce": [
+            "CE1",
+            "CE3",
+            "CE5"
+          ],
+          "texto": "Efectúa recortado y pegado con distintos papeles.",
+          "contenidos": [
+            "avi4-b5-1"
+          ]
+        },
+        {
+          "id": "avi4-cl-07",
+          "ce": [
+            "CE1",
+            "CE3",
+            "CE5"
+          ],
+          "texto": "Realiza frotados con diferentes elementos.",
+          "contenidos": [
+            "avi4-b6-1"
+          ]
+        },
+        {
+          "id": "avi4-cl-08",
+          "ce": [
+            "CE1",
+            "CE3",
+            "CE5"
+          ],
+          "texto": "Reconoce diferentes planos en distintas producciones fotográficas.",
+          "contenidos": [
+            "avi4-b7-1"
+          ]
+        },
+        {
+          "id": "avi4-cl-09",
+          "ce": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE4",
+            "CE5"
+          ],
+          "texto": "Identifica y ejecuta planos y movimientos de cámara.",
+          "contenidos": [
+            "avi4-b8-1"
+          ]
+        },
+        {
+          "id": "avi4-cl-10",
+          "ce": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE4",
+            "CE5"
+          ],
+          "texto": "Identifica diferentes tipos de paisajes en producciones artísticas.",
+          "contenidos": [
+            "avi4-b9-1"
+          ]
+        },
+        {
+          "id": "avi4-cl-11",
+          "ce": [
+            "CE1",
+            "CE3",
+            "CE5"
+          ],
+          "texto": "Experimenta y reconoce variaciones de matiz con pintura.",
+          "contenidos": [
+            "avi4-b10-1"
+          ]
+        },
+        {
+          "id": "avi4-cl-12",
+          "ce": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE5"
+          ],
+          "texto": "Experimenta la materialidad del punto y la línea con distintas técnicas gráficas.",
+          "contenidos": [
+            "avi4-b11-1"
+          ]
+        },
+        {
+          "id": "avi4-cl-13",
+          "ce": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE5"
+          ],
+          "texto": "Produce texturas táctiles con diferentes materiales.",
+          "contenidos": [
+            "avi4-b12-1"
+          ]
+        },
+        {
+          "id": "avi4-cl-14",
+          "ce": [
+            "CE1",
+            "CE3",
+            "CE5"
+          ],
+          "texto": "Produce exploraciones de luz y sombra en actividades lúdicas.",
+          "contenidos": [
+            "avi4-b13-1"
+          ]
+        },
+        {
+          "id": "avi4-cl-15",
+          "ce": [
+            "CE1",
+            "CE2",
+            "CE4"
+          ],
+          "texto": "Identifica y diferencia artistas y sus obras con distintos lenguajes.",
+          "contenidos": [
+            "avi4-b14-1",
+            "avi4-b14-2"
+          ]
+        },
+        {
+          "id": "avi4-cl-16",
+          "ce": [
+            "CE1",
+            "CE2",
+            "CE4"
+          ],
+          "texto": "Reconoce los distintos tipos de imágenes de los medios masivos de comunicación, diferenciándolas.",
+          "contenidos": [
+            "avi4-b14-1",
+            "avi4-b14-2"
+          ]
+        },
+        {
+          "id": "avi4-cl-17",
+          "ce": [
+            "CE1",
+            "CE2",
+            "CE4"
+          ],
+          "texto": "Desarrolla la interpretación comprensiva de imágenes en forma grupal.",
+          "contenidos": [
+            "avi4-b15-1"
+          ]
+        }
+      ],
+      "fuente": {
+        "archivo": "Artes_visuales_y_plásticas_-_Tramo_1.pdf",
+        "paginas": [
+          16,
+          17
+        ]
+      }
+    },
+    {
+      "grado": -1,
+      "bloques": [
+        {
+          "id": "avi5-b1",
+          "titulo": "La escultura",
+          "ceVinculadas": [
+            "CE1",
+            "CE3",
+            "CE5",
+            "CE6"
+          ],
+          "contenidos": [
+            {
+              "id": "avi5-b1-1",
+              "texto": "Herramientas de modelado."
+            },
+            {
+              "id": "avi5-b1-2",
+              "texto": "Herramientas de ensamblaje."
+            }
+          ],
+          "contenidoEstructurante": "Lenguajes del espacio"
+        },
+        {
+          "id": "avi5-b2",
+          "titulo": "La instalación y la intervención",
+          "ceVinculadas": [
+            "CE1",
+            "CE3",
+            "CE5",
+            "CE6"
+          ],
+          "contenidos": [
+            {
+              "id": "avi5-b2-1",
+              "texto": "Construcción de instalaciones e intervenciones."
+            }
+          ],
+          "contenidoEstructurante": "Lenguajes del espacio"
+        },
+        {
+          "id": "avi5-b3",
+          "titulo": "El dibujo",
+          "ceVinculadas": [
+            "CE1",
+            "CE3",
+            "CE5",
+            "CE6"
+          ],
+          "contenidos": [
+            {
+              "id": "avi5-b3-1",
+              "texto": "El dibujo de observación."
+            }
+          ],
+          "contenidoEstructurante": "Lenguajes del plano"
+        },
+        {
+          "id": "avi5-b4",
+          "titulo": "La pintura",
+          "ceVinculadas": [
+            "CE1",
+            "CE3",
+            "CE5",
+            "CE6"
+          ],
+          "contenidos": [
+            {
+              "id": "avi5-b4-1",
+              "texto": "Componentes de la pintura."
+            }
+          ],
+          "contenidoEstructurante": "Lenguajes del plano"
+        },
+        {
+          "id": "avi5-b5",
+          "titulo": "El collage",
+          "ceVinculadas": [
+            "CE1",
+            "CE3",
+            "CE5"
+          ],
+          "contenidos": [
+            {
+              "id": "avi5-b5-1",
+              "texto": "Composiciones a partir del recortado."
+            }
+          ],
+          "contenidoEstructurante": "Lenguajes del plano"
+        },
+        {
+          "id": "avi5-b6",
+          "titulo": "Técnicas de impresión",
+          "ceVinculadas": [
+            "CE1",
+            "CE3",
+            "CE5"
+          ],
+          "contenidos": [
+            {
+              "id": "avi5-b6-1",
+              "texto": "La monocopia."
+            }
+          ],
+          "contenidoEstructurante": "Lenguajes del plano"
+        },
+        {
+          "id": "avi5-b7",
+          "titulo": "La fotografía",
+          "ceVinculadas": [
+            "CE1",
+            "CE3",
+            "CE5"
+          ],
+          "contenidos": [
+            {
+              "id": "avi5-b7-1",
+              "texto": "Orientación en la iluminación."
+            }
+          ],
+          "contenidoEstructurante": "Lenguajes del plano"
+        },
+        {
+          "id": "avi5-b8",
+          "titulo": "Lenguaje audiovisual",
+          "ceVinculadas": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE4",
+            "CE5"
+          ],
+          "contenidos": [
+            {
+              "id": "avi5-b8-1",
+              "texto": "Narrativa audiovisual y montaje."
+            }
+          ],
+          "contenidoEstructurante": "Lenguaje audiovisual"
+        },
+        {
+          "id": "avi5-b9",
+          "titulo": "Géneros",
+          "ceVinculadas": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE4",
+            "CE5"
+          ],
+          "contenidos": [
+            {
+              "id": "avi5-b9-1",
+              "texto": "Retrato y autorretrato."
+            }
+          ],
+          "contenidoEstructurante": "Géneros"
+        },
+        {
+          "id": "avi5-b10",
+          "titulo": "Color",
+          "ceVinculadas": [
+            "CE1",
+            "CE3",
+            "CE5"
+          ],
+          "contenidos": [
+            {
+              "id": "avi5-b10-1",
+              "texto": "Cualidades del color: variaciones de tono."
+            }
+          ],
+          "contenidoEstructurante": "Elementos plásticos"
+        },
+        {
+          "id": "avi5-b11",
+          "titulo": "El punto y la línea",
+          "ceVinculadas": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE5"
+          ],
+          "contenidos": [
+            {
+              "id": "avi5-b11-1",
+              "texto": "Punto y línea como formas."
+            }
+          ],
+          "contenidoEstructurante": "Elementos plásticos"
+        },
+        {
+          "id": "avi5-b12",
+          "titulo": "Materia",
+          "ceVinculadas": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE5"
+          ],
+          "contenidos": [
+            {
+              "id": "avi5-b12-1",
+              "texto": "Textura visual."
+            }
+          ],
+          "contenidoEstructurante": "Elementos plásticos"
+        },
+        {
+          "id": "avi5-b13",
+          "titulo": "Luz",
+          "ceVinculadas": [
+            "CE1",
+            "CE3",
+            "CE5"
+          ],
+          "contenidos": [
+            {
+              "id": "avi5-b13-1",
+              "texto": "La luz sobre los objetos."
+            }
+          ],
+          "contenidoEstructurante": "Elementos plásticos"
+        },
+        {
+          "id": "avi5-b14",
+          "titulo": "Cultura visual",
+          "ceVinculadas": [
+            "CE1",
+            "CE2",
+            "CE4"
+          ],
+          "contenidos": [
+            {
+              "id": "avi5-b14-1",
+              "texto": "Artistas, sus obras y contextos."
+            },
+            {
+              "id": "avi5-b14-2",
+              "texto": "Imágenes en el espacio urbano."
+            }
+          ],
+          "contenidoEstructurante": "Cultura visual"
+        },
+        {
+          "id": "avi5-b15",
+          "titulo": "Apreciación de imágenes",
+          "ceVinculadas": [
+            "CE1",
+            "CE2",
+            "CE4"
+          ],
+          "contenidos": [
+            {
+              "id": "avi5-b15-1",
+              "texto": "Interpretación a partir de la contextualización de las imágenes."
+            }
+          ],
+          "contenidoEstructurante": "Apreciación, lectura e interpretación de imágenes"
+        }
+      ],
+      "criteriosLogro": [
+        {
+          "id": "avi5-cl-01",
+          "ce": [
+            "CE1",
+            "CE3",
+            "CE5",
+            "CE6"
+          ],
+          "texto": "Utiliza herramientas del modelado apropiadamente.",
+          "contenidos": [
+            "avi5-b1-1",
+            "avi5-b1-2"
+          ]
+        },
+        {
+          "id": "avi5-cl-02",
+          "ce": [
+            "CE1",
+            "CE3",
+            "CE5",
+            "CE6"
+          ],
+          "texto": "Utiliza herramientas de ensamblaje apropiadamente.",
+          "contenidos": [
+            "avi5-b1-1",
+            "avi5-b1-2"
+          ]
+        },
+        {
+          "id": "avi5-cl-03",
+          "ce": [
+            "CE1",
+            "CE3",
+            "CE5",
+            "CE6"
+          ],
+          "texto": "Proyecta la construcción de instalaciones e intervenciones en el espacio escolar.",
+          "contenidos": [
+            "avi5-b2-1"
+          ]
+        },
+        {
+          "id": "avi5-cl-04",
+          "ce": [
+            "CE1",
+            "CE3",
+            "CE5",
+            "CE6"
+          ],
+          "texto": "Produce dibujos de observación del entorno real.",
+          "contenidos": [
+            "avi5-b3-1"
+          ]
+        },
+        {
+          "id": "avi5-cl-05",
+          "ce": [
+            "CE1",
+            "CE3",
+            "CE5",
+            "CE6"
+          ],
+          "texto": "Experimenta con los componentes de la pintura: pigmento, diluyente y fijador.",
+          "contenidos": [
+            "avi5-b4-1"
+          ]
+        },
+        {
+          "id": "avi5-cl-06",
+          "ce": [
+            "CE1",
+            "CE3",
+            "CE5"
+          ],
+          "texto": "Produce composiciones a partir del recortado de formas.",
+          "contenidos": [
+            "avi5-b5-1"
+          ]
+        },
+        {
+          "id": "avi5-cl-07",
+          "ce": [
+            "CE1",
+            "CE3",
+            "CE5"
+          ],
+          "texto": "Indaga diferentes formas de la monocopia.",
+          "contenidos": [
+            "avi5-b6-1"
+          ]
+        },
+        {
+          "id": "avi5-cl-08",
+          "ce": [
+            "CE1",
+            "CE3",
+            "CE5"
+          ],
+          "texto": "Identifica la orientación de la iluminación en sus producciones fotográficas.",
+          "contenidos": [
+            "avi5-b7-1"
+          ]
+        },
+        {
+          "id": "avi5-cl-09",
+          "ce": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE4",
+            "CE5"
+          ],
+          "texto": "Produce narrativas audiovisuales y montajes sencillos.",
+          "contenidos": [
+            "avi5-b8-1"
+          ]
+        },
+        {
+          "id": "avi5-cl-10",
+          "ce": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE4",
+            "CE5"
+          ],
+          "texto": "Identifica y produce el retrato y el autorretrato en producciones propias y ajenas.",
+          "contenidos": [
+            "avi5-b9-1"
+          ]
+        },
+        {
+          "id": "avi5-cl-11",
+          "ce": [
+            "CE1",
+            "CE3",
+            "CE5"
+          ],
+          "texto": "Experimenta y reconoce variaciones de tono con pintura.",
+          "contenidos": [
+            "avi5-b10-1"
+          ]
+        },
+        {
+          "id": "avi5-cl-12",
+          "ce": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE5"
+          ],
+          "texto": "Explora las formas de punto y la línea en el dibujo.",
+          "contenidos": [
+            "avi5-b11-1"
+          ]
+        },
+        {
+          "id": "avi5-cl-13",
+          "ce": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE5"
+          ],
+          "texto": "Produce texturas visuales con diferentes técnicas.",
+          "contenidos": [
+            "avi5-b12-1"
+          ]
+        },
+        {
+          "id": "avi5-cl-14",
+          "ce": [
+            "CE1",
+            "CE3",
+            "CE5"
+          ],
+          "texto": "Identifica la incidencia de la luz sobre los objetos de su entorno.",
+          "contenidos": [
+            "avi5-b13-1"
+          ]
+        },
+        {
+          "id": "avi5-cl-15",
+          "ce": [
+            "CE1",
+            "CE2",
+            "CE4"
+          ],
+          "texto": "Identifica y relaciona artistas, sus obras y contextos, en lo nacional y regional.",
+          "contenidos": [
+            "avi5-b14-1",
+            "avi5-b14-2"
+          ]
+        },
+        {
+          "id": "avi5-cl-16",
+          "ce": [
+            "CE1",
+            "CE2",
+            "CE4"
+          ],
+          "texto": "Reconoce imágenes en el espacio urbano diferenciándolas entre sí.",
+          "contenidos": [
+            "avi5-b14-1",
+            "avi5-b14-2"
+          ]
+        },
+        {
+          "id": "avi5-cl-17",
+          "ce": [
+            "CE1",
+            "CE2",
+            "CE4"
+          ],
+          "texto": "Realiza interpretación a partir de la contextualización de las imágenes en pequeños grupos.",
+          "contenidos": [
+            "avi5-b15-1"
+          ]
+        }
+      ],
+      "fuente": {
+        "archivo": "Artes_visuales_y_plásticas_-_Tramo_1.pdf",
+        "paginas": [
+          18,
+          19
+        ]
+      }
+    }
+  ],
+  "orientacionesMetodologicas": [
+    "Educar la visión artística: desarrollar la creatividad, que parte de la experiencia sensible y de la capacidad de percibir y observar a través de los sentidos.",
+    "Alfabetizar estéticamente en un trabajo procesual, integrando conocimientos, habilidades y actitudes.",
+    "Desarrollar las dimensiones productiva, crítica y cultural; aprender a ver es un proceso y necesita de un tiempo de aprendizaje.",
+    "Crear diferentes experiencias para que luego sean reflexionadas, analizadas, verbalizadas y socializadas.",
+    "Plantear problemas o consignas que lleven a resolverse con creatividad, donde se puedan buscar variadas soluciones con imaginación y trabajo en equipo.",
+    "Abordar los contenidos en forma contextualizada, con exploración de materiales diversos, no como la aplicación de técnicas y temas sin sentido."
+  ],
+  "metodologiasSugeridas": [
+    "Trabajo en taller",
+    "Trabajo en equipo",
+    "Aprendizaje basado en proyectos",
+    "Análisis de casos",
+    "Aprendizaje en servicio solidario",
+    "Resolución de problemas",
+    "Aprendizaje por experiencias"
+  ]
+}

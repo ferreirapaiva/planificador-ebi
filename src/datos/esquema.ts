@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { nombreGradoLargo } from './grados';
 
 /** Las 10 competencias generales del Marco Curricular Nacional. */
 export const COMPETENCIAS_MCN = [
@@ -69,7 +70,8 @@ export const CriterioLogro = z.object({
 export const cesDe = (c: { ce: string | string[] }) => (Array.isArray(c.ce) ? c.ce : [c.ce]);
 
 export const Grado = z.object({
-  grado: z.number().int().min(1).max(9),
+  /** De 1 a 6; en Educación Inicial, -3, -2 y -1 (ver grados.ts). */
+  grado: z.number().int().min(-3).max(9).refine((g) => g !== 0, 'El grado no puede ser 0'),
   bloques: z.array(BloqueContenidos).min(1),
   criteriosLogro: z.array(CriterioLogro).min(1),
   fuente: Fuente,
@@ -140,7 +142,7 @@ export function avisos(uc: UnidadCurricular): string[] {
     const sinCriterios = uc.competenciasEspecificas
       .map((c) => c.codigo)
       .filter((ce) => !g.criteriosLogro.some((c) => cesDe(c).includes(ce)));
-    if (sinCriterios.length) salida.push(`${g.grado}.º grado: sin criterios de logro para ${sinCriterios.join(', ')}`);
+    if (sinCriterios.length) salida.push(`${nombreGradoLargo(g.grado)}: sin criterios de logro para ${sinCriterios.join(', ')}`);
   }
   return salida;
 }

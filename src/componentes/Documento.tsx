@@ -4,6 +4,7 @@ import { buscarContenido, buscarCriterio, buscarUC, competenciasMovilizadas, met
 import { textoTramo } from '../datos/programas';
 import { colorDeEspacio, colorDeNivel, colorDeNumero, useAhorro } from '../documentos/diseno';
 import { Cabecera, Cuadro, Datos, Lista, Parrafos, Partes, Recuadros, Tarjeta, type Recuadro } from '../documentos/piezas';
+import { nombreGrado, nombreGradoLargo, nombresGrados, palabraGrado, sonInicial } from '../datos/grados';
 
 export const fecha = (iso: string) => (iso ? iso.split('-').reverse().join('/') : '');
 
@@ -22,7 +23,7 @@ function agrupar<T>(plan: Planificacion, ids: string[], buscar: (id: string) => 
       });
       if (items.length) {
         const nombre = buscarUC(ucId)?.nombre ?? ucId;
-        grupos.push({ uc: nombre, titulo: plan.grados.length > 1 ? `${nombre}, ${g}.º grado` : nombre, items: items.map(mapear) });
+        grupos.push({ uc: nombre, titulo: plan.grados.length > 1 ? `${nombre}, ${nombreGradoLargo(g)}` : nombre, items: items.map(mapear) });
       }
     }
   }
@@ -56,8 +57,8 @@ export const Documento = forwardRef<HTMLDivElement, { plan: Planificacion }>(fun
     criterios: criterios.find((g) => g.titulo === titulo)?.items ?? [],
     contenidos: contenidos.find((g) => g.titulo === titulo)?.items ?? [],
   }));
-  const grado = `${plan.grados.map((g) => `${g}.º`).join(' y ')}${plan.grados.length > 1 ? ' (multigrado)' : ''}`;
-  const grupoDiceGrado = plan.grados.length === 1 && plan.grupo.includes(`${plan.grados[0]}.º`);
+  const grado = `${nombresGrados(plan.grados)}${plan.grados.length > 1 ? (sonInicial(plan.grados) ? ' (multinivel)' : ' (multigrado)') : ''}`;
+  const grupoDiceGrado = plan.grados.length === 1 && plan.grupo.includes(nombreGrado(plan.grados[0]));
   const conFecha = plan.clases.some((c) => c.fecha);
 
   const partida: Recuadro | false = !!(plan.preguntaGuia || plan.productoFinal || plan.metodologias.length > 0) && {
@@ -104,7 +105,7 @@ export const Documento = forwardRef<HTMLDivElement, { plan: Planificacion }>(fun
         datos={[
           ['Docente', plan.docente],
           ['Escuela', plan.escuela],
-          [grupoDiceGrado ? 'Grupo' : plan.grupo ? 'Grupo y grado' : 'Grado', `${grupoDiceGrado ? plan.grupo : [plan.grupo, grado].filter(Boolean).join(', ')}, ${textoTramo(plan.grados).toLowerCase()}`],
+          [grupoDiceGrado ? 'Grupo' : plan.grupo ? `Grupo y ${palabraGrado(plan.grados).toLowerCase()}` : palabraGrado(plan.grados), `${grupoDiceGrado ? plan.grupo : [plan.grupo, grado].filter(Boolean).join(', ')}, ${textoTramo(plan.grados).toLowerCase()}`],
           ['Período', (plan.desde || plan.hasta) && `${diaCorto(plan.desde) || '…'} al ${diaCorto(plan.hasta) || '…'} ${(plan.hasta || plan.desde).slice(0, 4)}`],
           ['Unidades curriculares', ucs.length > 3 && ucs.join(', ')],
         ]}

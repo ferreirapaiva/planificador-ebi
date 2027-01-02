@@ -1,0 +1,538 @@
+{
+  "id": "biologia-t1",
+  "nombre": "Ciencias del Ambiente (Biología)",
+  "espacio": "Científico-Matemático",
+  "tramo": 1,
+  "version": "v1",
+  "revisado": false,
+  "notasRevision": [
+    "Cuando una celda de la tabla trae más de un criterio de logro, se separaron por oración (págs. 13 a 15).",
+    "3 años: el contenido para la profundización «Los cambios corporales» ocupa toda la tabla de la pág. 13; se cargó en los tres contenidos.",
+    "Los criterios que el PDF repite en varias filas del mismo nivel se cargaron una sola vez, vinculados a todas esas filas y sus competencias."
+  ],
+  "fuente": {
+    "archivo": "Ciencias_del_Ambiente_Biología_-_Tramo_1v.pdf",
+    "paginas": [
+      4,
+      7,
+      8,
+      12,
+      13,
+      14,
+      15,
+      16
+    ]
+  },
+  "justificacion": "Un currículum mixto que abarca competencias y contenidos permite globalizar los esquemas conceptuales de la ciencia sin dejar de lado el contenido científico ni los diversos ámbitos de la cultura. El abordaje de las teorías científicas puede resultar complejo en estos niveles, por lo que la enseñanza debe focalizarse en competencias que permitan el desarrollo de estructuras de pensamiento. Si el estudiante tiene libertad para desarrollar su iniciativa y satisfacer sus intereses, los conocimientos construidos se incorporan sobre la base de conocimientos previos sólidos y significativos. Los contenidos seleccionados no son contenidos agotados: se respeta la autonomía e iniciativa del docente en el diseño del proceso formativo.",
+  "contenidosEstructurantes": [
+    "Ser vivo",
+    "Ambiente",
+    "Salud"
+  ],
+  "ejes": [],
+  "competenciasEspecificas": [
+    {
+      "codigo": "CE1",
+      "texto": "Experimenta y vivencia su esquema corporal incorporando hábitos de cuidado e higiene personal y de su entorno inmediato.",
+      "competenciasMCN": [
+        "Pensamiento creativo",
+        "Intrapersonal",
+        "Relacionamiento con los otros"
+      ]
+    },
+    {
+      "codigo": "CE2",
+      "texto": "Elabora preguntas y compara información dando razones en situaciones dadas en relación a su propio cuerpo, los seres vivos y el ambiente.",
+      "competenciasMCN": [
+        "Comunicación",
+        "Pensamiento crítico",
+        "Pensamiento computacional"
+      ]
+    },
+    {
+      "codigo": "CE3",
+      "texto": "Juega, observa, explora, experimenta, y plantea preguntas basadas en sus intereses y experiencias personales elaborando clasificaciones y secuencias ordenadas en relación a su cuerpo.",
+      "competenciasMCN": [
+        "Comunicación",
+        "Pensamiento creativo",
+        "Metacognitiva",
+        "Iniciativa y orientación a la acción"
+      ]
+    },
+    {
+      "codigo": "CE4",
+      "texto": "Elabora y expone afirmaciones cuestionando la relación de causalidad en fenómenos vinculados a los seres vivos y el entorno.",
+      "competenciasMCN": [
+        "Comunicación",
+        "Pensamiento científico"
+      ]
+    },
+    {
+      "codigo": "CE5",
+      "texto": "Anticipa, infiere y da seguimiento a instructivos sencillos para obtener evidencias de fenómenos biológicos de su entorno cercano.",
+      "competenciasMCN": [
+        "Comunicación",
+        "Pensamiento científico"
+      ]
+    },
+    {
+      "codigo": "CE6",
+      "texto": "Identifica y propone pasos para la resolución de problemas en relación a los seres vivos con mediación docente, reconociendo patrones y organizando la información para socializar y validar datos con otros, pudiendo emplear aplicaciones tecnológicas básicas.",
+      "competenciasMCN": [
+        "Comunicación",
+        "Pensamiento creativo",
+        "Pensamiento científico",
+        "Pensamiento computacional",
+        "Ciudadanía local, global y digital"
+      ]
+    },
+    {
+      "codigo": "CE7",
+      "texto": "Vivencia y experimenta emociones positivas hacia el ambiente, construye vínculos de confianza con pares y adultos logrando un clima de convivencia hospitalario.",
+      "competenciasMCN": [
+        "Intrapersonal",
+        "Relacionamiento con los otros"
+      ]
+    }
+  ],
+  "grados": [
+    {
+      "grado": -3,
+      "bloques": [
+        {
+          "id": "bioi3-b1",
+          "titulo": "El ser humano: estructura del cuerpo y salud",
+          "ceVinculadas": [],
+          "contenidos": [
+            {
+              "id": "bioi3-b1-1",
+              "texto": "Anatomía externa de su cuerpo, semejanzas y diferencias con sus pares.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE5"
+              ],
+              "profundizacion": [
+                "Los cambios corporales."
+              ]
+            },
+            {
+              "id": "bioi3-b1-2",
+              "texto": "Órganos genitales.",
+              "ceVinculadas": [
+                "CE1",
+                "CE3"
+              ],
+              "profundizacion": [
+                "Los cambios corporales."
+              ]
+            },
+            {
+              "id": "bioi3-b1-3",
+              "texto": "Cuidado del cuerpo, actividad y descanso, hábitos de alimentación e higiene.",
+              "ceVinculadas": [
+                "CE1",
+                "CE6",
+                "CE7"
+              ],
+              "profundizacion": [
+                "Los cambios corporales."
+              ]
+            }
+          ]
+        }
+      ],
+      "criteriosLogro": [
+        {
+          "id": "bioi3-cl-01",
+          "ce": [
+            "CE1",
+            "CE2",
+            "CE5"
+          ],
+          "texto": "Reconoce e identifica las diferentes partes de su cuerpo en situaciones lúdicas (observables a través de diferentes formas de comunicar).",
+          "contenidos": [
+            "bioi3-b1-1"
+          ]
+        },
+        {
+          "id": "bioi3-cl-02",
+          "ce": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE5"
+          ],
+          "texto": "Manifiesta curiosidad por su propio cuerpo realizando preguntas sobre el mismo.",
+          "contenidos": [
+            "bioi3-b1-1",
+            "bioi3-b1-2"
+          ]
+        },
+        {
+          "id": "bioi3-cl-03",
+          "ce": [
+            "CE1",
+            "CE3"
+          ],
+          "texto": "Compara su propio cuerpo con el de sus pares e identifica las diferencias con mediación.",
+          "contenidos": [
+            "bioi3-b1-2"
+          ]
+        },
+        {
+          "id": "bioi3-cl-04",
+          "ce": [
+            "CE1",
+            "CE6",
+            "CE7"
+          ],
+          "texto": "Adquiere hábitos con relación al cuidado de su propio cuerpo y el de los demás, proponiendo acciones saludables con mediación.",
+          "contenidos": [
+            "bioi3-b1-3"
+          ]
+        }
+      ],
+      "fuente": {
+        "archivo": "Ciencias_del_Ambiente_Biología_-_Tramo_1v.pdf",
+        "paginas": [
+          13
+        ]
+      }
+    },
+    {
+      "grado": -2,
+      "bloques": [
+        {
+          "id": "bioi4-b1",
+          "titulo": "Reino animal: diferencias morfológicas",
+          "ceVinculadas": [],
+          "contenidos": [
+            {
+              "id": "bioi4-b1-1",
+              "texto": "Los animales de su entorno, semejanzas y diferencias con su propio cuerpo.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE3",
+                "CE6"
+              ]
+            },
+            {
+              "id": "bioi4-b1-2",
+              "texto": "Dimorfismo sexual.",
+              "ceVinculadas": [
+                "CE2",
+                "CE3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bioi4-b2",
+          "titulo": "Salud y alimentación",
+          "ceVinculadas": [],
+          "contenidos": [
+            {
+              "id": "bioi4-b2-1",
+              "texto": "Clasificación de los alimentos.",
+              "ceVinculadas": [
+                "CE1",
+                "CE3"
+              ],
+              "profundizacion": [
+                "El origen de los alimentos."
+              ]
+            },
+            {
+              "id": "bioi4-b2-2",
+              "texto": "Salud bucal.",
+              "ceVinculadas": [
+                "CE1",
+                "CE3"
+              ]
+            },
+            {
+              "id": "bioi4-b2-3",
+              "texto": "Control pediátrico.",
+              "ceVinculadas": [
+                "CE5"
+              ],
+              "profundizacion": [
+                "Carné de control."
+              ]
+            }
+          ]
+        }
+      ],
+      "criteriosLogro": [
+        {
+          "id": "bioi4-cl-01",
+          "ce": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE6"
+          ],
+          "texto": "Observa y reconoce los animales en diferentes situaciones y entornos.",
+          "contenidos": [
+            "bioi4-b1-1"
+          ]
+        },
+        {
+          "id": "bioi4-cl-02",
+          "ce": [
+            "CE1",
+            "CE2",
+            "CE3",
+            "CE6"
+          ],
+          "texto": "Plantea interrogantes comparando su cuerpo con el de otros animales.",
+          "contenidos": [
+            "bioi4-b1-1"
+          ]
+        },
+        {
+          "id": "bioi4-cl-03",
+          "ce": [
+            "CE2",
+            "CE3"
+          ],
+          "texto": "Compara las características morfológicas de ambos sexos a partir de ejemplos.",
+          "contenidos": [
+            "bioi4-b1-2"
+          ]
+        },
+        {
+          "id": "bioi4-cl-04",
+          "ce": [
+            "CE1",
+            "CE3"
+          ],
+          "texto": "Observa e identifica diferentes tipos de alimentos para cuidar su salud en rutinas cotidianas.",
+          "contenidos": [
+            "bioi4-b2-1"
+          ]
+        },
+        {
+          "id": "bioi4-cl-05",
+          "ce": [
+            "CE1",
+            "CE3"
+          ],
+          "texto": "Adquiere hábitos en relación al cuidado de la salud bucal a través de rutinas cotidianas.",
+          "contenidos": [
+            "bioi4-b2-2"
+          ]
+        },
+        {
+          "id": "bioi4-cl-06",
+          "ce": "CE5",
+          "texto": "Elabora instrucciones sencillas empleando diferentes lenguajes, para promover el control pediátrico.",
+          "contenidos": [
+            "bioi4-b2-3"
+          ]
+        }
+      ],
+      "fuente": {
+        "archivo": "Ciencias_del_Ambiente_Biología_-_Tramo_1v.pdf",
+        "paginas": [
+          14
+        ]
+      }
+    },
+    {
+      "grado": -1,
+      "bloques": [
+        {
+          "id": "bioi5-b1",
+          "titulo": "Promoción de la Salud",
+          "ceVinculadas": [],
+          "contenidos": [
+            {
+              "id": "bioi5-b1-1",
+              "texto": "Cuidado del cuerpo: vacunación.",
+              "ceVinculadas": [
+                "CE1",
+                "CE3",
+                "CE6"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bioi5-b2",
+          "titulo": "Reinos de la vida",
+          "ceVinculadas": [],
+          "contenidos": [
+            {
+              "id": "bioi5-b2-1",
+              "texto": "Clasificación de los seres vivos: Reino Plantae y Reino Animalia.",
+              "ceVinculadas": [
+                "CE2",
+                "CE3",
+                "CE4"
+              ],
+              "profundizacion": [
+                "Importancia del agua para los seres vivos."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bioi5-b3",
+          "titulo": "Ecosistema",
+          "ceVinculadas": [],
+          "contenidos": [
+            {
+              "id": "bioi5-b3-1",
+              "texto": "Componentes bióticos y abióticos del ecosistema.",
+              "ceVinculadas": [
+                "CE2",
+                "CE4",
+                "CE7"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bioi5-b4",
+          "titulo": "Nutrición",
+          "ceVinculadas": [],
+          "contenidos": [
+            {
+              "id": "bioi5-b4-1",
+              "texto": "Tipos de dentición y alimentación.",
+              "ceVinculadas": [
+                "CE2",
+                "CE3",
+                "CE4"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bioi5-b5",
+          "titulo": "Estructura vegetal. Conciencia ambiental",
+          "ceVinculadas": [],
+          "contenidos": [
+            {
+              "id": "bioi5-b5-1",
+              "texto": "Cuidado de las plantas.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE7"
+              ]
+            },
+            {
+              "id": "bioi5-b5-2",
+              "texto": "Órganos de la planta.",
+              "ceVinculadas": [
+                "CE1",
+                "CE2",
+                "CE7"
+              ]
+            }
+          ]
+        }
+      ],
+      "criteriosLogro": [
+        {
+          "id": "bioi5-cl-01",
+          "ce": [
+            "CE1",
+            "CE3",
+            "CE6"
+          ],
+          "texto": "Reconoce la importancia de la vacunación para el cuidado de su salud con mediación docente.",
+          "contenidos": [
+            "bioi5-b1-1"
+          ]
+        },
+        {
+          "id": "bioi5-cl-02",
+          "ce": [
+            "CE2",
+            "CE3",
+            "CE4"
+          ],
+          "texto": "Identifica características de los seres vivos estableciendo diferencias entre plantas y animales.",
+          "contenidos": [
+            "bioi5-b2-1"
+          ]
+        },
+        {
+          "id": "bioi5-cl-03",
+          "ce": [
+            "CE2",
+            "CE4",
+            "CE7"
+          ],
+          "texto": "Manifiesta curiosidad y plantea interrogantes sobre los componentes del ecosistema en diferentes entornos.",
+          "contenidos": [
+            "bioi5-b3-1"
+          ]
+        },
+        {
+          "id": "bioi5-cl-04",
+          "ce": [
+            "CE2",
+            "CE3",
+            "CE4"
+          ],
+          "texto": "Establece relaciones entre los tipos de dientes y la dieta alimenticia de distintos animales con mediación.",
+          "contenidos": [
+            "bioi5-b4-1"
+          ]
+        },
+        {
+          "id": "bioi5-cl-05",
+          "ce": [
+            "CE1",
+            "CE2",
+            "CE7"
+          ],
+          "texto": "Interactúa a través de acciones para el cuidado de las plantas en su entorno.",
+          "contenidos": [
+            "bioi5-b5-1",
+            "bioi5-b5-2"
+          ]
+        },
+        {
+          "id": "bioi5-cl-06",
+          "ce": [
+            "CE1",
+            "CE2",
+            "CE7"
+          ],
+          "texto": "Identifica los órganos en diferentes plantas a través de la observación y exploración.",
+          "contenidos": [
+            "bioi5-b5-1",
+            "bioi5-b5-2"
+          ]
+        }
+      ],
+      "fuente": {
+        "archivo": "Ciencias_del_Ambiente_Biología_-_Tramo_1v.pdf",
+        "paginas": [
+          15
+        ]
+      }
+    }
+  ],
+  "orientacionesMetodologicas": [
+    "Plantear el aprendizaje de la ciencia desde la problematización: observación, comunicación e interpretación de datos, formulación de hipótesis, experimentación, reconocimiento y control de variables.",
+    "Proponer al estudiante situaciones diferentes y variadas, tomando en cuenta sus conocimientos y experiencias previas.",
+    "Diseñar propuestas basadas en el estudio de hechos y fenómenos observables, para descubrir propiedades y establecer relaciones.",
+    "Proponer procedimientos sencillos que se van complejizando, para pasar de operaciones de pensamiento de orden inferior a otras de orden superior.",
+    "Desarrollar valores que determinan un estilo de vida saludable y armónico: ayudar, compartir y trabajar con otros."
+  ],
+  "metodologiasSugeridas": [
+    "Aprendizaje basado en proyectos",
+    "Análisis de casos",
+    "Aprendizaje en servicio solidario",
+    "Resolución de problemas",
+    "Aprendizaje por experiencias"
+  ]
+}
