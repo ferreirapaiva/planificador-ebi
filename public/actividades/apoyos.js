@@ -11,7 +11,7 @@ const R=n=>Math.floor(Math.random()*n);
 const uno=a=>a[R(a.length)];
 const mez=a=>{ const b=[...a]; for (let i=b.length-1;i>0;i--){ const j=R(i+1); [b[i],b[j]]=[b[j],b[i]]; } return b; };
 const tomar=(a,n)=>mez(a).slice(0,n);
-const poco=()=>!!(OPT.ap && OPT.ap.pocos);
+const poco=()=>!!(OPT.ap && OPT.ap.pocos) || OPT.grado===-3 || OPT.grado===-2;   // en Inicial 3 y 4, menos y más grande
 const L=s=>s.split(' ');
 const nom=k=>k.replace(/^[a-z]_/,'').replace(/_/g,' ');
 const COSAS={
@@ -390,9 +390,11 @@ function unir(els,d,x,y,w,h,key,cy){
 }
 const desorden=n=>{ let o=mez([...Array(n).keys()]); if (o.every((v,i)=>v===i)) o.reverse(); return o; };
 const ACCIONES=L('leer escribir pintar recortar pegar dibujar comer beber dormir correr saltar caminar cantar bailar nadar llorar abrazar jugar escuchar mirar');
+const CON_QUE=[['leer','libro'],['escribir','lápiz'],['recortar','tijera'],['dormir','cama'],['beber','vaso'],['comer','manzana'],['cepillarse','cepillo'],['jugar','pelota']];
 def('apAcciones',{ tema:4, name:'Acciones: dibujo y palabra', desc:'Unir cada acción con su nombre.', groups:[],
-  gen(){ const l=tomar(ACCIONES,poco()?3:5); return { a:l.map(k=>[k,'','',k]), o:desorden(l.length) }; },
-  draw(els,d,x,y,w,h,key){ unir(els,d,x,y,w,h,key,y+consigna(els,x,y,w,['mirar','leer','unir'],'Uní cada dibujo con lo que están haciendo.')); } });
+  gen(){ if (OPT.grado<0){ const l=tomar(CON_QUE,poco()?3:5); return { q:1, a:l.map(([a,b])=>[a,'',b,'']), o:desorden(l.length) }; }   // en Inicial, sin palabras: la acción con lo que se usa
+    const l=tomar(ACCIONES,poco()?3:5); return { a:l.map(k=>[k,'','',k]), o:desorden(l.length) }; },
+  draw(els,d,x,y,w,h,key){ unir(els,d,x,y,w,h,key,d.q ? y+consigna(els,x,y,w,['mirar','unir'],'¿Qué usan para hacer eso? Unilos.') : y+consigna(els,x,y,w,['mirar','leer','unir'],'Uní cada dibujo con lo que están haciendo.')); } });
 
 const OPUESTOS=[['grande','pequeño'],['arriba','abajo'],['dentro','fuera'],['día','noche'],['limpio','sucio'],['lleno','vacío'],['abierto','cerrado'],['alto','bajo'],['rápido','lento'],['frío','calor'],['cerca','lejos'],['delante','detrás']];
 def('apContrarios',{ tema:4, name:'Contrarios', desc:'Unir cada dibujo con su contrario.', groups:[],
@@ -403,7 +405,7 @@ def('apFrases',{ tema:4, name:'Armar frases con dibujos', desc:'Quién, qué hac
   gen(){ const q=tomar([['niño','El niño'],['niña','La niña'],['mamá','La mamá'],['maestra','La maestra'],['abuela','La abuela']],4), h=tomar([['leer','lee'],['comer','come'],['dormir','duerme'],['cantar','canta'],['bailar','baila'],['dibujar','dibuja']],4), d=tomar([['casa','en la casa'],['escuela','en la escuela'],['cama','en la cama'],['silla','en la silla'],['árbol','cerca del árbol']],4);
     return { f:q.slice(0,poco()?2:4).map((z,i)=>[z,h[i],d[i]]) }; },
   draw(els,d,x,y,w,h){
-    const cy=y+consigna(els,x,y,w,['mirar','hablar','escribir'],'Mirá los dibujos, decí la frase y escribila.'), fh=Math.min(62,(y+h-cy)/d.f.length);
+    const cy=y+consigna(els,x,y,w,['mirar','hablar','escribir'],OPT.grado<0?'Mirá los dibujos y decí la frase. Una persona adulta la escribe.':'Mirá los dibujos, decí la frase y escribila.'), fh=Math.min(62,(y+h-cy)/d.f.length);
     d.f.forEach((r,j)=>{ const py=cy+j*fh, cw=w/3, s=Math.min(fh-30,cw-10); caja(els,x,py,w,fh-4,{stroke:'#999'});
       r.forEach(([k,t],i)=>{ const cx=x+cw*i+cw/2; txt(els,['¿Quién?','¿Qué hace?','¿Dónde?'][i],cx,py+5,10,{c:'#444'}); img(els,k,cx-s/2,py+7,s); txt(els,t,cx,py+s+12,12,{b:true,w:cw-4}); });
       linea(els,x+5,py+fh-9,x+w-5,py+fh-9,.4,'#555'); }); } });
@@ -411,13 +413,14 @@ def('apFrases',{ tema:4, name:'Armar frases con dibujos', desc:'Quién, qué hac
 def('apEspacio',{ tema:4, name:'Arriba, abajo, adentro, afuera', desc:'Nociones espaciales con dibujos.', groups:[],
   gen(){ const P=['arriba','abajo','adentro','afuera']; return { l:mez(poco()?P:P.concat(P.slice(0,2))).map(p=>({ p, k:uno(['gato','perro','pelota','conejo','manzana']) })) }; },
   draw(els,d,x,y,w,h,key){
-    const cy=y+consigna(els,x,y,w,['mirar','pensar','marcar'],'¿Dónde está con respecto a la caja? Rodeá la palabra.'), cols=2, filas=Math.ceil(d.l.length/cols), cw=w/2, ch=(y+h-cy)/filas;
+    const cy=y+consigna(els,x,y,w,['mirar','pensar','marcar'],OPT.grado<0?'¿Está arriba, abajo, adentro o afuera de la caja? Decilo y rodeá el dibujo.':'¿Dónde está con respecto a la caja? Rodeá la palabra.'), cols=2, filas=Math.ceil(d.l.length/cols), cw=w/2, ch=(y+h-cy)/filas;
     d.l.forEach((r,i)=>{ const px=x+(i%2)*cw, py=cy+Math.floor(i/2)*ch; caja(els,px+1,py+1,cw-2,ch-3,{stroke:'#bbb'});
       const B=Math.min(cw*.38,(ch-18)/2.7), s=B*.7, bx=px+cw/2-B/2, by=py+4+B*.95;
       caja(els,bx,by,B,B,{r:0,lw:1.2});
       const pos={arriba:[bx+(B-s)/2,by-s-1],abajo:[bx+(B-s)/2,by+B+1],adentro:[bx+(B-s)/2,by+(B-s)/2],afuera:[bx+B+3,by+(B-s)]}[r.p];
       img(els,r.k,pos[0],pos[1],s);
-      ['arriba','abajo','adentro','afuera'].forEach((t,j)=>{ const qx=px+cw/8+j*cw/4; txt(els,t,qx,py+ch-5,11,{w:cw/4-1}); if (key && t===r.p) { caja(els,qx-cw/8+1,py+ch-10.5,cw/4-2,7.5,{stroke:RED,lw:.9,r:3}); } }); }); } });
+      ['arriba','abajo','adentro','afuera'].forEach((t,j)=>{ const qx=px+cw/8+j*cw/4; if (OPT.grado<0){ const z=10, m=4.4, u=qx-z/2+1, v=py+ch-z-5; caja(els,u+(z-m)/2-1.5,v+(z-m)/2,m,m,{r:0,lw:.7}); const [a,b]={arriba:[z/2-1.5,.9],abajo:[z/2-1.5,z-.9],adentro:[z/2-1.5,z/2],afuera:[z-.2,z/2]}[t]; els.push({t:'rect', x:u+a-1.1, y:v+b-1.1, w:2.2, h:2.2, r:1.1, fill:'#111111'}); if (key && t===r.p) caja(els,qx-cw/8+1,v-2,cw/4-2,z+4,{stroke:RED,lw:.9,r:3}); return; }
+        txt(els,t,qx,py+ch-5,11,{w:cw/4-1}); if (key && t===r.p) { caja(els,qx-cw/8+1,py+ch-10.5,cw/4-2,7.5,{stroke:RED,lw:.9,r:3}); } }); }); } });
 
 /* =============== EMOCIONES Y CONVIVENCIA =============== */
 const EMOC=L('alegre triste enojado asustado sorprendido tranquilo cansado nervioso aburrido vergüenza');
@@ -618,6 +621,7 @@ def('apMesa',{ tema:6, name:'Ayudas de mesa', desc:'Ventanita de lectura, tira d
 const SIN_CONSIGNA=['apAgenda','apPrimero','apRutina','apPedir','apCalma','apJuegos','apMoviles','apMate','apMesa','apSociales'];
 /* Cada hoja puede servir para varias cosas. Incluye las hojas comunes que conviene tener a mano. */
 const TRABAJAR=[
+  ['inicial','Hechas para Inicial',''],   // la lista la completa inicial.js
   ['atencion','Atención','apTachar apDistinto apContar apDiferencias apLaberinto apInstrucciones apMenos apColores apSombra apCompras sopaL'],
   ['memoria','Memoria','apMemoria apCompras apInstrucciones apSeries apJuegos apContrario'],
   ['autocontrol','Autocontrol','apMenos apContrario apColores apSituaciones apSiento apSociales apCalma emRespiro emPlan emGlobo emRincon emLimites emTamano'],
@@ -665,12 +669,13 @@ window.APOYOS={
   EMOCIONES:[],
   COLOREAR:[],
   CARATULAS:[], STICKERS:[],   // caratulas.js y stickers.js: van en «Mi aula»
+  LISTA_INI:[],   // inicial.js
   RECORTABLES:[],   // recortables.js: van en «Juegos y repaso»
   TRABAJAR,
   pintarPaneles,
   /* se llama una vez, antes de dibujar la pantalla */
   registrar(){
-    const emo=this.EMOCIONES.flatMap(([tema,l])=>l.split(' ').map(id=>({ id, name:AP[id].name, tema, ready:true }))), enEmo=new Set([...emo.map(i=>i.id),...this.COLOREAR,...this.CARATULAS,...this.STICKERS,'indiceArte','calendarioMes','rubricaBanco',...this.RECORTABLES,...this.ESCAPE.map(e=>e[1])]);
+    const emo=this.EMOCIONES.flatMap(([tema,l])=>l.split(' ').map(id=>({ id, name:AP[id].name, tema, ready:true }))), enEmo=new Set([...emo.map(i=>i.id),...this.COLOREAR,...this.CARATULAS,...this.STICKERS,'indiceArte','calendarioMes','rubricaBanco',...this.RECORTABLES,...this.ESCAPE.map(e=>e[1]),...this.LISTA_INI.map(e=>e[0])]);
     CATALOG.splice(3,0,{ id:'emociones', name:'Emociones', items:emo });   // después de Ciencias
     CATALOG.find(a=>a.id==='juegos').items.push(...this.RECORTABLES.map(id=>({ id, name:AP[id].name, tema:'Rompecabezas para recortar', ready:true })), ...this.COLOREAR.map(id=>({ id, name:AP[id]?AP[id].name:ACTIVITIES[id].title, tema:'Colorear', ready:true })));
     CATALOG.find(a=>a.id==='aula').items.unshift(...this.CARATULAS.map(id=>({ id, name:AP[id].name, tema:'Carátulas', ready:true })), ...this.STICKERS.map(id=>({ id, name:AP[id].name, tema:'Stickers', ready:true })));
@@ -679,6 +684,7 @@ window.APOYOS={
     { const I=CATALOG.find(a=>a.items.some(i=>i.id==='rubrica')).items; I.splice(I.findIndex(i=>i.id==='rubrica'),0,{ id:'rubricaBanco', name:AP.rubricaBanco.name, tema:'Para corregir y valorar', ready:true }); }   // indicadores.js
     CATALOG.splice(CATALOG.findIndex(a=>a.id==='juegos')+1,0,{ id:'escape', name:'Salas de Escape', items:this.ESCAPE.map(([tema,id])=>({ id, name:AP[id].name, tema, ready:true })) });   // escape.js
     CATALOG.push({ id:'apoyos', name:'Apoyos', items:ORDEN.filter(id=>!enEmo.has(id)).sort((a,b)=>AP[a].tema-AP[b].tema).map(id=>({ id, name:AP[id].name, tema:TEMAS[AP[id].tema], ready:true })) });
+    this.LISTA_INI.forEach(([id,area,tema])=>CATALOG.find(a=>a.id===area).items.push({ id, name:AP[id].name, tema, ready:true }));   // inicial.js
     ORDEN.forEach(id=>{ const a=AP[id];
       const G=a.groups.map(g=>({ ...g })); if (!a.sinConsigna && !SIN_CONSIGNA.includes(id)) G.push({ id:'pictos', label:'Pictogramas en la consigna', type:'single', options:[{v:'si',t:'Mostrar'},{v:'no',t:'Ocultar'}], def:'si' });
       ACTIVITIES[id]={ title:a.name, consigna:a.consigna||'', antes:a.antes, single:true, cols:1, count:a.cantidad||{ label:'Cantidad de hojas', options:[1,2,3,4,5], def:1 }, groups:G, nota:a.nota||'' };

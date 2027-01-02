@@ -4,8 +4,8 @@
 (()=>{
 const CLAVE='hojas-material';
 const NOMBRE_AREA={ mate:'Matemática', lengua:'Lengua', ciencias:'Ciencias', emociones:'Emociones', juegos:'Juegos y repaso', escape:'Salas de Escape', evaluar:'Evaluar', aula:'Mi aula' };
-const RECORTAR=new Set('apClasificar cuerposArmar bingo tarjetas juegos etiquetasArte carteles tickets emMedallas emPulseras emMensajes emGracias emRueda emDado emMemoria emRonda emRincon emLlegamos colMascara colSenal reFormas reTangram reMosaico reEncajar reTiras reMitad'.split(' '));
-const JUGAR=new Set('apSudoku apAdivinanzas apLaberinto apMemoria apJuegos apPuntos sopaL sopaN crucigrama ahorcado ordenar pintarNum logica bingo tarjetas juegos emJuego emRueda emDado emMemoria emRonda colDado colSecreto reFormas reTangram reMosaico reEncajar reTiras'.split(' '));
+const RECORTAR=new Set('apClasificar cuerposArmar bingo tarjetas juegos etiquetasArte carteles tickets emMedallas emPulseras emMensajes emGracias emRueda emDado emMemoria emRonda emRincon emLlegamos colMascara colSenal reFormas reTangram reMosaico reEncajar reTiras reMitad inNombre inDia inVocales inAnimales inTiempo inBingo inTarjetas inCarrera inTicket inVinimos'.split(' '));
+const JUGAR=new Set('apSudoku apAdivinanzas apLaberinto apMemoria apJuegos apPuntos sopaL sopaN crucigrama ahorcado ordenar pintarNum logica bingo tarjetas juegos emJuego emRueda emDado emMemoria emRonda colDado colSecreto reFormas reTangram reMosaico reEncajar reTiras inBusco inBingo inTarjetas inCarrera'.split(' '));
 const USOS=[['x','Cualquiera'],['escribir','Para escribir'],['recortar','Para recortar'],['jugar','Para jugar'],['colorear','Para colorear']];
 const PARA=[['grupo','Todo el grupo'],['equipo','Un equipo'],['uno','Un alumno']];
 const M={ modo:'preg', q:'mate', uso:'x', para:'grupo', nombres:[], mas:window.innerWidth>900 };
@@ -24,9 +24,9 @@ function chips(box, lista, puesto, alElegir){
 /* La hoja en miniatura, con su nombre */
 function ficha(it, area){
   const b=document.createElement('button'); b.type='button'; b.className='hoja'; b.dataset.id=it.id; b.dataset.a=area; b.title=DESC[it.id]||'';
-  const cu=usosDe(it), uso=cu.includes('colorear')?'Para colorear':cu.includes('recortar')?'Para recortar':cu.includes('jugar')?'Para jugar':'Para escribir';
+  const cu=usosDe(it), uso=cu.includes('colorear')?'Para colorear':cu.includes('recortar')?'Para recortar':cu.includes('jugar')?'Para jugar':OPT.grado<0?'Con lápiz':'Para escribir';
   b.innerHTML=`<span class="mini-hoja"><img src="miniaturas/${it.id}.webp" alt="" loading="lazy" decoding="async" width="360" height="380"></span><span class="hoja-t"><b></b><small></small></span>`;
-  b.querySelector('b').textContent=it.name; b.querySelector('small').textContent=uso;
+  b.querySelector('b').textContent=it.name; b.querySelector('small').textContent=OPT.grado<0 ? uso+' · '+clasificacion(it.id).replace('Desde','desde').replace(/^Inicial 5/,'solo Inicial 5') : uso;
   b.onclick=()=>abrirHoja(it.id); return b;
 }
 const conArea=()=>CATALOG.flatMap(a=>a.items.map(it=>({ it, area:a.id })));
